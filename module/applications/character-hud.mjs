@@ -26,6 +26,7 @@ import { ItemDisguiseApp } from './item-disguise-app.mjs';
 import { ContextMenuHelper } from '../helpers/context-menu-helper.mjs';
 import { DowntimeApp } from './downtime-app.mjs';
 import { LevelUpDialog } from './level-up-dialog.mjs';
+import { MovementRules } from '../helpers/movement-rules.mjs';
 
 /**
  * Character HUD — floating, frameless compact view of a player character that reuses the sheet's roll / cast /
@@ -383,6 +384,11 @@ export class VagabondCharacterHud extends api.HandlebarsApplicationMixin(api.App
     context.hpBar = getHudHealthBar(context.hp.value, context.hp.max);
     context.fatigue = { value: sys.fatigue ?? 0, max: sys.fatigueMax ?? 5 };
     context.speed = sys.speed?.base ?? 0;
+    // Can't Rush (full Slots / Fatigue 3+ / Prone): Speed vital gets the red outline + tip
+    context.rush = MovementRules.rushBlockInfo(actor);
+    // Over capacity (more Slots used than the max): Inventory tab + title get the red outline + tip
+    const overload = Math.max(0, (sys.inventory?.occupiedSlots ?? 0) - (sys.inventory?.maxSlots ?? 0));
+    context.overloadTip = overload > 0 ? game.i18n.format('VAGABOND.UI.Warnings.OverCapacity', { amount: overload }) : '';
     context.armor = sys.armor ?? 0;
     const equippedArmorItem = EquipmentHelper.getWornArmor(this.actor);
     context.armorName = equippedArmorItem ? equippedArmorItem.name : '';

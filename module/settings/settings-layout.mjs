@@ -3,9 +3,12 @@
  * Pure data: storage lives in `register-settings.mjs`, rendering in
  * `applications/settings-hub.mjs`. Adding a setting to the UI = one row here.
  *
- * Subject: { id, icon, group, sections[] } — name/hint/desc come from
+ * Subject: { id, icon, group, callout?, sections[] } — name/hint/desc come from
  *   `VAGABOND.SettingsHub.Subjects.<id>.name|hint|desc`. A subject with no
  *   `client` section is GM-only (its Foundry menu button is restricted).
+ *   callout: { text, keybinding? } — big notice under the subject header. With
+ *   `keybinding` (a vagabond keybinding action) its current key shows as a keycap
+ *   and `{key}` in the text is replaced by it.
  * Section: { id, scope: 'world'|'client', note?, rows[] } — title from
  *   `VAGABOND.SettingsHub.Sections.<id>`; note is an i18n key.
  *
@@ -122,6 +125,27 @@ export const SETTINGS_SUBJECTS = [
       ]},
       { id: 'npcs', scope: 'world', rows: [
         { key: 'revealNpcRecharge' },
+      ]},
+    ],
+  },
+  {
+    id: 'movement', icon: 'fa-person-running', group: 'game',
+    callout: { text: 'VAGABOND.SettingsHub.Callouts.movement', keybinding: 'moveRangeOverlayHold' },
+    sections: [
+      { id: 'moveRangeOverlay', scope: 'world', rows: [
+        { key: 'moveRangeOverlayPlayersSeeNpcs' },
+      ]},
+      { id: 'moveRangeOverlayMine', scope: 'client', rows: [
+        { key: 'moveRangeOverlayOnDrag' },
+        { key: 'moveRangeOverlayCurrentTurn' },
+      ]},
+      { id: 'moveRangeOverlayLook', scope: 'client', rows: [
+        { key: 'moveRangeOverlayShape' },
+        { key: 'moveRangeOverlayOutline' },
+        { key: 'moveRangeOverlayGridOpacity', format: 'pct' },
+        { key: 'moveRangeOverlayFill', format: 'pct' },
+        { key: 'moveRangeOverlayMoreInfo' },
+        { key: 'moveRangeOverlayOpacity', format: 'pct' },
       ]},
     ],
   },

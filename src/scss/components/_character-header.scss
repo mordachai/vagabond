@@ -852,6 +852,11 @@
       }
     }
 
+    &.is-rush-blocked {
+      .speed-group-input-main:not(:focus),
+      .speed-group-speed-label { @include warning-ink; }
+    }
+
     .speed-group-unit {
       font-size: 0.9em;
       font-weight: 400;

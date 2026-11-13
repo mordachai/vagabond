@@ -3,6 +3,7 @@ import { buildItemMenuItems } from '../../helpers/item-menu.mjs';
 import { ItemDisguise } from '../../helpers/item-disguise.mjs';
 import { RelicSlots } from '../../helpers/relic-slots.mjs';
 import { EquipmentHelper } from '../../helpers/equipment-helper.mjs';
+import { MovementRules } from '../../helpers/movement-rules.mjs';
 import { ContextMenuHelper } from '../../helpers/context-menu-helper.mjs';
 import { ItemChatCards } from '../../helpers/item-chat-cards.mjs';
 
@@ -95,6 +96,10 @@ export class InventoryHandler {
     const overloadAmount = Math.max(0, occupiedSlots - maxSlots);
     context.isOverloaded = overloadAmount > 0;
     context.overloadAmount = overloadAmount;
+    context.overloadTip = overloadAmount > 0
+      ? game.i18n.format('VAGABOND.UI.Warnings.OverCapacity', { amount: overloadAmount }) : '';
+    // Can't Rush (full Slots / Fatigue 3+ / Prone): sliding-panel Speed gets the red outline + tip
+    context.rush = MovementRules.rushBlockInfo(this.actor);
 
     // DYNAMIC GRID SIZE - Show all items + empty slots to display all capacity numbers up to baseMaxSlots
     const totalItemCount = context.inventoryItems.length;

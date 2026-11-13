@@ -263,6 +263,7 @@
     i { width: 15px; text-align: center; font-size: calc(0.9rem * var(--vh-font-scale)); }
     span { color: $c-yellow; }
 
+    &.is-rush-blocked { i, span { @include warning-ink; } }
   }
 
   // ---------------------------------------------------------
@@ -554,6 +555,8 @@
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
     cursor: pointer;
     &:hover { filter: brightness(1.15); }
+    // Fixed dark red: the bar is gold in both themes ($c-red turns pink in dark mode, unreadable on gold)
+    &.is-overloaded, &.is-overloaded.active { color: #8a0000; }
     &.active {
       // Pressed-in look on the active label only.
       text-shadow: 0 -1px 0 rgba(58, 30, 10, 0.45);
@@ -705,6 +708,7 @@
       font-size: calc(1.1rem * var(--vh-font-scale));
       color: $c-yellow;
       white-space: nowrap;
+      &.is-overloaded, &.is-overloaded.active { @include warning-ink; }
     }
 
     .vh-inv-header-wealth {

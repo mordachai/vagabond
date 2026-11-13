@@ -191,7 +191,7 @@
         <div class='speed-stats-row'>
 
           {{! Speed Group - compact 2x2 grid }}
-          <div class='speed-group'>
+          <div class='speed-group{{#if rush.blocked}} is-rush-blocked{{/if}}'>
             <label class='speed-group-label'>{{localize "VAGABOND.UI.Sections.Crawl"}}</label>
             <div class='speed-group-cell'><input
               type='text'
@@ -200,7 +200,7 @@
               data-dtype='Number'
               class='speed-group-input'
             /><span class='speed-group-unit'>{{localize "VAGABOND.UI.Units.Feet"}}</span></div>
-            <div class='speed-group-cell'><input
+            <div class='speed-group-cell'{{#if rush.blocked}} data-hud-tip="{{rush.tip}}"{{/if}}><input
               type='text'
               name='system.speed.base'
               value='{{system.speed.base}}'
@@ -215,7 +215,7 @@
               data-dtype='Number'
               class='speed-group-input'
             /><span class='speed-group-unit'>{{localize "VAGABOND.UI.Units.Miles"}}</span></div>
-            <label class='speed-group-speed-label'>{{localize "VAGABOND.UI.Sections.Speed"}}</label>
+            <label class='speed-group-speed-label'{{#if rush.blocked}} data-hud-tip="{{rush.tip}}"{{/if}}>{{localize "VAGABOND.UI.Sections.Speed"}}</label>
           </div>
 
           {{! Modifiers Group - Study + Check Mod + Favor/Hinder }}

@@ -293,6 +293,11 @@
   }
 }
 
+// Problem value (can't Rush, over Inventory capacity): red text, like the sheet's over-capacity Slots counter.
+@mixin warning-ink {
+  color: $c-red;
+}
+
 // Gold icon / text on the sheet paper: outlined in light mode (no outline in dark mode).
 @mixin yellow-ink {
   color: $c-yellow;

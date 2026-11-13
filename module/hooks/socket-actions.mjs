@@ -45,6 +45,7 @@ import { TokenPortrait } from '../helpers/token-portrait.mjs';
 import { TradeHelper } from '../helpers/trade-helper.mjs';
 import { WitchHelper } from '../helpers/witch-helper.mjs';
 import { WizardHelper } from '../helpers/wizard-helper.mjs';
+import { MoveRangeOverlay } from '../canvas/move-range-overlay.mjs';
 
 /**
  * Built-in GM relay handlers + broadcast socket actions + the `game.vagabond` API (registered on ready).
@@ -254,6 +255,9 @@ export function registerSocketActions() {
       // Light-source automation: game.vagabond.lightSource.use({...}) (item macros),
       // .douse(token) (hotbar "Douse Light" macro).
       lightSource: LightSource,
+      // Move / Range overlay: game.vagabond.moveRange.show(tokens?) (Move), .hide(tokens?), .toggle(tokens?),
+      // .shown(), .refresh()
+      moveRange: MoveRangeOverlay.api,
       // Money math (g/s/c): game.vagabond.currency.format(copper), .pay(wallet, copper), …
       currency: CurrencyHelper,
       // FX: game.vagabond.fx.cone({ source, targets, file, length }) — fixed-length cone

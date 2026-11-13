@@ -1304,6 +1304,10 @@
       "combatNextRound": {
         "name": "Next Round",
         "hint": "Advance the active combat to the next round."
+      },
+      "moveRangeOverlayHold": {
+        "name": "Show Move / Range Overlay (hold)",
+        "hint": "Hold over a token to see how far it can Move (Speed, then Rush). Hold over a weapon on a sheet or HUD to see its Range."
       }
     },
     "Settings": {
@@ -1573,6 +1577,44 @@
       "revealNpcRecharge": {
         "name": "Reveal NPC Action Recharge",
         "hint": "When enabled, recharge countdown results are posted publicly. When disabled, they are only visible to the GM."
+      },
+      "moveRangeOverlayPlayersSeeNpcs": {
+        "name": "Players See NPC Overlays",
+        "hint": "Players see the real Move of NPCs they can see. Off: players only see Close and Near around NPCs, without their Speed."
+      },
+      "moveRangeOverlayOnDrag": {
+        "name": "Show While Dragging",
+        "hint": "Show the Move overlay of a token while you drag it."
+      },
+      "moveRangeOverlayCurrentTurn": {
+        "name": "Current Turn",
+        "hint": "During a Combat, show the Move overlay of the token whose turn it is."
+      },
+      "moveRangeOverlayOutline": {
+        "name": "Outline",
+        "hint": "Draw a glowing line around the area in Move or Range. It bends around walls and slow ground."
+      },
+      "moveRangeOverlayShape": {
+        "name": "Shape",
+        "hint": "Square = the book (RAW): every diagonal counts 5'. Round = a true circle, closer to real distance.",
+        "round": "Round",
+        "square": "Square"
+      },
+      "moveRangeOverlayGridOpacity": {
+        "name": "Grid Lines",
+        "hint": "How bright the grid lines of the squares in Move or Range are, in your player color, fading toward the edge. 0% = no lines."
+      },
+      "moveRangeOverlayMoreInfo": {
+        "name": "Distance Tags",
+        "hint": "Label each area with its distance."
+      },
+      "moveRangeOverlayFill": {
+        "name": "Grid Fill",
+        "hint": "Hatch the squares in Move or Range with a brighter tint of your player color. 0% = no fill."
+      },
+      "moveRangeOverlayOpacity": {
+        "name": "General Opacity",
+        "hint": "How strongly the whole overlay shows over the map. Lower it to keep the map readable."
       },
       "regionTextureAlphaUseGM": {
         "name": "Use GM Spell Area Opacity",
@@ -3729,7 +3771,8 @@
         "SpendMana": "Left click to spend mana, Right click to restore mana"
       },
       "Warnings": {
-        "InventoryOverloaded": "Your Inventory is full, you can't take the Rush action. (+{amount} slots beyond capacity)"
+        "InventoryOverloaded": "Your Inventory is full, you can't take the Rush action. (+{amount} slots beyond capacity)",
+        "OverCapacity": "Over capacity: {amount} Slots beyond your limit"
       }
     },
     "Notifications": {
@@ -3783,11 +3826,34 @@
       "FlankedBy": "Flanked by {names}. Takes an extra {bonus} damage from attacks (before Armor) and is Vulnerable — attacks against it and Saves against its attacks have Favor; its own attacks and Saves against attacks have Hinder.",
       "FlankedNoNames": "Flanked. Takes an extra {bonus} damage from attacks (before Armor) and is Vulnerable — attacks against it and Saves against its attacks have Favor; its own attacks and Saves against attacks have Hinder."
     },
+    "Rush": {
+      "Blocked": {
+        "fatigue": "Fatigue 3+: can't Rush",
+        "prone": "Prone: can't Rush",
+        "slots": "Inventory full: can't Rush"
+      }
+    },
+    "MoveRangeOverlay": {
+      "Lens": {
+        "move": "Move",
+        "range": "Range",
+        "bands": "Distance"
+      },
+      "Label": {
+        "Rush": "Rush {feet}'",
+        "FarBeyond": " · Far beyond",
+        "FarHindered": " · Hindered beyond",
+        "HinderedClose": "Hindered {feet}'",
+        "Close": "Close {feet}'",
+        "Near": "Near {feet}'",
+        "Thrown": "Thrown {feet}'"
+      }
+    },
     "SettingsHub": {
       "Title": "Vagabond Settings",
       "Open": "Open",
       "OpenAll": "Open Vagabond Settings",
-      "MenuHint": "Every Vagabond setting in one window: Rules, Magic, Combat & Encounters, Statuses & Tokens, Visual FX, Interface, Economy, Content & Homebrew.",
+      "MenuHint": "Every Vagabond setting in one window: Rules, Magic, Combat & Encounters, Movement & Range, Statuses & Tokens, Visual FX, Interface, Economy, Content & Homebrew.",
       "OpenWindow": "Open",
       "Search": "Search settings…",
       "NoResults": "No setting matches your search.",
@@ -3830,6 +3896,10 @@
           "name": "Combat & Encounters",
           "desc": "Initiative, factions, Combat Carousel."
         },
+        "movement": {
+          "name": "Movement & Range",
+          "desc": "Move and Range overlays on the map."
+        },
         "statuses": {
           "name": "Statuses & Tokens",
           "desc": "Condition set, status display, token rings."
@@ -3868,6 +3938,9 @@
         "carousel": "Combat Carousel",
         "carouselMine": "Your Combat Carousel",
         "npcs": "NPC Information",
+        "moveRangeOverlay": "Overlays",
+        "moveRangeOverlayMine": "Your Overlays",
+        "moveRangeOverlayLook": "Overlay Look",
         "conditions": "Conditions",
         "statusDisplay": "Display",
         "tokenArt": "Token Art",
@@ -3880,6 +3953,10 @@
         "crafting": "Crafting & Relics",
         "homebrew": "Homebrew",
         "builder": "Character Builder"
+      },
+      "Callouts": {
+        "movement": "Hold {key} over a token to see its Move, or over a weapon on a sheet or HUD to see its Range. The key always works, on every token you can see.",
+        "unbound": "the overlay key"
       },
       "Notes": {
         "areas": "Outline, opacity and how areas on the map are shown are defaults. Players can override them."

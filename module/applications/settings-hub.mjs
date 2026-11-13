@@ -109,6 +109,7 @@ export class VagabondSettingsHub extends api.HandlebarsApplicationMixin(api.Appl
           id: s.id, icon: s.icon, group: s.group, sections, count,
           name: L(`VAGABOND.SettingsHub.Subjects.${s.id}.name`),
           desc: L(`VAGABOND.SettingsHub.Subjects.${s.id}.desc`),
+          callout: s.callout ? VagabondSettingsHub.#prepareCallout(s.callout) : null,
         };
       });
     if (!subjects.some(s => s.id === this.#subject)) this.#subject = subjects[0]?.id;
@@ -119,6 +120,25 @@ export class VagabondSettingsHub extends api.HandlebarsApplicationMixin(api.Appl
       .filter(g => g.subjects.length);
 
     return { groups, subjects, query: this.#query, pendingReload: !!this.#pendingReload };
+  }
+
+  /** Subject callout: text plus the current key(s) of a vagabond keybinding as keycaps. */
+  static #prepareCallout({ text, keybinding }) {
+    let keys = [];
+    if (keybinding) {
+      let bindings = [];
+      try { bindings = game.keybindings.get('vagabond', keybinding) ?? []; } catch { /* unregistered */ }
+      const humanize = foundry.applications?.sidebar?.apps?.ControlsConfig?.humanizeBinding;
+      keys = bindings.map(b => {
+        if (typeof humanize === 'function') {
+          try { return humanize(b); } catch { /* fall through */ }
+        }
+        const key = String(b.key ?? '').replace(/^Key|^Digit/, '');
+        return [...(b.modifiers ?? []), key].join(' + ');
+      }).filter(Boolean);
+    }
+    const keyText = keys[0] ?? game.i18n.localize('VAGABOND.SettingsHub.Callouts.unbound');
+    return { keys: keys.length ? keys : [keyText], text: game.i18n.format(text, { key: keyText }) };
   }
 
   #prepareSection(sec, isGM) {

@@ -120,6 +120,12 @@
             <p>{{desc}}</p>
           </div>
         </header>
+        {{#if callout}}
+        <div class="vsh-callout">
+          <span class="vsh-callout-keys">{{#each callout.keys}}<kbd>{{this}}</kbd>{{/each}}</span>
+          <p>{{callout.text}}</p>
+        </div>
+        {{/if}}
 
         {{#each sections}}
         {{#if readOnly}}

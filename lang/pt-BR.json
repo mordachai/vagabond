@@ -1318,6 +1318,10 @@
       "combatNextRound": {
         "name": "Próxima Rodada",
         "hint": "Avança o combate ativo para a próxima rodada."
+      },
+      "moveRangeOverlayHold": {
+        "name": "Mostrar Sobreposição de Movimento / Alcance (segurar)",
+        "hint": "Segure sobre um token para ver até onde ele pode se Mover (Velocidade, depois Correr). Segure sobre uma arma na ficha ou no HUD para ver o Alcance dela."
       }
     },
     "Settings": {
@@ -1587,6 +1591,44 @@
       "revealNpcRecharge": {
         "name": "Revelar Recarga de Ação de NPC",
         "hint": "Quando ativado, resultados de contagem de recarga são postados publicamente. Quando desativado, só são visíveis ao Mestre."
+      },
+      "moveRangeOverlayPlayersSeeNpcs": {
+        "name": "Jogadores Veem Sobreposições de NPCs",
+        "hint": "Jogadores veem o Movimento real dos NPCs que conseguem ver. Desligado: jogadores só veem Adjacente e Próximo em volta dos NPCs, sem a Velocidade deles."
+      },
+      "moveRangeOverlayOnDrag": {
+        "name": "Mostrar ao Arrastar",
+        "hint": "Mostra a sobreposição de Movimento de um token enquanto você o arrasta."
+      },
+      "moveRangeOverlayCurrentTurn": {
+        "name": "Turno Atual",
+        "hint": "Durante um Combate, mostra a sobreposição de Movimento do token cujo Turno é o atual."
+      },
+      "moveRangeOverlayOutline": {
+        "name": "Contorno",
+        "hint": "Desenha uma linha brilhante em volta da área de Movimento ou Alcance. Ela contorna paredes e terreno lento."
+      },
+      "moveRangeOverlayShape": {
+        "name": "Forma",
+        "hint": "Quadrada = o livro (RAW): toda diagonal conta 5'. Redonda = um círculo de verdade, mais perto da distância real.",
+        "round": "Redonda",
+        "square": "Quadrada"
+      },
+      "moveRangeOverlayGridOpacity": {
+        "name": "Linhas da Grade",
+        "hint": "O brilho das linhas da grade dos espaços em Movimento ou Alcance, na sua cor de jogador, sumindo em direção à borda. 0% = sem linhas."
+      },
+      "moveRangeOverlayMoreInfo": {
+        "name": "Etiquetas de Distância",
+        "hint": "Marca cada área com a sua distância."
+      },
+      "moveRangeOverlayFill": {
+        "name": "Preenchimento da Grade",
+        "hint": "Hachura os espaços em Movimento ou Alcance com um tom mais claro da sua cor de jogador. 0% = sem preenchimento."
+      },
+      "moveRangeOverlayOpacity": {
+        "name": "Opacidade Geral",
+        "hint": "Quão forte a sobreposição inteira aparece sobre o mapa. Diminua para manter o mapa legível."
       },
       "regionTextureAlphaUseGM": {
         "name": "Usar Opacidade de Área de Magia do Mestre",
@@ -3743,7 +3785,8 @@
         "SpendMana": "Clique esquerdo para gastar mana, clique direito para restaurar mana"
       },
       "Warnings": {
-        "InventoryOverloaded": "Seu Inventário está cheio, você não pode usar a ação Correr. (+{amount} espaços além da capacidade)"
+        "InventoryOverloaded": "Seu Inventário está cheio, você não pode usar a ação Correr. (+{amount} espaços além da capacidade)",
+        "OverCapacity": "Acima da capacidade: {amount} Espaços além do seu limite"
       }
     },
     "Notifications": {
@@ -3797,11 +3840,34 @@
       "FlankedBy": "Flanqueado por {names}. Sofre {bonus} de dano extra de ataques (antes da Armadura) e fica Vulnerável — ataques contra ele e Salvaguardas contra seus ataques têm Vantagem; seus próprios ataques e Salvaguardas contra ataques têm Desvantagem.",
       "FlankedNoNames": "Flanqueado. Sofre {bonus} de dano extra de ataques (antes da Armadura) e fica Vulnerável — ataques contra ele e Salvaguardas contra seus ataques têm Vantagem; seus próprios ataques e Salvaguardas contra ataques têm Desvantagem."
     },
+    "Rush": {
+      "Blocked": {
+        "fatigue": "Fadiga 3+: não pode Correr",
+        "prone": "Caído: não pode Correr",
+        "slots": "Inventário cheio: não pode Correr"
+      }
+    },
+    "MoveRangeOverlay": {
+      "Lens": {
+        "move": "Movimento",
+        "range": "Alcance",
+        "bands": "Distância"
+      },
+      "Label": {
+        "Rush": "Correr {feet}'",
+        "FarBeyond": " · Longe além",
+        "FarHindered": " · Desvantagem além",
+        "HinderedClose": "Desvantagem {feet}'",
+        "Close": "Adjacente {feet}'",
+        "Near": "Próximo {feet}'",
+        "Thrown": "Arremesso {feet}'"
+      }
+    },
     "SettingsHub": {
       "Title": "Configurações do Vagabond",
       "Open": "Abrir",
       "OpenAll": "Abrir Configurações do Vagabond",
-      "MenuHint": "Todas as configurações do Vagabond em uma janela: Regras, Magia, Combate e Encontros, Condições e Tokens, Efeitos Visuais, Interface, Economia, Conteúdo e Regras Caseiras.",
+      "MenuHint": "Todas as configurações do Vagabond em uma janela: Regras, Magia, Combate e Encontros, Movimento e Alcance, Condições e Tokens, Efeitos Visuais, Interface, Economia, Conteúdo e Regras Caseiras.",
       "OpenWindow": "Abrir",
       "Search": "Buscar configurações…",
       "NoResults": "Nenhuma configuração corresponde à busca.",
@@ -3844,6 +3910,10 @@
           "name": "Combate e Encontros",
           "desc": "Iniciativa, facções, Carrossel de Combate."
         },
+        "movement": {
+          "name": "Movimento e Alcance",
+          "desc": "Sobreposições de Movimento e Alcance no mapa."
+        },
         "statuses": {
           "name": "Condições e Tokens",
           "desc": "Conjunto de condições, exibição, anéis dos tokens."
@@ -3882,6 +3952,9 @@
         "carousel": "Carrossel de Combate",
         "carouselMine": "Seu Carrossel de Combate",
         "npcs": "Informações de NPCs",
+        "moveRangeOverlay": "Sobreposições",
+        "moveRangeOverlayMine": "Suas Sobreposições",
+        "moveRangeOverlayLook": "Aparência da Sobreposição",
         "conditions": "Condições",
         "statusDisplay": "Exibição",
         "tokenArt": "Arte do Token",
@@ -3894,6 +3967,10 @@
         "crafting": "Criação e Relíquias",
         "homebrew": "Regras Caseiras",
         "builder": "Criador de Personagens"
+      },
+      "Callouts": {
+        "movement": "Segure {key} sobre um token para ver o Movimento dele, ou sobre uma arma na ficha ou no HUD para ver o Alcance dela. A tecla sempre funciona, em todo token que você consegue ver.",
+        "unbound": "a tecla da sobreposição"
       },
       "Notes": {
         "areas": "Contorno, opacidade e como as áreas aparecem no mapa são padrões. Jogadores podem mudá-los."

@@ -143,7 +143,7 @@
     {{!-- Inventory (all carried items, grouped by type) --}}
     <div class="vh-panel-content {{#unless (eq activeTab 'inventory')}}hidden{{/unless}}" data-tab="inventory">
       <div class="vh-inv-header">
-        <div class="vh-inv-header-title">{{localize "VAGABOND.UI.Sections.Inventory"}} {{system.inventory.occupiedSlots}}/{{system.inventory.maxSlots}}</div>
+        <div class="vh-inv-header-title{{#if overloadTip}} is-overloaded{{/if}}"{{#if overloadTip}} data-hud-tip="{{overloadTip}}"{{/if}}>{{localize "VAGABOND.UI.Sections.Inventory"}} {{system.inventory.occupiedSlots}}/{{system.inventory.maxSlots}}</div>
         <div class="vh-inv-header-wealth">
           <span class="vh-inv-wealth-label" data-hud-tip="{{localize 'VAGABOND.UI.Sections.Wealth'}}"><i class="fas fa-coins"></i></span>
           <span class="vh-inv-wealth-value"><span class="vh-inv-wealth-num{{#if isOwner}} clickable{{/if}}" data-coin="gold"{{#if isOwner}} contenteditable="plaintext-only" spellcheck="false"{{/if}}>{{system.currency.gold}}</span><span class="vh-inv-wealth-abbr">{{localize "VAGABOND.Currency.Gold.abbr"}}</span></span>
@@ -223,7 +223,7 @@
       <div class="vh-vitals">
         <div class="vh-vital vh-vital--hp rollable" data-hud-tip-html="{{localize 'VAGABOND.ResourceTypes.MaxHP'}}: {{hp.max}} | <i class='fas fa-computer-mouse'></i>L: −1 &middot; <i class='fas fa-computer-mouse'></i>R: +1"><i class="fas fa-heart"></i><span>{{hp.value}}</span></div>
         <div class="vh-vital vh-vital--fatigue rollable" data-hud-tip-html="{{localize 'VAGABOND.Actor.Character.FIELDS.combat.fatigue.label'}} | <i class='fas fa-computer-mouse'></i>L: +1 &middot; <i class='fas fa-computer-mouse'></i>R: −1"><i class="fas fa-skull"></i><span>{{fatigue.value}}</span></div>
-        <div class="vh-vital vh-vital--speed" data-hud-tip="{{localize 'VAGABOND.ResourceTypes.Speed'}}"><i class="fas fa-shoe-prints"></i><span>{{speed}}'</span></div>
+        <div class="vh-vital vh-vital--speed{{#if rush.blocked}} is-rush-blocked{{/if}}" data-hud-tip="{{localize 'VAGABOND.ResourceTypes.Speed'}}{{#if rush.blocked}} | {{rush.tip}}{{/if}}"><i class="fas fa-shoe-prints"></i><span>{{speed}}'</span></div>
         {{#if hasLuckPool}}
           <div class="vh-vital vh-vital--luck rollable" data-action="spendLuck" data-hud-tip-html="{{localize 'VAGABOND.ResourceTypes.CurrentLuck'}} | <i class='fas fa-computer-mouse'></i>L {{localize 'VAGABOND.Hud.SpendHint'}} &middot; <i class='fas fa-computer-mouse'></i>L<span class='vh-key-badge'>{{localize 'VAGABOND.Hud.KeyShift'}}</span> {{localize 'VAGABOND.Hud.AddHint'}}"><i class="fas fa-clover"></i><span>{{luck.value}}</span></div>
         {{/if}}
@@ -268,7 +268,7 @@
       {{#if hasLab}}
       <button type="button" class="vh-tab {{#if (eq activeTab 'alchemy')}}active{{/if}}" data-action="openTab" data-tab="alchemy">{{localize "VAGABOND.Actor.Tabs.Alchemy"}}</button>
       {{/if}}
-      <button type="button" class="vh-tab {{#if (eq activeTab 'inventory')}}active{{/if}}" data-action="openTab" data-tab="inventory">{{localize "VAGABOND.UI.Sections.Inventory"}}</button>
+      <button type="button" class="vh-tab {{#if (eq activeTab 'inventory')}}active{{/if}}{{#if overloadTip}} is-overloaded{{/if}}" data-action="openTab" data-tab="inventory"{{#if overloadTip}} data-hud-tip="{{overloadTip}}"{{/if}}>{{localize "VAGABOND.UI.Sections.Inventory"}}</button>
     </div>
   </div>
 </div>

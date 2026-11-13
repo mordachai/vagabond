@@ -136,6 +136,8 @@ import { registerUiPanelHooks } from './hooks/ui-panel-hooks.mjs';
 import { registerSceneControls } from './hooks/scene-controls.mjs';
 import { registerSocketActions } from './hooks/socket-actions.mjs';
 import { registerReadyStartup } from './hooks/ready-startup.mjs';
+import { registerMovementHooks, registerMovementKeybindings } from './hooks/movement-hooks.mjs';
+import { VagabondToken } from './canvas/vagabond-token.mjs';
 import { isActiveGM } from './helpers/gm-relay.mjs';
 import { MixHelper } from './helpers/crafting/mix-helper.mjs';
 
@@ -190,6 +192,9 @@ function registerKeybindings() {
     onDown: () => { game.combat?.nextRound(); return true; },
     restricted: true,
   });
+
+  // Move / Range overlay hold keys (G / H by default)
+  registerMovementKeybindings();
 }
 
 /* -------------------------------------------- */
@@ -473,6 +478,10 @@ Hooks.once('init', function () {
     shop: models.VagabondShop,
   };
   CONFIG.Item.documentClass = VagabondItem;
+
+  // System Token placeable: drag start / end feed the Move / Range overlay. Set here in init so
+  // modules that wrap or patch CONFIG.Token.objectClass build on top of it.
+  CONFIG.Token.objectClass = VagabondToken;
 
   // Shop transactions run on the active GM via User#query (buy / sell / party transfer)
   ShopTransactions.registerQueries();
@@ -827,6 +836,9 @@ Hooks.on('refreshToken', (token) => {
 Hooks.on('canvasReady', () => _applyTokenEffectVisibility());
 
 registerSceneControls();
+
+// Move / Range overlay: canvas lifecycle + what makes it stale
+registerMovementHooks();
 
 registerUiPanelHooks();
 

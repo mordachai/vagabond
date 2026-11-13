@@ -7,6 +7,7 @@ import { TokenStatusPanel } from '../ui/token-status-panel.mjs';
 import { VagabondSpellSequencer } from '../helpers/spell-sequencer.mjs';
 import { VagabondFXResolver } from '../helpers/fx-file-resolver.mjs';
 import { isActiveGM } from '../helpers/gm-relay.mjs';
+import { MoveRangeOverlay } from '../canvas/move-range-overlay.mjs';
 
 /**
  * Register every Vagabond game setting and the Settings Hub menu buttons.
@@ -738,6 +739,47 @@ export function registerGameSettings({ refreshClockDependents, applyTokenEffectV
     type: Boolean,
     default: false,
     requiresReload: false,
+  });
+
+  // Move / Range overlay (canvas/move-range-overlay.mjs). World: may players see NPC overlays.
+  // Client: which tokens, which triggers, and the look. Every change redraws the overlays.
+  const redrawOverlay = () => MoveRangeOverlay.refresh({ redraw: true });
+  game.settings.register('vagabond', 'moveRangeOverlayPlayersSeeNpcs', {
+    name: 'VAGABOND.Settings.moveRangeOverlayPlayersSeeNpcs.name',
+    hint: 'VAGABOND.Settings.moveRangeOverlayPlayersSeeNpcs.hint',
+    scope: 'world', config: false, type: Boolean, default: false, onChange: redrawOverlay,
+  });
+  for (const [key, def] of [['moveRangeOverlayOnDrag', true], ['moveRangeOverlayCurrentTurn', false], ['moveRangeOverlayOutline', true], ['moveRangeOverlayMoreInfo', true]]) {
+    game.settings.register('vagabond', key, {
+      name: `VAGABOND.Settings.${key}.name`,
+      hint: `VAGABOND.Settings.${key}.hint`,
+      scope: 'client', config: false, type: Boolean, default: def, onChange: redrawOverlay,
+    });
+  }
+  game.settings.register('vagabond', 'moveRangeOverlayShape', {
+    name: 'VAGABOND.Settings.moveRangeOverlayShape.name',
+    hint: 'VAGABOND.Settings.moveRangeOverlayShape.hint',
+    scope: 'client', config: false, type: String,
+    choices: { square: 'VAGABOND.Settings.moveRangeOverlayShape.square', round: 'VAGABOND.Settings.moveRangeOverlayShape.round' },
+    default: 'round', onChange: redrawOverlay,
+  });
+  game.settings.register('vagabond', 'moveRangeOverlayGridOpacity', {
+    name: 'VAGABOND.Settings.moveRangeOverlayGridOpacity.name',
+    hint: 'VAGABOND.Settings.moveRangeOverlayGridOpacity.hint',
+    scope: 'client', config: false, type: Number, range: { min: 0, max: 1, step: 0.05 },
+    default: 0.7, onChange: redrawOverlay,
+  });
+  game.settings.register('vagabond', 'moveRangeOverlayFill', {
+    name: 'VAGABOND.Settings.moveRangeOverlayFill.name',
+    hint: 'VAGABOND.Settings.moveRangeOverlayFill.hint',
+    scope: 'client', config: false, type: Number, range: { min: 0, max: 0.4, step: 0.05 },
+    default: 0.2, onChange: redrawOverlay,
+  });
+  game.settings.register('vagabond', 'moveRangeOverlayOpacity', {
+    name: 'VAGABOND.Settings.moveRangeOverlayOpacity.name',
+    hint: 'VAGABOND.Settings.moveRangeOverlayOpacity.hint',
+    scope: 'client', config: false, type: Number, range: { min: 0.2, max: 1, step: 0.05 },
+    default: 0.7, onChange: redrawOverlay,
   });
 
   /* -------------------------------------------- */

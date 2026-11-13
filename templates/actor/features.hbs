@@ -28,7 +28,7 @@
       {{! Inventory Slots Section }}
       <div class='inventory-slots-section'>
         <div class='slots-info flexrow'>
-          <div class='slot-field {{#if (gt system.inventory.occupiedSlots system.inventory.maxSlots)}}overloaded{{/if}}'>
+          <div class='slot-field {{#if (gt system.inventory.occupiedSlots system.inventory.maxSlots)}}overloaded{{/if}}'{{#if overloadTip}} data-hud-tip="{{overloadTip}}"{{/if}}>
             <label class='resource-label'>{{localize "VAGABOND.Item.Weapon.FIELDS.slots.label"}}:</label>
             <span class='slot-value'>
               {{system.inventory.occupiedSlots}} / {{system.inventory.maxSlots}}

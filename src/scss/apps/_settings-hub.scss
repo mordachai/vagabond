@@ -38,6 +38,7 @@
   .subj-rules      { --subj: #b98a12; }
   .subj-magic      { --subj: #7d5cc9; }
   .subj-combat     { --subj: #c4492f; }
+  .subj-movement   { --subj: #d0762a; }
   .subj-statuses   { --subj: #2b8db4; }
   .subj-fx         { --subj: #c0558f; }
   .subj-interface  { --subj: #3f9452; }
@@ -163,6 +164,7 @@
       h2 { font-size: 1.1rem; }
       .vsh-icon--lg { width: 26px; height: 26px; font-size: 0.75rem; }
     }
+    &.is-searching .vsh-callout { display: none; }
   }
 
   .vsh-sub-head {
@@ -183,6 +185,47 @@
       margin: 0.15rem 0 0;
       color: var(--vsh-muted);
       font-size: 0.85rem;
+    }
+  }
+
+  // Subject callout: the one thing to know about a subject (e.g. the overlay hold key)
+  .vsh-callout {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--vsh-line);
+    border-left: 4px solid var(--subj, var(--vsh-accent));
+    border-radius: 7px;
+    background: var(--vsh-panel-head);
+
+    p {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+  }
+
+  .vsh-callout-keys {
+    display: flex;
+    gap: 0.35rem;
+    flex: none;
+
+    kbd {
+      min-width: 2.4rem;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--vsh-line);
+      border-bottom-width: 3px;
+      border-radius: 6px;
+      background: var(--vsh-panel);
+      font-family: inherit;
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
+      color: var(--vsh-accent);
+      box-shadow: none;
     }
   }
 

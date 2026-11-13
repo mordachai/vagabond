@@ -4657,6 +4657,9 @@ li.chat-message:has(.vagabond-chat-card-v2) .message-header .message-metadata {
 .vbd-hud .vh-vital span {
   color: var(--vagabond-c-chat-yellow);
 }
+.vbd-hud .vh-vital.is-rush-blocked i, .vbd-hud .vh-vital.is-rush-blocked span {
+  color: var(--vagabond-c-red);
+}
 .vbd-hud .vh-center {
   display: flex;
   flex-direction: column;
@@ -5031,6 +5034,9 @@ li.chat-message:has(.vagabond-chat-card-v2) .message-header .message-metadata {
 .vbd-hud .vh-tab:hover {
   filter: brightness(1.15);
 }
+.vbd-hud .vh-tab.is-overloaded, .vbd-hud .vh-tab.is-overloaded.active {
+  color: #8a0000;
+}
 .vbd-hud .vh-tab.active {
   text-shadow: 0 -1px 0 rgba(58, 30, 10, 0.45);
   font-weight: 600;
@@ -5178,6 +5184,9 @@ li.chat-message:has(.vagabond-chat-card-v2) .message-header .message-metadata {
   font-size: calc(1.1rem * var(--vh-font-scale));
   color: var(--vagabond-c-chat-yellow);
   white-space: nowrap;
+}
+.vbd-hud .vh-inv-header .vh-inv-header-title.is-overloaded, .vbd-hud .vh-inv-header .vh-inv-header-title.is-overloaded.active {
+  color: var(--vagabond-c-red);
 }
 .vbd-hud .vh-inv-header .vh-inv-header-wealth {
   flex: 1 1 auto;
@@ -11015,6 +11024,9 @@ ol#combat-tracker.directory-list {
 #vagabond-settings-hub.vagabond-settings-hub .subj-combat {
   --subj: #c4492f;
 }
+#vagabond-settings-hub.vagabond-settings-hub .subj-movement {
+  --subj: #d0762a;
+}
 #vagabond-settings-hub.vagabond-settings-hub .subj-statuses {
   --subj: #2b8db4;
 }
@@ -11144,6 +11156,9 @@ ol#combat-tracker.directory-list {
   height: 26px;
   font-size: 0.75rem;
 }
+#vagabond-settings-hub.vagabond-settings-hub .vsh-panel.is-searching .vsh-callout {
+  display: none;
+}
 #vagabond-settings-hub.vagabond-settings-hub .vsh-sub-head {
   display: flex;
   align-items: center;
@@ -11161,6 +11176,42 @@ ol#combat-tracker.directory-list {
   margin: 0.15rem 0 0;
   color: var(--vsh-muted);
   font-size: 0.85rem;
+}
+#vagabond-settings-hub.vagabond-settings-hub .vsh-callout {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--vsh-line);
+  border-left: 4px solid var(--subj, var(--vsh-accent));
+  border-radius: 7px;
+  background: var(--vsh-panel-head);
+}
+#vagabond-settings-hub.vagabond-settings-hub .vsh-callout p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+#vagabond-settings-hub.vagabond-settings-hub .vsh-callout-keys {
+  display: flex;
+  gap: 0.35rem;
+  flex: none;
+}
+#vagabond-settings-hub.vagabond-settings-hub .vsh-callout-keys kbd {
+  min-width: 2.4rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--vsh-line);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  background: var(--vsh-panel);
+  font-family: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--vsh-accent);
+  box-shadow: none;
 }
 #vagabond-settings-hub.vagabond-settings-hub .vsh-sec {
   border: 1px solid var(--vsh-line);
@@ -27333,6 +27384,10 @@ ol#combat-tracker.directory-list {
   font-weight: bold;
   color: var(--vagabond-c-chat-yellow);
   text-shadow: 1px 1px 0 var(--vagabond-c-black), -1px 1px 0 var(--vagabond-c-black), -1px -1px 0 var(--vagabond-c-black), 1px -1px 0 var(--vagabond-c-black);
+}
+.vagabond .speed-stats-row .speed-group.is-rush-blocked .speed-group-input-main:not(:focus),
+.vagabond .speed-stats-row .speed-group.is-rush-blocked .speed-group-speed-label {
+  color: var(--vagabond-c-red);
 }
 .vagabond .speed-stats-row .speed-group .speed-group-unit {
   font-size: 0.9em;
