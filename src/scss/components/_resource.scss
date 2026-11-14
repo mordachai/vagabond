@@ -518,6 +518,7 @@
 
   // Pinned feature / trait / perk action on the Equipped > Belt list
   .equipped-action {
+    &.is-move-used { @include move-used; }
     display: flex;
     align-items: center;
     gap: 6px;
@@ -809,6 +810,7 @@
 
     &:hover { color: $c-yellow; }
     &.is-active { @include feature-action-active; }
+    &.is-move-used { @include move-used; }
   }
 
   // Levels a feature (and its scaling copies) was gained at — same pill as .perk-origin

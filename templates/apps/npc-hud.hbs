@@ -93,7 +93,7 @@
         <div class="vh-hp-bar" data-hud-tip="{{hp.value}}/{{hp.max}}"><span class="vh-hp-bar-fill" style="width:{{hpBar.pct}}%;background-color:{{hpBar.color}};"></span></div>
 
         <div class="vh-controls vh-npc-speed">
-          <span class="vh-ctl vh-npc-speed-main{{#if rush.canToggle}} rollable{{/if}}{{#if rush.active}} is-rushing{{/if}}{{#if rush.blocked}} is-rush-blocked{{/if}}"{{#if rush.canToggle}} data-action="toggleRush"{{/if}} data-hud-tip-html="{{localize 'VAGABOND.UI.Sections.Speed'}}{{#if rush.hint}} | {{rush.hint}}{{/if}}"><i class="fas fa-shoe-prints"></i>{{speed}}'{{#if rush.active}} +{{rush.feet}}'{{/if}}</span>
+          <span class="vh-ctl vh-npc-speed-main{{#if rush.canToggle}} rollable{{/if}}{{#if rush.active}} is-rushing{{/if}}{{#if rush.blocked}} is-rush-blocked{{/if}}{{#if rush.skipped}} is-move-skipped{{/if}}"{{#if rush.canToggle}} data-action="toggleRush"{{/if}} data-hud-tip-html="{{localize 'VAGABOND.UI.Sections.Speed'}}{{#if rush.hint}} | {{rush.hint}}{{/if}}"><i class="fas fa-shoe-prints"></i>{{speed}}'{{#if rush.active}} +{{rush.feet}}'{{/if}}</span>
           {{#each speedTypes}}
             <span class="vh-ctl" data-hud-tip="{{label}}">   {{label}}{{#if value}} {{value}}'{{/if}}</span>
           {{/each}}

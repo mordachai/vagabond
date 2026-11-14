@@ -23,7 +23,8 @@
           "icon": "music",
           "uuid": "",
           "command": "system:bard.virtuoso",
-          "runAsGM": false
+          "runAsGM": false,
+          "skipsMove": true
         }
       },
       {

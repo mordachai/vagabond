@@ -50,7 +50,8 @@
       "auto": false
     },
     "areaAttack": true,
-    "forgeable": false
+    "forgeable": false,
+    "skipsMove": true
   },
   "effects": [
     {

@@ -564,7 +564,7 @@ export class VagabondCharacterHud extends api.HandlebarsApplicationMixin(api.App
 
     context.itemSlots = [
       ...beltItems.map(item => this._slotEntry(item, item.type === 'spell' ? 'spell' : 'item')),
-      ...actionsShown.map(a => ({ filled: true, type: 'action', id: a.key, icon: a.icon, name: a.name, tip: a.tip, active: a.active, count: a.count })),
+      ...actionsShown.map(a => ({ filled: true, type: 'action', id: a.key, icon: a.icon, name: a.name, tip: a.tip, active: a.active, count: a.count, moveUsed: a.moveUsed })),
     ];
     while (context.itemSlots.length < slotCount) context.itemSlots.push(this._slotEntry(null, 'item'));
 
@@ -1129,6 +1129,8 @@ export class VagabondCharacterHud extends api.HandlebarsApplicationMixin(api.App
       Hooks.on('createActiveEffect', redraw),
       Hooks.on('updateActiveEffect', redraw),
       Hooks.on('deleteActiveEffect', redraw),
+      // Skip-your-Move buttons dim once the Turn's Move is used (token moved / new Turn)
+      Hooks.on('vagabond.moveStateChanged', (a) => { if (a === this.actor) this._reDraw(); }),
     );
   }
 

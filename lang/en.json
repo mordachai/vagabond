@@ -295,6 +295,8 @@
       "Label": "Button label",
       "Icon": "Icon (Font Awesome name)",
       "RunAsGM": "Allow Players",
+      "SkipsMove": "Skips your Move",
+      "SkipsMoveHint": "The book lets you skip your Move to use it (\"use your Action or skip your Move\"). In an Encounter, using it spends your Move for the Turn, and the button dims once your Move is used.",
       "MacroUuid": "Macro UUID",
       "Script": "Embedded script",
       "Hint": "Adds a button on the character sheet (and the HUD Belt) that runs the macro below.",
@@ -2642,6 +2644,7 @@
           "range": {"label": "Range"},
           "grip": {"label": "Grip"},
           "areaAttack": {"label": "Area Attack", "hint": "One Check against every Target (e.g. a Breath Attack Cone). Off = a weapon attack hits one Target."},
+          "skipsMove": {"label": "Skips your Move", "hint": "The book lets you skip your Move to attack with it (Breath Attack: \"use an Action or skip your Move to exhale\"). In an Encounter, attacking spends your Move for the Turn."},
           "rangeFeet": {"label": "Range (feet)", "hint": "Only when the book gives a distance instead of Close / Near / Far (Breath Attack: a 15' Cone = 15'). Replaces the Range band. Empty = the band."},
           "metal": {"label": "Material"},
           "baseCost": {"label": "Base Cost"},
@@ -3854,6 +3857,16 @@
       "Take": "Rush (+{feet}' this Turn)",
       "Active": "Rushing: +{feet}' this Turn",
       "End": "end Rush"
+    },
+    "SkipMove": {
+      "Name": "Skipped Move",
+      "Description": "<p>You skipped your Move to use an Ability: no Move this Turn (a Rush you take still moves you). Ends with the Turn. Switch it off to get the Move back.</p>",
+      "Skipped": "Move skipped this Turn",
+      "Used": {
+        "Moved": "You already moved this Turn: you can't skip your Move",
+        "Skipped": "Move already skipped this Turn",
+        "NoSpeed": "No Speed: you can't skip your Move"
+      }
     },
     "MoveRangeOverlay": {
       "Lens": {

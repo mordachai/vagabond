@@ -215,7 +215,7 @@
               data-dtype='Number'
               class='speed-group-input'
             /><span class='speed-group-unit'>{{localize "VAGABOND.UI.Units.Miles"}}</span></div>
-            <label class='speed-group-speed-label{{#if rush.canToggle}} rollable{{/if}}{{#if rush.active}} is-rushing{{/if}}'{{#if rush.canToggle}} data-action='toggleRush'{{/if}}{{#if rush.hint}} data-hud-tip-html="{{localize 'VAGABOND.UI.Sections.Speed'}} | {{rush.hint}}"{{/if}}>{{localize "VAGABOND.UI.Sections.Speed"}}{{#if rush.active}} +{{rush.feet}}'{{/if}}</label>
+            <label class='speed-group-speed-label{{#if rush.canToggle}} rollable{{/if}}{{#if rush.active}} is-rushing{{/if}}{{#if rush.skipped}} is-move-skipped{{/if}}'{{#if rush.canToggle}} data-action='toggleRush'{{/if}}{{#if rush.hint}} data-hud-tip-html="{{localize 'VAGABOND.UI.Sections.Speed'}} | {{rush.hint}}"{{/if}}>{{localize "VAGABOND.UI.Sections.Speed"}}{{#if rush.active}} +{{rush.feet}}'{{/if}}</label>
           </div>
 
           {{! Modifiers Group - Study + Check Mod + Favor/Hinder }}
@@ -702,7 +702,7 @@
                 {{/each}}
                 {{! Pinned feature / trait / perk actions — not part of the item reorder list }}
                 {{#each beltActions as |act|}}
-                  <div class='equipped-action' title='{{act.tip}}'>
+                  <div class='equipped-action{{#if act.moveUsed}} is-move-used{{/if}}' title='{{act.tip}}'>
                     <button type='button' class='eq-action-btn{{#if act.active}} is-active{{/if}}' data-action='featureAction' data-action-key='{{act.key}}'{{#if act.count}} data-count='{{act.count}}'{{/if}}><i class='{{act.icon}}'></i></button>
                     <label class='eq-name rollable' data-action='featureAction' data-action-key='{{act.key}}'>{{act.name}}</label>
                     <span class='eq-action-source'>{{act.source}}</span>

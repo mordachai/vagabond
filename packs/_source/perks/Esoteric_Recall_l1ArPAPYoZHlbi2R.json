@@ -19,6 +19,9 @@
       "hasAnySpell": true,
       "resources": [],
       "resourceOrGroups": []
+    },
+    "action": {
+      "skipsMove": true
     }
   },
   "effects": [],

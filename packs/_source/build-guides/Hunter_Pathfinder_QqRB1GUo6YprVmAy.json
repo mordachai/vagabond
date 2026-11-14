@@ -616,7 +616,8 @@
               "icon": "crosshairs",
               "uuid": "",
               "command": "system:hunter.mark",
-              "runAsGM": false
+              "runAsGM": false,
+              "skipsMove": true
             }
           },
           {
@@ -1065,6 +1066,9 @@
           "hasAnySpell": false,
           "resources": [],
           "resourceOrGroups": []
+        },
+        "action": {
+          "skipsMove": true
         }
       },
       "effects": [],

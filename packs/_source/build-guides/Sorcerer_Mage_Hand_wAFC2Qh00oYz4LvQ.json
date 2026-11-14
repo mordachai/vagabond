@@ -612,7 +612,10 @@
             "perkAmount": 0,
             "spellAmount": 0,
             "skillChoices": [],
-            "scaleKey": "quickening"
+            "scaleKey": "quickening",
+            "action": {
+              "skipsMove": true
+            }
           },
           {
             "level": 3,
@@ -662,7 +665,10 @@
             "perkAmount": 0,
             "spellAmount": 0,
             "skillChoices": [],
-            "scaleKey": "quickening"
+            "scaleKey": "quickening",
+            "action": {
+              "skipsMove": true
+            }
           },
           {
             "level": 6,
@@ -724,7 +730,10 @@
             "perkAmount": 0,
             "spellAmount": 0,
             "skillChoices": [],
-            "scaleKey": "quickening"
+            "scaleKey": "quickening",
+            "action": {
+              "skipsMove": true
+            }
           },
           {
             "level": 10,

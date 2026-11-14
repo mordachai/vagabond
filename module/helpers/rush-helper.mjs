@@ -1,4 +1,5 @@
 import { MovementRules } from './movement-rules.mjs';
+import { SkipMoveHelper } from './skip-move-helper.mjs';
 
 /**
  * Rush Action (book Move p.12-13): "extra Move this Turn equal to your Speed"; can't Rush at Fatigue 3+, while
@@ -91,9 +92,10 @@ export class RushHelper {
   /**
    * Sheet / HUD read of the Speed label.
    * @param {Actor} actor
-   * @returns {{active: boolean, blocked: boolean, canToggle: boolean, feet: number, tip: string, hint: string}}
+   * @returns {{active: boolean, blocked: boolean, canToggle: boolean, feet: number, tip: string, hint: string, skipped: boolean}}
    *   active = Rushing; blocked = can't Rush (red, only while not Rushing); feet = the extra Move; tip = every
-   *   block reason; hint = HTML tip body (click hint, or the block reasons).
+   *   block reason; hint = HTML tip body (click hint, or the block reasons, then a skipped Move);
+   *   skipped = the Move was skipped this Turn (SkipMoveHelper; the label is struck through).
    */
   static info(actor) {
     const block = MovementRules.rushBlockInfo(actor);
@@ -107,7 +109,9 @@ export class RushHelper {
     if (blocked) hint = esc(block.tip);
     else if (active) hint = `${esc(game.i18n.format('VAGABOND.Rush.Active', { feet }))}${canToggle ? ` &middot; ${mouse}${esc(game.i18n.localize('VAGABOND.Rush.End'))}` : ''}`;
     else hint = canToggle ? `${mouse}${esc(game.i18n.format('VAGABOND.Rush.Take', { feet }))}` : '';
-    return { active, blocked, canToggle, feet, tip: block.tip, hint };
+    const skipped = SkipMoveHelper.isSkipped(actor);
+    if (skipped) hint = [esc(game.i18n.localize('VAGABOND.SkipMove.Skipped')), hint].filter(Boolean).join(' &middot; ');
+    return { active, blocked, canToggle, feet, tip: block.tip, hint, skipped };
   }
 
   /** Actors a keybinding / API call without an actor acts on: controlled tokens', else the user's character. */

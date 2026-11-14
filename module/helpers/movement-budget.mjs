@@ -1,6 +1,7 @@
 import { MovementRules } from './movement-rules.mjs';
 import { PartySpeeds } from './party-speeds.mjs';
 import { RushHelper } from './rush-helper.mjs';
+import { SkipMoveHelper } from './skip-move-helper.mjs';
 
 /**
  * Movement budget per Scene movement mode (book Move p.12-13, Crawl p.16, Travel p.17 / 21). Read by the Move
@@ -19,7 +20,12 @@ import { RushHelper } from './rush-helper.mjs';
  * - Spent = core movement history cost (no storage of our own); Travel = the history's distance instead, so
  *   a token can stop part-way into a hex (`countsDistance`). Resets: the token's turn starts
  *   (`VagabondCombat`), Combat starts, the GM changes the mode, or the GM reset tool (New Round / Next Scene /
- *   Next Shift) clears every token on the Scene. Each of these also ends the Rush Action (RushHelper).
+ *   Next Shift) clears every token on the Scene. Each of these also ends the Rush Action (RushHelper) and a
+ *   skipped Move (SkipMoveHelper).
+ * - Skip your Move (p.12, `moveState` / `skipMove`): an Ability with `skipsMove` (feature action, weapon) used in
+ *   an Encounter spends the Turn's Move: no Speed left, only a Rush actually taken still moves the token. The
+ *   Move counts as used once the token moved this Turn, skipped it, or has no Speed; the buttons dim then
+ *   (still clickable, nothing skipped). Outside an Encounter nothing is tracked.
  * - The cut: world setting `cutPlayerMovement` (default on) cuts non-GM movement at the budget; the GM is
  *   never cut. Off = the overlay still shows what is left (manual-first).
  */
@@ -93,9 +99,10 @@ export class MovementBudget {
   /**
    * The movement budget of a token, or null when it moves freely.
    * @param {TokenDocument} doc
-   * @returns {{mode: string, speed: number, rush: number, limit: number, units: string}|null}
-   *   speed = the main allowance, rush = the extra Rush allowance (Encounter only), limit = speed + rush,
-   *   all in scene grid units; units = the label after a number (`'` for feet).
+   * @returns {{mode: string, speed: number, rush: number, limit: number, units: string, base?: number, skipped?: boolean}|null}
+   *   speed = the main allowance (0 once the Move is skipped), rush = the extra Rush allowance (Encounter only),
+   *   limit = speed + rush, all in scene grid units; units = the label after a number (`'` for feet);
+   *   Encounter only: base = Speed, skipped = the Move was skipped this Turn.
    */
   static budget(doc) {
     const scene = doc?.parent;
@@ -106,12 +113,15 @@ export class MovementBudget {
     if (mode === 'encounter') {
       const combat = this.runningCombat(scene);
       if (combat && !combat.combatants.some((c) => c.tokenId === doc.id)) return null;
-      const speed = this.#speedFeet(doc, actor);
-      if (speed === null) return null;
-      // Rush taken = + Speed; not taken = + Speed while it could be taken, unless the world enforces the Action
+      const base = this.#speedFeet(doc, actor);
+      if (base === null) return null;
+      // Rush taken = + Speed; not taken = + Speed while it could be taken, unless the world enforces the Action.
+      // A skipped Move leaves only a Rush actually taken.
       const rushing = RushHelper.isRushing(actor);
-      const rush = speed > 0 && (rushing || (!RushHelper.enforced() && MovementRules.canRush(actor))) ? speed : 0;
-      return { mode, speed, rush, limit: speed + rush, units: "'" };
+      const skipped = SkipMoveHelper.isSkipped(actor);
+      const rush = base > 0 && (rushing || (!skipped && !RushHelper.enforced() && MovementRules.canRush(actor))) ? base : 0;
+      const speed = skipped ? 0 : base;
+      return { mode, speed, rush, limit: speed + rush, units: "'", base, skipped };
     }
     if (mode === 'crawl') {
       const crawl = this.#crawlFeet(doc, actor);
@@ -228,6 +238,47 @@ export class MovementBudget {
   }
 
   /* -------------------------------------------- */
+  /*  Skip your Move                              */
+  /* -------------------------------------------- */
+
+  /** The actor's token with an Encounter budget (current Scene first), or null. */
+  static encounterToken(actor) {
+    if (!actor) return null;
+    const docs = actor.isToken && actor.token ? [actor.token] : (actor.getActiveTokens?.(false, true) ?? []);
+    docs.sort((a, b) => (b.parent?.id === canvas?.scene?.id) - (a.parent?.id === canvas?.scene?.id));
+    return docs.find((d) => this.budget(d)?.mode === 'encounter') ?? null;
+  }
+
+  /**
+   * The Turn's Move for the skip-Move buttons, or null when no Encounter budgets the actor (never dimmed then).
+   * @param {Actor} actor
+   * @returns {{used: boolean, skipped: boolean, tip: string}|null}  used = can't skip it any more (moved this
+   *   Turn, skipped it, or no Speed: book p.12); tip = why, for the button tooltip ('' while it is free)
+   */
+  static moveState(actor) {
+    const doc = this.encounterToken(actor);
+    const left = doc && this.remaining(doc);
+    if (!left) return null;
+    const { skipped, base } = left.budget;
+    const key = skipped ? 'Skipped' : (left.spent > 0 ? 'Moved' : (base > 0 ? '' : 'NoSpeed'));
+    return { used: !!key, skipped: !!skipped, tip: key ? game.i18n.localize(`VAGABOND.SkipMove.Used.${key}`) : '' };
+  }
+
+  /**
+   * An Ability that skips the Move was used: in an Encounter, spend the Turn's Move unless it is already used
+   * (then the Ability took the Action, nothing changes). Never blocks the Ability (manual-first).
+   * @param {Actor} actor
+   * @param {Item|null} [source]
+   * @returns {Promise<boolean>} the Move was skipped now
+   */
+  static async skipMove(actor, source = null) {
+    const state = this.moveState(actor);
+    if (!state || state.used || !actor.isOwner) return false;
+    await SkipMoveHelper.skip(actor, source);
+    return true;
+  }
+
+  /* -------------------------------------------- */
   /*  Reset                                       */
   /* -------------------------------------------- */
 
@@ -237,24 +288,29 @@ export class MovementBudget {
     return game.i18n.localize(`VAGABOND.MovementMode.Reset.${key}`);
   }
 
-  /** GM: clear the movement history of every token on the Scene (fresh budgets) and end every Rush on it. */
+  /** GM: clear the movement history of every token on the Scene (fresh budgets), end every Rush / skipped Move. */
   static async reset(scene = canvas?.scene, { notify = true } = {}) {
     if (!game.user.isGM || !scene) return;
     const ids = scene.tokens.filter((t) => t._source._movementHistory?.length).map((t) => ({ _id: t.id }));
     if (ids.length) await scene.updateEmbeddedDocuments('Token', ids, { diff: false, noHook: true, _clearMovementHistory: true });
-    await RushHelper.endAll(scene.tokens.map((t) => t.actor));
+    await this.#endTurnEffects(scene.tokens.map((t) => t.actor));
     if (notify) ui.notifications.info(game.i18n.format('VAGABOND.MovementMode.Reset.Done', { label: this.resetLabel(this.sceneMode(scene)) }));
   }
 
-  /** Active GM: a combatant's turn starts -> its token moves fresh, its last Turn's Rush is over. */
+  /** Active GM: a combatant's turn starts -> its token moves fresh, its last Turn's Rush / skipped Move is over. */
   static async resetCombatant(combatant) {
     if (!combatant) return;
-    await RushHelper.end(combatant.actor);
+    await this.#endTurnEffects([combatant.actor]);
     if (combatant.token?._source?._movementHistory?.length) await combatant.token.clearMovementHistory();
   }
 
-  /** Active GM: a Combat turn changed, started or ended -> Rush (one Turn) ends for every combatant. */
-  static async endCombatRush(combat) {
-    await RushHelper.endAll((combat?.combatants ?? []).map((c) => c.actor));
+  /** Active GM: a Combat turn changed, started or ended -> Rush / skipped Move (one Turn) end for every combatant. */
+  static async endCombatTurn(combat) {
+    await this.#endTurnEffects((combat?.combatants ?? []).map((c) => c.actor));
+  }
+
+  /** What lasts one Turn: the Rush Action and a skipped Move. */
+  static async #endTurnEffects(actors) {
+    await Promise.all([RushHelper.endAll(actors), SkipMoveHelper.endAll(actors)]);
   }
 }

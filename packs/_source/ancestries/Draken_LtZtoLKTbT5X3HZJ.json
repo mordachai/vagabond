@@ -32,7 +32,10 @@
               "Compendium.vagabond.weapons.Item.brthShock2Gh6Yu5"
             ]
           }
-        ]
+        ],
+        "action": {
+          "skipsMove": true
+        }
       },
       {
         "name": "Scale",

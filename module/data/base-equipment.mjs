@@ -281,6 +281,10 @@ export default class VagabondEquipment extends VagabondItemBase {
       initial: null,
     });
 
+    // The book lets you skip your Move to attack with it (Draken Breath Attack: "use an Action or skip your
+    // Move to exhale"): in an Encounter the attack spends the Turn's Move (MovementBudget, Skip your Move p.12)
+    schema.skipsMove = new fields.BooleanField({ required: false, initial: false });
+
     // Grip (1H, 2H, V, 0). '0' = Zero Grip: uses no hands (breath attacks,
     // floating weapons) — equips as 'worn' and has a single damage value.
     schema.grip = new fields.StringField({

@@ -265,6 +265,7 @@
 
     &.is-rush-blocked { i, span { @include warning-ink; } }
     &.is-rushing { i, span { @include rush-lit; } }
+    &.is-move-skipped span { @include move-skipped; }
   }
 
   // ---------------------------------------------------------
@@ -375,6 +376,7 @@
     &.vh-slot-action > i { font-size: 16px; color: $c-yellow; }
     // Pinned action whose effect is on: running glow (inset ring — the slot clips overflow)
     &.vh-slot-action.is-active { overflow: visible; @include feature-action-active(0); }
+    &.vh-slot-action.is-move-used { @include move-used; }
     // Focused Spell: same running light, electric blue
     &.is-focused {
       overflow: visible;
@@ -1089,6 +1091,7 @@
       &:hover .vh-acc-name { color: $c-yellow; }
       // Feature / trait / perk action button (FeatureAction)
       .vh-fx-btn {
+        &.is-move-used { @include move-used; }
         width: 22px;
         height: 22px;
         min-width: 0;

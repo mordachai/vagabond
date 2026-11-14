@@ -49,7 +49,8 @@
           "icon": "hand-holding-heart",
           "uuid": "",
           "command": "system:revelator.layOnHands",
-          "runAsGM": false
+          "runAsGM": false,
+          "skipsMove": true
         },
         "scaleKey": "lay-on-hands"
       },
@@ -107,7 +108,8 @@
           "icon": "hand-holding-heart",
           "uuid": "",
           "command": "system:revelator.layOnHands",
-          "runAsGM": false
+          "runAsGM": false,
+          "skipsMove": true
         },
         "scaleKey": "lay-on-hands"
       },
@@ -177,7 +179,8 @@
           "icon": "hand-holding-heart",
           "uuid": "",
           "command": "system:revelator.layOnHands",
-          "runAsGM": false
+          "runAsGM": false,
+          "skipsMove": true
         },
         "scaleKey": "lay-on-hands"
       },

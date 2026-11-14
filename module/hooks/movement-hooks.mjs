@@ -126,6 +126,26 @@ function addRushTokenHudButton(hud, html) {
   col.appendChild(btn);
 }
 
+/**
+ * Skip-your-Move buttons dim once the Turn's Move is used (`MovementBudget.moveState`). Moving a token or a
+ * Turn / Combat change flips that without touching the actor, so re-render its sheet and tell the HUDs
+ * (`vagabond.moveStateChanged`) when the state actually changes.
+ */
+const lastMoveUsed = new WeakMap();
+function syncMoveState(actor) {
+  if (!actor?.isOwner) return;
+  const used = MovementBudget.moveState(actor)?.used ?? null;
+  if (lastMoveUsed.get(actor) === used) return;
+  const first = !lastMoveUsed.has(actor);
+  lastMoveUsed.set(actor, used);
+  if (first && !used) return;
+  actor.render(); // open apps of the actor only (never builds a sheet)
+  Hooks.callAll('vagabond.moveStateChanged', actor);
+}
+const syncCombatMoveState = foundry.utils.debounce((combat) => {
+  for (const c of combat?.combatants ?? []) syncMoveState(c.actor);
+}, 150);
+
 export function registerMovementHooks() {
   Hooks.on('canvasReady', () => MoveRangeOverlay.onCanvasReady());
   Hooks.on('renderTokenHUD', addRushTokenHudButton);
@@ -163,21 +183,26 @@ export function registerMovementHooks() {
 
   // Movement budget (MovementBudget): Speed per Turn -> the token whose Turn starts moves fresh. Popcorn turns
   // go turn -> null -> any index, so a new non-null turn is a new Turn (VagabondCombat skips the core clear).
-  // Rush lasts one Turn: any turn change (null included: the Turn ended) or new round ends every combatant's.
+  // Rush / a skipped Move last one Turn: any turn change (null included: the Turn ended) or new round ends every
+  // combatant's.
   Hooks.on('updateCombat', (combat, changes) => {
     if (!('turn' in changes || 'round' in changes) || !combat.started || !isActiveGM()) return;
     (async () => {
-      await MovementBudget.endCombatRush(combat);
+      await MovementBudget.endCombatTurn(combat);
       if ('turn' in changes && changes.turn !== null) await MovementBudget.resetCombatant(combat.combatant);
     })().catch((err) => console.error('Vagabond | Movement reset failed', err));
   });
   for (const hook of ['combatStart', 'deleteCombat']) {
     Hooks.on(hook, (combat) => {
-      if (isActiveGM()) MovementBudget.endCombatRush(combat).catch((err) => console.error('Vagabond | Rush end failed', err));
+      if (isActiveGM()) MovementBudget.endCombatTurn(combat).catch((err) => console.error('Vagabond | Turn end failed', err));
     });
   }
   // Spent movement changed (recorded or cleared): redraw what is left
-  Hooks.on('vagabond.movementRecorded', (doc) => { if (doc.parent?.id === canvas.scene?.id) MoveRangeOverlay.refreshSoon(); });
+  Hooks.on('vagabond.movementRecorded', (doc) => {
+    if (doc.parent?.id === canvas.scene?.id) MoveRangeOverlay.refreshSoon();
+    syncMoveState(doc.actor);
+  });
+  for (const hook of ['combatStart', 'updateCombat', 'deleteCombat']) Hooks.on(hook, (combat) => syncCombatMoveState(combat));
   // Auto mode follows Combat; the GM's Movement tools show the resolved mode
   const refreshControls = foundry.utils.debounce(() => { if (game.user.isGM) ui.controls?.render({ reset: true }); }, 100);
   for (const hook of ['combatStart', 'deleteCombat', 'createCombatant', 'deleteCombatant']) Hooks.on(hook, refreshControls);

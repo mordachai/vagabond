@@ -1,4 +1,5 @@
 import { runMacroFromButton, faIconClasses } from './item-macro.mjs';
+import { MovementBudget } from './movement-budget.mjs';
 
 /**
  * Feature Actions — an optional action button defined on a class feature, ancestry trait or perk.
@@ -10,6 +11,10 @@ import { runMacroFromButton, faIconClasses } from './item-macro.mjs';
  *
  * An action is addressed by a **key** `"<itemId>|<path>"`, where `path` is relative to the item's
  * `system` (`levelFeatures.3.action`, `traits.0.action`, `action`).
+ *
+ * `skipsMove` (the book lets you skip your Move to use it): in an Encounter the click spends the Turn's Move
+ * (`MovementBudget.skipMove`) and the button dims with a tip once the Move is used (`moveUsed`); it always
+ * stays clickable (manual-first).
  */
 export class FeatureAction {
 
@@ -63,6 +68,18 @@ export class FeatureAction {
 
   static key(item, path) { return `${item.id}|${path}`; }
 
+  /** `{ used, tip }` of the Turn's Move for a `skipsMove` action, or null (not one / no Encounter budget). */
+  static moveView(actor, cfg) {
+    if (!cfg?.skipsMove) return null;
+    const state = MovementBudget.moveState(actor);
+    return state?.used ? state : null;
+  }
+
+  /** Button tooltip: name, then the live state, then why the Move can't be skipped. */
+  static #tip(name, state, move) {
+    return [name, state?.active ? state.tip : '', move?.tip ?? ''].filter(Boolean).join(' — ');
+  }
+
   /** Resolve a key on an actor → `{ item, path, cfg }`, or null when gone / disabled. */
   static resolve(actor, key) {
     const [itemId, path] = String(key ?? '').split('|');
@@ -85,6 +102,7 @@ export class FeatureAction {
     if (!cfg?.enabled || (!cfg.uuid && !cfg.command)) return null;
     const key = this.key(item, path);
     const state = this.stateView(actor, cfg);
+    const move = this.moveView(actor, cfg);
     return {
       key,
       label: cfg.label || fallbackLabel,
@@ -92,7 +110,8 @@ export class FeatureAction {
       onBelt: this.beltKeys(actor).includes(key),
       active: !!state?.active,
       count: state?.count || 0,
-      tip: state?.active ? `${cfg.label || fallbackLabel} — ${state.tip}` : (cfg.label || fallbackLabel),
+      moveUsed: !!move,
+      tip: this.#tip(cfg.label || fallbackLabel, state, move),
     };
   }
 
@@ -111,6 +130,8 @@ export class FeatureAction {
     // A pure on/off feature (Momentum): clicking it while it is on ends it
     const def = this.stateDef(r.cfg);
     if (def?.toggle && def.isActive(actor)) return def.end(actor);
+    // Skipping the Move to use it (Encounter only; no-op once the Move is used)
+    if (r.cfg.skipsMove) MovementBudget.skipMove(actor, r.item).catch((err) => console.error('Vagabond | Skip Move failed', err));
     return runMacroFromButton({
       itemUuid: r.item.uuid,
       itemName: r.item.name,
@@ -136,11 +157,13 @@ export class FeatureAction {
       const r = this.resolve(actor, key);
       if (!r) return [];
       const state = this.stateView(actor, r.cfg);
+      const move = this.moveView(actor, r.cfg);
       const name = r.cfg.label || r.item.name;
       return [{
         key,
         name,
-        tip: state?.active ? `${name} — ${state.tip}` : name,
+        moveUsed: !!move,
+        tip: this.#tip(name, state, move),
         icon: this.icon(r.cfg),
         source: r.item.name,
         active: !!state?.active,

@@ -986,6 +986,9 @@
           "hasAnySpell": false,
           "resources": [],
           "resourceOrGroups": []
+        },
+        "action": {
+          "skipsMove": true
         }
       },
       "effects": [],

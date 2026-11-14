@@ -15,5 +15,8 @@ export function featureActionSchema() {
     command: new fields.StringField({ blank: true, initial: '' }),
     // Non-GM clicks relay to the GM client (see item-macro.mjs)
     runAsGM: new fields.BooleanField({ initial: false }),
+    // The book lets you skip your Move to use it ("use your Action or skip your Move"): in an Encounter the click
+    // spends the Turn's Move and the button dims once the Move is used (MovementBudget, Skip your Move p.12)
+    skipsMove: new fields.BooleanField({ initial: false }),
   });
 }

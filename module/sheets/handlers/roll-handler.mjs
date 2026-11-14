@@ -1,3 +1,4 @@
+import { MovementBudget } from '../../helpers/movement-budget.mjs';
 import { TargetHelper } from '../../helpers/target-helper.mjs';
 import { VagabondTextParser } from '../../helpers/text-parser.mjs';
 import { VagabondChatHelper } from '../../helpers/chat-helper.mjs';
@@ -378,6 +379,8 @@ export class RollHandler {
 
       const attackResult = await item.rollAttack(this.actor, _wpnEffectiveFavorHinder, _wpnDifficultyOverride, { allowUnequipped: thrown, skillKey: _wpnRollKey, thrown });
       if (!attackResult) return;
+      // A weapon the book lets you use by skipping your Move (Breath Attack): spend the Turn's Move (Encounter only)
+      if (item.system.skipsMove) MovementBudget.skipMove(this.actor, item).catch((err) => console.error('Vagabond | Skip Move failed', err));
 
       // Post-roll hook for weapon attack
       const _wpnPostCtx = { actor: this.actor, item, rollKey: attackResult.weaponSkillKey, rollType: 'weapon', roll: attackResult.roll, difficulty: attackResult.difficulty, isSuccess: attackResult.isHit, isCritical: attackResult.isCritical, favorHinder: attackResult.favorHinder, targets: targetsAtRollTime, extraMetadata: [], extraTags: [] };

@@ -557,6 +557,10 @@
           <label>{{localize "VAGABOND.FeatureAction.RunAsGM"}}</label>
           <input type='checkbox' name='system.action.runAsGM' {{#if item.system.action.runAsGM}}checked{{/if}} />
         </div>
+        <div class='grants-row' data-tooltip='{{localize "VAGABOND.FeatureAction.SkipsMoveHint"}}'>
+          <label>{{localize "VAGABOND.FeatureAction.SkipsMove"}}</label>
+          <input type='checkbox' name='system.action.skipsMove' {{#if item.system.action.skipsMove}}checked{{/if}} />
+        </div>
         <div class='grants-row'>
           <label>{{localize "VAGABOND.FeatureAction.MacroUuid"}}</label>
           <input type='text' name='system.action.uuid' value='{{item.system.action.uuid}}' placeholder='Macro.xxxxxxxx' />

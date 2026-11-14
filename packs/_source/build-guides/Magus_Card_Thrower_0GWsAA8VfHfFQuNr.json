@@ -729,7 +729,10 @@
             "allowedPerks": [],
             "perkAmount": 0,
             "spellAmount": 0,
-            "skillChoices": []
+            "skillChoices": [],
+            "action": {
+              "skipsMove": true
+            }
           },
           {
             "level": 2,

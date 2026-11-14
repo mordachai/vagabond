@@ -23,7 +23,8 @@
           "icon": "crosshairs",
           "uuid": "",
           "command": "system:hunter.mark",
-          "runAsGM": false
+          "runAsGM": false,
+          "skipsMove": true
         }
       },
       {

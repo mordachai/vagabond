@@ -267,6 +267,8 @@
       "Label": "Rótulo do botão",
       "Icon": "Ícone (nome Font Awesome)",
       "RunAsGM": "Permitir Jogadores",
+      "SkipsMove": "Abre mão do Movimento",
+      "SkipsMoveHint": "O livro permite abrir mão do seu Movimento para usá-la (\"use sua Ação ou abra mão do seu Movimento\"). Num Encontro, usá-la gasta seu Movimento do Turno, e o botão escurece quando o Movimento já foi usado.",
       "MacroUuid": "UUID da Macro",
       "Script": "Script embutido",
       "Hint": "Adiciona um botão na ficha (e no Cinto do HUD) que executa a macro abaixo.",
@@ -2656,6 +2658,7 @@
           "range": {"label": "Alcance"},
           "grip": {"label": "Empunhadura"},
           "areaAttack": {"label": "Ataque em Área", "hint": "Um Teste contra todos os Alvos (ex.: o Cone de um Ataque de Sopro). Desligado = um ataque de arma atinge um Alvo."},
+          "skipsMove": {"label": "Abre mão do Movimento", "hint": "O livro permite abrir mão do seu Movimento para atacar com ela (Ataque de Sopro: \"use uma Ação ou abra mão do seu Movimento para exalar\"). Num Encontro, atacar gasta seu Movimento do Turno."},
           "rangeFeet": {"label": "Alcance (pés)", "hint": "Só quando o livro dá uma distância em vez de Adjacente / Próximo / Longe (Ataque de Sopro: Cone de 15' = 15'). Substitui a faixa de Alcance. Vazio = a faixa."},
           "metal": {"label": "Material"},
           "baseCost": {"label": "Custo Base"},
@@ -3868,6 +3871,16 @@
       "Take": "Correr (+{feet}' neste Turno)",
       "Active": "Correndo: +{feet}' neste Turno",
       "End": "encerrar Correr"
+    },
+    "SkipMove": {
+      "Name": "Movimento Abdicado",
+      "Description": "<p>Você abriu mão do seu Movimento para usar uma Habilidade: sem Movimento neste Turno (uma Corrida que você fizer ainda move você). Termina com o Turno. Desligue para ter o Movimento de volta.</p>",
+      "Skipped": "Movimento abdicado neste Turno",
+      "Used": {
+        "Moved": "Você já se moveu neste Turno: não pode abrir mão do Movimento",
+        "Skipped": "Movimento já abdicado neste Turno",
+        "NoSpeed": "Sem Deslocamento: não pode abrir mão do Movimento"
+      }
     },
     "MoveRangeOverlay": {
       "Lens": {

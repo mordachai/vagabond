@@ -422,6 +422,7 @@
     &.rollable { cursor: pointer; }
     &.is-rush-blocked { @include warning-ink; }
     &.is-rushing { @include rush-lit; }
+    &.is-move-skipped { @include move-skipped; }
     font-size: 12px;
 
     font-weight: 600;

@@ -4664,6 +4664,10 @@ li.chat-message:has(.vagabond-chat-card-v2) .message-header .message-metadata {
   color: var(--vagabond-c-chat-yellow);
   text-shadow: 0 0 2px var(--vagabond-c-black), 0 0 6px var(--vagabond-c-chat-yellow);
 }
+.vbd-hud .vh-vital.is-move-skipped span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
 .vbd-hud .vh-center {
   display: flex;
   flex-direction: column;
@@ -4813,6 +4817,12 @@ li.chat-message:has(.vagabond-chat-card-v2) .message-header .message-metadata {
   .vbd-hud .vh-slot.vh-slot-action.is-active::before {
     animation: none;
   }
+}
+.vbd-hud .vh-slot.vh-slot-action.is-move-used {
+  opacity: 0.45;
+}
+.vbd-hud .vh-slot.vh-slot-action.is-move-used:hover {
+  opacity: 0.8;
 }
 .vbd-hud .vh-slot.is-focused {
   overflow: visible;
@@ -5658,6 +5668,12 @@ li.chat-message:has(.vagabond-chat-card-v2) .message-header .message-metadata {
   font-size: calc(0.8rem * var(--vh-font-scale));
   cursor: pointer;
 }
+.vbd-hud .accordion-item .accordion-header .vh-fx-btn.is-move-used {
+  opacity: 0.45;
+}
+.vbd-hud .accordion-item .accordion-header .vh-fx-btn.is-move-used:hover {
+  opacity: 0.8;
+}
 .vbd-hud .accordion-item .accordion-header .vh-fx-btn i {
   display: block;
   width: 1em;
@@ -5883,6 +5899,10 @@ li.chat-message:has(.vagabond-chat-card-v2) .message-header .message-metadata {
 }
 .vbd-hud--npc .vh-npc-speed .vh-npc-speed-main.is-rushing, .vbd-hud--npc .vh-npc-speed .vh-npc-speed-main.is-rushing i {
   color: var(--vagabond-c-chat-yellow);
+}
+.vbd-hud--npc .vh-npc-speed .vh-npc-speed-main.is-move-skipped {
+  text-decoration: line-through;
+  opacity: 0.6;
 }
 .vbd-hud--npc .vh-npc-meta {
   display: flex;
@@ -22496,6 +22516,12 @@ ol#combat-tracker.directory-list {
   min-height: 26px;
   color: var(--vagabond-c-text-primary);
 }
+.vagabond .favorites-section .equipped-action.is-move-used {
+  opacity: 0.45;
+}
+.vagabond .favorites-section .equipped-action.is-move-used:hover {
+  opacity: 0.8;
+}
 .vagabond .favorites-section .equipped-action .eq-action-btn {
   width: 22px;
   height: 22px;
@@ -22827,6 +22853,12 @@ ol#combat-tracker.directory-list {
   .vagabond .features-list .feature-action-btn.is-active::before {
     animation: none;
   }
+}
+.vagabond .features-list .feature-action-btn.is-move-used {
+  opacity: 0.45;
+}
+.vagabond .features-list .feature-action-btn.is-move-used:hover {
+  opacity: 0.8;
 }
 .vagabond .features-list .feature-levels {
   display: flex;
@@ -27418,6 +27450,10 @@ ol#combat-tracker.directory-list {
   text-shadow: 0 0 2px var(--vagabond-c-black), 0 0 6px var(--vagabond-c-chat-yellow);
   overflow: visible;
 }
+.vagabond .speed-stats-row .speed-group .speed-group-speed-label.is-move-skipped {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
 .vagabond .speed-stats-row .speed-group .speed-group-unit {
   font-size: 0.9em;
   font-weight: 400;
@@ -28234,6 +28270,10 @@ ol#combat-tracker.directory-list {
 .vagabond .npc-speed-main .npc-speed-label.is-rushing {
   color: var(--vagabond-c-chat-yellow);
   text-shadow: 0 0 2px var(--vagabond-c-black), 0 0 6px var(--vagabond-c-chat-yellow);
+}
+.vagabond .npc-speed-main .npc-speed-label.is-move-skipped {
+  text-decoration: line-through;
+  opacity: 0.6;
 }
 .vagabond .npc-speed-unit {
   font-size: 1em;

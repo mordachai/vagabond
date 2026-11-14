@@ -304,6 +304,18 @@
   text-shadow: 0 0 2px $c-black, 0 0 6px $c-yellow;
 }
 
+// Skip-your-Move action whose Move is already used this Turn (MovementBudget.moveState): dimmed, still clickable.
+@mixin move-used {
+  opacity: 0.45;
+  &:hover { opacity: 0.8; }
+}
+
+// Move skipped this Turn (SkipMoveHelper): the Speed label / vital is struck through.
+@mixin move-skipped {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
 // Gold icon / text on the sheet paper: outlined in light mode (no outline in dark mode).
 @mixin yellow-ink {
   color: $c-yellow;

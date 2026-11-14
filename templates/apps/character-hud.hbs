@@ -22,7 +22,7 @@
               <div class="vh-sort-list" data-sort-list="features">
                 {{#each features}}
                   <div class="accordion-item collapsed" data-sort-id="{{_id}}" data-accordion-id="hud-feature-{{_id}}">
-                    <div class="accordion-header" data-action="toggleFeature"><i class="accordion-icon fas fa-chevron-right"></i><span class="vh-acc-name">{{name}}</span>{{#if fx}}<button type="button" class="vh-fx-btn{{#if fx.active}} is-active{{/if}}" data-action="featureAction" data-action-key="{{fx.key}}" title="{{fx.tip}}"{{#if fx.count}} data-count="{{fx.count}}"{{/if}}><i class="{{fx.icon}}"></i></button>{{/if}}</div>
+                    <div class="accordion-header" data-action="toggleFeature"><i class="accordion-icon fas fa-chevron-right"></i><span class="vh-acc-name">{{name}}</span>{{#if fx}}<button type="button" class="vh-fx-btn{{#if fx.active}} is-active{{/if}}{{#if fx.moveUsed}} is-move-used{{/if}}" data-action="featureAction" data-action-key="{{fx.key}}" title="{{fx.tip}}"{{#if fx.count}} data-count="{{fx.count}}"{{/if}}><i class="{{fx.icon}}"></i></button>{{/if}}</div>
                     <div class="accordion-content collapsed"><div class="vh-acc-body">{{#if levelLabels.length}}<div class="vh-feature-levels">{{#each levelLabels}}<span class="vh-feature-level">{{this}}</span>{{/each}}</div>{{/if}}{{{description}}}</div></div>
                   </div>
                 {{/each}}
@@ -35,7 +35,7 @@
               <div class="vh-sort-list" data-sort-list="perks">
                 {{#each perks}}
                   <div class="accordion-item collapsed" data-sort-id="{{_id}}" data-accordion-id="hud-perk-{{_id}}">
-                    <div class="accordion-header" data-action="togglePerk"><i class="accordion-icon fas fa-chevron-right"></i><span class="vh-acc-name">{{name}}</span>{{#if fx}}<button type="button" class="vh-fx-btn{{#if fx.active}} is-active{{/if}}" data-action="featureAction" data-action-key="{{fx.key}}" title="{{fx.tip}}"{{#if fx.count}} data-count="{{fx.count}}"{{/if}}><i class="{{fx.icon}}"></i></button>{{/if}}</div>
+                    <div class="accordion-header" data-action="togglePerk"><i class="accordion-icon fas fa-chevron-right"></i><span class="vh-acc-name">{{name}}</span>{{#if fx}}<button type="button" class="vh-fx-btn{{#if fx.active}} is-active{{/if}}{{#if fx.moveUsed}} is-move-used{{/if}}" data-action="featureAction" data-action-key="{{fx.key}}" title="{{fx.tip}}"{{#if fx.count}} data-count="{{fx.count}}"{{/if}}><i class="{{fx.icon}}"></i></button>{{/if}}</div>
                     <div class="accordion-content collapsed"><div class="vh-acc-body">{{{system.description}}}</div></div>
                   </div>
                 {{/each}}
@@ -49,7 +49,7 @@
         <div class="vh-sort-list" data-sort-list="traits">
           {{#each traits}}
             <div class="accordion-item collapsed" data-sort-id="{{_id}}" data-accordion-id="hud-trait-{{_id}}">
-              <div class="accordion-header" data-action="toggleTrait"><i class="accordion-icon fas fa-chevron-right"></i><span class="vh-acc-name">{{name}}</span>{{#if fx}}<button type="button" class="vh-fx-btn{{#if fx.active}} is-active{{/if}}" data-action="featureAction" data-action-key="{{fx.key}}" title="{{fx.tip}}"{{#if fx.count}} data-count="{{fx.count}}"{{/if}}><i class="{{fx.icon}}"></i></button>{{/if}}</div>
+              <div class="accordion-header" data-action="toggleTrait"><i class="accordion-icon fas fa-chevron-right"></i><span class="vh-acc-name">{{name}}</span>{{#if fx}}<button type="button" class="vh-fx-btn{{#if fx.active}} is-active{{/if}}{{#if fx.moveUsed}} is-move-used{{/if}}" data-action="featureAction" data-action-key="{{fx.key}}" title="{{fx.tip}}"{{#if fx.count}} data-count="{{fx.count}}"{{/if}}><i class="{{fx.icon}}"></i></button>{{/if}}</div>
               <div class="accordion-content collapsed"><div class="vh-acc-body">{{{description}}}</div></div>
             </div>
           {{/each}}
@@ -223,7 +223,7 @@
       <div class="vh-vitals">
         <div class="vh-vital vh-vital--hp rollable" data-hud-tip-html="{{localize 'VAGABOND.ResourceTypes.MaxHP'}}: {{hp.max}} | <i class='fas fa-computer-mouse'></i>L: −1 &middot; <i class='fas fa-computer-mouse'></i>R: +1"><i class="fas fa-heart"></i><span>{{hp.value}}</span></div>
         <div class="vh-vital vh-vital--fatigue rollable" data-hud-tip-html="{{localize 'VAGABOND.Actor.Character.FIELDS.combat.fatigue.label'}} | <i class='fas fa-computer-mouse'></i>L: +1 &middot; <i class='fas fa-computer-mouse'></i>R: −1"><i class="fas fa-skull"></i><span>{{fatigue.value}}</span></div>
-        <div class="vh-vital vh-vital--speed{{#if rush.canToggle}} rollable{{/if}}{{#if rush.active}} is-rushing{{/if}}{{#if rush.blocked}} is-rush-blocked{{/if}}"{{#if rush.canToggle}} data-action="toggleRush"{{/if}} data-hud-tip-html="{{localize 'VAGABOND.ResourceTypes.Speed'}}{{#if rush.hint}} | {{rush.hint}}{{/if}}"><i class="fas fa-shoe-prints"></i><span>{{speed}}'{{#if rush.active}} +{{rush.feet}}'{{/if}}</span></div>
+        <div class="vh-vital vh-vital--speed{{#if rush.canToggle}} rollable{{/if}}{{#if rush.active}} is-rushing{{/if}}{{#if rush.blocked}} is-rush-blocked{{/if}}{{#if rush.skipped}} is-move-skipped{{/if}}"{{#if rush.canToggle}} data-action="toggleRush"{{/if}} data-hud-tip-html="{{localize 'VAGABOND.ResourceTypes.Speed'}}{{#if rush.hint}} | {{rush.hint}}{{/if}}"><i class="fas fa-shoe-prints"></i><span>{{speed}}'{{#if rush.active}} +{{rush.feet}}'{{/if}}</span></div>
         {{#if hasLuckPool}}
           <div class="vh-vital vh-vital--luck rollable" data-action="spendLuck" data-hud-tip-html="{{localize 'VAGABOND.ResourceTypes.CurrentLuck'}} | <i class='fas fa-computer-mouse'></i>L {{localize 'VAGABOND.Hud.SpendHint'}} &middot; <i class='fas fa-computer-mouse'></i>L<span class='vh-key-badge'>{{localize 'VAGABOND.Hud.KeyShift'}}</span> {{localize 'VAGABOND.Hud.AddHint'}}"><i class="fas fa-clover"></i><span>{{luck.value}}</span></div>
         {{/if}}
@@ -244,7 +244,7 @@
 
         <div class="vh-slots">
           {{#each itemSlots}}
-            <div class="vh-slot {{#if filled}}filled{{/if}} {{#if (eq type 'action')}}vh-slot-action{{/if}} {{#if active}}is-active{{/if}} {{#if focused}}is-focused{{/if}} {{#if inert}}is-inert{{/if}} {{#if throwable}}{{#unless quantity}}empty{{/unless}}{{/if}}" data-slot-index="{{@index}}" {{#if filled}}data-action="slotUse" data-type="{{type}}" data-item-id="{{id}}" title="{{#if tip}}{{tip}}{{else}}{{name}}{{/if}}{{#if throwable}} ×{{quantity}}{{/if}}"{{/if}}{{#if count}} data-count="{{count}}"{{/if}}>
+            <div class="vh-slot {{#if filled}}filled{{/if}} {{#if (eq type 'action')}}vh-slot-action{{/if}} {{#if active}}is-active{{/if}} {{#if moveUsed}}is-move-used{{/if}} {{#if focused}}is-focused{{/if}} {{#if inert}}is-inert{{/if}} {{#if throwable}}{{#unless quantity}}empty{{/unless}}{{/if}}" data-slot-index="{{@index}}" {{#if filled}}data-action="slotUse" data-type="{{type}}" data-item-id="{{id}}" title="{{#if tip}}{{tip}}{{else}}{{name}}{{/if}}{{#if throwable}} ×{{quantity}}{{/if}}"{{/if}}{{#if count}} data-count="{{count}}"{{/if}}>
               {{#if filled}}{{#if icon}}<i class="{{icon}}"></i>{{else}}<img src="{{img}}" alt="{{name}}" draggable="false" />{{/if}}{{/if}}
             </div>
           {{/each}}

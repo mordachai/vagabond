@@ -859,6 +859,7 @@
 
     .speed-group-speed-label.rollable { cursor: pointer; }
     .speed-group-speed-label.is-rushing { @include rush-lit; overflow: visible; }
+    .speed-group-speed-label.is-move-skipped { @include move-skipped; }
 
     .speed-group-unit {
       font-size: 0.9em;
