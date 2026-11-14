@@ -1,5 +1,6 @@
 import { MovementRules } from './movement-rules.mjs';
 import { PartySpeeds } from './party-speeds.mjs';
+import { RushHelper } from './rush-helper.mjs';
 
 /**
  * Movement budget per Scene movement mode (book Move p.12-13, Crawl p.16, Travel p.17 / 21). Read by the Move
@@ -10,14 +11,15 @@ import { PartySpeeds } from './party-speeds.mjs';
  *   `encounter` | `crawl` | `travel`. Auto = Encounter while a started Combat has a combatant on the Scene,
  *   Travel when the grid units are miles / km (`CONFIG.VAGABOND.travelGridUnits`), else Free. A running Combat
  *   overrides a Crawl / Travel pick too (Encounter until it ends); only Free stays Free.
- * - Budgets, in scene grid units: Encounter = Speed per Turn + Rush (Speed again) while the actor can Rush
- *   (Phase 3 makes Rush an Action); Crawl = Crawl Speed per Scene; Travel = Travel Speed miles per Shift (party
+ * - Budgets, in scene grid units: Encounter = Speed per Turn + Rush (Speed again): while Rushing
+ *   (RushHelper), or while the actor can Rush when world setting `enforceRushAction` is off (default);
+ *   Crawl = Crawl Speed per Scene; Travel = Travel Speed miles per Shift (party
  *   token: Navigator / Pace / Hazardous via PartySpeeds; km maps convert). Free = no budget.
  * - In an Encounter with a running Combat only its combatants have a budget (others move freely).
  * - Spent = core movement history cost (no storage of our own); Travel = the history's distance instead, so
  *   a token can stop part-way into a hex (`countsDistance`). Resets: the token's turn starts
  *   (`VagabondCombat`), Combat starts, the GM changes the mode, or the GM reset tool (New Round / Next Scene /
- *   Next Shift) clears every token on the Scene.
+ *   Next Shift) clears every token on the Scene. Each of these also ends the Rush Action (RushHelper).
  * - The cut: world setting `cutPlayerMovement` (default on) cuts non-GM movement at the budget; the GM is
  *   never cut. Off = the overlay still shows what is left (manual-first).
  */
@@ -106,7 +108,9 @@ export class MovementBudget {
       if (combat && !combat.combatants.some((c) => c.tokenId === doc.id)) return null;
       const speed = this.#speedFeet(doc, actor);
       if (speed === null) return null;
-      const rush = speed > 0 && MovementRules.canRush(actor) ? speed : 0;
+      // Rush taken = + Speed; not taken = + Speed while it could be taken, unless the world enforces the Action
+      const rushing = RushHelper.isRushing(actor);
+      const rush = speed > 0 && (rushing || (!RushHelper.enforced() && MovementRules.canRush(actor))) ? speed : 0;
       return { mode, speed, rush, limit: speed + rush, units: "'" };
     }
     if (mode === 'crawl') {
@@ -233,17 +237,24 @@ export class MovementBudget {
     return game.i18n.localize(`VAGABOND.MovementMode.Reset.${key}`);
   }
 
-  /** GM: clear the movement history of every token on the Scene (fresh budgets). */
+  /** GM: clear the movement history of every token on the Scene (fresh budgets) and end every Rush on it. */
   static async reset(scene = canvas?.scene, { notify = true } = {}) {
     if (!game.user.isGM || !scene) return;
     const ids = scene.tokens.filter((t) => t._source._movementHistory?.length).map((t) => ({ _id: t.id }));
     if (ids.length) await scene.updateEmbeddedDocuments('Token', ids, { diff: false, noHook: true, _clearMovementHistory: true });
+    await RushHelper.endAll(scene.tokens.map((t) => t.actor));
     if (notify) ui.notifications.info(game.i18n.format('VAGABOND.MovementMode.Reset.Done', { label: this.resetLabel(this.sceneMode(scene)) }));
   }
 
-  /** Active GM: a combatant's turn starts -> its token moves fresh. */
+  /** Active GM: a combatant's turn starts -> its token moves fresh, its last Turn's Rush is over. */
   static async resetCombatant(combatant) {
-    if (!combatant?.token?._source?._movementHistory?.length) return;
-    await combatant.token.clearMovementHistory();
+    if (!combatant) return;
+    await RushHelper.end(combatant.actor);
+    if (combatant.token?._source?._movementHistory?.length) await combatant.token.clearMovementHistory();
+  }
+
+  /** Active GM: a Combat turn changed, started or ended -> Rush (one Turn) ends for every combatant. */
+  static async endCombatRush(combat) {
+    await RushHelper.endAll((combat?.combatants ?? []).map((c) => c.actor));
   }
 }

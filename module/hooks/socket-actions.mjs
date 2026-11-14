@@ -46,6 +46,7 @@ import { TradeHelper } from '../helpers/trade-helper.mjs';
 import { WitchHelper } from '../helpers/witch-helper.mjs';
 import { WizardHelper } from '../helpers/wizard-helper.mjs';
 import { MoveRangeOverlay } from '../canvas/move-range-overlay.mjs';
+import { RushHelper } from '../helpers/rush-helper.mjs';
 
 /**
  * Built-in GM relay handlers + broadcast socket actions + the `game.vagabond` API (registered on ready).
@@ -258,6 +259,9 @@ export function registerSocketActions() {
       // Move / Range overlay: game.vagabond.moveRange.show(tokens?) (Move), .hide(tokens?), .toggle(tokens?),
       // .shown(), .refresh()
       moveRange: MoveRangeOverlay.api,
+      // Rush Action: game.vagabond.rush.take(actor), .end(actor), .toggle(actor?) (no actor = controlled tokens /
+      // your character), .isRushing(actor), .canRush(actor)
+      rush: RushHelper.api,
       // Money math (g/s/c): game.vagabond.currency.format(copper), .pay(wallet, copper), …
       currency: CurrencyHelper,
       // FX: game.vagabond.fx.cone({ source, targets, file, length }) — fixed-length cone

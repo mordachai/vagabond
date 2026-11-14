@@ -91,6 +91,7 @@ export class VagabondActorSheet extends api.HandlebarsApplicationMixin(
       toggleFavorHinder: ActorActions._onToggleFavorHinder,
       statusClick: ActorActions._onStatusClick,
       spendLuck: ActorActions._onSpendLuck,
+      toggleRush: ActorActions._onToggleRush,
       spendStudiedDie: ActorActions._onSpendStudiedDie,
       modifyCheckBonus: { handler: ActorActions._onModifyCheckBonus, buttons: [0, 2] },
       modifyMana: ActorActions._onModifyMana,

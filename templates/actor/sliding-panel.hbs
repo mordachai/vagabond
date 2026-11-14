@@ -215,7 +215,7 @@
               data-dtype='Number'
               class='speed-group-input'
             /><span class='speed-group-unit'>{{localize "VAGABOND.UI.Units.Miles"}}</span></div>
-            <label class='speed-group-speed-label'{{#if rush.blocked}} data-hud-tip="{{rush.tip}}"{{/if}}>{{localize "VAGABOND.UI.Sections.Speed"}}</label>
+            <label class='speed-group-speed-label{{#if rush.canToggle}} rollable{{/if}}{{#if rush.active}} is-rushing{{/if}}'{{#if rush.canToggle}} data-action='toggleRush'{{/if}}{{#if rush.hint}} data-hud-tip-html="{{localize 'VAGABOND.UI.Sections.Speed'}} | {{rush.hint}}"{{/if}}>{{localize "VAGABOND.UI.Sections.Speed"}}{{#if rush.active}} +{{rush.feet}}'{{/if}}</label>
           </div>
 
           {{! Modifiers Group - Study + Check Mod + Favor/Hinder }}

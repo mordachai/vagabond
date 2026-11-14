@@ -857,6 +857,9 @@
       .speed-group-speed-label { @include warning-ink; }
     }
 
+    .speed-group-speed-label.rollable { cursor: pointer; }
+    .speed-group-speed-label.is-rushing { @include rush-lit; overflow: visible; }
+
     .speed-group-unit {
       font-size: 0.9em;
       font-weight: 400;

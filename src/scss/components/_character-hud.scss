@@ -264,6 +264,7 @@
     span { color: $c-yellow; }
 
     &.is-rush-blocked { i, span { @include warning-ink; } }
+    &.is-rushing { i, span { @include rush-lit; } }
   }
 
   // ---------------------------------------------------------

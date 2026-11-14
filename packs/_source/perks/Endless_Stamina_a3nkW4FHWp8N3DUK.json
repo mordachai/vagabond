@@ -23,7 +23,53 @@
       "resourceOrGroups": []
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Endless Stamina",
+      "origin": "Compendium.vagabond.perks.Item.a3nkW4FHWp8N3DUK",
+      "img": "icons/skills/movement/figure-running-gray.webp",
+      "_id": "rUshStAm1naFtg01",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rushIgnoresFatigue",
+            "value": "1",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "5.44.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "createdTime": 1794600000000,
+        "modifiedTime": 1794600000000,
+        "lastModifiedBy": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!a3nkW4FHWp8N3DUK.rUshStAm1naFtg01"
+    }
+  ],
   "folder": null,
   "flags": {},
   "_stats": {

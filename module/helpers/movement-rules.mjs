@@ -6,8 +6,9 @@
  *   p.13: Fly / Swim / Climb / Cling, `system.speedByType` = `speedValues` after Slowed / zeroing / crawl) for
  *   the token's movement action (`moveAction`: the token's own pick, else Fly while the Flying status is on and
  *   it has the Fly type). A type without its own value moves at the base Speed.
- * - Rush (p.12-13): "extra Move this Turn equal to your Speed"; not possible at Fatigue 3+, while Prone,
- *   or with full Inventory Slots.
+ * - Rush (p.12-13): "extra Move this Turn equal to your Speed"; not possible at Fatigue 3+ (unless
+ *   `system.rushIgnoresFatigue`, Endless Stamina), while Prone, or with full Inventory Slots. Taking it =
+ *   RushHelper.
  * - Weapon Range (p.76): Range = max Distance of an attack. Close 5', Near 30', Far beyond. Long doubles the
  *   Range; Thrown can reach Near, or Far with Hinder (a melee Thrown weapon keeps its melee Range too);
  *   Ranged weapons (weapon skill `ranged`) are Hindered at Close. A distance instead of a band (Breath Attack
@@ -87,7 +88,8 @@ export class MovementRules {
     const sys = actor?.system;
     if (!sys) return [];
     const out = [];
-    if ((Number(sys.fatigue) || 0) >= 3) out.push('fatigue');
+    // Endless Stamina: "Fatigue doesn't prevent you from taking the Rush Action"
+    if ((Number(sys.fatigue) || 0) >= 3 && sys.rushIgnoresFatigue !== true) out.push('fatigue');
     if (actor.statuses?.has('prone')) out.push('prone');
     const inv = sys.inventory;
     if (actor.type === 'character' && inv && Number.isFinite(inv.availableSlots) && inv.availableSlots <= 0) out.push('slots');

@@ -6,6 +6,7 @@ import {
 } from './handlers/_module.mjs';
 import { DruidHelper } from '../helpers/druid-helper.mjs';
 import { isItemPile } from '../helpers/hud-display.mjs';
+import { RushHelper } from '../helpers/rush-helper.mjs';
 
 /**
  * NPC-specific actor sheet
@@ -80,6 +81,8 @@ export class VagabondNPCSheet extends VagabondActorSheet {
     const context = await super._prepareContext(options);
     const original = DruidHelper.mainActorOf(this.actor);
     context.morphOriginal = original ? { name: original.name, img: original.img } : null;
+    // Rush Action: click the Speed label (lit while Rushing)
+    context.rush = RushHelper.info(this.actor);
     return context;
   }
 

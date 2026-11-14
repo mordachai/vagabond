@@ -257,6 +257,15 @@ Crits on spells on 19+ starting at Level 2.
 - **Change Mode:** Add
 - **Effect Value:** `(@lvl >= 2) ? -1 : 0`
 
+### Endless Stamina
+
+Fatigue doesn't prevent you from taking the Rush Action (Prone and full Inventory Slots still do).
+
+- **Attribute Key:** `system.rushIgnoresFatigue`
+- **Change Mode:** Add
+- **Effect Value:** `1`
+- **Note:** The once-per-Day "remove 1 Fatigue during a Breather" part stays manual.
+
 ### Fighter — Valor
 
 Crit threshold for all attacks and defensive saves reduces at levels 1, 4, and 8.

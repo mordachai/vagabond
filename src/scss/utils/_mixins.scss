@@ -298,6 +298,12 @@
   color: $c-red;
 }
 
+// Rush Action taken (RushHelper): the Speed label / vital is lit for the rest of the Turn.
+@mixin rush-lit {
+  color: $c-yellow;
+  text-shadow: 0 0 2px $c-black, 0 0 6px $c-yellow;
+}
+
 // Gold icon / text on the sheet paper: outlined in light mode (no outline in dark mode).
 @mixin yellow-ink {
   color: $c-yellow;

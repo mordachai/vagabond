@@ -134,6 +134,7 @@ export const SETTINGS_SUBJECTS = [
     sections: [
       { id: 'movementBudget', scope: 'world', rows: [
         { key: 'cutPlayerMovement' },
+        { key: 'enforceRushAction' },
       ]},
       { id: 'moveRangeOverlay', scope: 'world', rows: [
         { key: 'moveRangeOverlayPlayersSeeNpcs' },

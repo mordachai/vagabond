@@ -409,6 +409,12 @@ export default class VagabondCharacter extends VagabondActorBase {
       { initial: [], label: "Bonus Dice Explode" }
     );
 
+    // Endless Stamina: Fatigue doesn't block the Rush Action while this evaluates > 0 (MovementRules.rushBlockReasons).
+    schema.rushIgnoresFatigue = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Rush Ignores Fatigue" }
+    );
+
     // Extra dice added to HP-restoring rolls (healing spells / potions), e.g. '1d6'.
     schema.healingBonusDice = new fields.ArrayField(
       new fields.StringField({ blank: true }),
@@ -1109,6 +1115,7 @@ export default class VagabondCharacter extends VagabondActorBase {
     this.favorChecks = [];
     this.saveRollsTwice = [];
     this.bonusDiceExplode = [];
+    this.rushIgnoresFatigue = [];
     this.healingBonusDice = [];
     this.healingExplode = [];
     this.spellDamageExplode = [];
@@ -1282,6 +1289,7 @@ export default class VagabondCharacter extends VagabondActorBase {
     this.healingExplode = this.healingExplode.filter(d => !!d);
     this.spellDamageExplode = this.spellDamageExplode.filter(d => !!d);
     this.bonusDiceExplode = this._evaluateFormulaField(this.bonusDiceExplode, rollData) > 0;
+    this.rushIgnoresFatigue = this._evaluateFormulaField(this.rushIgnoresFatigue, rollData) > 0;
 
     // Mana bonuses
     this.mana.bonus = this._evaluateFormulaField(this.mana.bonus, rollData);

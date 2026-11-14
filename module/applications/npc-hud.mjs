@@ -1,5 +1,6 @@
 import { RollHandler, NPCActionHandler } from '../sheets/handlers/_module.mjs';
 import { ActorActions } from '../sheets/actor-actions.mjs';
+import { RushHelper } from '../helpers/rush-helper.mjs';
 import { EnrichmentHelper } from '../helpers/enrichment-helper.mjs';
 import { VagabondTextParser } from '../helpers/text-parser.mjs';
 import { applyHudDisplayPrefs, bindHudBodyDrag, getHudHealthBar, isItemPile } from '../helpers/hud-display.mjs';
@@ -110,6 +111,7 @@ export class VagabondNPCHud extends api.HandlebarsApplicationMixin(api.Applicati
       rollMorale: ActorActions._onRollMorale,
       rollAppearing: ActorActions._onRollAppearing,
       statusClick: ActorActions._onStatusClick,
+      toggleRush: ActorActions._onToggleRush,
       createCountdownFromRecharge: ActorActions._onCreateCountdownFromRecharge,
       rollRechargeCountdown: ActorActions._onRollRechargeCountdown,
       // HUD-local UI
@@ -265,6 +267,8 @@ export class VagabondNPCHud extends api.HandlebarsApplicationMixin(api.Applicati
     // --- Speed (base + extra movement types) ---
     // Speed is normally a plain number; guard in case a speed.bonus AE corrupted it to an object.
     context.speed = (typeof sys.speed === 'number' ? sys.speed : (sys.speed?.base ?? 0)) || 0;
+    // Rush Action: click Speed (lit while Rushing)
+    context.rush = RushHelper.info(this.actor);
     context.speedTypes = (sys.speedTypes ?? []).map((type) => ({
       label: L(config.speedTypes?.[type]),
       value: sys.speedValues?.[type] || 0,

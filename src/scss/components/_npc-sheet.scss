@@ -419,6 +419,9 @@
   }
 
   .npc-speed-label {
+    &.rollable { cursor: pointer; }
+    &.is-rush-blocked { @include warning-ink; }
+    &.is-rushing { @include rush-lit; }
     font-size: 12px;
 
     font-weight: 600;

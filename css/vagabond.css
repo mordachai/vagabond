@@ -4660,6 +4660,10 @@ li.chat-message:has(.vagabond-chat-card-v2) .message-header .message-metadata {
 .vbd-hud .vh-vital.is-rush-blocked i, .vbd-hud .vh-vital.is-rush-blocked span {
   color: var(--vagabond-c-red);
 }
+.vbd-hud .vh-vital.is-rushing i, .vbd-hud .vh-vital.is-rushing span {
+  color: var(--vagabond-c-chat-yellow);
+  text-shadow: 0 0 2px var(--vagabond-c-black), 0 0 6px var(--vagabond-c-chat-yellow);
+}
 .vbd-hud .vh-center {
   display: flex;
   flex-direction: column;
@@ -5865,6 +5869,20 @@ li.chat-message:has(.vagabond-chat-card-v2) .message-header .message-metadata {
   font-size: calc(0.8rem * var(--vh-font-scale));
   margin-right: 2px;
   color: var(--vagabond-c-dark);
+}
+.vbd-hud--npc .vh-npc-speed .vh-npc-speed-main.rollable {
+  cursor: pointer;
+}
+.vbd-hud--npc .vh-npc-speed .vh-npc-speed-main.is-rush-blocked, .vbd-hud--npc .vh-npc-speed .vh-npc-speed-main.is-rush-blocked i {
+  color: var(--vagabond-c-red);
+}
+.vbd-hud--npc .vh-npc-speed .vh-npc-speed-main.is-rushing {
+  background: var(--vagabond-c-dark);
+  border-radius: 3px;
+  padding: 0 4px;
+}
+.vbd-hud--npc .vh-npc-speed .vh-npc-speed-main.is-rushing, .vbd-hud--npc .vh-npc-speed .vh-npc-speed-main.is-rushing i {
+  color: var(--vagabond-c-chat-yellow);
 }
 .vbd-hud--npc .vh-npc-meta {
   display: flex;
@@ -27392,6 +27410,14 @@ ol#combat-tracker.directory-list {
 .vagabond .speed-stats-row .speed-group.is-rush-blocked .speed-group-speed-label {
   color: var(--vagabond-c-red);
 }
+.vagabond .speed-stats-row .speed-group .speed-group-speed-label.rollable {
+  cursor: pointer;
+}
+.vagabond .speed-stats-row .speed-group .speed-group-speed-label.is-rushing {
+  color: var(--vagabond-c-chat-yellow);
+  text-shadow: 0 0 2px var(--vagabond-c-black), 0 0 6px var(--vagabond-c-chat-yellow);
+  overflow: visible;
+}
 .vagabond .speed-stats-row .speed-group .speed-group-unit {
   font-size: 0.9em;
   font-weight: 400;
@@ -28198,6 +28224,16 @@ ol#combat-tracker.directory-list {
   font-weight: 600;
   text-transform: uppercase;
   line-height: 1;
+}
+.vagabond .npc-speed-main .npc-speed-label.rollable {
+  cursor: pointer;
+}
+.vagabond .npc-speed-main .npc-speed-label.is-rush-blocked {
+  color: var(--vagabond-c-red);
+}
+.vagabond .npc-speed-main .npc-speed-label.is-rushing {
+  color: var(--vagabond-c-chat-yellow);
+  text-shadow: 0 0 2px var(--vagabond-c-black), 0 0 6px var(--vagabond-c-chat-yellow);
 }
 .vagabond .npc-speed-unit {
   font-size: 1em;

@@ -1308,6 +1308,10 @@
       "moveRangeOverlayHold": {
         "name": "Show Move / Range Overlay (hold)",
         "hint": "Hold over a token to see how far it can Move (Speed, then Rush). Hold over a weapon on a sheet or HUD to see its Range."
+      },
+      "toggleRush": {
+        "name": "Rush Action (take / end)",
+        "hint": "Take or end the Rush Action for your selected tokens (else your character): extra Move this Turn equal to your Speed."
       }
     },
     "Settings": {
@@ -1581,6 +1585,10 @@
       "cutPlayerMovement": {
         "name": "Cut Player Movement",
         "hint": "Players' tokens stop where their movement runs out for the Scene's movement mode (GM: Movement tool in the Token controls). Off: the Move overlay still shows what is left. The GM is never cut."
+      },
+      "enforceRushAction": {
+        "name": "Enforce Rush Action",
+        "hint": "In an Encounter, a token Moves only its Speed until it takes the Rush Action (click Speed on the sheet or HUD, or the token HUD button). Off: Speed + Rush is always available while the token can Rush."
       },
       "moveRangeOverlayPlayersSeeNpcs": {
         "name": "Players See NPC Overlays",
@@ -3840,7 +3848,12 @@
         "fatigue": "Fatigue 3+: can't Rush",
         "prone": "Prone: can't Rush",
         "slots": "Inventory full: can't Rush"
-      }
+      },
+      "Name": "Rush",
+      "Description": "<p>Rush Action: extra Move this Turn equal to your Speed. Ends with the Turn.</p>",
+      "Take": "Rush (+{feet}' this Turn)",
+      "Active": "Rushing: +{feet}' this Turn",
+      "End": "end Rush"
     },
     "MoveRangeOverlay": {
       "Lens": {

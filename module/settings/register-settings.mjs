@@ -755,6 +755,12 @@ export function registerGameSettings({ refreshClockDependents, applyTokenEffectV
     hint: 'VAGABOND.Settings.cutPlayerMovement.hint',
     scope: 'world', config: false, type: Boolean, default: true,
   });
+  // Rush Action (helpers/rush-helper.mjs): on = Encounter budget is Speed only until the Rush Action is taken
+  game.settings.register('vagabond', 'enforceRushAction', {
+    name: 'VAGABOND.Settings.enforceRushAction.name',
+    hint: 'VAGABOND.Settings.enforceRushAction.hint',
+    scope: 'world', config: false, type: Boolean, default: false, onChange: redrawOverlay,
+  });
   for (const [key, def] of [['moveRangeOverlayOnDrag', true], ['moveRangeOverlayCurrentTurn', false], ['moveRangeOverlayOutline', true], ['moveRangeOverlayMoreInfo', true]]) {
     game.settings.register('vagabond', key, {
       name: `VAGABOND.Settings.${key}.name`,

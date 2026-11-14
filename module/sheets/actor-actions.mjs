@@ -9,6 +9,7 @@ import { FeatureAction } from '../helpers/feature-action.mjs';
 import { ContextMenuHelper } from '../helpers/context-menu-helper.mjs';
 import { AlchemyLab } from '../helpers/alchemy-lab.mjs';
 import { GMRelay } from '../helpers/gm-relay.mjs';
+import { RushHelper } from '../helpers/rush-helper.mjs';
 
 /**
  * Actor actions shared by the actor sheets and the compact views (Character / NPC HUD):
@@ -245,10 +246,19 @@ export class ActorActions {
   }
 
   /**
-   * Spend or recharge luck
-   * @param {PointerEvent} event - The originating click event
-   * @param {HTMLElement} target - The capturing HTML element
+   * Take / end the Rush Action (Speed label on sheets and HUDs; RushHelper).
+   * @param {PointerEvent} event
    * @protected
+   */
+  static async _onToggleRush(event, _target) {
+    event.preventDefault();
+    await RushHelper.toggle(this.actor);
+  }
+
+  /**
+   * Spend or add Luck (Shift: add).
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
   static async _onSpendLuck(event, target) {
     event.preventDefault();

@@ -309,6 +309,7 @@ export class VagabondActiveEffect extends ActiveEffect {
       'system.metal': 'This item: Material (OVERRIDE, e.g. silver, coldIron, adamant)',
       'system.countsAs': 'This item: Counts As material for Weakness (ADD, e.g. silver)',
       'system.bonusDiceExplode': 'Favor + Healing Bonus Dice Explode (1 = on)',
+      'system.rushIgnoresFatigue': 'Fatigue Does Not Block the Rush Action (1 = on, Endless Stamina)',
       'system.healingBonusDice': 'Healing Rolls (Dice Bonus, e.g. 1d6)',
       'system.healingExplode': 'Healing Spell Rolls Explode (ADD a face: 1, 2, max or max-1)',
       'system.spellDamageExplode': 'Spell Damage Rolls Explode, damage types only (ADD a face: 1, 2, max or max-1)',

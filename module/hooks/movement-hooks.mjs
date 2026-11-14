@@ -1,13 +1,15 @@
 import { MoveRangeOverlay } from '../canvas/move-range-overlay.mjs';
 import { MovementBudget } from '../helpers/movement-budget.mjs';
 import { isActiveGM } from '../helpers/gm-relay.mjs';
+import { RushHelper } from '../helpers/rush-helper.mjs';
 
 /**
  * Move / Range overlay wiring: canvas lifecycle, what makes an overlay stale (token moves, walls / regions,
  * actor and item changes, Combat turn, vision), the hold-to-show keybindings (registered from `init`), and
  * weapon / NPC action hover on sheets / HUDs (Range of that weapon or action), and the movement budget: a token's
  * Turn starting resets its spent Move (active GM), history / Scene mode changes redraw what is left and the GM's
- * Movement scene tools. Hooks are sync; refreshes are debounced inside MoveRangeOverlay.
+ * Movement scene tools. Rush Action (RushHelper): ends with every Combat turn change / start / end, token HUD
+ * button, unbound keybinding. Hooks are sync; refreshes are debounced inside MoveRangeOverlay.
  */
 
 /**
@@ -84,10 +86,49 @@ export function registerMovementKeybindings() {
     onUp: () => { MoveRangeOverlay.release(); return true; },
     restricted: false,
   });
+  // Rush Action for the controlled tokens (else the user's character); unbound by default
+  game.keybindings.register('vagabond', 'toggleRush', {
+    name: 'VAGABOND.Keybindings.toggleRush.name',
+    hint: 'VAGABOND.Keybindings.toggleRush.hint',
+    editable: [],
+    onDown: () => {
+      const actors = RushHelper.targetActors();
+      if (!actors.length) return false;
+      Promise.all(actors.map((a) => RushHelper.toggle(a))).catch((err) => console.error('Vagabond | Rush failed', err));
+      return true;
+    },
+    restricted: false,
+  });
+}
+
+/** Token HUD: Rush Action button (left column) for characters / NPCs the user owns. */
+function addRushTokenHudButton(hud, html) {
+  const actor = hud.object?.actor;
+  if (!actor?.isOwner || !['character', 'npc'].includes(actor.type)) return;
+  const col = html.querySelector('.col.left');
+  if (!col) return;
+  const info = RushHelper.info(actor);
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.classList.add('control-icon', 'vagabond-rush-toggle');
+  btn.classList.toggle('active', info.active);
+  btn.disabled = !info.canToggle;
+  const tip = info.blocked ? info.tip
+    : game.i18n.format(info.active ? 'VAGABOND.Rush.Active' : 'VAGABOND.Rush.Take', { feet: info.feet });
+  btn.dataset.tooltip = `${game.i18n.localize('VAGABOND.Rush.Name')}: ${tip}`;
+  btn.innerHTML = '<i class="fa-solid fa-person-running"></i>';
+  btn.addEventListener('click', async (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    await RushHelper.toggle(actor);
+    hud.render();
+  });
+  col.appendChild(btn);
 }
 
 export function registerMovementHooks() {
   Hooks.on('canvasReady', () => MoveRangeOverlay.onCanvasReady());
+  Hooks.on('renderTokenHUD', addRushTokenHudButton);
   Hooks.on('canvasTearDown', () => MoveRangeOverlay.onTearDown());
 
   // A held key whose keyup never arrives (window lost focus) must not leave overlays stuck on
@@ -122,10 +163,19 @@ export function registerMovementHooks() {
 
   // Movement budget (MovementBudget): Speed per Turn -> the token whose Turn starts moves fresh. Popcorn turns
   // go turn -> null -> any index, so a new non-null turn is a new Turn (VagabondCombat skips the core clear).
+  // Rush lasts one Turn: any turn change (null included: the Turn ended) or new round ends every combatant's.
   Hooks.on('updateCombat', (combat, changes) => {
-    if (!('turn' in changes) || changes.turn === null || !combat.started || !isActiveGM()) return;
-    MovementBudget.resetCombatant(combat.combatant).catch((err) => console.error('Vagabond | Movement reset failed', err));
+    if (!('turn' in changes || 'round' in changes) || !combat.started || !isActiveGM()) return;
+    (async () => {
+      await MovementBudget.endCombatRush(combat);
+      if ('turn' in changes && changes.turn !== null) await MovementBudget.resetCombatant(combat.combatant);
+    })().catch((err) => console.error('Vagabond | Movement reset failed', err));
   });
+  for (const hook of ['combatStart', 'deleteCombat']) {
+    Hooks.on(hook, (combat) => {
+      if (isActiveGM()) MovementBudget.endCombatRush(combat).catch((err) => console.error('Vagabond | Rush end failed', err));
+    });
+  }
   // Spent movement changed (recorded or cleared): redraw what is left
   Hooks.on('vagabond.movementRecorded', (doc) => { if (doc.parent?.id === canvas.scene?.id) MoveRangeOverlay.refreshSoon(); });
   // Auto mode follows Combat; the GM's Movement tools show the resolved mode

@@ -127,6 +127,12 @@
         margin-right: 2px;
         color: $c-dark }
     }
+    .vh-npc-speed-main {
+      &.rollable { cursor: pointer; }
+      &.is-rush-blocked, &.is-rush-blocked i { @include warning-ink; }
+      &.is-rushing { background: $c-dark; border-radius: 3px; padding: 0 4px; }
+      &.is-rushing, &.is-rushing i { color: $c-yellow; }
+    }
   }
 
   // --- Meta badges (zone / size / being type) ---

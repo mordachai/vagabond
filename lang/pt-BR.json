@@ -1322,6 +1322,10 @@
       "moveRangeOverlayHold": {
         "name": "Mostrar Sobreposição de Movimento / Alcance (segurar)",
         "hint": "Segure sobre um token para ver até onde ele pode se Mover (Velocidade, depois Correr). Segure sobre uma arma na ficha ou no HUD para ver o Alcance dela."
+      },
+      "toggleRush": {
+        "name": "Ação Correr (usar / encerrar)",
+        "hint": "Usa ou encerra a Ação Correr para os tokens selecionados (senão o seu personagem): Movimento extra neste Turno igual à sua Velocidade."
       }
     },
     "Settings": {
@@ -1595,6 +1599,10 @@
       "cutPlayerMovement": {
         "name": "Cortar Movimento dos Jogadores",
         "hint": "Os tokens dos jogadores param onde o movimento acaba no modo de movimento da Cena (Mestre: ferramenta Movimento nos controles de Token). Desligado: a sobreposição de Movimento ainda mostra o que resta. O Mestre nunca é cortado."
+      },
+      "enforceRushAction": {
+        "name": "Exigir a Ação Correr",
+        "hint": "Num Encontro, um token só se Move a sua Velocidade até usar a Ação Correr (clique em Velocidade na ficha ou no HUD, ou o botão no HUD do token). Desligado: Velocidade + Correr sempre disponível enquanto o token puder Correr."
       },
       "moveRangeOverlayPlayersSeeNpcs": {
         "name": "Jogadores Veem Sobreposições de NPCs",
@@ -3854,7 +3862,12 @@
         "fatigue": "Fadiga 3+: não pode Correr",
         "prone": "Caído: não pode Correr",
         "slots": "Inventário cheio: não pode Correr"
-      }
+      },
+      "Name": "Correr",
+      "Description": "<p>Ação Correr: Movimento extra neste Turno igual à sua Velocidade. Termina com o Turno.</p>",
+      "Take": "Correr (+{feet}' neste Turno)",
+      "Active": "Correndo: +{feet}' neste Turno",
+      "End": "encerrar Correr"
     },
     "MoveRangeOverlay": {
       "Lens": {
