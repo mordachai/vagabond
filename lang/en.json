@@ -1578,6 +1578,10 @@
         "name": "Reveal NPC Action Recharge",
         "hint": "When enabled, recharge countdown results are posted publicly. When disabled, they are only visible to the GM."
       },
+      "cutPlayerMovement": {
+        "name": "Cut Player Movement",
+        "hint": "Players' tokens stop where their movement runs out for the Scene's movement mode (GM: Movement tool in the Token controls). Off: the Move overlay still shows what is left. The GM is never cut."
+      },
       "moveRangeOverlayPlayersSeeNpcs": {
         "name": "Players See NPC Overlays",
         "hint": "Players see the real Move of NPCs they can see. Off: players only see Close and Near around NPCs, without their Speed."
@@ -3812,6 +3816,7 @@
         "EndEncounter": "End Encounter",
         "ClearMoveHistory": "Clear Movement History",
         "MoveHistoryCleared": "Movement history cleared for all combatants.",
+        "OverlayCurrentTurn": "Show Move Overlay on Current Turn",
         "Config": "Configure Combat",
         "PreviousRound": "Previous Round",
         "PreviousTurn": "Previous Turn",
@@ -3850,7 +3855,36 @@
         "HinderedClose": "Hindered {feet}'",
         "Close": "Close {feet}'",
         "Near": "Near {feet}'",
-        "Thrown": "Thrown {feet}'"
+        "Thrown": "Thrown {feet}'",
+        "Crawl": "Crawl {feet}'",
+        "NoMoveLeft": "0{units} left"
+      }
+    },
+    "MovementMode": {
+      "Mode": {
+        "auto": "Auto",
+        "free": "Free",
+        "encounter": "Encounter",
+        "crawl": "Crawl",
+        "travel": "Travel"
+      },
+      "Hint": {
+        "auto": "Encounter while a Combat runs on this Scene, Travel when the grid is in miles or km, else Free.",
+        "free": "No movement limit.",
+        "encounter": "Speed per Turn, plus Rush. Resets when the token's Turn starts, or with New Round.",
+        "crawl": "Crawl Speed (3 x Speed) per Scene. Resets with Next Scene. A Combat here uses Encounter until it ends.",
+        "travel": "Travel Speed in miles per Shift (party: Navigator, Pace, Hazardous). Resets with Next Shift or the party's Travel button. A Combat here uses Encounter until it ends."
+      },
+      "Tool": "Movement: {mode}",
+      "ToolAuto": "Movement: {mode} (Auto)",
+      "PickTitle": "Scene Movement",
+      "PickHint": "How far tokens may move on this Scene. Players are cut where their movement runs out (Movement & Range settings); the GM never is.",
+      "AutoNow": "Auto (now {mode})",
+      "Reset": {
+        "NewRound": "New Round: reset movement",
+        "NextScene": "Next Scene: reset Crawl",
+        "NextShift": "Next Shift: reset Travel",
+        "Done": "{label}: every token on this Scene moves fresh."
       }
     },
     "SettingsHub": {
@@ -3942,6 +3976,7 @@
         "carousel": "Combat Carousel",
         "carouselMine": "Your Combat Carousel",
         "npcs": "NPC Information",
+        "movementBudget": "Movement Limits",
         "moveRangeOverlay": "Overlays",
         "moveRangeOverlayMine": "Your Overlays",
         "moveRangeOverlayLook": "Overlay Look",

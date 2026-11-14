@@ -3,6 +3,7 @@ import { VagabondActor } from './documents/actor.mjs';
 import { VagabondItem } from './documents/item.mjs';
 import { VagabondCombat } from './documents/combat.mjs';
 import { VagabondCombatant } from './documents/combatant.mjs';
+import { VagabondTokenDocument } from './documents/token.mjs';
 import { VagabondActiveEffect } from './documents/active-effect.mjs';
 import VagabondActiveEffectData from './data/active-effect-data.mjs';
 import { ProgressClock } from './documents/progress-clock.mjs';
@@ -487,6 +488,9 @@ Hooks.once('init', function () {
   // System Token placeable: drag start / end feed the Move / Range overlay. Set here in init so
   // modules that wrap or patch CONFIG.Token.objectClass build on top of it.
   CONFIG.Token.objectClass = VagabondToken;
+  // System TokenDocument: records movement history outside Combat when the Scene movement mode budgets
+  // the token (MovementBudget), and announces history changes to the Move overlay.
+  CONFIG.Token.documentClass = VagabondTokenDocument;
 
   // Shop transactions run on the active GM via User#query (buy / sell / party transfer)
   ShopTransactions.registerQueries();

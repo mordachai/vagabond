@@ -48,6 +48,7 @@ export class CombatCarousel extends api.HandlebarsApplicationMixin(api.Applicati
     actions: {
       startStopEncounter: CombatCarousel.#onStartStopEncounter,
       clearMoveHistory: CombatCarousel.#onClearMoveHistory,
+      toggleOverlayCurrentTurn: CombatCarousel.#onToggleOverlayCurrentTurn,
       openConfig: CombatCarousel.#onOpenConfig,
       previousRound: CombatCarousel.#onPreviousRound,
       previousTurn: CombatCarousel.#onPreviousTurn,
@@ -132,6 +133,7 @@ export class CombatCarousel extends api.HandlebarsApplicationMixin(api.Applicati
     context.started = !!combat?.started;
     context.round = combat?.round ?? 0;
     context.useActivationPoints = game.settings.get('vagabond', 'useActivationPoints');
+    context.overlayCurrentTurn = game.settings.get('vagabond', 'moveRangeOverlayCurrentTurn');
     context.portraitSize = game.settings.get('vagabond', 'combatCarouselPortraitSize') || 'medium';
     context.revealOtherFactionStats = game.settings.get('vagabond', 'combatCarouselRevealOtherFactionStats');
 
@@ -731,6 +733,14 @@ export class CombatCarousel extends api.HandlebarsApplicationMixin(api.Applicati
     if (!combat) return;
     await Promise.all(combat.combatants.map(c => c.clearMovementHistory()));
     ui.notifications.info(game.i18n.localize('VAGABOND.Combat.Carousel.MoveHistoryCleared'));
+  }
+
+  /** Flip the client setting "Current Turn" (Move overlay of the token whose turn it is). */
+  static async #onToggleOverlayCurrentTurn(event, target) {
+    const on = !game.settings.get('vagabond', 'moveRangeOverlayCurrentTurn');
+    await game.settings.set('vagabond', 'moveRangeOverlayCurrentTurn', on);
+    target.classList.toggle('is-off', !on);
+    target.setAttribute('aria-pressed', String(on));
   }
 
   static async #onOpenConfig() {

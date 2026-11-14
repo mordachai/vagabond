@@ -104,6 +104,9 @@
   i {
     font-size: 0.85em;
   }
+
+  // Toggle button switched off (e.g. Current Turn overlay)
+  &.is-off { opacity: 0.4; }
 }
 
 .vcc-round-num {

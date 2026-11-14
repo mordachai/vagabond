@@ -1,10 +1,13 @@
 import { MoveRangeOverlay } from '../canvas/move-range-overlay.mjs';
+import { MovementBudget } from '../helpers/movement-budget.mjs';
+import { isActiveGM } from '../helpers/gm-relay.mjs';
 
 /**
  * Move / Range overlay wiring: canvas lifecycle, what makes an overlay stale (token moves, walls / regions,
  * actor and item changes, Combat turn, vision), the hold-to-show keybindings (registered from `init`), and
- * weapon / NPC action hover on sheets / HUDs (Range of that weapon or action). Hooks are sync; refreshes are debounced inside
- * MoveRangeOverlay.
+ * weapon / NPC action hover on sheets / HUDs (Range of that weapon or action), and the movement budget: a token's
+ * Turn starting resets its spent Move (active GM), history / Scene mode changes redraw what is left and the GM's
+ * Movement scene tools. Hooks are sync; refreshes are debounced inside MoveRangeOverlay.
  */
 
 /**
@@ -116,6 +119,27 @@ export function registerMovementHooks() {
   }
 
   for (const hook of ['combatStart', 'updateCombat', 'deleteCombat']) Hooks.on(hook, () => MoveRangeOverlay.refreshSoon());
+
+  // Movement budget (MovementBudget): Speed per Turn -> the token whose Turn starts moves fresh. Popcorn turns
+  // go turn -> null -> any index, so a new non-null turn is a new Turn (VagabondCombat skips the core clear).
+  Hooks.on('updateCombat', (combat, changes) => {
+    if (!('turn' in changes) || changes.turn === null || !combat.started || !isActiveGM()) return;
+    MovementBudget.resetCombatant(combat.combatant).catch((err) => console.error('Vagabond | Movement reset failed', err));
+  });
+  // Spent movement changed (recorded or cleared): redraw what is left
+  Hooks.on('vagabond.movementRecorded', (doc) => { if (doc.parent?.id === canvas.scene?.id) MoveRangeOverlay.refreshSoon(); });
+  // Auto mode follows Combat; the GM's Movement tools show the resolved mode
+  const refreshControls = foundry.utils.debounce(() => { if (game.user.isGM) ui.controls?.render({ reset: true }); }, 100);
+  for (const hook of ['combatStart', 'deleteCombat', 'createCombatant', 'deleteCombatant']) Hooks.on(hook, refreshControls);
+  Hooks.on('updateCombat', (_combat, changes) => { if ('round' in changes || 'active' in changes) refreshControls(); });
+  Hooks.on('updateScene', (scene, changes) => {
+    if (scene.id !== canvas.scene?.id) return;
+    if (foundry.utils.hasProperty(changes, 'flags.vagabond.movementMode') || foundry.utils.hasProperty(changes, 'grid.units')) {
+      MoveRangeOverlay.refreshSoon();
+      refreshControls();
+    }
+  });
+  Hooks.on('canvasReady', refreshControls);
 
   // Tokens coming into / out of sight change what the overlay key and Current Turn may show
   Hooks.on('sightRefresh', () => MoveRangeOverlay.refreshSoon());

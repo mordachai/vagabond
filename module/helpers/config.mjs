@@ -1394,6 +1394,18 @@ VAGABOND.closeRangeFeet = 5;
 VAGABOND.nearRangeFeet = 30;
 
 /**
+ * Scene grid units that make an Auto movement mode Scene a Travel map (MovementBudget). Matched after
+ * normalizing the scene's `grid.units` (lowercase, accents and a trailing dot removed). Extend from a module /
+ * homebrew script: `CONFIG.VAGABOND.travelGridUnits.mi.push('meile')`. Kilometre maps convert miles to km.
+ * @type {{mi: string[], km: string[]}}
+ */
+VAGABOND.travelGridUnits = {
+  mi: ['mi', 'mile', 'miles', 'milha', 'milhas'],
+  km: ['km', 'kms', 'kilometer', 'kilometers', 'kilometre', 'kilometres', 'quilometro', 'quilometros'],
+};
+VAGABOND.kmPerMile = 1.609344;
+
+/**
  * Hide the solid color fill (the core region highlight) on textured regions so
  * only the artwork shows. Live-testable: `vagabond.ui.regionTexture.setHideFill(false)`.
  * @type {boolean}

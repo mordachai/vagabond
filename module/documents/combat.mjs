@@ -1,4 +1,5 @@
 import { CombatTrackerHelper } from '../helpers/combat-tracker-helper.mjs';
+import { MovementBudget } from '../helpers/movement-budget.mjs';
 
 /**
  * Extend the base Combat document to implement Popcorn Initiative.
@@ -13,8 +14,19 @@ export class VagabondCombat extends Combat {
   async startCombat() {
     await this.resetAll();
     await super.startCombat();
+    // Movement spent before the Combat (Crawl, Encounter without Combat) does not count against the first Turn
+    await this.clearMovementHistories();
     return this.update({ turn: null });
   }
+
+  /**
+   * Core clears every combatant's movement history whenever a turn starts. Popcorn turns (turn -> null ->
+   * any index) make the core turn events skip or repeat combatants, and Speed is per Turn of each token: the
+   * Move budget resets only the token whose turn starts (`movement-hooks.mjs` on `updateCombat`, plus a
+   * repeated activation in `nextTurn`). See MovementBudget.
+   * @override
+   */
+  async _clearMovementHistoryOnStartTurn(_combatant, _context) {}
 
   /** @override */
   async nextRound() {
@@ -123,6 +135,8 @@ export class VagabondCombat extends Combat {
     // Check if current combatant still has activations after consuming one
     const remainingActivations = currentActivations - 1;
     if (remainingActivations > 0) {
+      // Same combatant again: the turn index does not change (no updateCombat), so its new Turn resets here
+      await MovementBudget.resetCombatant(currentCombatant);
       return this.activateCombatant(currentCombatant.id);
     }
 

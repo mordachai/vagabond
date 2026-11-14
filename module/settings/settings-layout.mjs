@@ -132,6 +132,9 @@ export const SETTINGS_SUBJECTS = [
     id: 'movement', icon: 'fa-person-running', group: 'game',
     callout: { text: 'VAGABOND.SettingsHub.Callouts.movement', keybinding: 'moveRangeOverlayHold' },
     sections: [
+      { id: 'movementBudget', scope: 'world', rows: [
+        { key: 'cutPlayerMovement' },
+      ]},
       { id: 'moveRangeOverlay', scope: 'world', rows: [
         { key: 'moveRangeOverlayPlayersSeeNpcs' },
       ]},

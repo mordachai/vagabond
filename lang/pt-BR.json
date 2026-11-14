@@ -1592,6 +1592,10 @@
         "name": "Revelar Recarga de Ação de NPC",
         "hint": "Quando ativado, resultados de contagem de recarga são postados publicamente. Quando desativado, só são visíveis ao Mestre."
       },
+      "cutPlayerMovement": {
+        "name": "Cortar Movimento dos Jogadores",
+        "hint": "Os tokens dos jogadores param onde o movimento acaba no modo de movimento da Cena (Mestre: ferramenta Movimento nos controles de Token). Desligado: a sobreposição de Movimento ainda mostra o que resta. O Mestre nunca é cortado."
+      },
       "moveRangeOverlayPlayersSeeNpcs": {
         "name": "Jogadores Veem Sobreposições de NPCs",
         "hint": "Jogadores veem o Movimento real dos NPCs que conseguem ver. Desligado: jogadores só veem Adjacente e Próximo em volta dos NPCs, sem a Velocidade deles."
@@ -3826,6 +3830,7 @@
         "EndEncounter": "Encerrar Encontro",
         "ClearMoveHistory": "Limpar Histórico de Movimento",
         "MoveHistoryCleared": "Histórico de movimento limpo para todos os combatentes.",
+        "OverlayCurrentTurn": "Mostrar Sobreposição de Movimento no Turno Atual",
         "Config": "Configurar Combate",
         "PreviousRound": "Rodada Anterior",
         "PreviousTurn": "Turno Anterior",
@@ -3864,7 +3869,36 @@
         "HinderedClose": "Desvantagem {feet}'",
         "Close": "Adjacente {feet}'",
         "Near": "Próximo {feet}'",
-        "Thrown": "Arremesso {feet}'"
+        "Thrown": "Arremesso {feet}'",
+        "Crawl": "Exploração {feet}'",
+        "NoMoveLeft": "0{units} restante"
+      }
+    },
+    "MovementMode": {
+      "Mode": {
+        "auto": "Automático",
+        "free": "Livre",
+        "encounter": "Encontro",
+        "crawl": "Exploração",
+        "travel": "Viagem"
+      },
+      "Hint": {
+        "auto": "Encontro enquanto um Combate acontece nesta Cena, Viagem quando a grade está em milhas ou km, senão Livre.",
+        "free": "Sem limite de movimento.",
+        "encounter": "Velocidade por Turno, mais Correr. Reinicia quando o Turno do token começa, ou com Nova Rodada.",
+        "crawl": "Velocidade de Exploração (3 x Velocidade) por Cena. Reinicia com Próxima Cena. Um Combate aqui usa Encontro até acabar.",
+        "travel": "Velocidade de Viagem em milhas por Turno de viagem (grupo: Navegador, Ritmo, Perigoso). Reinicia com Próximo Turno ou o botão Viajar do grupo. Um Combate aqui usa Encontro até acabar."
+      },
+      "Tool": "Movimento: {mode}",
+      "ToolAuto": "Movimento: {mode} (Automático)",
+      "PickTitle": "Movimento da Cena",
+      "PickHint": "Até onde os tokens podem se mover nesta Cena. Jogadores são cortados onde o movimento acaba (configurações de Movimento e Alcance); o Mestre nunca é.",
+      "AutoNow": "Automático (agora {mode})",
+      "Reset": {
+        "NewRound": "Nova Rodada: reiniciar movimento",
+        "NextScene": "Próxima Cena: reiniciar Exploração",
+        "NextShift": "Próximo Turno: reiniciar Viagem",
+        "Done": "{label}: todos os tokens desta Cena se movem de novo."
       }
     },
     "SettingsHub": {
@@ -3956,6 +3990,7 @@
         "carousel": "Carrossel de Combate",
         "carouselMine": "Seu Carrossel de Combate",
         "npcs": "Informações de NPCs",
+        "movementBudget": "Limites de Movimento",
         "moveRangeOverlay": "Sobreposições",
         "moveRangeOverlayMine": "Suas Sobreposições",
         "moveRangeOverlayLook": "Aparência da Sobreposição",

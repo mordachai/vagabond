@@ -2,6 +2,7 @@ import {
   floodCosts, isoLines, contourLines, gridEdges, circleLine, strokeLines, topRun,
 } from './overlay-geometry.mjs';
 import { MovementRules } from '../helpers/movement-rules.mjs';
+import { MovementBudget } from '../helpers/movement-budget.mjs';
 
 /**
  * Move / Range overlay: client-side neon drawing (no documents) of how far a token can Move (Speed, then Rush
@@ -27,8 +28,8 @@ import { MovementRules } from '../helpers/movement-rules.mjs';
  *   (always works); a melee Thrown weapon shows its melee Range and, dimmer + dashed, its thrown Range;
  *   an NPC action (NPC sheet / HUD) -> its Range (linked weapon, else attack type: Close or Far);
  * - current Combat turn -> Move; own drag -> Move; API `game.vagabond.moveRange` -> Move.
- * Square grids get the full look; other grids get plain circles. Movement budgets (spent Move, scene modes) are
- * not applied here yet.
+ * Square grids get the full look; other grids get plain circles. The Move lens shows what is left of the token's
+ * movement budget (MovementBudget: Scene movement mode, spent movement history); Free = full Speed + Rush.
  */
 export class MoveRangeOverlay {
   /** @type {PIXI.Container|null} */
@@ -338,9 +339,8 @@ export class MoveRangeOverlay {
   /** Everything the drawing depends on, as a string. */
   static #signature(token, lens, look) {
     const d = token.document;
-    const actor = token.actor;
     let rules;
-    if (lens === 'move') rules = [MovementRules.speedFeet(actor, MovementRules.moveAction(token)), MovementRules.canRush(actor)];
+    if (lens === 'move') rules = this.#moveRings(token).map((r) => [r.limit, r.label, !!r.dim]);
     else if (lens === 'bands') rules = Object.values(MovementRules.bandFeet());
     else rules = [this.#hoveredKey(token), Object.values(this.#rangeFor(token) ?? {})];
     return JSON.stringify([d.x, d.y, d.elevation, d.width, d.height, d.level, MovementRules.moveAction(token), lens, rules,
@@ -394,13 +394,40 @@ export class MoveRangeOverlay {
     return canvas.grid.distance || (CONFIG.VAGABOND.closeRangeFeet ?? 5);
   }
 
+  /**
+   * Move lens limits, outermost first, in scene grid units. Budgeted (MovementBudget.remaining): Encounter = Speed
+   * left + Rush left (dimmer + dashed), Crawl = Crawl left, Travel = miles (km) left; nothing left = a 0 tag on
+   * the token. Free: full Speed + Rush.
+   * @returns {Array<{limit: number, label: string, dim?: boolean, dash?: boolean}>}
+   */
+  static #moveRings(token) {
+    const L = 'VAGABOND.MoveRangeOverlay.Label';
+    const left = MovementBudget.remaining(token.document);
+    const rings = [];
+    if (!left) {
+      const speed = MovementRules.speedFeet(token.actor, MovementRules.moveAction(token));
+      if (speed <= 0) return rings;
+      if (MovementRules.canRush(token.actor)) rings.push({ limit: speed * 2, dim: true, dash: true, label: game.i18n.format(`${L}.Rush`, { feet: speed * 2 }) });
+      rings.push({ limit: speed, label: `${speed}'` });
+      return rings;
+    }
+    if (left.mode === 'encounter') {
+      if (left.rushLeft > 0 && left.left > left.speedLeft) rings.push({ limit: left.left, dim: true, dash: true, label: game.i18n.format(`${L}.Rush`, { feet: left.left }) });
+      if (left.speedLeft > 0) rings.push({ limit: left.speedLeft, label: `${left.speedLeft}'` });
+    } else if (left.left > 0) {
+      const label = left.mode === 'crawl' ? game.i18n.format(`${L}.Crawl`, { feet: left.left }) : `${left.left}${left.units}`;
+      rings.push({ limit: left.left, label });
+    }
+    if (!rings.length) rings.push({ limit: 0, dim: true, label: game.i18n.format(`${L}.NoMoveLeft`, { units: left.units }) });
+    return rings;
+  }
+
   /** Move lens geometry: path cost per position (book squares, or true any-angle length for Round). */
   static #computeMove(token, look) {
-    const d = token.document, actor = token.actor;
-    const speed = MovementRules.speedFeet(actor, MovementRules.moveAction(token));
-    if (speed <= 0) return null;
-    const rush = MovementRules.canRush(actor);
-    const total = rush ? speed * 2 : speed;
+    const d = token.document;
+    const moveRings = this.#moveRings(token);
+    if (!moveRings.length) return null;
+    const total = Math.max(...moveRings.map((r) => r.limit));
     const fps = this.#feetPerSquare();
     const win = this.#window(token, Math.ceil(total / fps) + 3);
     const { W, H, ox, oy, fx, fy, fw, fh, size } = win;
@@ -462,9 +489,7 @@ export class MoveRangeOverlay {
       }
     }
 
-    const rings = [];
-    if (total > speed) rings.push({ limit: total, cells: litFor(total), dim: true, dash: true, label: game.i18n.format('VAGABOND.MoveRangeOverlay.Label.Rush', { feet: total }) });
-    rings.push({ limit: speed, cells: litFor(speed), label: `${speed}'` });
+    const rings = moveRings.map((ring) => ({ ...ring, cells: litFor(ring.limit) }));
     return { win, fps, rings, field: (x, y) => field[y * W + x] };
   }
 
@@ -712,16 +737,14 @@ export class MoveRangeOverlay {
 
   /** Gridless / hex: plain circles from the token center, no lit squares. */
   static #buildSimple(token, lens, look) {
-    const actor = token.actor, d = token.document;
+    const d = token.document;
     const size = canvas.grid.size, dist = canvas.grid.distance || 5;
     const { width, height } = d.getSize();
     const c = token.center, half = Math.max(width, height) / 2;
     const rings = [];
     if (lens === 'move') {
-      const speed = MovementRules.speedFeet(actor, MovementRules.moveAction(token));
-      if (speed <= 0) return null;
-      if (MovementRules.canRush(actor)) rings.push({ limit: speed * 2, dim: true, dash: true, label: game.i18n.format('VAGABOND.MoveRangeOverlay.Label.Rush', { feet: speed * 2 }) });
-      rings.push({ limit: speed, label: `${speed}'` });
+      rings.push(...this.#moveRings(token));
+      if (!rings.length) return null;
     } else if (lens === 'bands') {
       rings.push(...this.#bandRings());
     } else {

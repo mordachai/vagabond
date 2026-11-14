@@ -7259,6 +7259,9 @@ li.chat-message:has(.vagabond-chat-card-v2) .message-header .message-metadata {
 .vcc-ctrl-btn i {
   font-size: 0.85em;
 }
+.vcc-ctrl-btn.is-off {
+  opacity: 0.4;
+}
 
 .vcc-round-num {
   font-size: 1.2em;
@@ -32868,6 +32871,12 @@ ol#combat-tracker.directory-list {
   font-size: 12px;
   color: var(--vagabond-c-tan);
   margin-left: 4px;
+}
+.vagabond .weapon-skills h4 .mana-icon.mana-modifier {
+  cursor: pointer;
+}
+.vagabond .weapon-skills h4 .mana-icon.mana-modifier:hover {
+  color: var(--vagabond-c-red);
 }
 .vagabond .weapon-skills h4 .mana-display {
   font-size: 13px;

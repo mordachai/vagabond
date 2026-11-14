@@ -1,8 +1,8 @@
 <div class="vcc-part">
 
-    {{#if isGM}}
     <div class="vcc-controls vcc-controls-left">
         <div class="vcc-ctrl-btn vcc-round-num" title="{{localize 'COMBAT.Round'}}">{{round}}</div>
+        {{#if isGM}}
         <button type="button" class="vcc-ctrl-btn" data-action="startStopEncounter"
                 aria-label="{{#if started}}{{localize 'VAGABOND.Combat.Carousel.EndEncounter'}}{{else}}{{localize 'VAGABOND.Combat.Carousel.StartEncounter'}}{{/if}}"
                 title="{{#if started}}{{localize 'VAGABOND.Combat.Carousel.EndEncounter'}}{{else}}{{localize 'VAGABOND.Combat.Carousel.StartEncounter'}}{{/if}}">
@@ -13,13 +13,19 @@
                 title="{{localize 'VAGABOND.Combat.Carousel.ClearMoveHistory'}}">
             <i class="fas fa-shoe-prints"></i>
         </button>
+        {{/if}}
+        <button type="button" class="vcc-ctrl-btn{{#unless overlayCurrentTurn}} is-off{{/unless}}" data-action="toggleOverlayCurrentTurn"
+                aria-pressed="{{#if overlayCurrentTurn}}true{{else}}false{{/if}}"
+                aria-label="{{localize 'VAGABOND.Combat.Carousel.OverlayCurrentTurn'}}"
+                title="{{localize 'VAGABOND.Combat.Carousel.OverlayCurrentTurn'}}">
+            <i class="fas fa-person-walking"></i>
+        </button>
         <button type="button" class="vcc-ctrl-btn" data-action="openConfig"
                 aria-label="{{localize 'VAGABOND.Combat.Carousel.Config'}}"
                 title="{{localize 'VAGABOND.Combat.Carousel.Config'}}">
             <i class="fas fa-gear"></i>
         </button>
     </div>
-    {{/if}}
 
     <div class="vcc-strip">
         {{#if hasCombat}}

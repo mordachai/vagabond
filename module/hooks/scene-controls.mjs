@@ -5,6 +5,29 @@ import { ProgressClockConfig } from '../applications/progress-clock-config.mjs';
 import { ShopApp } from '../applications/shop-app.mjs';
 import { isItemPile } from '../helpers/hud-display.mjs';
 import { RaiseHelper } from '../helpers/raise-helper.mjs';
+import { MovementBudget } from '../helpers/movement-budget.mjs';
+
+/** GM: pick a Scene's movement mode (Auto / Free / Encounter / Crawl / Travel), one button each. */
+async function pickMovementMode(scene) {
+  if (!scene) return;
+  const L = 'VAGABOND.MovementMode';
+  const current = MovementBudget.storedMode(scene);
+  const auto = game.i18n.localize(`${L}.Mode.${MovementBudget.autoMode(scene)}`);
+  const icon = (m) => (m === 'auto' ? 'fa-solid fa-wand-magic-sparkles' : MovementBudget.ICONS[m]);
+  const mode = await foundry.applications.api.DialogV2.wait({
+    window: { title: game.i18n.localize(`${L}.PickTitle`), icon: 'fa-solid fa-person-running' },
+    content: `<p>${game.i18n.localize(`${L}.PickHint`)}</p><ul>${MovementBudget.MODES.map((m) =>
+      `<li><strong>${game.i18n.localize(`${L}.Mode.${m}`)}</strong>: ${game.i18n.localize(`${L}.Hint.${m}`)}</li>`).join('')}</ul>`,
+    buttons: MovementBudget.MODES.map((m) => ({
+      action: m,
+      icon: icon(m),
+      label: m === 'auto' ? game.i18n.format(`${L}.AutoNow`, { mode: auto }) : game.i18n.localize(`${L}.Mode.${m}`),
+      default: m === current,
+    })),
+    rejectClose: false,
+  });
+  if (mode) await MovementBudget.setMode(scene, mode);
+}
 
 /**
  * Vagabond Tools scene control buttons (onChange handlers).
@@ -132,6 +155,30 @@ export function registerSceneControls() {
           for (const actor of actors) Hooks.callAll('vagabond.openCharacterHud', actor);
         },
       };
+
+      // GM: the Scene's movement mode (MovementBudget) and its reset (New Round / Next Scene / Next Shift)
+      if (game.user.isGM) {
+        const scene = canvas?.scene ?? null;
+        const stored = MovementBudget.storedMode(scene);
+        const mode = MovementBudget.sceneMode(scene);
+        const modeName = game.i18n.localize(`VAGABOND.MovementMode.Mode.${mode}`);
+        controls.tokens.tools.movementMode = {
+          name:    'movementMode',
+          title:   game.i18n.format(stored === 'auto' ? 'VAGABOND.MovementMode.ToolAuto' : 'VAGABOND.MovementMode.Tool', { mode: modeName }),
+          icon:    MovementBudget.ICONS[mode] ?? 'fa-solid fa-person-walking',
+          button:  true,
+          visible: !!scene,
+          onChange: () => pickMovementMode(scene),
+        };
+        controls.tokens.tools.movementReset = {
+          name:    'movementReset',
+          title:   MovementBudget.resetLabel(mode),
+          icon:    'fa-solid fa-arrow-rotate-left',
+          button:  true,
+          visible: !!scene && mode !== 'free',
+          onChange: () => MovementBudget.reset(scene),
+        };
+      }
 
       // Momentary "open the selected NPC's HUD" button (sibling of the PC one).
       controls.tokens.tools.npcHudOpen = {

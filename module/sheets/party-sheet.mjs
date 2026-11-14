@@ -17,6 +17,7 @@ import { PartyNotes } from '../helpers/party-notes.mjs';
 import { GMRelay } from '../helpers/gm-relay.mjs';
 import { LevelUpDialog } from '../applications/level-up-dialog.mjs';
 import { DowntimeApp } from '../applications/downtime-app.mjs';
+import { PartySpeeds } from '../helpers/party-speeds.mjs';
 
 /**
  * Party actor sheet — member cards, transports and Travel, the treasury and members' inventories, Notes and
@@ -1345,122 +1346,18 @@ export class VagabondPartySheet extends VagabondActorSheet {
     return actors.filter(Boolean);
   }
 
-  /** Resolve a uuid synchronously (null when missing or unresolvable). */
-  _syncActor(uuid) {
-    if (!uuid) return null;
-    try { return fromUuidSync(uuid) ?? null; } catch { return null; }
-  }
-
-  /** The party's transports that still resolve: `{ actor, riders }` in list order. */
-  _transportEntries() {
-    return (this.actor.system.transports ?? [])
-      .map((entry) => ({ actor: this._syncActor(entry.uuid), riders: entry.riders ?? [] }))
-      .filter((entry) => entry.actor);
-  }
-
-  /** `mount|vehicle|vessel|structure`: an NPC beast is a Mount. */
-  _transportKind(actor) {
-    if (!actor) return null;
-    return actor.type === 'npc' ? 'mount' : (actor.system.kind || 'vehicle');
-  }
-
-  /** The active transport's uuid ('' when none is active or it no longer resolves). */
-  _activeTransportUuid() {
-    const uuid = this.actor.system.activeTransport;
-    return uuid && this._transportEntries().some((entry) => entry.actor.uuid === uuid) ? uuid : '';
-  }
-
-  /** In use = the active transport, or a Mount (each one carries whoever rides it). The rest are parked. */
-  _inUse(entry) {
-    return entry.actor.uuid === this._activeTransportUuid() || this._transportKind(entry.actor) === 'mount';
-  }
-
-  /** The transport in use a member rides (null when on foot). */
-  _rideOf(uuid) {
-    return this._transportEntries().find((entry) => entry.riders.includes(uuid) && this._inUse(entry))?.actor ?? null;
-  }
-
-  /**
-   * A transport's own speeds, null where it has none (a pulled Cart / Wagon has none at all,
-   * a vessel only a Travel Speed). NPC beasts: Speed, Crawl = 3 × Speed, Travel = Speed ÷ 5 (book).
-   * @returns {{speed: number|null, crawl: number|null, travel: number|null}}
-   */
-  _transportSpeeds(transport) {
-    const sys = transport.system;
-    const positive = (v) => (Number(v) > 0 ? Number(v) : null);
-    if (transport.type === 'npc') {
-      const speed = positive(sys.speed);
-      return { speed, crawl: speed && speed * 3, travel: speed && Math.floor(speed / 5) };
-    }
-    return { speed: positive(sys.speed), crawl: positive(sys.crawl), travel: positive(sys.travel) };
-  }
-
-  /**
-   * A member's speeds as the party moves: their own, replaced field by field by the speeds of
-   * the transport they ride ("controlled Mounts obey the rider, who uses the Mount's Speed
-   * instead of their own", book p.17). Characters: derived Speed / Crawl / Travel; NPCs:
-   * Speed (0 = stationary, ignored) and Travel = Speed ÷ 5.
-   * @returns {{speed: number|null, crawl: number|null, travel: number|null, ride: Actor|null}}
-   */
-  _effectiveSpeeds(actor) {
-    const finite = (v) => (Number.isFinite(Number(v)) ? Number(v) : null);
-    const own = actor.type === 'character'
-      ? { speed: finite(actor.system.speed?.base), crawl: finite(actor.system.speed?.crawl), travel: finite(actor.system.speed?.travel) }
-      : { speed: Number(actor.system.speed) > 0 ? Number(actor.system.speed) : null, crawl: null, travel: this._memberTravel(actor) };
-    const ride = this._rideOf(actor.uuid);
-    if (!ride) return { ...own, ride: null };
-    const carried = this._transportSpeeds(ride);
-    return {
-      speed: carried.speed ?? own.speed,
-      crawl: carried.crawl ?? own.crawl,
-      travel: carried.travel ?? own.travel,
-      ride,
-    };
-  }
-
-  /**
-   * Automatic party speeds: Speed and Crawl = the slowest member as the party moves (riders
-   * at their transport's speed); Travel = the Navigator's ("A Group uses the Navigator's
-   * Speed", book p.21), or the slowest member's when none is picked.
-   * Read synchronously at render / submit time, so it follows every member's current value.
-   * @returns {{speed: number, crawl: number, travel: number}}
-   */
-  _autoSpeeds() {
-    const slowest = { speed: null, crawl: null, travel: null };
-    for (const uuid of this.actor.system.members ?? []) {
-      const member = this._syncActor(uuid);
-      if (member?.type !== 'character' && member?.type !== 'npc') continue;
-      const speeds = this._effectiveSpeeds(member);
-      for (const field of Object.keys(slowest)) {
-        const value = speeds[field];
-        if (value !== null && (slowest[field] === null || value < slowest[field])) slowest[field] = value;
-      }
-    }
-    const navigator = this._navigatorActor();
-    const navigatorTravel = navigator ? this._effectiveSpeeds(navigator).travel : null;
-    return {
-      speed: slowest.speed ?? 0,
-      crawl: slowest.crawl ?? 0,
-      travel: navigatorTravel ?? slowest.travel ?? 0,
-    };
-  }
-
-  /** The party's Navigator, while that uuid is still a member; null otherwise. */
-  _navigatorActor() {
-    const uuid = this.actor.system.navigator;
-    if (!uuid || !(this.actor.system.members ?? []).includes(uuid)) return null;
-    return this._syncActor(uuid);
-  }
-
-  /** A member's own Travel Speed in miles per Shift: a Character's derived value, an NPC's Speed ÷ 5 (book). */
-  _memberTravel(actor) {
-    if (actor.type === 'character') {
-      const travel = Number(actor.system.speed?.travel);
-      return Number.isFinite(travel) ? travel : null;
-    }
-    const speed = Number(actor.system.speed);
-    return speed > 0 ? Math.floor(speed / 5) : null;
-  }
+  /* Party speed / transport reads live in PartySpeeds (shared with the movement budget). */
+  _syncActor(uuid) { return PartySpeeds.syncActor(uuid); }
+  _transportEntries() { return PartySpeeds.transportEntries(this.actor); }
+  _transportKind(actor) { return PartySpeeds.transportKind(actor); }
+  _activeTransportUuid() { return PartySpeeds.activeTransportUuid(this.actor); }
+  _inUse(entry) { return PartySpeeds.inUse(this.actor, entry); }
+  _rideOf(uuid) { return PartySpeeds.rideOf(this.actor, uuid); }
+  _transportSpeeds(transport) { return PartySpeeds.transportSpeeds(transport); }
+  _effectiveSpeeds(actor) { return PartySpeeds.effectiveSpeeds(this.actor, actor); }
+  _autoSpeeds() { return PartySpeeds.autoSpeeds(this.actor); }
+  _navigatorActor() { return PartySpeeds.navigatorActor(this.actor); }
+  _memberTravel(actor) { return PartySpeeds.memberTravel(actor); }
 
   /** Pick (or clear, when already picked) the member the Group follows when it Travels. */
   async _toggleNavigator(uuid) {
@@ -1673,6 +1570,8 @@ export class VagabondPartySheet extends VagabondActorSheet {
     if (!game.user.isGM) return;
     const shift = (this.actor.system.travelShifts || 0) + 1;
     await this.actor.update({ 'system.travelShifts': shift });
+    // A new Shift: the party token's Travel budget starts fresh (MovementBudget, Travel scenes)
+    await Promise.all(this.actor.getActiveTokens(false, true).map((t) => t.clearMovementHistory()));
     await this._rollTravelComplication({ shift });
   }
 

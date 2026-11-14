@@ -749,6 +749,12 @@ export function registerGameSettings({ refreshClockDependents, applyTokenEffectV
     hint: 'VAGABOND.Settings.moveRangeOverlayPlayersSeeNpcs.hint',
     scope: 'world', config: false, type: Boolean, default: false, onChange: redrawOverlay,
   });
+  // Movement budget (helpers/movement-budget.mjs): cut player movement where the Scene mode's budget runs out
+  game.settings.register('vagabond', 'cutPlayerMovement', {
+    name: 'VAGABOND.Settings.cutPlayerMovement.name',
+    hint: 'VAGABOND.Settings.cutPlayerMovement.hint',
+    scope: 'world', config: false, type: Boolean, default: true,
+  });
   for (const [key, def] of [['moveRangeOverlayOnDrag', true], ['moveRangeOverlayCurrentTurn', false], ['moveRangeOverlayOutline', true], ['moveRangeOverlayMoreInfo', true]]) {
     game.settings.register('vagabond', key, {
       name: `VAGABOND.Settings.${key}.name`,
