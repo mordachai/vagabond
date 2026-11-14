@@ -116,7 +116,8 @@
             "damageType": "-"
           }
         ],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "rangeFeet": 10
       }
     ],
     "abilities": [

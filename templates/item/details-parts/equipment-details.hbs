@@ -79,7 +79,7 @@
             {{/if}}
             <div class='locked-stat'>
               <span class='stat-label'>{{localize "VAGABOND.UI.Labels.RangeColon"}}</span>
-              <span class='stat-value'>{{#if system.range}}{{localize (lookup config.weaponRanges system.range)}}{{else}}-{{/if}}</span>
+              <span class='stat-value'>{{#if system.rangeFeet}}{{system.rangeFeet}}'{{else if system.range}}{{localize (lookup config.weaponRanges system.range)}}{{else}}-{{/if}}</span>
             </div>
             <div class='locked-stat'>
               <span class='stat-label'>{{localize "VAGABOND.UI.Labels.GripColon"}}</span>
@@ -444,10 +444,16 @@
           </div>
         </div>
         <div class='form-group'>
-          <label class='resource-label' data-tooltip='{{localize "VAGABOND.Item.Weapon.FIELDS.areaAttack.hint"}}'>
-            <input type='checkbox' name='system.areaAttack' {{checked system.areaAttack}}>
-            {{localize "VAGABOND.Item.Weapon.FIELDS.areaAttack.label"}}
-          </label>
+          <div class='grid grid-3col gap-8'>
+            <div class='weapon-range-feet-field' data-tooltip='{{localize "VAGABOND.Item.Weapon.FIELDS.rangeFeet.hint"}}'>
+              <label class='resource-label'>{{localize "VAGABOND.Item.Weapon.FIELDS.rangeFeet.label"}}</label>
+              <input type='number' name='system.rangeFeet' value='{{system.rangeFeet}}' min='0' step='5' placeholder='—' data-dtype='Number'>
+            </div>
+            <label class='resource-label' data-tooltip='{{localize "VAGABOND.Item.Weapon.FIELDS.areaAttack.hint"}}'>
+              <input type='checkbox' name='system.areaAttack' {{checked system.areaAttack}}>
+              {{localize "VAGABOND.Item.Weapon.FIELDS.areaAttack.label"}}
+            </label>
+          </div>
         </div>
 
         {{! Weapon Damage Fields

@@ -50,7 +50,8 @@
             "requiresDamage": true
           }
         ],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "near"
       },
       {
         "name": "Bite",

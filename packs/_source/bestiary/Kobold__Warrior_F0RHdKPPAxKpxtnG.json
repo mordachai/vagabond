@@ -37,7 +37,10 @@
         "rollDamage": "1d6",
         "extraInfo": "",
         "recharge": "",
-        "damageType": "piercing"
+        "damageType": "piercing",
+        "properties": [
+          "Thrown"
+        ]
       }
     ],
     "abilities": [

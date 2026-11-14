@@ -59,7 +59,8 @@
             "damageType": "-"
           }
         ],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "rangeFeet": 30
       },
       {
         "name": "Combo",

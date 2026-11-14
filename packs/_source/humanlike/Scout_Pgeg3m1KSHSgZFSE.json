@@ -45,7 +45,10 @@
         "flatDamage": "2",
         "rollDamage": "d4",
         "damageType": "slashing",
-        "extraInfo": ""
+        "extraInfo": "",
+        "properties": [
+          "Thrown"
+        ]
       }
     ],
     "abilities": [],

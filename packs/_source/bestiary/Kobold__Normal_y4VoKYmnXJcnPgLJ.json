@@ -52,7 +52,10 @@
         "damageType": "piercing",
         "extraInfo": "",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "properties": [
+          "Thrown"
+        ]
       }
     ],
     "abilities": [

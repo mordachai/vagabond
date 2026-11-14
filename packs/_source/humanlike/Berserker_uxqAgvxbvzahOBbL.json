@@ -35,7 +35,10 @@
         "flatDamage": "6",
         "rollDamage": "d12",
         "damageType": "slashing",
-        "extraInfo": "or 13 (2d12!) if this Being is Berserk"
+        "extraInfo": "or 13 (2d12!) if this Being is Berserk",
+        "properties": [
+          "Cleave"
+        ]
       }
     ],
     "abilities": [

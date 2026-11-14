@@ -47,7 +47,8 @@
         "rollDamage": "2d4",
         "damageType": "blunt",
         "attackType": "melee",
-        "extraInfo": ""
+        "extraInfo": "",
+        "rangeFeet": 10
       }
     ],
     "abilities": [

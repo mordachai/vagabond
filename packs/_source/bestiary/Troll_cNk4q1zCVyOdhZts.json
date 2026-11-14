@@ -58,7 +58,8 @@
         "rollDamage": "1d6",
         "damageType": "slashing",
         "attackType": "melee",
-        "extraInfo": ""
+        "extraInfo": "",
+        "rangeFeet": 10
       }
     ],
     "abilities": [

@@ -71,7 +71,10 @@
         "rollDamage": "d4",
         "extraInfo": "",
         "recharge": "",
-        "damageType": "slashing"
+        "damageType": "slashing",
+        "properties": [
+          "Thrown"
+        ]
       }
     ],
     "abilities": []

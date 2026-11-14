@@ -51,7 +51,11 @@
         "rollDamage": "d8",
         "extraInfo": "",
         "recharge": "",
-        "damageType": "physical"
+        "damageType": "physical",
+        "properties": [
+          "Cleave"
+        ],
+        "rangeFeet": 10
       },
       {
         "name": "Light Crossbow",

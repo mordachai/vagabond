@@ -43,7 +43,8 @@
         "damageType": "cold",
         "extraInfo": "",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "rangeFeet": 60
       },
       {
         "name": "Charm Person",

@@ -35,7 +35,11 @@
         "flatDamage": "1",
         "rollDamage": "",
         "damageType": "physical",
-        "extraInfo": ""
+        "extraInfo": "",
+        "properties": [
+          "Thrown"
+        ],
+        "range": "close"
       }
     ],
     "abilities": [],

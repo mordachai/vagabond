@@ -48,7 +48,8 @@
         "rollDamage": "2d8",
         "extraInfo": "",
         "recharge": "",
-        "damageType": "physical"
+        "damageType": "physical",
+        "range": "near"
       }
     ],
     "abilities": [

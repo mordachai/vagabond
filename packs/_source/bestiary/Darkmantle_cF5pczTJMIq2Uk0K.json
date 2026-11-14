@@ -39,7 +39,8 @@
         "rollDamage": "",
         "extraInfo": "Extinguishes all light sources, and the Area becomes magic darkness. If the light source was Magic, it is dispelled.",
         "recharge": "",
-        "damageType": "-"
+        "damageType": "-",
+        "range": "near"
       },
       {
         "name": "Bite",

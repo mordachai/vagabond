@@ -37,7 +37,10 @@
         "rollDamage": "1d4",
         "damageType": "piercing",
         "attackType": "melee",
-        "extraInfo": ""
+        "extraInfo": "",
+        "properties": [
+          "Thrown"
+        ]
       }
     ],
     "abilities": [

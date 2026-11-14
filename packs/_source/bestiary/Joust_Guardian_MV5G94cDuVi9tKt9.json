@@ -56,7 +56,8 @@
         "flatDamage": "13",
         "rollDamage": "2d12",
         "damageType": "piercing",
-        "extraInfo": ""
+        "extraInfo": "",
+        "range": "near"
       },
       {
         "name": "Cannon",

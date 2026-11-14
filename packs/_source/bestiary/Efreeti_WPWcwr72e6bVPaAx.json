@@ -53,7 +53,8 @@
             "requiresDamage": true
           }
         ],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "rangeFeet": 60
       },
       {
         "name": "Conjure Object",

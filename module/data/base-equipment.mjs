@@ -271,6 +271,16 @@ export default class VagabondEquipment extends VagabondItemBase {
       choices: ['close', 'near', 'far']
     });
 
+    // Range in feet when the book gives a distance instead of a band (Draken Breath Attack: "a 15' Cone").
+    // Overrides `range`; null = the band. Long still doubles it.
+    schema.rangeFeet = new fields.NumberField({
+      required: false,
+      nullable: true,
+      integer: true,
+      min: 0,
+      initial: null,
+    });
+
     // Grip (1H, 2H, V, 0). '0' = Zero Grip: uses no hands (breath attacks,
     // floating weapons) — equips as 'worn' and has a single damage value.
     schema.grip = new fields.StringField({

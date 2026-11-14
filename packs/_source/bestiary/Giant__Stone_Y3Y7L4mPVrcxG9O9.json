@@ -35,7 +35,8 @@
         "rollDamage": "2d8",
         "extraInfo": "",
         "recharge": "",
-        "damageType": "blunt"
+        "damageType": "blunt",
+        "rangeFeet": 10
       },
       {
         "name": "Rock",

@@ -49,7 +49,8 @@
         "flatDamage": "7",
         "rollDamage": "2d6",
         "damageType": "blunt",
-        "extraInfo": "and pass [Endure] or Sickened (Cd4 damage). This Being dies."
+        "extraInfo": "and pass [Endure] or Sickened (Cd4 damage). This Being dies.",
+        "range": "near"
       }
     ],
     "abilities": [

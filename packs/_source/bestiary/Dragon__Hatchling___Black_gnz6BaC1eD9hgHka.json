@@ -53,7 +53,8 @@
             "damageType": "acid"
           }
         ],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "near"
       },
       {
         "name": "Combo",

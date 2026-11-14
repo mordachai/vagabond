@@ -75,7 +75,8 @@
         "damageType": "slashing",
         "extraInfo": "",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "near"
       },
       {
         "name": "Bite",

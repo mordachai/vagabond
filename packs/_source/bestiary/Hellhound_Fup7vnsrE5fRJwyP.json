@@ -55,7 +55,8 @@
             "requiresDamage": true
           }
         ],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "rangeFeet": 15
       },
       {
         "name": "Bite",

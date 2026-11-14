@@ -54,7 +54,8 @@
         "damageType": "piercing",
         "extraInfo": "",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "near"
       },
       {
         "name": "Song of Discord",

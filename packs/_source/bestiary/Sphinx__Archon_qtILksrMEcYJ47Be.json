@@ -93,7 +93,8 @@
         "damageType": "-",
         "extraInfo": "Roll 1d4:",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "near"
       },
       {
         "name": "1 - Gate",

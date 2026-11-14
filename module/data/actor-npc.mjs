@@ -517,6 +517,26 @@ export default class VagabondNPC extends VagabondActorBase {
           initial: 'melee',
           choices: ['melee', 'ranged', 'castClose', 'castRanged']
         }),
+        // Range when the statblock indicates one (book p.14: "Melee Attack: Assumes Close unless indicated.
+        // Ranged Attack: Assumes Far unless indicated."): '' = from the attack type, else close / near / far.
+        // `rangeFeet` (a distance, e.g. "Melee Attack, 10'", "15' Cone") beats the band. Read by MovementRules.
+        range: new fields.StringField({
+          required: false,
+          blank: true,
+          initial: '',
+        }),
+        rangeFeet: new fields.NumberField({
+          required: false,
+          nullable: true,
+          integer: true,
+          min: 0,
+          initial: null,
+        }),
+        // Weapon Properties the statblock lists ("Melee Attack, Thrown"), keys of CONFIG.VAGABOND.weaponProperties
+        properties: new fields.ArrayField(
+          new fields.StringField({ required: true, blank: false }),
+          { initial: () => [] }
+        ),
         extraInfo: new fields.StringField({
           required: false,
           nullable: false,
@@ -773,11 +793,21 @@ export default class VagabondNPC extends VagabondActorBase {
     // `{ bonus: '-999' }`, which renders as "[object Object]". All of those statuses
     // mean "speed reduced to 0", so coercing the object back to 0 is the correct value.
     const speedZeroed = typeof this.speed !== 'number';
-    if (speedZeroed) this.speed = Number(this.speed?.base ?? 0) || 0;
-    // Speed modifiers (Hastened / Slowed / Frozen) — a zeroed Speed stays 0
-    else this.speed = Math.max(0, this.speed + this._evaluateFormulaField(this.speedModifier, rollData));
-    // Crawling (Prone): Speed halved
-    if (this.speedHalved) this.speed = Math.floor(this.speed / 2);
+    const speedMod = speedZeroed ? 0 : this._evaluateFormulaField(this.speedModifier, rollData);
+    // Every Speed (base and typed: Fly 60' …) gets the same zeroing / modifiers / crawl halving
+    const finalSpeed = (value) => {
+      let s = speedZeroed ? 0 : Math.max(0, (Number(value) || 0) + speedMod);
+      if (this.speedHalved) s = Math.floor(s / 2);
+      return s;
+    };
+    if (speedZeroed) this.speed = 0;
+    // Speed modifiers (Hastened / Slowed / Frozen) — a zeroed Speed stays 0; Crawling (Prone): halved
+    else this.speed = finalSpeed(this.speed);
+    // Typed Speeds after modifiers (0 = moves that way at its base Speed). Read by MovementRules.speedFeet.
+    this.speedByType = {};
+    for (const [type, value] of Object.entries(this.speedValues ?? {})) {
+      this.speedByType[type] = Number(value) > 0 ? finalSpeed(value) : 0;
+    }
 
     // Armor bonus (Warded)
     this.armor = Math.max(0, (Number(this.armor) || 0) + this._evaluateFormulaField(this.armorBonus, rollData));

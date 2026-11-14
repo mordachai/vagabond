@@ -145,7 +145,8 @@
         "damageType": "necrotic",
         "extraInfo": "",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "near"
       },
       {
         "name": "6 - Fear",

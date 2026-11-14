@@ -45,7 +45,7 @@
       "hitFile": "modules/JB2A_DnD5e/Library/Generic/Template/Cone/001/TemplateCone5e001_001_PurpleRed_30ft_800x800.webm",
       "hitDuration": 7000,
       "hitScale": 1,
-      "coneLength": 15,
+      "rangeFeet": 15,
       "animType": "cone",
       "auto": false
     },

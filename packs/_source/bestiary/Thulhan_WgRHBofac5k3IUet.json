@@ -75,7 +75,8 @@
             "damageType": "-"
           }
         ],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "far"
       },
       {
         "name": "Tentacle",

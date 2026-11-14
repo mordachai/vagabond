@@ -478,6 +478,11 @@ Hooks.once('init', function () {
     shop: models.VagabondShop,
   };
   CONFIG.Item.documentClass = VagabondItem;
+  // NPC actions link compendium weapons by UUID; fromUuidSync on an unloaded pack document returns its index
+  // entry, so the index carries what MovementRules.weaponOption reads (Range overlay).
+  for (const f of ['system.equipmentType', 'system.range', 'system.rangeFeet', 'system.properties', 'system.weaponSkill']) {
+    if (!CONFIG.Item.compendiumIndexFields.includes(f)) CONFIG.Item.compendiumIndexFields.push(f);
+  }
 
   // System Token placeable: drag start / end feed the Move / Range overlay. Set here in init so
   // modules that wrap or patch CONFIG.Token.objectClass build on top of it.

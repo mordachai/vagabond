@@ -53,7 +53,10 @@
         "damageType": "piercing",
         "extraInfo": "or half to all Targets Close to its mouth.",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "properties": [
+          "Cleave"
+        ]
       },
       {
         "name": "Sting",
@@ -75,7 +78,8 @@
             "damageType": "-"
           }
         ],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "near"
       }
     ],
     "abilities": [

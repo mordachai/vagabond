@@ -45,7 +45,7 @@
       "hitFile": "modules/JB2A_DnD5e/Library/Generic/Template/Cone/Breath_Weapon/BreathWeapon_Poison01_Regular_Green_30ft_Cone_Burst_600x600.webm",
       "hitDuration": 7000,
       "hitScale": 1,
-      "coneLength": 15,
+      "rangeFeet": 15,
       "animType": "cone",
       "auto": false
     },

@@ -74,7 +74,10 @@
         "damageType": "slashing",
         "extraInfo": "or half to two Targets",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "properties": [
+          "Cleave"
+        ]
       }
     ],
     "abilities": [],

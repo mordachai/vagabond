@@ -39,7 +39,8 @@
         "damageType": "physical",
         "extraInfo": "deals half on a pass and heals this Being for the damage roll. (It can only use this Action while at or below half HP)",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "near"
       },
       {
         "name": "Chomp",
@@ -61,7 +62,10 @@
             "damageType": "-"
           }
         ],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "properties": [
+          "Cleave"
+        ]
       }
     ],
     "abilities": [

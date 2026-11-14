@@ -45,7 +45,7 @@
       "hitFile": "modules/JB2A_DnD5e/Library/Generic/Template/Cone/Lightning/TemplateCone5eLightning01_01_Regular_BluePurple_30ft_Loop_800x800.webm",
       "hitDuration": 7000,
       "hitScale": 1,
-      "coneLength": 15,
+      "rangeFeet": 15,
       "animType": "cone",
       "auto": false
     },

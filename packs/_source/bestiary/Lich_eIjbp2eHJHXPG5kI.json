@@ -148,7 +148,8 @@
         "damageType": "necrotic",
         "extraInfo": ", (half on pass) and +1 Fatigue",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "near"
       }
     ],
     "abilities": [

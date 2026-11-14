@@ -81,7 +81,8 @@
             "damageType": "-"
           }
         ],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "far"
       }
     ],
     "abilities": [

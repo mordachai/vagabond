@@ -42,7 +42,8 @@
         "damageType": "shock",
         "extraInfo": "",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "rangeFeet": 120
       },
       {
         "name": "Combo",

@@ -58,7 +58,8 @@
             "damageType": "poison"
           }
         ],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "rangeFeet": 15
       },
       {
         "name": "Combo",

@@ -65,7 +65,8 @@
         "attackType": "castRanged",
         "extraInfo": "Raised as a Zombie under its control.",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "near"
       },
       {
         "name": "Necrotic Blast",

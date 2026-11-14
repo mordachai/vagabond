@@ -393,10 +393,15 @@ export class VagabondNPCSheet extends VagabondActorSheet {
         const actionIndex = parseInt(actionEdit.dataset.actionIndex);
         const inputs = actionEdit.querySelectorAll('[data-field]');
 
-        const actionData = {};
+        // Weapon Property checkboxes share one field: the checked values form the array
+        const actionData = actionEdit.querySelector('[data-field="properties"]')
+          ? { properties: [...actionEdit.querySelectorAll('[data-field="properties"]:checked')].map((cb) => cb.value) }
+          : {};
         inputs.forEach(input => {
           const field = input.dataset.field;
+          if (field === 'properties') return;
           let value = input.type === 'checkbox' ? input.checked : input.value;
+          if (field === 'rangeFeet') value = Number(value) > 0 ? Math.round(Number(value)) : null;
 
           // Apply validation for top-level damage type field
           if (field === 'damageType' && this.actionHandler) {

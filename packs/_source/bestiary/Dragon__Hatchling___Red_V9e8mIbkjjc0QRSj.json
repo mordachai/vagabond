@@ -53,7 +53,8 @@
             "damageType": "fire"
           }
         ],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "near"
       },
       {
         "name": "Combo",

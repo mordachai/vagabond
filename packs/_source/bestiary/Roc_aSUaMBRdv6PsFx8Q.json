@@ -61,7 +61,8 @@
         "rollDamage": "3d6",
         "extraInfo": "and Restrained if it's this Being's second Claw attack to hit it this Turn.",
         "recharge": "",
-        "damageType": "slashing"
+        "damageType": "slashing",
+        "range": "near"
       }
     ],
     "abilities": [

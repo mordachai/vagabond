@@ -46,7 +46,10 @@
         "flatDamage": "2",
         "rollDamage": "d4",
         "damageType": "slashing",
-        "extraInfo": "and Sneak Attack"
+        "extraInfo": "and Sneak Attack",
+        "properties": [
+          "Thrown"
+        ]
       }
     ],
     "abilities": [

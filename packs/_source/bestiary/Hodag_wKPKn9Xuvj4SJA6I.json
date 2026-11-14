@@ -42,7 +42,8 @@
         "rollDamage": "3d6",
         "damageType": "fire",
         "extraInfo": "",
-        "recharge": ""
+        "recharge": "",
+        "range": "near"
       },
       {
         "name": "Spike",

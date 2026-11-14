@@ -29038,6 +29038,22 @@ ol#combat-tracker.directory-list {
   flex-direction: column;
   gap: 4px;
 }
+.vagabond .npc-action-properties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+.vagabond .npc-action-properties .npc-action-property {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: normal;
+  cursor: pointer;
+}
+.vagabond .npc-action-properties .npc-action-property input {
+  margin: 0;
+}
 .vagabond .weapon-picker {
   position: relative;
   width: 100%;

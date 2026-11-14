@@ -49,7 +49,8 @@
         "damageType": "-",
         "extraInfo": "Targets reduce damage by d6. This reduction can occur 2 times per Round.",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "near"
       },
       {
         "name": "Holy Flame",
@@ -71,7 +72,8 @@
             "damageType": "-"
           }
         ],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "near"
       },
       {
         "name": "Mace",

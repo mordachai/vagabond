@@ -77,7 +77,8 @@
         "rollDamage": "3d6",
         "damageType": "fire",
         "attackType": "castRanged",
-        "extraInfo": ""
+        "extraInfo": "",
+        "rangeFeet": 60
       },
       {
         "name": "Dragon's Bite",

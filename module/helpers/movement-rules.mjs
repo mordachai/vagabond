@@ -2,13 +2,19 @@
  * Book movement / attack-reach reads for an actor, shared by the Move / Range overlay (and later the movement
  * budget and the Rush Action). Read-only: nothing here writes documents.
  *
- * - Speed (Move p.12): characters `system.speed.base`; NPCs `system.speed`, or the `speedValues` entry
- *   matching the token's movement action (fly, climb, …) when it has one.
+ * - Speed (Move p.12): characters `system.speed.base`; NPCs `system.speed`, or their typed Speed (Speed Types
+ *   p.13: Fly / Swim / Climb / Cling, `system.speedByType` = `speedValues` after Slowed / zeroing / crawl) for
+ *   the token's movement action (`moveAction`: the token's own pick, else Fly while the Flying status is on and
+ *   it has the Fly type). A type without its own value moves at the base Speed.
  * - Rush (p.12-13): "extra Move this Turn equal to your Speed"; not possible at Fatigue 3+, while Prone,
  *   or with full Inventory Slots.
  * - Weapon Range (p.76): Range = max Distance of an attack. Close 5', Near 30', Far beyond. Long doubles the
  *   Range; Thrown can reach Near, or Far with Hinder (a melee Thrown weapon keeps its melee Range too);
- *   Ranged weapons (weapon skill `ranged`) are Hindered at Close. NPC actions use their linked weapon, else their attack type (melee / castClose = Close, else Far).
+ *   Ranged weapons (weapon skill `ranged`) are Hindered at Close. A distance instead of a band (Breath Attack
+ *   "15' Cone") = `system.rangeFeet`. NPC actions (p.14 "Melee Attack: Assumes Close unless indicated. Ranged
+ *   Attack: Assumes Far unless indicated.") use their own `range` / `rangeFeet` when the statblock indicates one,
+ *   else their linked weapon, else their attack type (melee / castClose = Close, ranged / castRanged = Far), plus
+ *   their `properties` (Thrown, Long). The note text is never parsed (free, translated text).
  */
 export class MovementRules {
   /** Feet per Distance band. Far is unlimited ("visible within the Scene"). */
@@ -21,6 +27,26 @@ export class MovementRules {
   }
 
   /**
+   * Movement action the overlay measures a token with: the token's own pick (token HUD), else Fly for an NPC
+   * with the Fly Speed Type while it has the Flying status (`NpcFlying` sets it on fly-only NPCs), else the
+   * core default.
+   * @param {Token|TokenDocument} token
+   * @returns {string}
+   */
+  static moveAction(token) {
+    const doc = token?.document ?? token;
+    if (!doc) return 'walk';
+    if (doc._source?.movementAction) return doc.movementAction;
+    const actor = doc.actor;
+    const flying = actor?.statuses?.has(CONFIG.specialStatusEffects.FLY);
+    if (flying && actor.type === 'npc' && (actor.system?.speedTypes ?? []).includes('fly')) return 'fly';
+    return doc.movementAction ?? 'walk';
+  }
+
+  /** Core movement action -> NPC Speed Types that move that way (Cling is Climb that also works on ceilings). */
+  static ACTION_SPEED_TYPES = { fly: ['fly'], swim: ['swim'], climb: ['climb', 'cling'] };
+
+  /**
    * Speed in feet for one Move.
    * @param {Actor} actor
    * @param {string} [action]   Token movement action (core keys: walk, fly, climb, swim, burrow, …)
@@ -30,9 +56,11 @@ export class MovementRules {
     const sys = actor?.system;
     if (!sys) return 0;
     if (actor.type === 'npc') {
-      const typed = Number(sys.speedValues?.[action]);
-      if (action !== 'walk' && typed > 0) return typed;
-      return Math.max(0, Number(sys.speed) || 0);
+      const base = Math.max(0, Number(sys.speed) || 0);
+      const types = this.ACTION_SPEED_TYPES[action] ?? [];
+      // "Speed: 15' (Fly 30')" flies 30'; a type with no value of its own ("60' (Fly)") moves at the base Speed
+      const typed = types.map((t) => Number(sys.speedByType?.[t] ?? sys.speedValues?.[t]) || 0).filter((v) => v > 0);
+      return typed.length ? Math.max(...typed) : base;
     }
     if (actor.type === 'character') {
       const s = sys.speed;
@@ -110,19 +138,28 @@ export class MovementRules {
    */
   static weaponOption(item) {
     const bands = this.bandFeet();
-    const props = item.system?.properties ?? [];
     const band = item.system?.range in bands ? item.system.range : 'close';
-    let feet = bands[band];
+    const customFeet = Number(item.system?.rangeFeet) || 0;
+    return this.#rangeOption({
+      band,
+      customFeet,
+      props: item.system?.properties ?? [],
+      hinderClose: item.system?.weaponSkill === 'ranged',
+      melee: band === 'close' && !(customFeet > 0),
+    });
+  }
+
+  /**
+   * Shared Range math for weapons and NPC actions: `customFeet` (> 0) beats the band, Long doubles it, Thrown
+   * adds Near (Far with Hinder) when the Range is shorter.
+   */
+  static #rangeOption({ band, customFeet, props, hinderClose, melee }) {
+    const bands = this.bandFeet();
+    let feet = customFeet > 0 ? customFeet : bands[band];
     if (props.includes('Long') && Number.isFinite(feet)) feet *= 2;
     const thrown = props.includes('Thrown');
     const thrownFeet = thrown && feet < bands.near ? bands.near : null;
-    return {
-      feet,
-      hinderClose: item.system?.weaponSkill === 'ranged',
-      farHinder: thrown && Number.isFinite(thrownFeet ?? feet),
-      thrownFeet,
-      melee: band === 'close',
-    };
+    return { feet, hinderClose, farHinder: thrown && Number.isFinite(thrownFeet ?? feet), thrownFeet, melee };
   }
 
   static #weaponOptions(actor) {
@@ -132,15 +169,29 @@ export class MovementRules {
       .map((i) => this.weaponOption(i));
   }
 
-  static #npcOptions(actor) {
+  /**
+   * One Range option for an NPC action. The action's own Range (`range` band / `rangeFeet`, set when the
+   * statblock indicates one) wins; else its linked weapon's Range; else its attack type per the book (Melee /
+   * Cast Close = Close, Ranged / Cast Ranged = Far). The action's `properties` (Thrown, Long) apply like a
+   * weapon's (a linked weapon brings its own). Same shape as `weaponOption`.
+   * @param {object} action   an entry of `actor.system.actions`
+   */
+  static npcActionOption(action) {
     const bands = this.bandFeet();
-    const out = [];
-    for (const action of actor.system?.actions ?? []) {
-      const weapon = action.weaponId ? fromUuidSync(action.weaponId) : null;
-      if (weapon?.system?.equipmentType === 'weapon') { out.push(this.weaponOption(weapon)); continue; }
-      const close = !action.attackType || action.attackType === 'melee' || action.attackType === 'castClose';
-      out.push({ feet: close ? bands.close : bands.far, hinderClose: false, farHinder: false, melee: close });
-    }
-    return out;
+    const customFeet = Number(action?.rangeFeet) || 0;
+    const ownBand = action?.range in bands ? action.range : null;
+    const weapon = action?.weaponId ? fromUuidSync(action.weaponId) : null;
+    if (!ownBand && !(customFeet > 0) && weapon?.system?.equipmentType === 'weapon') return this.weaponOption(weapon);
+    const meleeType = !action?.attackType || action.attackType === 'melee';
+    const closeType = meleeType || action.attackType === 'castClose';
+    const band = ownBand ?? (closeType ? 'close' : 'far');
+    const props = [...(action?.properties ?? []), ...(weapon?.system?.properties ?? [])];
+    const option = this.#rangeOption({ band, customFeet, props, hinderClose: false, melee: false });
+    option.melee = meleeType && option.feet < bands.near;
+    return option;
+  }
+
+  static #npcOptions(actor) {
+    return (actor.system?.actions ?? []).map((a) => this.npcActionOption(a));
   }
 }

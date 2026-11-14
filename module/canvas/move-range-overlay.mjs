@@ -25,6 +25,7 @@ import { MovementRules } from '../helpers/movement-rules.mjs';
  * - hold the overlay key (H) + hover a token on the canvas -> that token's Move (always works, no setting);
  * - hold the overlay key + hover a weapon on a sheet / HUD -> that one weapon's Range on its holder's tokens
  *   (always works); a melee Thrown weapon shows its melee Range and, dimmer + dashed, its thrown Range;
+ *   an NPC action (NPC sheet / HUD) -> its Range (linked weapon, else attack type: Close or Far);
  * - current Combat turn -> Move; own drag -> Move; API `game.vagabond.moveRange` -> Move.
  * Square grids get the full look; other grids get plain circles. Movement budgets (spent Move, scene modes) are
  * not applied here yet.
@@ -42,7 +43,7 @@ export class MoveRangeOverlay {
   static #held = false;
   /** canvas token under the pointer (id) or null */
   static #hoveredToken = null;
-  /** weapon hovered on a sheet / HUD: {item, tokenIds: Set} or null */
+  /** weapon / NPC action hovered on a sheet / HUD: {key, option, tokenIds: Set} or null (option = MovementRules Range option) */
   static #hover = null;
   /** bumped when walls / regions change */
   static #sceneVersion = 0;
@@ -182,15 +183,27 @@ export class MoveRangeOverlay {
    * @param {Item|null} item   weapon item; null clears
    */
   static hoverWeapon(item) {
-    const actor = item?.parent;
-    if (!item || actor?.documentName !== 'Actor') {
-      this.clearHover();
-      return;
-    }
-    if (this.#hover?.item === item) return;
+    if (!item) { this.clearHover(); return; }
+    this.#hoverRange(item.parent, item.uuid, () => MovementRules.weaponOption(item));
+  }
+
+  /**
+   * Track the NPC action under the pointer (NPC sheet / HUD): its Range (linked weapon, else attack type).
+   * @param {Actor|null} actor
+   * @param {number} index   index in `actor.system.actions`
+   */
+  static hoverNpcAction(actor, index) {
+    const action = actor?.system?.actions?.[index];
+    if (!action) { this.clearHover(); return; }
+    this.#hoverRange(actor, `${actor.uuid}.action.${index}`, () => MovementRules.npcActionOption(action));
+  }
+
+  static #hoverRange(actor, key, optionFn) {
+    if (actor?.documentName !== 'Actor') { this.clearHover(); return; }
+    if (this.#hover?.key === key) return;
     const tokens = canvas?.ready ? actor.getActiveTokens(true) : []; // tokens on the viewed scene
     if (!tokens.length) { this.clearHover(); return; }
-    this.#hover = { item, tokenIds: new Set(tokens.map((t) => t.document.id)) };
+    this.#hover = { key, option: optionFn(), tokenIds: new Set(tokens.map((t) => t.document.id)) };
     this.refresh();
   }
 
@@ -327,10 +340,10 @@ export class MoveRangeOverlay {
     const d = token.document;
     const actor = token.actor;
     let rules;
-    if (lens === 'move') rules = [MovementRules.speedFeet(actor, d.movementAction), MovementRules.canRush(actor)];
+    if (lens === 'move') rules = [MovementRules.speedFeet(actor, MovementRules.moveAction(token)), MovementRules.canRush(actor)];
     else if (lens === 'bands') rules = Object.values(MovementRules.bandFeet());
-    else rules = [this.#hoveredItem(token)?.id ?? null, Object.values(this.#rangeFor(token) ?? {})];
-    return JSON.stringify([d.x, d.y, d.elevation, d.width, d.height, d.level, d.movementAction, lens, rules,
+    else rules = [this.#hoveredKey(token), Object.values(this.#rangeFor(token) ?? {})];
+    return JSON.stringify([d.x, d.y, d.elevation, d.width, d.height, d.level, MovementRules.moveAction(token), lens, rules,
       look, this.#colorFor(token), this.#sceneVersion, canvas.grid.size]);
   }
 
@@ -384,7 +397,7 @@ export class MoveRangeOverlay {
   /** Move lens geometry: path cost per position (book squares, or true any-angle length for Round). */
   static #computeMove(token, look) {
     const d = token.document, actor = token.actor;
-    const speed = MovementRules.speedFeet(actor, d.movementAction);
+    const speed = MovementRules.speedFeet(actor, MovementRules.moveAction(token));
     if (speed <= 0) return null;
     const rush = MovementRules.canRush(actor);
     const total = rush ? speed * 2 : speed;
@@ -461,7 +474,7 @@ export class MoveRangeOverlay {
    */
   static #terrainCost(token, centerOf, offsetOf) {
     const d = token.document;
-    const action = d.movementAction;
+    const action = MovementRules.moveAction(token);
     const actionConfig = CONFIG.Token.movement?.actions?.[action];
     const TerrainData = CONFIG.Token.movement?.TerrainData;
     const segment = { width: d.width, height: d.height, depth: d.depth, shape: d.shape, level: d.level, action, preview: false };
@@ -508,15 +521,14 @@ export class MoveRangeOverlay {
     };
   }
 
-  /** The weapon hovered for this token, if any. */
-  static #hoveredItem(token) {
-    return this.#hover?.tokenIds.has(token.document.id) ? this.#hover.item : null;
+  /** Key of the weapon / NPC action hovered for this token, if any. */
+  static #hoveredKey(token) {
+    return this.#hover?.tokenIds.has(token.document.id) ? this.#hover.key : null;
   }
 
-  /** Range shown for a token: the hovered weapon's, or null. */
+  /** Range shown for a token: the hovered weapon's / NPC action's, or null. */
   static #rangeFor(token) {
-    const item = this.#hoveredItem(token);
-    return item ? MovementRules.weaponOption(item) : null;
+    return this.#hover?.tokenIds.has(token.document.id) ? this.#hover.option : null;
   }
 
   /**
@@ -706,7 +718,7 @@ export class MoveRangeOverlay {
     const c = token.center, half = Math.max(width, height) / 2;
     const rings = [];
     if (lens === 'move') {
-      const speed = MovementRules.speedFeet(actor, d.movementAction);
+      const speed = MovementRules.speedFeet(actor, MovementRules.moveAction(token));
       if (speed <= 0) return null;
       if (MovementRules.canRush(actor)) rings.push({ limit: speed * 2, dim: true, dash: true, label: game.i18n.format('VAGABOND.MoveRangeOverlay.Label.Rush', { feet: speed * 2 }) });
       rings.push({ limit: speed, label: `${speed}'` });

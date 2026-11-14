@@ -41,7 +41,8 @@
         "flatDamage": "",
         "rollDamage": "",
         "extraInfo": "Breaks into materials.",
-        "damageType": "magical"
+        "damageType": "magical",
+        "range": "near"
       },
       {
         "name": "Bite",

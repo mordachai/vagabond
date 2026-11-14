@@ -35,7 +35,8 @@
         "flatDamage": "7",
         "rollDamage": "2d6",
         "extraInfo": "half on pass and not a Crit.",
-        "damageType": "poison"
+        "damageType": "poison",
+        "rangeFeet": 10
       },
       {
         "name": "Bite",

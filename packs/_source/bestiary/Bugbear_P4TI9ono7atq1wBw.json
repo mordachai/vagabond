@@ -37,7 +37,8 @@
         "rollDamage": "1d8",
         "extraInfo": "",
         "recharge": "",
-        "damageType": "blunt"
+        "damageType": "blunt",
+        "rangeFeet": 10
       }
     ],
     "abilities": [

@@ -330,6 +330,32 @@
                       </select>
                     </div>
                   </div>
+                  <div class='action-edit-row action-edit-row-split'>
+                    <div class='action-edit-col' data-tooltip='{{localize "VAGABOND.Actor.NPC.Action.RangeHint"}}'>
+                      <label>{{localize "VAGABOND.Actor.NPC.Action.Range"}}:</label>
+                      <select data-field='range' class='npc-field-input'>
+                        <option value='' {{#unless action.range}}selected{{/unless}}>{{localize "VAGABOND.Actor.NPC.Action.RangeAuto"}}</option>
+                        <option value='close' {{#if (eq action.range 'close')}}selected{{/if}}>{{localize "VAGABOND.Weapon.Range.Close"}}</option>
+                        <option value='near' {{#if (eq action.range 'near')}}selected{{/if}}>{{localize "VAGABOND.Weapon.Range.Near"}}</option>
+                        <option value='far' {{#if (eq action.range 'far')}}selected{{/if}}>{{localize "VAGABOND.Weapon.Range.Far"}}</option>
+                      </select>
+                    </div>
+                    <div class='action-edit-col' data-tooltip='{{localize "VAGABOND.Item.Weapon.FIELDS.rangeFeet.hint"}}'>
+                      <label>{{localize "VAGABOND.Item.Weapon.FIELDS.rangeFeet.label"}}:</label>
+                      <input type='number' data-field='rangeFeet' value='{{action.rangeFeet}}' min='0' step='5' placeholder='—' class='npc-number-input' />
+                    </div>
+                  </div>
+                  <div class='action-edit-row'>
+                    <label>{{localize "VAGABOND.Actor.NPC.Action.Properties"}}:</label>
+                    <div class='npc-action-properties'>
+                      {{#each @root.config.weaponProperties as |label key|}}
+                        <label class='npc-action-property' data-tooltip='{{localize (lookup @root.config.weaponPropertyHints key)}}'>
+                          <input type='checkbox' data-field='properties' value='{{key}}' {{#if (contains action.properties key)}}checked{{/if}} />
+                          {{localize label}}
+                        </label>
+                      {{/each}}
+                    </div>
+                  </div>
                   <div class='action-edit-row'>
                     <label>{{localize "VAGABOND.Actor.NPC.Action.Weapon"}}:</label>
                     <div class='weapon-picker'>

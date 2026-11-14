@@ -73,7 +73,10 @@
         "rollDamage": "d4",
         "extraInfo": "and Sneak Attack",
         "recharge": "",
-        "damageType": "slashing"
+        "damageType": "slashing",
+        "properties": [
+          "Thrown"
+        ]
       }
     ],
     "abilities": [

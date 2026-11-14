@@ -53,7 +53,8 @@
         "damageType": "fire",
         "extraInfo": "Further, all Close Viskyd Allies also Pop",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "range": "near"
       },
       {
         "name": "Bite",

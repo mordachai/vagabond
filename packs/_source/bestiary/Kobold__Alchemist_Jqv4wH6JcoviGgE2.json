@@ -49,7 +49,11 @@
             "requiresDamage": true
           }
         ],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "properties": [
+          "Thrown"
+        ],
+        "range": "close"
       },
       {
         "name": "Dagger",
@@ -61,7 +65,10 @@
         "damageType": "piercing",
         "extraInfo": "",
         "causedStatuses": [],
-        "critCausedStatuses": []
+        "critCausedStatuses": [],
+        "properties": [
+          "Thrown"
+        ]
       }
     ],
     "abilities": [

@@ -1377,6 +1377,23 @@ input[type='checkbox'][name='system.flyingByDefault'] { @include vagabond-switch
   }
 }
 
+.npc-action-properties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+
+  .npc-action-property {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 13px;
+    font-weight: normal;
+    cursor: pointer;
+
+    input { margin: 0; }
+  }
+}
+
 .weapon-picker {
   position: relative;
   width: 100%;
