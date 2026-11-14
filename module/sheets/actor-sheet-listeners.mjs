@@ -1,4 +1,5 @@
 import { ContextMenuHelper } from '../helpers/context-menu-helper.mjs';
+import { ActorActions } from './actor-actions.mjs';
 import { buildSpellMenuItems } from '../helpers/item-menu.mjs';
 import { setupDragReorder } from '../helpers/drag-reorder.mjs';
 import { EquipmentHelper } from '../helpers/equipment-helper.mjs';
@@ -127,18 +128,15 @@ export class ActorSheetListeners {
   }
 
   /**
-   * Setup right-click handlers for mana
+   * Right-click mana (value or icon) → restore; left-click goes through the
+   * `modifyMana` action → spend.
    * @private
    */
   static _setupManaHandlers(sheet) {
-    const manaElement = sheet.element.querySelector('[data-action="modifyMana"]');
-    if (manaElement) {
-      manaElement.addEventListener('contextmenu', async (event) => {
-        event.preventDefault();
+    for (const el of sheet.element.querySelectorAll('[data-action="modifyMana"]')) {
+      el.addEventListener('contextmenu', (event) => {
         event.stopPropagation();
-
-        // Call the static _onModifyMana method with the contextmenu event
-        await sheet.constructor._onModifyMana.call(sheet, event, manaElement);
+        ActorActions._onModifyMana.call(sheet, event, el);
       });
     }
   }
