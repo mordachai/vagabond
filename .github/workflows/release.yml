@@ -23,8 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
+          persist-credentials: false
           fetch-depth: 0   # full history: the pack history (step 4b) reads every past pack version
 
       # 1. Extract the version from system.json using jq
@@ -37,7 +38,7 @@ jobs:
 
       # 2. Check if this tag already exists to prevent errors
       - name: Check if Tag Exists
-        uses: mukunku/tag-exists-action@v1.6.0
+        uses: mukunku/tag-exists-action@5c39604fe8aef7e65acb6fbcf96ec580f7680313 # v1.7.0
         id: check_tag
         with:
           tag: 'v${{ steps.get_version.outputs.version }}'
@@ -69,9 +70,9 @@ jobs:
       # ------------------------------------------------------------------
       - name: Setup Node
         if: steps.check_tag.outputs.exists == 'false'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: 24
 
       - name: Install dependencies
         if: steps.check_tag.outputs.exists == 'false'
@@ -99,7 +100,7 @@ jobs:
       # 4. Create Release
       - name: Create Release
         if: steps.check_tag.outputs.exists == 'false'
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: v${{ steps.get_version.outputs.version }}
           name: Release v${{ steps.get_version.outputs.version }}
