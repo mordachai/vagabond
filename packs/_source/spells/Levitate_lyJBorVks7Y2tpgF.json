@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target flutters up to 1' in the air if they have solid ground below them for the duration. The Target can still Move in the air as if walking. If the Target is a secured Object or an Item that occupies more than 2 Slots, it is unaffected.</span></p>",
+    "description": "<p>For the duration, the Target hovers up to 1' above solid ground and can Move as if walking. Large and larger Objects are unaffected.</p><p><strong>Upcast:</strong> You can levitate the Target 5' in the air for 1 Mana, and an additional 5' per Mana spent to upcast.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -25,7 +25,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

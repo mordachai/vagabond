@@ -30,7 +30,7 @@
     "weaknesses": [],
     "statusImmunities": [],
     "zone": "backline",
-    "description": "Oversized arachnids that can spin and shoot webs.",
+    "description": "",
     "actions": [
       {
         "name": "Web Shot",

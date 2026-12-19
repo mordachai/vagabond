@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/bottle-conical-fumes-green.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Corrosive liquid that eats away at matter. A Target hit with it takes d6 damage and is Burning (Cd4).</span></p>",
+    "description": "<p>Target takes d6 damage and is Burning (Cd4).</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,

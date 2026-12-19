@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target's Speed increases or decreases by 5' for the duration. The Caster can increase or decrease this amount by 5' by spending additional Mana on the Cast for every 1 Mana spent to do so.</span></p>",
+    "description": "<p>For the duration, the Targets' Speed increases or decreases by 5'.</p><p><strong>Upcast:</strong> Increase or decrease the Speed by 5' per Mana spent to upcast.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "Duration is 1 Minute (no Focus required).",
@@ -35,7 +35,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

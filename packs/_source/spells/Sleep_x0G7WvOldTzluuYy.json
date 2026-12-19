@@ -3,26 +3,27 @@
   "type": "spell",
   "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">If the Targets have a cumulative HD total equal to (1 + your Level) or lower, they are knocked Unconscious for the duration, ending early if they take damage or are shaken awake. You can spend Mana to increase your effective Level for the Casting by 1 per Mana spent to do.</span></p>",
+    "description": "<p>Knocks Targets Unconscious (1 Minute, ending early if they take damage or are shaken awake). This doesn't require Focus, and can affect up to (1 + your Level) total HD of conscious Targets that aren't Undead or Immune to Charmed.</p><p><strong>Upcast:</strong> Your Level for the Cast increases by 1 per Mana spent to upcast.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
-    "crit": "",
+    "crit": "Your Level for the Cast is doubled.",
     "favorite": false,
     "fxSchool": "psychic",
     "locked": true,
-    "causedStatuses": [
-      {
-        "statusId": "unconscious",
-        "requiresDamage": false,
-        "saveType": "none",
-        "duration": "focusing",
-        "tickDamageEnabled": false,
-        "damageOnTick": "",
-        "damageType": "-"
-      }
-    ],
+    "causedStatuses": [],
     "targetBeings": true,
-    "targetObjects": false
+    "targetObjects": false,
+    "hitMacro": {
+      "enabled": true,
+      "uuid": "",
+      "command": "system:spell.sleep",
+      "label": "Sleep",
+      "runAsGM": true
+    },
+    "usesDiceScaling": true,
+    "diceScaleLabel": "Level",
+    "critDoublesLevel": true,
+    "focusOnCast": false
   },
   "effects": [],
   "folder": null,
@@ -35,7 +36,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773714998175,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

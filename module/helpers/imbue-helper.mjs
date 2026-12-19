@@ -7,9 +7,10 @@ import { VagabondDamageHelper } from './damage-helper.mjs';
 import { VagabondChatCard } from './chat-card.mjs';
 
 /**
- * Automation for the "Imbue" spell delivery: a spell is attached to a willing
- * being's equipped weapon at cast time, then delivered as if by Touch when
- * that weapon's next attack hits (1 Mana paid by the source caster).
+ * Automation for the "Imbue" spell delivery (Alpha 5: "Imbue a Weapon within Far. When it hits, you can
+ * spend 1 Mana to Cast the Spell against a hit Target, using the Attack Check for the Cast Check. The total
+ * damage dealt is a single instance (Armor applies once)."): a spell is attached to a being's equipped
+ * weapon at cast time, then delivered when that weapon's next attack hits (1 Mana paid by the source caster).
  */
 export class VagabondImbueHelper {
   static _emptyPayload() {
@@ -92,7 +93,7 @@ export class VagabondImbueHelper {
       spellName: spell.name,
       spellImg: spell.img,
       damageTypeKey: (spell.system.damageType || 'physical').toLowerCase(),
-      dieSize: (spell.system.damageDieSize || 6) + (sourceActor.system.spellDamageDieSizeBonus || 0),
+      dieSize: VagabondDamageHelper.spellDieSize(sourceActor, spell),
       damageDice: damageDice || 0,
       deferredMana: deferredMana || 0,
       deferredPayment: !!deferredPayment,

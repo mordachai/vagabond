@@ -3,6 +3,7 @@ import { combatRollData } from './rule-rolldata.mjs';
 import { GMRelay, isActiveGM } from './gm-relay.mjs';
 import { FeatureRules } from './feature-rules.mjs';
 import { NoticeChatCards } from './notice-chat-cards.mjs';
+import { TargetHelper } from './target-helper.mjs';
 import { VagabondDamageHelper } from './damage-helper.mjs';
 
 /**
@@ -230,13 +231,6 @@ export class WitchHelper {
   /*  Soul Link                                   */
   /* -------------------------------------------- */
 
-  /** Both actors' tokens on the same side (equal disposition) — an Ally is not an Enemy. */
-  static #sameSide(a, b) {
-    const da = a.getActiveTokens?.()?.[0]?.document?.disposition;
-    const db = b.getActiveTokens?.()?.[0]?.document?.disposition;
-    return da !== undefined && da === db;
-  }
-
   /**
    * Damage was applied (`vagabond.postDamageApply`): a witch with Soul Link who just hurt an Enemy passes the
    * same damage to her hexed Target.
@@ -250,7 +244,7 @@ export class WitchHelper {
 
     const hexActor = this.#hexActor(witch);
     if (!hexActor || hexActor === target || this.isHexTarget(witch, target)) return;
-    if (this.#sameSide(witch, target)) return;
+    if (TargetHelper.sameSide(witch, target)) return;
 
     // Both must stand in the Scene (Far = visible within the Scene)
     const hexToken = this.#hexToken(witch);

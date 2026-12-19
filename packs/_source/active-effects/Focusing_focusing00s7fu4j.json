@@ -14,7 +14,7 @@
     "expiry": null,
     "expired": false
   },
-  "description": "<ul><li>Sustaining one or more Spells through Focus</li></ul>",
+  "description": "<ul><li>Sustaining one or more Spells through Focus</li><li data-manual>Ends if dropped, on taking damage from a Save failed by 5 or more, or by Focusing on another effect</li></ul>",
   "origin": null,
   "tint": "#ffffff",
   "transfer": false,

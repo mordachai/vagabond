@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/sundries/lights/candle-lit-angelic.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Acts as a basic candle. The air in the Light is filled with a fresh, crisp odor. Those in its Light gain Favor on Saves against Berserk or Frightened.</span></p>",
+    "description": "<p>Sheds Light out to Close, granting those within it Favor on Saves against Berserk or Frightened.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,

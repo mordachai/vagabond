@@ -3,10 +3,10 @@
   "type": "spell",
   "img": "icons/magic/lightning/bolt-strike-streak-yellow.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target is Dazed for the duration if it can be damaged by shocks.</span></p>",
+    "description": "<p>Targets that aren't Immune to Shock are Dazed for the duration.</p>",
     "damageType": "shock",
     "duration": "Until your next turn",
-    "crit": "The Target is Paralyzed, rather than Dazed, for the duration.",
+    "crit": "Targets are Paralyzed, rather than Dazed.",
     "favorite": false,
     "fxSchool": "shock",
     "locked": true,
@@ -54,7 +54,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773715184285,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

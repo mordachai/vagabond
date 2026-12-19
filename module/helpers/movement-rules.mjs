@@ -6,9 +6,10 @@
  *   p.13: Fly / Swim / Climb / Cling, `system.speedByType` = `speedValues` after Slowed / zeroing / crawl) for
  *   the token's movement action (`moveAction`: the token's own pick, else Fly while the Flying status is on and
  *   it has the Fly type). A type without its own value moves at the base Speed.
- * - Rush (p.12-13): "extra Move this Turn equal to your Speed"; not possible at Fatigue 3+ (unless
- *   `system.rushIgnoresFatigue`, Endless Stamina), while Prone, or with full Inventory Slots. Taking it =
- *   RushHelper.
+ * - Rush (Alpha 5 p.12-13): "Gain bonus Speed this Turn equal to your base Speed" = `rushFeet` = the current
+ *   Speed, bonuses and penalties included (publisher answer, user 2026-12-18: Speed 30 + Swiftness I = 35,
+ *   Rushes to 70; Slowed 30 - 5 = 25, Rushes to 50). Not possible at Fatigue 3+ (unless `system.rushIgnoresFatigue`, Endless Stamina), while
+ *   Prone, or with full Inventory Slots. Taking it = RushHelper.
  * - Weapon Range (p.76): Range = max Distance of an attack. Close 5', Near 30', Far beyond. Long doubles the
  *   Range; Thrown can reach Near, or Far with Hinder (a melee Thrown weapon keeps its melee Range too);
  *   Ranged weapons (weapon skill `ranged`) are Hindered at Close. A distance instead of a band (Breath Attack
@@ -68,6 +69,17 @@ export class MovementRules {
       return Math.max(0, Number(typeof s === 'object' ? s?.base : s) || 0);
     }
     return 0;
+  }
+
+  /**
+   * Rush bonus Speed in feet (Alpha 5 "base Speed") = the current Speed for that movement action, after every
+   * bonus and penalty (publisher answer, user 2026-12-18). The one place Rush distance is read.
+   * @param {Actor} actor
+   * @param {string} [action]   Token movement action (NPC typed Speeds)
+   * @returns {number}
+   */
+  static rushFeet(actor, action = 'walk') {
+    return this.speedFeet(actor, action);
   }
 
   /**

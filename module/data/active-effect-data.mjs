@@ -9,12 +9,13 @@
  *  - `permanent`     always applies
  *  - `when-equipped` applies only while the parent item is equipped (any hand state or 'worn')
  *  - `on-use`        never applies passively — applied manually per roll (Actor#getRollDataWithItemEffects)
+ *  - `drink`         never applies from the item: using a Potion / Consumable copies it onto the drinker (PotionHelper)
  *  - `self`          changes its own item, never the bearer (`transfer: false`, VagabondItem#_applySelfEffects)
  *
  *
  * Independent of applicationMode, `flags.vagabond.minLevel` (number) suppresses the effect
  * while the owning actor's Level is lower — a level-gated class feature rides on ONE effect
- * (e.g. Barbarian Murder Mode immunities at 4+) and stays listed/dimmed until it unlocks.
+ * (e.g. Barbarian Rip and Tear at 4+) and stays listed/dimmed until it unlocks.
  *
  * Returning `undefined` (not `false`) when nothing suppresses lets Foundry fall back to its
  * own expiry check, so expired temporary effects are still suppressed.
@@ -55,7 +56,7 @@ export default class VagabondActiveEffectData extends foundry.data.ActiveEffectT
 
     const mode = effect?.flags?.vagabond?.applicationMode ?? 'permanent';
 
-    if (mode === 'on-use') return 'onUse';
+    if (mode === 'on-use' || mode === 'drink') return 'onUse';
 
     if (mode === 'when-equipped') {
       const item = effect.parent;

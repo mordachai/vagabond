@@ -12,7 +12,7 @@ import { SkipMoveHelper } from './skip-move-helper.mjs';
  *   `encounter` | `crawl` | `travel`. Auto = Encounter while a started Combat has a combatant on the Scene,
  *   Travel when the grid units are miles / km (`CONFIG.VAGABOND.travelGridUnits`), else Free. A running Combat
  *   overrides a Crawl / Travel pick too (Encounter until it ends); only Free stays Free.
- * - Budgets, in scene grid units: Encounter = Speed per Turn + Rush (Speed again): while Rushing
+ * - Budgets, in scene grid units: Encounter = Speed per Turn + Rush (base Speed, `MovementRules.rushFeet`): while Rushing
  *   (RushHelper), or while the actor can Rush when world setting `enforceRushAction` is off (default);
  *   Crawl = Crawl Speed per Scene; Travel = Travel Speed miles per Shift (party
  *   token: Navigator / Pace / Hazardous via PartySpeeds; km maps convert). Free = no budget.
@@ -115,11 +115,12 @@ export class MovementBudget {
       if (combat && !combat.combatants.some((c) => c.tokenId === doc.id)) return null;
       const base = this.#speedFeet(doc, actor);
       if (base === null) return null;
-      // Rush taken = + Speed; not taken = + Speed while it could be taken, unless the world enforces the Action.
-      // A skipped Move leaves only a Rush actually taken.
+      // Rush taken = + Speed (Alpha 5 "base Speed" = current Speed, MovementRules.rushFeet); not taken = the same while it could be taken,
+      // unless the world enforces the Action. A skipped Move leaves only a Rush actually taken.
       const rushing = RushHelper.isRushing(actor);
       const skipped = SkipMoveHelper.isSkipped(actor);
-      const rush = base > 0 && (rushing || (!skipped && !RushHelper.enforced() && MovementRules.canRush(actor))) ? base : 0;
+      const rushFeet = MovementRules.rushFeet(actor, MovementRules.moveAction(doc));
+      const rush = base > 0 && (rushing || (!skipped && !RushHelper.enforced() && MovementRules.canRush(actor))) ? rushFeet : 0;
       const speed = skipped ? 0 : base;
       return { mode, speed, rush, limit: speed + rush, units: "'", base, skipped };
     }
@@ -274,6 +275,8 @@ export class MovementBudget {
   static async skipMove(actor, source = null) {
     const state = this.moveState(actor);
     if (!state || state.used || !actor.isOwner) return false;
+    // Agile Maneuver: once per Round on your Turn the Ability keeps the Move
+    if (await SkipMoveHelper.waive(actor, source)) return false;
     await SkipMoveHelper.skip(actor, source);
     return true;
   }
@@ -293,7 +296,10 @@ export class MovementBudget {
     if (!game.user.isGM || !scene) return;
     const ids = scene.tokens.filter((t) => t._source._movementHistory?.length).map((t) => ({ _id: t.id }));
     if (ids.length) await scene.updateEmbeddedDocuments('Token', ids, { diff: false, noHook: true, _clearMovementHistory: true });
-    await this.#endTurnEffects(scene.tokens.map((t) => t.actor));
+    const actors = scene.tokens.map((t) => t.actor);
+    await this.#endTurnEffects(actors);
+    // No Combat: New Round = Agile Maneuver counts again (in a Combat its count is keyed to the Round)
+    await SkipMoveHelper.clearWaived(actors);
     if (notify) ui.notifications.info(game.i18n.format('VAGABOND.MovementMode.Reset.Done', { label: this.resetLabel(this.sceneMode(scene)) }));
   }
 

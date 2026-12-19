@@ -1,3 +1,4 @@
+import { RelicCasting } from '../helpers/relic-casting.mjs';
 import { VagabondChatCard } from '../helpers/chat-card.mjs';
 import { VagabondChatHelper } from '../helpers/chat-helper.mjs';
 import { WorkbenchApp } from './workbench-app.mjs';
@@ -448,6 +449,7 @@ export class DowntimeApp extends api.HandlebarsApplicationMixin(api.ApplicationV
       'system.mana.current': maxMana,
       'system.currentLuck': luckStat,
       'flags.vagabond.forceOfNatureUsed': false,
+      'flags.vagabond.potionsToday': [], // "once per Day" Potions (PotionHelper)
       'system.currency.gold': wallet.gold,
       'system.currency.silver': wallet.silver,
       'system.currency.copper': wallet.copper,
@@ -464,6 +466,7 @@ export class DowntimeApp extends api.HandlebarsApplicationMixin(api.ApplicationV
     lines.push(`${L('VAGABOND.Downtime.Rest.Luck')}: ${luck} → ${luckStat}`);
 
     await actor.update(updates);
+    lines.push(...await RelicCasting.onRest(actor)); // Charges each Day
     await DowntimeHelper.spendShift(actor, 'rest');
 
     await this.#postCard('VAGABOND.Downtime.Rest.Title', 'fas fa-bed', `${L('VAGABOND.Downtime.Rest.Result', {

@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/control/fear-fright-monster-red.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target is Berserk for the duration.</span></p>",
+    "description": "<p>The Target is Berserk for the duration.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "Duration is continual.",

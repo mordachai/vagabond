@@ -34,13 +34,6 @@
         "priority": null
       },
       {
-        "key": "system.weaknesses",
-        "type": "add",
-        "value": "silver",
-        "phase": "initial",
-        "priority": null
-      },
-      {
         "key": "system.statusImmunities",
         "type": "add",
         "value": "sickened",
@@ -57,7 +50,7 @@
     "expiry": null,
     "expired": false
   },
-  "description": "<ul><li>It is an Undead</li><li>Darksight, Immune to Poison, Weak to Silvered Weapons, can't be Sickened</li><li>Under the caster's control; commanded when the caster Focuses on this Cast, using the caster's Cast Skill for its Checks</li><li>Ends when the caster stops Focusing: it dies and can't be raised by this Spell again</li></ul>",
+  "description": "<ul><li>It is an Undead</li><li>Darksight, Immune to Poison and Sickened</li><li>Under the caster's control (Controlling Spell Beings): its Checks use the caster's Cast Skill; one Action per Round among the caster's Spell Beings, 1 Mana for each extra Action</li><li>Ends when the caster stops Focusing</li><li data-manual>Its Saves use the caster's Cast Skill</li></ul>",
   "origin": null,
   "tint": "#ffffff",
   "transfer": false,
@@ -78,7 +71,7 @@
     "systemId": "vagabond",
     "systemVersion": "6.4.1",
     "createdTime": 1791763200000,
-    "modifiedTime": 1791763200000,
+    "modifiedTime": 1797618814340,
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null,

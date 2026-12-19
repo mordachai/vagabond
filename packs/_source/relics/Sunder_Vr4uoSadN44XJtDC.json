@@ -3,13 +3,13 @@
   "type": "equipment",
   "img": "icons/weapons/hammers/hammer-double-engraved-ruby.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Warhammer that must be Bound to to access its Powers, which are as follows:</span></p><ul><li><span class=\"fontstyle2\">(+3) Bonus:</span><span class=\"fontstyle0\"> Deals an extra +3 damage.</span></li><li><span class=\"fontstyle2\">Giants Bane:</span><span class=\"fontstyle0\"> Deals an extra damage die to giants.</span></li><li><span class=\"fontstyle2\">Earth Shaker:</span><span class=\"fontstyle0\"> (1/Day) Strike the earth to cause all Near foes to be Dazed (d4 Rounds).</span></li><li><span class=\"fontstyle2\">Loyalty:</span><span class=\"fontstyle0\"> Can be thrown to attack. It then magically returns to the Wielder's hand after the attack.</span></li><li><span class=\"fontstyle2\">Sense Valuables:</span><span class=\"fontstyle0\"> Senses gold and gems within Near.</span></li><li><span class=\"fontstyle2\">High Velocity:</span><span class=\"fontstyle0\"> Deals an extra damage die with thrown attacks.</span></li></ul>",
+    "description": "<p><strong>(+3) Weapon:</strong> +3 bonus to its damage die.</p><p><strong>Giants Bane:</strong> Deals an extra damage die to giants.</p><p><strong>Earth Shaker (1/Day):</strong> An attack that causes Near foes to become Dazed (Cd4).</p><p><strong>Loyalty:</strong> The Bound Being can will it to return to them (no Action).</p><p><strong>Eye for Treasure:</strong> Senses Near gold and gems.</p><p><strong>Thrown Ace:</strong> Deals an extra damage die with Thrown attacks.</p>",
     "equipmentType": "weapon",
     "locked": true,
     "equipped": false,
     "quantity": 1,
     "baseCost": {
-      "gold": 13000,
+      "gold": 15000,
       "silver": 0,
       "copper": 0
     },
@@ -95,7 +95,7 @@
       "origin": "Compendium.vagabond.relics.Item.Vr4uoSadN44XJtDC"
     },
     {
-      "name": "(+3) Bonus",
+      "name": "(+3) Weapon",
       "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
       "_id": "cs3jEVZRihw05rh8",
       "type": "base",
@@ -116,7 +116,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>Deals an extra +3 damage.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],

@@ -69,7 +69,7 @@
       {
         "level": 4,
         "name": "Audacity (Cd4)",
-        "description": "<p>When you pass a Performance Check or Crit on any Save, you can cause a Being that can hear you to become Berserk, Charmed, Confused, or Frightened for Cd4 Rounds. Once this ends, they are immune to this Ability for the Shift.</p><p>This countdown die increases to a Cd6 at 8th Level.</p>",
+        "description": "<p>When you Crit on a Performance Check for Virtuoso or on a Save, you can cause a Being that can hear you to become Berserk, Charmed, Confused, or Frightened for (Cd4). They are then immune to this Ability for the Shift.</p><p>This countdown die increases to Cd6 at 8th Level.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -133,7 +133,7 @@
       {
         "level": 8,
         "name": "Audacity (Cd6)",
-        "description": "<p>When you pass a Performance Check or Crit on any Save, you can cause a Being that can hear you to become Berserk, Charmed, Confused, or Frightened for Cd4 Rounds. Once this ends, they are immune to this Ability for the Shift.</p><p>This countdown die increases to a Cd6 at 8th Level.</p>",
+        "description": "<p>When you Crit on a Performance Check for Virtuoso or on a Save, you can cause a Being that can hear you to become Berserk, Charmed, Confused, or Frightened for (Cd4). They are then immune to this Ability for the Shift.</p><p>This countdown die increases to Cd6 at 8th Level.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -438,6 +438,56 @@
       "showIcon": 1,
       "folder": null,
       "_key": "!items.effects!3BTEyMIzoyGVTuxz.bArDvIrTuOsO0003"
+    },
+    {
+      "name": "Audacity",
+      "origin": "Compendium.vagabond.classes.Item.3BTEyMIzoyGVTuxz",
+      "img": "icons/svg/aura.svg",
+      "_id": "bArDaUdAcItY0001",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.critStatusDie",
+            "value": "4 + 2 * floor(@lvl / 8)",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "permanent",
+          "minLevel": 4
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "5.44.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "createdTime": 1797614956445,
+        "modifiedTime": 1797614956445,
+        "lastModifiedBy": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!3BTEyMIzoyGVTuxz.bArDaUdAcItY0001"
     }
   ],
   "folder": null,

@@ -1,27 +1,31 @@
 {
-  "name": "Check Hook",
+  "name": "Covering Fire",
   "type": "perk",
   "img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
   "system": {
-    "description": "<p>Once per Round, you can make one Brawl Weapon attack if a Close Enemy Moves or Attacks (no Action).</p>",
+    "description": "<p>Once per Round, as one of your Allies is Targeted by an Enemy, you can spend 1 Luck to immediately attack that Enemy. If you hit, that Enemy is Vulnerable for the Turn.</p>",
     "prerequisites": {
       "stats": [
         {
-          "stat": "dexterity",
+          "stat": "awareness",
           "value": 4
         }
       ],
       "statOrGroups": [],
-      "trainedSkills": [
-        "brawl"
+      "trainedSkills": [],
+      "trainedSkillOrGroups": [
+        [
+          "melee",
+          "ranged"
+        ]
       ],
-      "trainedSkillOrGroups": [],
       "spells": [],
       "spellOrGroups": [],
       "hasAnySpell": false,
       "resources": [],
       "resourceOrGroups": []
-    }
+    },
+    "action": {}
   },
   "effects": [],
   "folder": null,
@@ -32,16 +36,16 @@
     "exportSource": null,
     "coreVersion": "13.351",
     "systemId": "vagabond",
-    "systemVersion": "3.0.0",
-    "createdTime": 1764966653728,
-    "modifiedTime": 1766746832196,
+    "systemVersion": "4.0.0",
+    "createdTime": 1797700000000,
+    "modifiedTime": 1797700000000,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {
     "default": 0,
     "vJkLjvlErdx6ZHoC": 3
   },
-  "_id": "SoMDviAp6pOFjJMk",
-  "sort": 5700000,
-  "_key": "!items!SoMDviAp6pOFjJMk"
+  "_id": "a5CoveringFire01",
+  "sort": 9900000,
+  "_key": "!items!a5CoveringFire01"
 }

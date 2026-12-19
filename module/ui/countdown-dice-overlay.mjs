@@ -458,6 +458,19 @@ export class CountdownDiceOverlay {
     };
   }
 
+  /** A die that heals its result (Potion of Regeneration). Sickened and healing modifiers count, as for any healing die. */
+  async #healTick(actor, rolled, sourceName) {
+    const penalty = Math.min(rolled, Number(actor.system.healingDiePenalty) || 0);
+    const healing = Math.max(0, rolled - penalty + (Number(actor.system.incomingHealingModifier) || 0));
+    const hp = actor.system.health?.value ?? 0;
+    const newHp = Math.min(actor.system.health?.max ?? hp, hp + healing);
+    if (newHp <= hp) return;
+    await actor.update({ 'system.health.value': newHp });
+    await VagabondChatCard.applyResult(actor, {
+      type: 'heal', rawAmount: rolled, finalAmount: newHp - hp, previousValue: hp, newValue: newHp, sourceName,
+    });
+  }
+
   /**
    * Handle rolling a dice
    * @param {JournalEntry} dice - The dice journal entry
@@ -483,7 +496,9 @@ export class CountdownDiceOverlay {
     if (game.user.isGM && flags.linkedActorUuid && flags.tickDamageEnabled) {
       try {
         const actor = await fromUuid(flags.linkedActorUuid);
-        if (actor) {
+        if (actor && flags.tickDamageType === 'healing') {
+          await this.#healTick(actor, rollResult, flags.name);
+        } else if (actor) {
           tickData = await StatusHelper.dealTickDamage(
             actor,
             flags.tickDamageFormula ?? '',

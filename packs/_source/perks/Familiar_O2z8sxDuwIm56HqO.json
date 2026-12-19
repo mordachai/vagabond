@@ -3,7 +3,7 @@
   "type": "perk",
   "img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
   "system": {
-    "description": "<p>You can conduct a Ritual (p. 10) to conjure a familiar that you control with your Action or by skipping your Move. The familiar can be any Small Being with HD: 1. It uses your Cast Skill for Checks, and you can Cast Spells from the familiar as if it were originating from you.</p><p>The familiar is banished when it drops to 0 HP or if you conduct this Ritual again to create another familiar.</p>",
+    "description": "<p>You can conduct a Ritual (p. 10) to conjure a Small Being with HD: 1. You control it with your Action or by skipping your Move and it uses your Cast Skill for Checks.</p><p>The familiar is banished when it drops to 0 HP or if you conduct this Ritual again.</p>",
     "prerequisites": {
       "stats": [],
       "statOrGroups": [],
@@ -16,7 +16,7 @@
       ],
       "spells": [],
       "spellOrGroups": [],
-      "hasAnySpell": false,
+      "hasAnySpell": true,
       "resources": [],
       "resourceOrGroups": []
     },

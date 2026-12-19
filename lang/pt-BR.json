@@ -110,7 +110,7 @@
       "DefenseTitle": "Defesa",
       "CritTitle": "Crítico",
       "ReflexDescription": "Salvaguarda para evitar uma Ação Inimiga. Se passar, não é afetado.",
-      "DefenseDescription": "Faça uma Checagem de Ataque com uma arma de Defesa em vez da Salvaguarda de Reflexo. Se passar, o dano é reduzido pelos dados de dano de cada arma de Defesa equipada.",
+      "DefenseDescription": "Faça uma Checagem de Ataque com uma arma de Defesa em vez da Salvaguarda de Reflexo. Se passar, o dano é reduzido pela maior rolagem entre os dados de dano das suas armas de Defesa equipadas.",
       "CritDescription": "Você não é afetado pelo que causou a Salvaguarda, e pode usar uma Ação.",
       "CritToggleHint": "Clique para alternar: Bônus na rolagem de dano ou Ganhar Ponto de Sorte"
     },
@@ -119,7 +119,9 @@
       "DefenseBoth": "Ambas",
       "DefenseCheck": "Defesa (Checagem de Ataque)",
       "DefenseCritStat": "(Crítico)",
+      "DefenseHighest": "maior",
       "DiePenaltyTitle": "{status}: -{penalty} em cada dado de dano ({dice}) = -{total}",
+      "ExplodedDieBonusTitle": "+{bonus} para cada dado que Explodiu × {count}",
       "HealPenaltyTitle": "{status}: -{penalty} em cada dado de cura ({dice}) = -{total}",
       "OverhealTitle": "Cura Excedente",
       "OverhealExcess": "Você ainda tem {excess} PV para curar a si mesmo ou outro Ser que você possa ver."
@@ -297,6 +299,14 @@
       "NotYours": "Apenas o dono do Dançarino pode usar Passo à Frente.",
       "Failed": "O Passo à Frente de {name} não funciona."
     },
+    "Captivate": {
+      "Title": "Crítico: Status",
+      "Pick": "Alveje o Ser e escolha o Status ({die}):",
+      "NotYours": "Apenas o dono deste personagem pode escolher o Status.",
+      "OneTarget": "Alveje exatamente um Ser primeiro.",
+      "ImmuneShift": "{name} está imune a esta Habilidade por este Quarto de dia.",
+      "NowImmune": "<strong>{name}</strong> está imune a esta Habilidade por este Quarto de dia."
+    },
     "RollExpiry": {
       "Miss": "O ataque errou.",
       "Other": "Fez outra coisa."
@@ -314,19 +324,18 @@
       "Title": "Olho de Águia",
       "Tag": "Olho de Águia {n}",
       "AutoOn": "O Olho de Águia de {name} é automático — desative “Deadeye: Auto” para adicionar acúmulos manualmente.",
-      "EffectText": "Ataques à Distância causam Crítico com um d20 de {crit} ou mais ({n} de 3 acúmulos). Cada acerto à Distância soma um acúmulo. Um erro, ou qualquer rolagem que não seja um acerto à Distância ou uma Salvaguarda, encerra o efeito, assim como terminar o seu Turno em Combate sem um acerto à Distância. Clique com o botão direito no botão ou exclua este efeito para encerrar manualmente.",
       "NotYours": "Apenas o dono do personagem pode fazer isso.",
       "Max": "O Olho de Águia de {name} já está no máximo (17).",
       "Ended": "<strong>{name}</strong> deixa o Olho de Águia ir.",
       "Raised": "O Olho de Águia de <strong>{name}</strong> sobe para {n}.",
       "Reset": "<strong>{name}</strong> não acertou um ataque à Distância — o Olho de Águia reinicia.",
-      "GritTitle": "Fibra",
-      "GritPick": "Escolha uma Condição para se livrar (gaste {n} acúmulos de Olho de Águia).",
-      "GritNoStacks": "{name} precisa de {n} acúmulos de Olho de Águia para a Fibra (tem {have}).",
-      "GritDone": "<strong>{name}</strong> se livra de {status}, gastando {spent} acúmulos de Olho de Águia (restam {n}).",
-      "NoStatus": "{name} não tem nenhuma Condição que a Fibra possa remover.",
+      "EffectText": "Ataques à Distância causam Crítico com um d20 de {crit} ou mais ({n} de 3 acúmulos). Cada ataque à Distância soma um acúmulo. Reinicia quando o seu Turno termina em Combate sem um acerto à Distância nesse Turno; fora de Combate, qualquer rolagem que não seja um ataque à Distância ou uma Salvaguarda o encerra. Clique com o botão direito no botão ou exclua este efeito para encerrar manualmente.",
+      "BadMedicineTitle": "Remédio Amargo",
+      "BadMedicineLanded": "<strong>{name}</strong> passou numa Checagem de Ataque à Distância por {n} ou mais: <strong>{target}</strong> fica Vulnerável.",
+      "BadMedicineImmune": "<strong>{target}</strong> é Imune a Vulnerável.",
+      "BadMedicineLine": "O ataque também atinge a linha atrás: <strong>{names}</strong>.",
       "HighNoonTitle": "Meio-Dia",
-      "HighNoonDone": "O Olho de Águia de <strong>{name}</strong> é definido como 17."
+      "HighNoonDone": "<strong>{name}</strong> matou {target} com um ataque à Distância: pode fazer outro ataque."
     },
     "Sorcerer": {
       "NotYours": "Apenas o dono do personagem pode fazer isso.",
@@ -348,6 +357,47 @@
       "Dropped": "<strong>{name}</strong> encerra a Maldição sobre <strong>{target}</strong>.",
       "SoulLinkTitle": "Elo de Almas",
       "SoulLinked": "<strong>{name}</strong> causa dano a {enemy} — o amaldiçoado {hexed} também sofre {damage} de dano."
+    },
+    "RelicCasting": {
+      "NotYours": "Use-o do inventário de um personagem seu.",
+      "NeedsEquip": "Equipe {item} primeiro.",
+      "NeedsBond": "{item} precisa estar Vinculado a você para isso.",
+      "Nothing": "{item} não guarda nenhuma Magia para Conjurar.",
+      "Gone": "A Relíquia de onde esta Magia é Conjurada não existe mais.",
+      "Spent": "A conjuração guardada em {item} já foi usada.",
+      "Dim": "{item} está sem poder até o próximo Dia.",
+      "NoCharges": "{item} não tem mais Cargas.",
+      "NoSkill": "{name} não tem Perícia de Conjuração.",
+      "KnowsNone": "{name} não conhece nenhuma Magia para guardar.",
+      "OverStored": "Esta conjuração pode custar no máximo {mana} de Mana.",
+      "PickHint": "Escolha uma Magia para Conjurar com ele.",
+      "Badge": "{mana} de Mana",
+      "StoredHint": "Guardada por {name}: até {mana} de Mana, já paga. Teste com {skill} de quem guardou.",
+      "ChargesHint": "{charges} Cargas de {item} pagam primeiro.",
+      "Store": {
+        "spell": "Ensinar uma Magia",
+        "spells": "Adicionar uma Magia",
+        "castings": "Guardar uma conjuração",
+        "ritual": "Conduzir o Ritual"
+      },
+      "StoreHint": {
+        "spell": "Escolha a Magia que ele vai guardar. Ela substitui a anterior.",
+        "spells": "Escolha a Magia a ser escrita nele.",
+        "castings": "Escolha uma Magia que você conhece para guardar uma conjuração dela. Você paga a Mana agora.",
+        "ritual": "Escolha uma Magia que você conhece. Sua Mana Máxima diminui pelo custo da conjuração até o Vínculo terminar."
+      },
+      "Stored": "<strong>{name}</strong> coloca <strong>{spell}</strong> em {item}.",
+      "StoredMana": "<strong>{name}</strong> guarda uma conjuração de <strong>{spell}</strong> ({mana} de Mana) em {item}.",
+      "RitualEffect": "Uma conjuração meditada em {item} reduz sua Mana Máxima até o Vínculo com ele terminar.",
+      "ChargesSpent": "Cargas gastas: {count}. Restam: {left}.",
+      "Vaporized": "<strong>{item}</strong> é vaporizado.",
+      "Holds": "<strong>{item}</strong> resiste.",
+      "DieStays": "{die}: {roll}. O poder de {item} continua.",
+      "DieShrinks": "{die}: {roll}. Agora é {next}.",
+      "Depleted": "{die}: {roll}. {item} fica sem poder até o próximo Dia.",
+      "Color": "{die}: {roll}. Sua cor agora é <strong>{spells}</strong>.",
+      "ManaBack": "<strong>{name}</strong> recupera {mana} de Mana.",
+      "Restored": "{item}: {die} de novo"
     },
     "Archwizard": {
       "Title": "Arquimago",
@@ -439,7 +489,11 @@
       "Applied": "{target}: {status}.",
       "StatusImmune": "{target} é Imune a {status}: não é afetado.",
       "LevelTooHigh": "{target} não é afetado: seu {kind} ({value}) precisa ser {need} ou menos.",
-      "ShockImmune": "{target} não pode sofrer dano de choque: não é afetado.",
+      "TypeImmune": "{target} é Imune a {type}: não é afetado.",
+      "SleepNotConscious": "{target} não está consciente: não é afetado.",
+      "SleepUndead": "{target} é Morto-Vivo: não é afetado.",
+      "SleepOverBudget": "{target} não é afetado: seu {kind} ({value}) passa dos {left} DV restantes de {budget}.",
+      "ShockImmune": "{target} é Imune a Choque: não é afetado.",
       "Cured": "{target}: {statuses} encerrado; Imune a {all} pela duração.",
       "CuredNone": "{target}: Imune a {all} pela duração.",
       "Level": "Nível",
@@ -451,6 +505,16 @@
     },
     "Migration": {
       "Failed": "O Vagabond não conseguiu atualizar os dados deste mundo ({label}). Ele tenta de novo no próximo carregamento; veja o console (F12).",
+      "Alpha5": {
+        "Title": "Atualização Alpha 5",
+        "PerksRemoved": "O Alpha 5 removeu estes Talentos. Escolha {count} novo(s) Talento(s) cujos pré-requisitos você cumpra e adicione do compêndio de Talentos:",
+        "SpellsRemoved": "O Alpha 5 removeu estas Magias. Escolha {count} nova(s) Magia(s) e adicione do compêndio de Magias:",
+        "Swapped": "A Classe Bárbaro agora concede <strong>{new}</strong> em vez de {old}. A troca foi feita para você.",
+        "Granted": "A Classe Bárbaro agora concede <strong>{new}</strong>. O Talento foi adicionado para você.",
+        "SummaryActors": "Personagens cujos Talentos ou Magias mudaram:",
+        "SummaryItems": "Removidos do diretório de Itens:",
+        "SummaryMagistaffs": "O Alpha 5 tem um único Magistaff (15000g). Estas versões antigas foram mantidas como estão:"
+      },
       "TooOld": {
         "Title": "Vagabond: dados do mundo muito antigos",
         "Content": "Este mundo foi aberto pela última vez com uma versão do Vagabond anterior à {floor}. O Vagabond {current} não converte mais dados tão antigos. Para atualizar: faça um backup do mundo, instale o Vagabond {floor}, abra o mundo uma vez como Mestre e depois atualize para a {current}. Se o mundo é novo, ou se você já fez isso, marque-o como atualizado.",
@@ -494,16 +558,25 @@
     "SystemFolders": {
       "Root": "Sistema Vagabond"
     },
+    "SpellBeings": {
+      "Title": "Controlando Seres de Magia",
+      "CheckLabel": "{skill} ({caster})",
+      "NotCommanded": "Sem comando ({caster} não está Concentrado)",
+      "ExtraTag": "Ação Extra (1 Mana)",
+      "ExtraText": "{being} faz outra Ação nesta Rodada. A cada Rodada, só um dos seus Seres de Magia pode fazer uma Ação, a menos que você gaste Mana: cada Ação adicional custa 1 Mana.",
+      "Pay": "Gastar 1 Mana",
+      "Paid": "{name} gasta 1 Mana pela Ação adicional de {being}.",
+      "NoMana": "{name} não tem Mana.",
+      "NotYours": "Só o dono de {name} pode gastar esta Mana."
+    },
     "Raise": {
       "FolderName": "Exército Morto-Vivo",
-      "NoCorpse": "Reerguer: nenhum cadáver entre os alvos pode se erguer (um token Morto, não Artificial nem Morto-Vivo, nunca reerguido antes, não um Personagem de jogador).",
+      "NoCorpse": "Reerguer: nenhum cadáver entre os alvos pode se erguer (um token Morto, não Artificial nem Morto-Vivo, não um Morto-Vivo reerguido aguardando a Limpeza, não um Personagem de jogador).",
       "NoneFit": "Reerguer: nenhum cadáver alvo tem DV {level} ou menos.",
       "NeedGM": "Reerguer precisa de um Mestre para alterar os tokens.",
       "Rose": "{target} se ergue como Morto-Vivo (DV {hd}).",
       "TooStrong": "{target} continua caído: DV {hd} passaria o total do Nível {level}.",
       "Failed": "{target} não pôde ser reerguido (veja o console).",
-      "NotCommanded": "Sem comando ({caster} não está Concentrado)",
-      "CheckLabel": "{skill} ({caster})",
       "CleanupTool": "Limpar Exército Morto-Vivo (Mortos-Vivos reerguidos mortos voltam a ser cadáveres)",
       "CleanedUp": "Reerguer: {restored} cadáver(es) devolvido(s), {removed} ficha(s) do Exército Morto-Vivo excluída(s)."
     },
@@ -514,6 +587,7 @@
       "NotYours": "Você não é dono de {name}.",
       "EnteredTitle": "{spell}: {name} entra",
       "TurnEndTitle": "{spell}: {name} termina o Turno dentro",
+      "TurnStartTitle": "{spell}: {name} começa o Turno dentro",
       "DifficultBehavior": "Terreno Difícil"
     },
     "Conjure": {
@@ -583,9 +657,31 @@
       "Title": "Ataque Furtivo",
       "Spent": "<strong>{name}</strong> faz um Ataque Furtivo: <strong>+{dice}d4</strong> de dano e o ataque ignora <strong>{armor}</strong> de Armadura."
     },
+    "LethalWeapon": {
+      "Title": "Arma Letal",
+      "Button": "Gastar 1 Sorte: realizar uma Ação",
+      "Offer": "<strong>{name}</strong> matou <strong>{target}</strong>: pode gastar 1 Sorte para realizar uma Ação imediatamente.",
+      "Done": "<strong>{name}</strong> gasta 1 Sorte e realiza uma Ação imediatamente (Sorte restante: {luck}).",
+      "NoLuck": "{name} não tem Sorte para gastar.",
+      "NotYours": "Apenas o dono do Ladino pode fazer isso."
+    },
     "Knack": {
       "Title": "Jeito",
       "Gained": "<strong>{name}</strong> ganha <strong>{luck}</strong> de Sorte com o Crítico."
+    },
+    "TurnDamage": {
+      "Note": "{formula} de dano de {type} no início de cada Turno do Ser, até uma Ação apagar o fogo.",
+      "Roll": "Rolar o dano do Turno",
+      "Extinguish": "Apagar (Ação)",
+      "Extinguished": "Uma Ação apaga o fogo em <strong>{name}</strong>.",
+      "Over": "{name} não está mais queimando dessa forma.",
+      "NotYours": "Apenas o dono de {name} ou o Mestre pode rolar isso."
+    },
+    "Potion": {
+      "Drinks": "<strong>{name}</strong> bebe:",
+      "Cured": "{status} termina.",
+      "HealDie": "Começa um dado de contagem {die}: cada rolagem cura o resultado.",
+      "OncePerDay": "{effect}: sem efeito, já se beneficiou de uma hoje."
     },
     "Druid": {
       "NoMetamorph": "O módulo Metamorph não está ativo — a Polimorfia precisa ser jogada à mão.",
@@ -699,7 +795,6 @@
       "Hexed": "Amaldiçoado",
       "Marked": "Marcado",
       "Blessed": "Bênção: +d4 Salvaguardas",
-      "Exalted": "Exaltar: +1 por Dado de Dano",
       "Warded": "Proteção: +1 Armadura",
       "Guided": "Guiar: Ataques Visíveis c/ Vantagem",
       "Hastened": "Tempo: +5' Velocidade",
@@ -707,6 +802,7 @@
       "Frozen": "Congelar: -10' Velocidade",
       "Shrunk": "Encolher: Um Tamanho Menor",
       "Raised": "Reerguer: Morto-Vivo",
+      "Doomed": "Ruína: Não Recupera PV",
       "Focusing": "Concentrado",
       "Frightened": "Amedrontado",
       "Incapacitated": "Incapacitado",
@@ -723,7 +819,7 @@
     },
     "StatusConditionDescriptions": {
       "Sunlit": "<ul><li>Andarilho Noturno: queima, Incapacitado</li><li>Vampiro: queima, para de regenerar</li><li>Zumbi: perde o piso de 1 PV</li><li data-manual>Ative enquanto o Ser estiver sob a Luz do Sol</li></ul>",
-      "Focusing": "<ul><li>Sustentando uma ou mais Magias com Concentração</li></ul>",
+      "Focusing": "<ul><li>Sustentando uma ou mais Magias com Concentração</li><li data-manual>Termina se for abandonada, ao sofrer dano de uma Salvaguarda falhada por 5 ou mais, ou ao se Concentrar em outro efeito</li></ul>",
       "Frightened": "<ul><li>-2 em cada dado de dano que causa</li></ul>",
       "Dazed": "<ul><li data-manual>Não pode se Concentrar nem se Mover a menos que use uma Ação para isso</li></ul>",
       "Dead": "<ul><li>Falha em todas as rolagens</li><li>Velocidade 0</li><li>Vulnerável</li></ul>",
@@ -738,14 +834,14 @@
       "Hexed": "<ul><li>Alvo do Feitiço de uma Bruxa</li><li>Regras: o Feitiço da Bruxa</li></ul>",
       "Marked": "<ul><li>Alvo da Marca de um Caçador</li><li>Regras: a Marca do Caçador</li></ul>",
       "Blessed": "<ul><li>Bônus de d4 nas Salvaguardas</li><li>Termina quando o conjurador deixa de se Concentrar</li></ul>",
-      "Exalted": "<ul><li>+1 em cada dado de dano que causa (dobrado contra Infernais ou Mortos-Vivos)</li><li>+1 nas Salvaguardas de Vontade contra Amedrontado</li><li>Termina quando o conjurador deixa de se Concentrar</li><li data-manual>Bônus na Salvaguarda de Vontade dobrado contra Infernais ou Mortos-Vivos</li></ul>",
-      "Warded": "<ul><li>+1 de Armadura</li><li>Aprimorar: ao sofrer dano de um ataque ou Conjuração, o conjurador pode fazer um Teste de Conjuração para reduzir o dano em 1d6 por Mana (botão Proteção no cartão de dano do ataque)</li><li>Concentrar custa ao conjurador 1 Mana por Alvo a cada Rodada</li><li>Termina quando o conjurador deixa de se Concentrar</li></ul>",
+      "Warded": "<ul><li>+1 de Armadura</li><li>Ao sofrer dano de um ataque ou Conjuração, o conjurador pode gastar Mana para fazer um Teste de Conjuração e reduzir o dano em 1d6 por Mana (botão Proteção no cartão de dano do ataque)</li><li>Concentrar custa ao conjurador 1 Mana por Alvo a cada Rodada</li><li>Termina quando o conjurador deixa de se Concentrar</li></ul>",
       "Guided": "<ul><li>Vantagem em ataques e Conjurações contra ele de Seres que conseguem vê-lo</li><li>Termina quando o conjurador deixa de se Concentrar</li><li data-manual>Vantagem em outros Testes contra ele que dependem de visão</li></ul>",
       "Hastened": "<ul><li>Velocidade +5'</li><li>+5' por Mana extra</li><li>Termina quando o conjurador deixa de se Concentrar</li></ul>",
       "Slowed": "<ul><li>Velocidade -5'</li><li>-5' por Mana extra</li><li>Termina quando o conjurador deixa de se Concentrar</li></ul>",
       "Frozen": "<ul><li>Velocidade -10'</li><li>Termina quando o conjurador deixa de se Concentrar</li></ul>",
-      "Shrunk": "<ul><li>Dados de dano um tamanho menor (armas e Magias de personagem)</li><li>Termina quando o conjurador deixa de se Concentrar</li><li data-manual>Tamanho um menor</li><li data-manual>Dados de dano de ações de NPC um tamanho menor</li></ul>",
-      "Raised": "<ul><li>É um Morto-Vivo</li><li>Visão no Escuro, Imune a Veneno, Fraco a Armas Prateadas, não pode ficar Doente</li><li>Sob o controle do conjurador; comandado quando o conjurador se Concentra nesta Conjuração, usando a Perícia de Conjuração do conjurador para os Testes dele</li><li>Termina quando o conjurador para de se Concentrar: ele morre e não pode ser reerguido por esta Magia de novo</li></ul>",
+      "Shrunk": "<ul><li>Dados de dano um tamanho menor (armas e Magias de personagem)</li><li>Termina quando o conjurador deixa de se Concentrar; num Crítico dura Cd6 Rodadas (sem Concentração)</li><li data-manual>Tamanho um menor</li><li data-manual>Dados de dano de ataques de NPC um tamanho menor</li></ul>",
+      "Raised": "<ul><li>É um Morto-Vivo</li><li>Visão no Escuro, Imune a Veneno e Doente</li><li>Sob o controle do conjurador (Controlando Seres de Magia): seus Testes usam a Perícia de Conjuração do conjurador; uma Ação por Rodada entre os Seres de Magia do conjurador, 1 Mana para cada Ação extra</li><li>Termina quando o conjurador deixa de se Concentrar</li><li data-manual>Suas Salvaguardas usam a Perícia de Conjuração do conjurador</li></ul>",
+      "Doomed": "<ul><li>Não pode recuperar PV</li><li>Termina quando o conjurador deixa de se Concentrar</li></ul>",
       "Restrained": "<ul><li>Vulnerável</li><li>Velocidade 0</li></ul>",
       "Grappling": "<ul><li>Contendo um Ser</li><li>Velocidade reduzida à metade a menos que o Alvo seja menor</li></ul>",
       "Blinded": "<ul><li>Não consegue ver</li><li>Vulnerável</li></ul>",
@@ -753,8 +849,8 @@
       "Paralyzed": "<ul><li>Incapacitado</li><li>Velocidade 0</li><li data-manual>Não pode se Concentrar nem usar suas Ações (Incapacitado)</li></ul>",
       "Unconscious": "<ul><li>Cego, Incapacitado e Caído</li><li>Ataques Próximos contra ele sempre são Críticos</li><li data-manual>Não pode se Concentrar nem usar suas Ações (Incapacitado)</li></ul>",
       "Invisible": "<ul><li>Não pode ser visto por sentidos normais</li><li>Ataques, Conjurações e suas Salvaguardas: quem não consegue vê-lo age como Cego</li><li data-manual>Outros Testes e Salvaguardas que o envolvem: quem não consegue vê-lo age como Cego</li></ul>",
-      "Berserk": "<ul><li data-manual>Não pode Conjurar nem se Concentrar</li><li data-manual>Não pode ficar Amedrontado</li><li data-manual>Não faz Testes de Moral</li></ul>",
-      "Burning": "<ul><li data-manual>Sofre o dano entre parênteses no início de seus Turnos</li><li data-manual>Termina quando uma ação o encerra (como apagar o fogo)</li><li data-manual>Acumula de fontes diferentes, nunca da mesma fonte</li></ul>",
+      "Berserk": "<ul><li data-manual>As únicas Ações que pode fazer são Atacar, Saltar e Correr</li><li data-manual>Não pode se Concentrar</li><li data-manual>Não pode ficar Amedrontado</li><li data-manual>Não faz Testes de Moral</li></ul>",
+      "Burning": "<ul><li data-manual>Sofre o dano entre parênteses no início de seus Turnos</li><li data-manual>Termina quando uma condição o encerra (como apagar o fogo)</li><li data-manual>Acumula de fontes diferentes, nunca da mesma fonte</li></ul>",
       "Frostburning": "<ul><li>Velocidade -10'</li><li data-manual>Sofre o dano entre parênteses (Frio) no início de seus Turnos</li><li data-manual>Termina antes em calor extremo</li><li data-manual>Acumula de fontes diferentes, nunca da mesma fonte</li></ul>",
       "Charmed": "<ul><li data-manual>Não pode atacar voluntariamente quem o encantou</li></ul>",
       "Suffocating": "<ul><li data-manual>Começa após 1 Minuto sem respirar</li><li data-manual>Heróis: a cada Rodada, role d8; Força ou mais = +1 Fadiga</li><li data-manual>Inimigos: +1 Fadiga a cada Rodada</li></ul>"
@@ -826,7 +922,7 @@
       },
       "Imbue": {
         "label": "Imbuir",
-        "description":"Tem como Alvo uma Arma equipada por um Ser disposto dentro de Longe, que pode então lançar a Magia como se fosse por Toque se você gastar 1 Mana para isso quando o ataque acertar. O Teste de Ataque é usado como Teste de Conjuração.",
+        "description":"Imbui uma Arma dentro de Longe. Quando ela acertar, você pode gastar 1 Mana para Conjurar a Magia contra um Alvo atingido, usando o Teste de Ataque como Teste de Conjuração. O dano total causado é uma única instância (a Armadura se aplica uma vez).",
         "hint": "+2 por Alvo adicional"
       },
       "Glyph": {
@@ -836,7 +932,7 @@
       },
       "Line": {
         "label": "Linha",
-        "description":"Área de 5' de largura, 30' de comprimento, 10' de altura. Expandir a largura em 5' ou a altura em até 10' dobra o Custo.",
+        "description":"Linha de 5' × 30' × 10'. Expandir a largura ou a altura em 5' dobra o Custo.",
         "hint": "+1 por 10 pés de comprimento extra"
       },
       "Remote": {
@@ -1327,7 +1423,7 @@
       },
       "toggleRush": {
         "name": "Ação Correr (usar / encerrar)",
-        "hint": "Usa ou encerra a Ação Correr para os tokens selecionados (senão o seu personagem): Movimento extra neste Turno igual à sua Velocidade."
+        "hint": "Usa ou encerra a Ação Correr para os tokens selecionados (senão o seu personagem): Velocidade bônus neste Turno igual à sua Velocidade."
       }
     },
     "Settings": {
@@ -1405,10 +1501,6 @@
       "autoApplySaveDamage": {
         "name": "Aplicar Dano de Salvaguarda Automaticamente",
         "hint": "Quando ativado, o dano é aplicado automaticamente aos PV após rolagens de salvaguarda. Quando desativado, os valores de dano são mostrados no chat mas devem ser aplicados manualmente."
-      },
-      "defenseWithBothWeapons": {
-        "name": "Defesa Reduz com Todas as Armas de Defesa",
-        "hint": "Ligado (regra): uma Checagem de Ataque de Defesa bem-sucedida reduz o dano pelos dados de todas as armas de Defesa equipadas. Desligado: só a arma que fez a Checagem."
       },
       "automationMode": {
         "name": "Automação de Classe",
@@ -2598,7 +2690,7 @@
         },
         "MoraleCheck": {
           "Title": "Teste de Moral",
-          "tooltip": "Testar Moral (2d6 vs Moral)\n\nInimigos fazem Testes de Moral durante um Combate quando:\n• Ocorre a primeira morte em seu Grupo.\n• Seus PV estão na metade ou menos, ou metade de seu Grupo está Incapacitada.\n• Causaram 0 de dano durante uma Rodada.\n• O Líder do Grupo morre.",
+          "tooltip": "Testar Moral (2d6 vs Moral)\n\nInimigos testam Moral durante um Combate quando:\n• O primeiro membro do Grupo ou o Líder morre.\n• Seus PV caem abaixo da metade, ou metade de seu Grupo está Incapacitada.\n• Causaram 0 de dano durante uma Rodada.",
           "Target": "Alvo de Moral",
           "Roll": "Resultado da Rolagem",
           "Passed": "A moral se mantém! O NPC continua lutando.",
@@ -2708,6 +2800,8 @@
           "targetBeings": {"label": "Alvos Seres", "hint": "A Magia pode ter Seres como Alvo: com a opção de jogador Escolher Alvos no Diálogo de Conjuração ligada, o diálogo lista os Seres dentro da área para escolher quem é afetado (com Alvos Objetos ligado, também ao lado das suas armas em qualquer entrega). Entregas em área nunca pagam por Alvo."},
           "targetObjects": {"label": "Alvos Objetos", "hint": "O diálogo de Conjuração lista as armas equipadas dos Seres na área (senão dos alvos, senão as suas) para escolher como Alvos. Elas chegam ao macro de acerto como scope.targetObjects."},
           "focusOnCast": {"label": "Concentrar ao Conjurar", "hint": "A Concentração liga sozinha quando a Conjuração inclui o Efeito da Magia (sempre para Magias sem dano; com FX ligado para Magias de dano). Você ainda pode desligá-la."},
+          "critDoublesLevel": {"label": "Crítico: Nível Dobrado", "hint": "\"Crítico: seu Nível para a Conjuração é dobrado\" (Sono, Aderir): o Nível contra o qual a Magia compara os DV dobra num Crítico, após o aprimoramento."},
+          "damageDieStep": {"label": "Passo do Dado de Dano", "hint": "Tamanhos menores (-) ou maiores (+) que o dado de Magia do conjurador. Míssil: -1 (um tamanho menor)."},
           "critNoFocus": {"label": "Crítico: Sem Concentração", "hint": "Num Crítico a duração não precisa de Concentração (\"Crítico: a duração é contínua\" ou \"1 Minuto, sem Concentração\"): uma Conjuração crítica não toma a Concentração nem encerra nenhuma."},
           "focusUpkeep": {
             "label": "Mana de Concentração",
@@ -2719,17 +2813,19 @@
           "conjure": {
             "kind": {"label": "Conjurar", "hint": "O macro de acerto system:spell.conjure invoca Seres ou Itens escolhidos no seletor de Conjurar; duram enquanto a Conjuração durar (Concentração, senão até o próximo Turno do conjurador).", "beings": "Seres", "items": "Itens"},
             "beingType": {"label": "Tipo de Ser"},
-            "budget": {"label": "DV Somados", "hint": "Fórmula sobre os dados de rolagem do conjurador (@lvl = Nível). Fera: max(1, floor(@lvl / 2))."},
+            "budget": {"label": "DV Somados", "hint": "Fórmula sobre os dados de rolagem do conjurador (@lvl = Nível, @upcast = Mana gasta para aprimorar: os dados da Conjuração além do primeiro, com Escala de Dados). Fera: @lvl + @upcast."},
             "maxSlots": {"label": "Espaços Máx."},
             "forgeableOnly": {"label": "Só Itens \"Pode ser Forjado\"", "hint": "Lista só Itens com o interruptor de Manuseio \"Pode ser Forjado\" ligado (Forjar)."},
-            "maxCost": {"label": "Custo Máx.", "hint": "0 = sem limite. Um Item por Alvo, ou por cubo de 1,5 m de uma área."}
+            "maxCost": {"label": "Custo Máx.", "hint": "0 = sem limite. Um Item por Alvo, ou por cubo de 1,5 m de uma área."},
+            "maxValue": {"label": "Fórmula de Valor Máx. (o)", "hint": "Ouro, sobre os dados de rolagem do conjurador + @upcast; substitui o Custo Máx. quando preenchida. Forjar: max(2, 5 * @upcast)."}
           },
           "surface": {
             "enabled": {"label": "Superfície de Magia", "hint": "O macro de acerto system:spell.surface deixa a área da Conjuração no mapa (a área, cada espaço Alvo ou o espaço de cada Alvo): uma Região que dura enquanto a Conjuração durar (Concentração, senão até o próximo Turno do conjurador)."},
             "around": {"label": "Em Volta do Alvo", "hint": "Espaços somados em volta de cada Alvo (1 = \"o Alvo e os espaços Próximos em volta\"). Entregas de área usam a própria área."},
             "difficult": {"label": "Terreno Difícil", "hint": "Andar custa o dobro, e os Seres nele ficam Vulneráveis (livro p. 17; Vulnerável segue a configuração de automação)."},
-            "enterDamage": {"label": "Dano ao Entrar", "hint": "Fórmula aplicada na primeira vez que um Ser entra na área num Turno (Erupção: d6). Posta um cartão de dano com os botões de Salvaguarda."},
-            "turnEndDamage": {"label": "Dano no Fim do Turno", "hint": "Fórmula aplicada quando um Ser termina o Turno na área (Erupção: d6)."},
+            "enterDamage": {"label": "Dano ao Entrar", "hint": "Fórmula aplicada na primeira vez que um Ser entra na área num Turno. Posta um cartão de dano com os botões de Salvaguarda."},
+            "turnStartDamage": {"label": "Dano no Início do Turno", "hint": "Fórmula aplicada quando um Ser começa o Turno na área (Erupção, Gosma: Queimando d6 enquanto estiver sobre ela)."},
+            "turnEndDamage": {"label": "Dano no Fim do Turno", "hint": "Fórmula aplicada quando um Ser termina o Turno na área."},
             "whileIn": {"label": "Condição Enquanto Dentro", "hint": "Condição que um Ser tem enquanto está na área (Gás: Doente)."},
             "obscure": {"label": "Bloqueia a Visão", "hint": "Testes que dependem da visão de um Alvo na área, ou feitos por um Ser nela, têm Desvantagem (Névoa)."},
             "clip": {"label": "Animação em Loop", "hint": "Caminho do banco do Sequencer ou arquivo tocado em loop na área (jb2a.grease.dark_brown.loop). Sem Sequencer, sem o clipe ou com o FX do dispositivo desligado, a área mostra a arte do modelo."},
@@ -2945,7 +3041,7 @@
         "MaxUses": "Usos Máximos",
         "MaxUsesHint": "0 = uso único (Consumível reduz a quantidade diretamente). Acima de 0, este item carrega esse número de usos/doses/cargas independentes — Consumível esgota esses em vez da quantidade, e nunca apaga o item automaticamente quando chega a 0."
       },
-      "Disguise": {"ToggleReveal":"Revelar a identidade real (cartão no chat; Shift-clique: sem cartão)","ToggleHide":"Disfarçar de novo (último disfarce)","Disguise":"Disfarçar","Reveal":"Revelar","RevealHint":"Traz de volta a identidade real para todos.","RevealTitle":"Item Revelado","RevealResult":"{disguise} é na verdade {name}.","NamePlus":"{base} (+{plus})","Lore":"Tradição","Intro":"Relíquia {base} com o seguinte Poder:","Plain":"Relíquia {base}.","ArmorLight":"Armadura Leve","ArmorMedium":"Armadura Média","ArmorHeavy":"Armadura Pesada","Armor":"Armadura","Weapon":"Arma","Item":"Item","PowerArmor":"(+{plus}) Armadura","PowerWeapon":"(+{plus}) Arma","HintArmor":"Concede +{plus} de bônus em Armadura.","HintWeapon":"Causa +{plus} de dano extra.","PowerPlain":"Poder de Relíquia","PowerPlainHint":"Um Poder mágico.","WindowTitle":"Identidade: {name}","OpenHint":"Disfarce (Mestre): o que os jogadores veem no lugar do item real","StatusOn":"Oculto: jogadores veem a coluna da esquerda","StatusOff":"Revelado: todos veem a identidade real","PlayersSee":"Jogadores Veem","TrueIdentity":"Identidade Real","PickImage":"Escolha a imagem que os jogadores veem","UseTrueImage":"Usar a imagem real","Name":"Nome","Description":"Descrição","Effects":"Efeitos","Note":"Jogadores veem os nomes e descrições do disfarce, efeitos incluídos (ler um efeito nunca mostra suas mudanças). Atributos e dano continuam funcionando e não são ocultados.","Generate":"Disfarçar Item","GenerateHint":"Item amaldiçoado: uma Relíquia com o bônus oposto (livro).","Announce":"Anunciar no chat","Save":"Salvar","NeedName":"O disfarce precisa de um nome.","Banner":"Disfarçado. Identidade real: <strong>{name}</strong>","EffectDescription":"O que os jogadores leem sobre este efeito","GeneratePlainHint":"Recomeçar com o nome e a imagem do próprio item.","UnknownButton":"Item Desconhecido","UnknownHint":"Não identificado: \"<tipo> Desconhecido\", um texto misterioso e Efeitos Desconhecidos até ser revelado. Mantém a imagem.","Unknown":{"Weapon":"Arma Desconhecida","Armor":"Armadura Desconhecida","Gear":"Equipamento Desconhecido","Alchemical":"Alquímico Desconhecido","Relic":"Relíquia Desconhecida","Container":"Contêiner Desconhecido","Item":"Item Desconhecido","Description":"Sem identificação. O que é e o que faz continuam um mistério até a identificação.","Effect":"Efeito Desconhecido","Power":"Relíquia Desconhecida","EffectHint":"Identifique o item para saber o que isto faz."},"LoreRelic":"Relíquia {base}","LockUse":"Não pode ser equipado até ser identificado","LockUseHint":"Enquanto oculto, jogadores não podem equipar nem usar. Revele para liberar.","UseLocked":"{name} precisa ser identificado antes de ser equipado ou usado."},
+      "Disguise": {"ToggleReveal":"Revelar a identidade real (cartão no chat; Shift-clique: sem cartão)","ToggleHide":"Disfarçar de novo (último disfarce)","Disguise":"Disfarçar","Reveal":"Revelar","RevealHint":"Traz de volta a identidade real para todos.","RevealTitle":"Item Revelado","RevealResult":"{disguise} é na verdade {name}.","NamePlus":"{base} (+{plus})","Lore":"Tradição","Intro":"Relíquia {base} com o seguinte Poder:","Plain":"Relíquia {base}.","ArmorLight":"Armadura Leve","ArmorMedium":"Armadura Média","ArmorHeavy":"Armadura Pesada","Armor":"Armadura","Weapon":"Arma","Item":"Item","PowerArmor":"(+{plus}) Armadura","PowerWeapon":"(+{plus}) Arma","HintArmor":"+{plus} de bônus em Armadura.","HintWeapon":"+{plus} de bônus no seu dado de dano.","PowerPlain":"Poder de Relíquia","PowerPlainHint":"Um Poder mágico.","WindowTitle":"Identidade: {name}","OpenHint":"Disfarce (Mestre): o que os jogadores veem no lugar do item real","StatusOn":"Oculto: jogadores veem a coluna da esquerda","StatusOff":"Revelado: todos veem a identidade real","PlayersSee":"Jogadores Veem","TrueIdentity":"Identidade Real","PickImage":"Escolha a imagem que os jogadores veem","UseTrueImage":"Usar a imagem real","Name":"Nome","Description":"Descrição","Effects":"Efeitos","Note":"Jogadores veem os nomes e descrições do disfarce, efeitos incluídos (ler um efeito nunca mostra suas mudanças). Atributos e dano continuam funcionando e não são ocultados.","Generate":"Disfarçar Item","GenerateHint":"Item amaldiçoado: uma Relíquia com o bônus oposto (livro).","Announce":"Anunciar no chat","Save":"Salvar","NeedName":"O disfarce precisa de um nome.","Banner":"Disfarçado. Identidade real: <strong>{name}</strong>","EffectDescription":"O que os jogadores leem sobre este efeito","GeneratePlainHint":"Recomeçar com o nome e a imagem do próprio item.","UnknownButton":"Item Desconhecido","UnknownHint":"Não identificado: \"<tipo> Desconhecido\", um texto misterioso e Efeitos Desconhecidos até ser revelado. Mantém a imagem.","Unknown":{"Weapon":"Arma Desconhecida","Armor":"Armadura Desconhecida","Gear":"Equipamento Desconhecido","Alchemical":"Alquímico Desconhecido","Relic":"Relíquia Desconhecida","Container":"Contêiner Desconhecido","Item":"Item Desconhecido","Description":"Sem identificação. O que é e o que faz continuam um mistério até a identificação.","Effect":"Efeito Desconhecido","Power":"Relíquia Desconhecida","EffectHint":"Identifique o item para saber o que isto faz."},"LoreRelic":"Relíquia {base}","LockUse":"Não pode ser equipado até ser identificado","LockUseHint":"Enquanto oculto, jogadores não podem equipar nem usar. Revele para liberar.","UseLocked":"{name} precisa ser identificado antes de ser equipado ou usado."},
       "Relic": {
         "Slots": {"CursedStuck":"{name} está Amaldiçoado e Vinculado: não pode ser removido até o Mestre retirar a maldição.","NotCumulative":"Bônus não são cumulativos: {kept} permanece ({name} não é maior).","CursedLocked":"{name} é Amaldiçoada: só o Mestre (um Ritual) pode removê-la.","CursedBound":"{name} é Amaldiçoado: continua Vinculado até a maldição ser removida (Mestre).","UsedUp":"{name} ({item}) foi consumida.","CurseSelf":"Amaldiçoado: {name}","CurseIn":"Amaldiçoado: {name} (em {item})","Title":"Relíquias","Counter":"Espaços de Relíquia: {used} de {count} usados","Empty":"Espaço de Relíquia vazio","EmptyHint":"Espaço de Relíquia vazio. Arraste uma Relíquia de um compêndio ou inventário para ele.","Remove":"Remover","NotRelic":"Só Relíquias podem ser anexadas a um espaço de Relíquia.","Mismatch":"{name} só pode ser anexada a: {targets}.","Fabled":"Uma Relíquia Lendária não aceita outras Relíquias.","Full":"Todos os espaços de Relíquia de {name} estão ocupados.","NotOwner":"Você não possui {name}."},
         "FIELDS": {
@@ -2965,6 +3061,7 @@
         "Types": {
           "Acid": "Ácido",
           "Concoction": "Poção Alquímica",
+          "Consumable": "Consumível",
           "Explosive": "Explosivo",
           "Oil": "Óleo",
           "Poison": "Veneno",
@@ -2974,11 +3071,12 @@
         "TypeHints": {
           "Acid": "Substâncias corrosivas.",
           "Concoction": "Substâncias gerais.",
+          "Consumable": "Beba para obter seu efeito.",
           "Explosive": "Bombas e combustíveis.",
-          "Oil": "Cobre uma Arma, até 5 munições, um quadrado de 5 pés, ou um Ser de tamanho Pequeno a Grande. A cobertura dura um Quarto de Dia, ou até que outro óleo seja aplicado.",
-          "Poison": "Afeta um Alvo submetido a ele das formas indicadas. Uma arma untada com ele permanece untada até acertar um Ataque ou até um Quarto de Dia (o que vier primeiro).",
-          "Potion": "Poções alquímicas que causam efeitos mágicos quando consumidas.",
-          "Torch": "Fornece Luz Próxima por 1 hora."
+          "Oil": "Pode cobrir uma Arma, até 5 munições, 1 quadrado, ou um Ser de tamanho Pequeno a Grande. A cobertura dura um Quarto de Dia, ou até que outro óleo seja aplicado. Um frasco cheio alimenta uma lanterna acesa por um Quarto de Dia.",
+          "Poison": "Afeta um Alvo submetido a ele das formas indicadas. Uma Arma untada com ele permanece untada até acertar um Ataque ou até um Quarto de Dia (o que vier primeiro).",
+          "Potion": "Consumíveis com efeitos mágicos.",
+          "Torch": "Emite Luz por 1 Hora, considere até Próximo, salvo indicação em contrário."
         }
       },
       "VehiclePart": {
@@ -3033,6 +3131,8 @@
         "PermanentHint": "Este efeito está sempre ativo. Use para talentos, bônus permanentes, ou bônus de armadura equipada que não requerem uso ativo do item.",
         "WhenEquipped": "Quando Equipado",
         "WhenEquippedHint": "Este efeito só se aplica enquanto o item está equipado (armas, armaduras, acessórios). O efeito desliga quando desequipado.",
+        "Drink": "Ao beber (Poções)",
+        "DrinkHint": "Nunca se aplica pelo próprio item. Usar a Poção ou o Consumível coloca uma cópia em quem bebe (você, ou o Aliado que você Alveja), com a duração definida no efeito.",
         "OnUse": "Apenas ao Usar",
         "OnUseHint": "Este efeito só se aplica ao fazer rolagens COM este item específico. Use para propriedades de arma (Afiada, Cruel), modificadores de magia, ou bônus específicos de item.",
         "Self": "Este item",
@@ -3095,7 +3195,7 @@
     },
     "PropertyHints": {
       "Cleave": "Ignora Flanqueado nos ataques. Você pode reduzir seu dado um tamanho para acertar outro Alvo ao alcance, por redução de tamanho.",
-      "Defense": "Você pode fazer uma Checagem de Ataque em vez de uma Salvaguarda de Reflexo. Se passar, reduz o dano que sofre pelos dados de dano de cada Arma de Defesa equipada. Críticos nessa Checagem de Ataque podem somar o Atributo à redução de dano.",
+      "Defense": "Pode fazer Checagens de Ataque no lugar de Salvaguardas de Reflexo; se passar, reduz o dano pela maior rolagem entre os dados de dano das suas Armas de Defesa equipadas. Críticos nessa Checagem de Ataque podem somar o Atributo à redução de dano.",
       "Grapple": "Pode Agarrar com a Checagem de Ataque.",
       "Keen": "Crítico 1 ponto mais baixo na Checagem de Ataque.",
       "Long": "Seu Alcance é dobrado.",
@@ -3113,20 +3213,17 @@
     },
     "Metal": {
       "Adamant": "Adamant",
-      "Bronze": "Bronze",
       "ColdIron": "Ferro Frio",
       "Gold": "Ouro",
-      "Iron": "Ferro",
       "Silver": "Prata",
       "Mythral": "Mythral",
-      "Orichalcum": "Orichalcum",
-      "Steel": "Aço"
+      "Orichalcum": "Orichalcum"
     },
     "MetalDescriptions": {
       "Adamant": "Conta como 1 Espaço a mais para Equipar, +1 à Armadura (se Armadura) ou ao dano da Arma.",
       "ColdIron": "Feéricos são Fracos ao seu dano.",
       "Gold": "O dado de dano é um dado de contagem regressiva. A Armadura diminui 1 após sofrer dano, quebrando em 0.",
-      "Silver": "Infernais, Licantropos e Mortos-vivos são Fracos ao seu dano.",
+      "Silver": "Seu dano ignora a Imunidade de Infernais, Licantropos e Mortos-vivos.",
       "Mythral": "Conta como 1 Espaço a menos para Equipar, e Armas diminuem o dado de dano em um tamanho.",
       "Orichalcum": "Conta como 1 Espaço a mais para Equipar, e Armas aumentam o dado de dano em um tamanho."
     },
@@ -3867,7 +3964,7 @@
         "slots": "Inventário cheio: não pode Correr"
       },
       "Name": "Correr",
-      "Description": "<p>Ação Correr: Movimento extra neste Turno igual à sua Velocidade. Termina com o Turno.</p>",
+      "Description": "<p>Ação Correr: Velocidade bônus neste Turno igual à sua Velocidade (com bônus e penalidades). Termina com o Turno.</p>",
       "Take": "Correr (+{feet}' neste Turno)",
       "Active": "Correndo: +{feet}' neste Turno",
       "End": "encerrar Correr"
@@ -3880,6 +3977,11 @@
         "Moved": "Você já se moveu neste Turno: não pode abrir mão do Movimento",
         "Skipped": "Movimento já abdicado neste Turno",
         "NoSpeed": "Sem Deslocamento: não pode abrir mão do Movimento"
+      },
+      "Waived": {
+        "Title": "Manobra Ágil",
+        "Kept": "<strong>{name}</strong> usa <strong>{source}</strong> sem abrir mão do Movimento.",
+        "KeptNoSource": "<strong>{name}</strong> usa uma Habilidade sem abrir mão do Movimento."
       }
     },
     "MoveRangeOverlay": {
@@ -4002,7 +4104,6 @@
       "Sections": {
         "packSync": "Atualização dos Compêndios",
         "rolls": "Rolagens e Dano",
-        "defense": "Defesa",
         "equipment": "Equipamento",
         "automation": "Automação de Classes",
         "casting": "Regras de Conjuração",

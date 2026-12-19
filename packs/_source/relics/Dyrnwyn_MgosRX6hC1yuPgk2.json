@@ -3,18 +3,18 @@
   "type": "equipment",
   "img": "icons/weapons/swords/sword-runed-glowing.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Longsword with a pure white blade and jewel-studded hilt. It has the following Powers:</span></p><ul><li><span class=\"fontstyle2\">(+2) Weapon:</span><span class=\"fontstyle0\"> Deals an extra +2 damage.</span></li><li><span class=\"fontstyle2\">Evil's Bane:</span><span class=\"fontstyle0\"> Deals an extra damage die to Hellspawn and Undead.</span></li><li><span class=\"fontstyle2\">Silvering:</span><span class=\"fontstyle0\"> Attacks with it count as Silvered.</span></li><li><span class=\"fontstyle2\">Smite I:</span><span class=\"fontstyle0\"> Targets that take damage from it are also Burning (Cd4) with holy flame that ignores Immune.</span></li></ul>",
+    "description": "<p><strong>(+2) Weapon:</strong> +2 bonus to its damage die.</p><p><strong>Evil's Bane:</strong> Deals an extra Weapon damage die to Hellspawn and Undead.</p><p><strong>Smite:</strong> Its attacks count as Silvered and hit Targets are Burning (Cd4, ignores Immune).</p>",
     "equipmentType": "weapon",
     "locked": true,
     "equipped": false,
     "quantity": 1,
     "baseCost": {
-      "gold": 25000,
+      "gold": 2825,
       "silver": 0,
       "copper": 0
     },
     "baseSlots": 2,
-    "metal": "none",
+    "metal": "silver",
     "damageType": "-",
     "damageAmount": "",
     "properties": [
@@ -30,7 +30,7 @@
     "immunities": [],
     "gearCategory": "",
     "alchemicalType": "concoction",
-    "lore": "Fabled Relic Longsword",
+    "lore": "Fabled Relic Longsword (Silver)",
     "damageTypeOneHand": "slashing",
     "damageTypeTwoHands": "slashing",
     "forgeable": true,
@@ -116,7 +116,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>Deals an extra +2 damage.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],
@@ -138,8 +138,8 @@
       "_key": "!items.effects!MgosRX6hC1yuPgk2.CY94GIRvl1oTJ24W"
     },
     {
-      "name": "Silvering",
-      "img": "icons/magic/control/buff-flight-wings-runes-blue-white.webp",
+      "name": "Smite",
+      "img": "icons/magic/control/buff-flight-wings-runes-purple-orange.webp",
       "_id": "SO98AgepG4YRgOlP",
       "type": "base",
       "system": {
@@ -159,7 +159,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>Attacks with it count as Silvered.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": false,
       "statuses": [],

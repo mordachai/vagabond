@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/sonic/explosion-shock-wave-teal.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">You create an illusionary Object or effect which fits either within the area, or on the Target for the duration. The Object isn't tangible form and can't deal damage. However, its appearance, movement, and sound it produces are up to you. If any action is taken to investigate the Object, make a Cast Check to determine the outcome. When you Focus on it, you can change any of these aspects of the illusion.</span></p>",
+    "description": "<p>Creates an intangible, stationary, and illusory image or effect within the delivery for the duration. You control the image's appearance and sound, and can change any these aspects when you Focus on it. You make Cast Checks to resolve any interactions with it.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -25,7 +25,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

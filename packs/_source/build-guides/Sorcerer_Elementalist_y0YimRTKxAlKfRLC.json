@@ -51,7 +51,7 @@
       "silver": 31,
       "copper": 0
     },
-    "biography": "<h2>Sorcerer - Elementalist — Build Guide</h2>\n<p><em>Core Rulebook v3 Alpha 4, Appendix C. This Hero is built at Level 1 with no Ancestry — pick one, rename the Hero, and adjust anything you like.</em></p>\n<h3>Stats at Level 10</h3>\n<p><strong>MIT</strong> 7 · <strong>DEX</strong> 3 · <strong>AWR</strong> 5 · <strong>RSN</strong> 5 · <strong>PRS</strong> 7 · <strong>LUK</strong> 3</p>\n<h3>Perks by Level</h3><ul>\n<li><strong>1st:</strong> Quality Assurance, Vehement Magic <em>(already on this sheet)</em></li>\n<li><strong>3rd:</strong> Secret of Mana</li>\n<li><strong>5th:</strong> Secret of Mana</li>\n<li><strong>7th:</strong> Endless Stamina</li>\n<li><strong>9th:</strong> Heightened Magnetism</li>\n</ul>\n<h3>Spells</h3><p>Burn, Freeze, Disintegrate, Ward; get Hold, Rust, Sleep, and Tempo later</p>",
+    "biography": "<h2>Sorcerer - Elementalist — Build Guide</h2>\n<p><em>Core Rulebook v3 Alpha 5, Appendix C. This Hero is built at Level 1 with no Ancestry — pick one, rename the Hero, and adjust anything you like.</em></p>\n<h3>Stats at Level 10</h3>\n<p><strong>MIT</strong> 7 · <strong>DEX</strong> 3 · <strong>AWR</strong> 5 · <strong>RSN</strong> 5 · <strong>PRS</strong> 7 · <strong>LUK</strong> 3</p>\n<h3>Perks by Level</h3><ul>\n<li><strong>1st:</strong> Quality Assurance, Vehement Magic <em>(already on this sheet)</em></li>\n<li><strong>3rd:</strong> Secret of Mana</li>\n<li><strong>5th:</strong> Secret of Mana</li>\n<li><strong>7th:</strong> Endless Stamina</li>\n<li><strong>9th:</strong> Heightened Magnetism</li>\n</ul>\n<h3>Spells</h3><p>Burn, Freeze, Disintegrate, Ward; get Hold, Rust, Sleep, and Tempo later</p>",
     "details": {
       "constructed": true,
       "builderDismissed": false
@@ -1110,7 +1110,7 @@
       "type": "spell",
       "img": "icons/magic/fire/explosion-flame-lightning-strike.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">If the Target isn't immune to Fire, they are Burning (Cd4, or until it is doused). This Burning Status does not require Focus.</span></p>",
+        "description": "<p>The Target is Burning (Cd4, or until doused). This Burning does not require Focus.</p>",
         "damageType": "fire",
         "duration": "Until your next turn",
         "crit": "The Cd4 instead starts at a Cd6.",
@@ -1151,10 +1151,10 @@
       "type": "spell",
       "img": "icons/magic/water/barrier-ice-crystal-wall-faceted-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Any freestanding water in the area is frozen. If the Target is a Being, its Speed is reduced by 10'. Alternatively, you can create an Object made of ice that can fit within the area, and is of a shape of your choice (such as an icicle dagger or a block of ice). If needed, the Object has HD: 1 (4 HP) and is Weak: Fire.</span></p><p><span class=\"fontstyle0\">Any of these effects last for the duration.</span></p>",
+        "description": "<p>For the duration, choose one of the following:</p><ul><li>Freeze freestanding water in the delivery, which can create ice Objects (4 HP; 1 Armor; Weak: Fire).</li><li>Reduce the Speed of Targets that aren't Immune to Cold by 10'.</li></ul>",
         "damageType": "cold",
         "duration": "Until your next turn",
-        "crit": "Duration is continual.",
+        "crit": "",
         "favorite": true,
         "noRollRequired": true,
         "targetBeings": true,
@@ -1167,7 +1167,7 @@
           "label": "Freeze",
           "runAsGM": true
         },
-        "critNoFocus": true,
+        "critNoFocus": false,
         "focusOnCast": true,
         "surface": {
           "enabled": true,
@@ -1191,7 +1191,7 @@
       "type": "spell",
       "img": "icons/magic/lightning/barrier-shield-orb-pink.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A nonmagical, non-metal Target of 1 or fewer Slots is destroyed. The Slots of the Target can increase by spending Mana, increasing by 1 per Mana spent to do so. Any Target reduced to 0 HP or destroyed by this Spell is reduced to ash.</span></p>",
+        "description": "<p>Destroys non-metal, non-Relic Items of 1 or fewer Slots. Any Target reduced to 0 HP or destroyed by this Spell is reduced to ash.</p><p><strong>Upcast:</strong> The Slots increase by one per Mana spent to upcast.</p>",
         "damageType": "shock",
         "duration": "Until your next turn",
         "crit": "",
@@ -1210,7 +1210,7 @@
       "type": "spell",
       "img": "icons/magic/defensive/shield-barrier-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The Target has +1 Armor.</span></p><p><span class=\"fontstyle0\">You must spend 1 Mana per Target to Focus on this Spell, even for willing Targets.</span></p><p><strong>Upcast:</strong> When the Target takes damage from an attack or Cast, you can upcast this Spell to make a Cast Check to reduce the damage taken by 1d6 per Mana spent on the upcast if you pass.</p>",
+        "description": "<p>For the duration, Targets have +1 Armor and, when a Target takes damage from an attack or Cast, you can spend Mana to make a Cast Check to reduce the damage taken by 1d6 per Mana spent.</p><p>You must spend 1 Mana per Target to Focus on this Spell, even for willing Targets.</p>",
         "damageType": "-",
         "duration": "Until your next turn",
         "crit": "",

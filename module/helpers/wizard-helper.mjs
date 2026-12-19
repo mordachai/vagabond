@@ -1,6 +1,7 @@
 import { classFeatureText } from './feature-text.mjs';
 import { buildMacroButtonHTML } from './item-macro.mjs';
 import { VagabondChatCard } from './chat-card.mjs';
+import { TempSpells, isKnownSpell } from './temp-spells.mjs';
 
 /**
  * Wizard — Extracurricular (feature button).
@@ -15,12 +16,9 @@ import { VagabondChatCard } from './chat-card.mjs';
  *
  * Archwizard ("Cast Spells you do not know, but you cannot spend Mana to upcast them"): a feature button opens a
  * selector of every Spell in the Spells compendium you do not know (4 columns, 32px image + name). The pick is put on
- * the actor as a temporary copy (`flags.vagabond.archwizardTemp`) and its normal Cast dialog opens. The Archwizard
- * button glows while the copy exists (right-click ends it = deletes the copy). The copy removes itself once the Cast is
- * resolved: a successful Cast records what is still to resolve (`flags.vagabond.archwizardPending` = damage applied,
- * the Spell's macro buttons used) and each of those clears its part; when nothing is left the copy is deleted. A Cast
- * with no damage and no macro is deleted a moment after it succeeds. A failed or cancelled Cast keeps the copy (Luck
- * rerolls need it) until the next pick or the right-click. "No upcasting" is text: leave the Delivery and Mana alone.
+ * the actor as a temporary copy (`flags.vagabond.archwizardTemp`, life cycle in TempSpells) and its normal Cast dialog
+ * opens. The Archwizard button glows while the copy exists (right-click ends it = deletes the copy). "No upcasting" is
+ * text: leave the Delivery and Mana alone.
  *
  * Page Master (learn a Spell for the Shift) is text only.
  *
@@ -50,7 +48,7 @@ export class WizardHelper {
       ui.notifications.warn(this.#L('NoStudied', { name: actor.name }));
       return;
     }
-    const spells = actor.items.filter(i => i.type === 'spell' && !i.flags?.vagabond?.archwizardTemp).sort((a, b) => a.name.localeCompare(b.name));
+    const spells = actor.items.filter(isKnownSpell).sort((a, b) => a.name.localeCompare(b.name));
     if (!spells.length) {
       ui.notifications.warn(this.#L('NoSpells', { name: actor.name }));
       return;
@@ -110,11 +108,6 @@ export class WizardHelper {
   /*  Archwizard                                  */
   /* -------------------------------------------- */
 
-  /** Temporary Archwizard copies on the actor. */
-  static #archwizardCopies(actor) {
-    return actor.items.filter(i => i.type === 'spell' && i.flags?.vagabond?.archwizardTemp);
-  }
-
   /** Markup of the Spell selector: search box + a 4-column grid of 32px image + name options. */
   static #selectorHTML(entries) {
     const esc = (s) => foundry.utils.escapeHTML(String(s ?? ''));
@@ -146,7 +139,7 @@ export class WizardHelper {
       ui.notifications.warn(game.i18n.localize('VAGABOND.Archwizard.NoPack'));
       return;
     }
-    const known = new Set(actor.items.filter(i => i.type === 'spell' && !i.flags?.vagabond?.archwizardTemp).map(i => i.name));
+    const known = new Set(actor.items.filter(isKnownSpell).map(i => i.name));
     const index = await pack.getIndex();
     const entries = index.filter(e => (!e.type || e.type === 'spell') && !known.has(e.name))
       .map(e => ({ uuid: e.uuid ?? `${pack.collection}.Item.${e._id}`, name: e.name, img: e.img }))
@@ -188,13 +181,9 @@ export class WizardHelper {
     const source = await fromUuid(uuid);
     if (!source || source.type !== 'spell') return;
 
-    const old = this.#archwizardCopies(actor).map(i => i.id);
-    if (old.length) await actor.deleteEmbeddedDocuments('Item', old);
     const data = source.toObject();
-    delete data._id;
     foundry.utils.setProperty(data, 'flags.core.sourceId', uuid);
-    foundry.utils.setProperty(data, 'flags.vagabond.archwizardTemp', true);
-    const [copy] = await actor.createEmbeddedDocuments('Item', [data]);
+    const copy = await TempSpells.put(actor, data, 'archwizardTemp');
     if (!copy) return;
 
     const card = new VagabondChatCard()
@@ -206,81 +195,17 @@ export class WizardHelper {
     await card.send();
 
     // Open the normal Cast dialog for the temporary copy (needs the character sheet's spell handler)
-    const handler = actor.sheet?.spellHandler;
-    if (handler) await handler.castSpell(new MouseEvent('click'), { dataset: { spellId: copy.id } });
-    else ui.notifications.info(game.i18n.format('VAGABOND.Archwizard.CastFromSheet', { spell: copy.name }));
+    await TempSpells.openCast(actor, copy);
   }
 
   /** Is an Archwizard copy on the actor (the glowing state of the button)? */
   static hasArchwizardCopy(actor) {
-    return actor?.type === 'character' && this.#archwizardCopies(actor).length > 0;
+    return actor?.type === 'character' && TempSpells.copies(actor, 'archwizardTemp').length > 0;
   }
 
   /** End the Archwizard Cast (right-click on the glowing button): delete the temporary copy. */
   static async endArchwizard(actor) {
     if (actor?.type !== 'character' || !actor.isOwner) return;
-    const ids = this.#archwizardCopies(actor).map(i => i.id);
-    if (ids.length) await actor.deleteEmbeddedDocuments('Item', ids);
-  }
-
-  /** The temporary copy a hook payload refers to, or null (owner's client only). */
-  static #tempCopy(actor, itemId) {
-    const item = itemId ? actor?.items?.get(itemId) : null;
-    return (item?.type === 'spell' && item.flags?.vagabond?.archwizardTemp && actor.isOwner) ? item : null;
-  }
-
-  /** Delete the copy a moment later (the Cast / apply flow that triggered this is still finishing). */
-  static #deleteSoon(actor, copy, ms = 2500) {
-    setTimeout(() => {
-      if (actor.items.get(copy.id)?.flags?.vagabond?.archwizardTemp) {
-        actor.deleteEmbeddedDocuments('Item', [copy.id]).catch(err => console.warn('vagabond | Archwizard: could not remove the Spell', err));
-      }
-    }, ms);
-  }
-
-  /** The Cast succeeded: record what is left to resolve, or schedule the removal when nothing is. */
-  static #onCast(actor, itemId) {
-    const copy = this.#tempCopy(actor, itemId);
-    if (!copy) return;
-    const state = actor.sheet?.spellHandler?._getSpellState?.(copy.id);
-    const delivery = String(state?.deliveryType ?? '').toUpperCase();
-    const damage = copy.system.damageType !== '-' && (state?.damageDice ?? 1) >= 1 && delivery !== 'GLYPH' && delivery !== 'IMBUE';
-    const macros = ['macro', 'hitMacro'].filter(slot => copy.system[slot]?.enabled && (copy.system[slot].uuid || copy.system[slot].command));
-    if (!damage && !macros.length) return this.#deleteSoon(actor, copy, 4000);
-    copy.setFlag('vagabond', 'archwizardPending', { damage, macros })
-      .catch(err => console.warn('vagabond | Archwizard: could not record the Cast', err));
-  }
-
-  /** One part of the Cast was resolved (`damage` applied, or a `macro` slot used): delete the copy when all are. */
-  static #resolve(actor, copy, part) {
-    const pending = copy.getFlag('vagabond', 'archwizardPending');
-    if (!pending) return;
-    const next = {
-      damage: part === 'damage' ? false : !!pending.damage,
-      macros: (pending.macros ?? []).filter(slot => slot !== part),
-    };
-    if (!next.damage && !next.macros.length) return this.#deleteSoon(actor, copy);
-    copy.setFlag('vagabond', 'archwizardPending', next)
-      .catch(err => console.warn('vagabond | Archwizard: could not record the Cast', err));
-  }
-
-  /** Register the hooks. Synchronous, called once at module load. */
-  static registerHooks() {
-    Hooks.on('vagabond.actorActed', (actor, { source, itemId } = {}) => {
-      if (source === 'cast') this.#onCast(actor, itemId);
-    });
-    // Damage of the Cast landed (Apply Direct / auto-apply on a Save)
-    Hooks.on('vagabond.postDamageApply', (ctx) => {
-      const actor = ctx?.attackerActor;
-      const copy = this.#tempCopy(actor, ctx?.sourceItem?.id);
-      if (copy) this.#resolve(actor, copy, 'damage');
-    });
-    // One of the Spell's macro buttons was used
-    Hooks.on('vagabond.itemMacroExecuted', ({ itemUuid, slot } = {}) => {
-      const item = itemUuid ? fromUuidSync(itemUuid) : null;
-      const actor = item?.actor;
-      const copy = this.#tempCopy(actor, item?.id);
-      if (copy && slot) this.#resolve(actor, copy, slot);
-    });
+    await TempSpells.clear(actor, 'archwizardTemp');
   }
 }

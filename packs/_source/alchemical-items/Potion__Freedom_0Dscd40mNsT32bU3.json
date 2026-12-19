@@ -32,7 +32,63 @@
     "lore": "",
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Potion, Freedom",
+      "img": "icons/consumables/potions/potion-round-stopped-yellow-green.webp",
+      "_id": "ulOkXgWKhEByHV8C",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.statusImmunities",
+            "value": "restrained",
+            "priority": null,
+            "type": "add"
+          },
+          {
+            "key": "system.statusImmunities",
+            "value": "paralyzed",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "freedom"
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!0Dscd40mNsT32bU3.ulOkXgWKhEByHV8C"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

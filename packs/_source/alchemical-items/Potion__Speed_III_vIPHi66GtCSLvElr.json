@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/bottle-conical-corked-cyan.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">This thin blue liquid tightens the consumer’s muscles. For 1 Hour, the consumer’s Speed is increased by 15 feet.</span></p>",
+    "description": "<p>For 1 Hour, the consumer's Speed is increased by 5' per Rank.</p><table><thead><tr><th>Rank</th><th>Speed Bonus</th><th>Value</th></tr></thead><tbody><tr><td>Speed I</td><td>+5'</td><td>2g 50s</td></tr><tr><td>Speed II</td><td>+10'</td><td>7g 50s</td></tr><tr><td>Speed III</td><td>+15'</td><td>25g</td></tr></tbody></table>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -32,7 +32,57 @@
     "lore": "",
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Potion, Speed III",
+      "img": "icons/consumables/potions/bottle-conical-corked-cyan.webp",
+      "_id": "QdjodDjIIDzYgPq2",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.speedModifier",
+            "value": "15",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "speed"
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!vIPHi66GtCSLvElr.QdjodDjIIDzYgPq2"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

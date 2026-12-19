@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/defensive/shield-barrier-blue.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target has +1 Armor.</span></p><p><span class=\"fontstyle0\">You must spend 1 Mana per Target to Focus on this Spell, even for willing Targets.</span></p><p><strong>Upcast:</strong> When the Target takes damage from an attack or Cast, you can upcast this Spell to make a Cast Check to reduce the damage taken by 1d6 per Mana spent on the upcast if you pass.</p>",
+    "description": "<p>For the duration, Targets have +1 Armor and, when a Target takes damage from an attack or Cast, you can spend Mana to make a Cast Check to reduce the damage taken by 1d6 per Mana spent.</p><p>You must spend 1 Mana per Target to Focus on this Spell, even for willing Targets.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -37,7 +37,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

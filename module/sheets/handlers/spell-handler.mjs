@@ -3,6 +3,7 @@ import { FocusLink } from '../../helpers/focus-link.mjs';
 import { MacroAutoRun } from '../../helpers/macro-autorun.mjs';
 import { SpellCastDialog } from '../../applications/spell-cast-dialog.mjs';
 import { SpellTargetPicker } from '../../helpers/spell-target-picker.mjs';
+import { CastSource } from '../../helpers/cast-source.mjs';
 import { SpellPlacement } from '../../helpers/spell-placement.mjs';
 import { castGateMessage } from '../../helpers/item-macro.mjs';
 import { VagabondRollBuilder as _AutoFailRB, VagabondRollBuilder } from '../../helpers/roll-builder.mjs';
@@ -620,19 +621,10 @@ export class SpellHandler {
     const finalTotal = Math.max(0, baseCosts.totalCost + manaOverrideDelta);
     const costs = { ...baseCosts, totalCost: finalTotal };
 
-    // Validation: Enough mana
-    if (costs.totalCost > this.actor.system.mana.current) {
-      ui.notifications.error(
-        `Not enough mana! Need ${costs.totalCost}, have ${this.actor.system.mana.current}.`
-      );
-      return;
-    }
-
-    // Validation: Within casting max
-    if (costs.totalCost > this.actor.system.mana.castingMax) {
-      ui.notifications.error(
-        `Cost exceeds casting max! Max: ${this.actor.system.mana.castingMax}, Cost: ${costs.totalCost}.`
-      );
+    // Validation: enough Mana, within the casting max (or what the Relic it is Cast from pays)
+    const unpaid = CastSource.check(this.actor, spell, costs.totalCost);
+    if (unpaid) {
+      ui.notifications.error(unpaid);
       return;
     }
 
@@ -644,18 +636,14 @@ export class SpellHandler {
       actorImg: token.document.texture.src,
     }));
 
-    // Get mana skill
-    const manaSkill = this.actor.system.classData?.manaSkill;
-    if (!manaSkill) {
-      ui.notifications.error('No mana skill configured for this class!');
+    // The Cast Skill: the Class', or the Relic's (CastSource)
+    const castSkill = CastSource.skill(this.actor, spell);
+    if (!castSkill) {
+      if (this.actor.system.classData?.isSpellcaster) ui.notifications.error('No mana skill configured for this class!');
+      else ui.notifications.warn('Your class cannot cast spells!');
       return;
     }
-
-    // Check if spellcaster
-    if (!this.actor.system.classData?.isSpellcaster) {
-      ui.notifications.warn('Your class cannot cast spells!');
-      return;
-    }
+    const manaSkill = castSkill.key;
 
     // Check for auto-fail conditions (Dead, or the casting skill is built on a failed Stat)
     if (_AutoFailRB.autoFails(this.actor, manaSkill)) {
@@ -670,7 +658,7 @@ export class SpellHandler {
     }
 
     // Get skill information for display
-    const skill = this.actor.system.skills[manaSkill];
+    const { skill } = castSkill;
     const difficulty = skill.difficulty;
 
     // Check if spell bypasses roll requirement
@@ -832,7 +820,9 @@ export class SpellHandler {
     }
     if (state.focusHeld) manaCost += focusCost;
     const castUpdate = {};
-    if (manaCost > 0) castUpdate['system.mana.current'] = this.actor.system.mana.current - manaCost;
+    // A Relic pays its part first (Charges, a stored casting)
+    const ownMana = await CastSource.pay(this.actor, spell, manaCost);
+    if (ownMana > 0) castUpdate['system.mana.current'] = this.actor.system.mana.current - ownMana;
     // Per-Target Focus Mana each Round falls back to this count (FocusUpkeep.roundCost)
     if (state.focusHeld && FocusUpkeep.rule(spell)?.perTarget) {
       castUpdate[`flags.vagabond.focusTargets.${spell.id}`] = Math.max(1, costs.focusTargets ?? castTargets.length);
@@ -938,8 +928,9 @@ export class SpellHandler {
     const deliveryText = totalArea ? `${deliveryName} ${totalArea}` : deliveryName;
 
     // Get the mana skill's stat for crit bonus damage
-    const manaSkillKey = this.actor.system.classData?.manaSkill;
-    const manaSkill = manaSkillKey ? this.actor.system.skills[manaSkillKey] : null;
+    const castSkill = CastSource.skill(this.actor, spell);
+    const manaSkillKey = castSkill?.key;
+    const manaSkill = castSkill?.skill ?? null;
     const manaSkillStat = manaSkill?.stat || 'reason'; // Fallback to reason if not found
 
     // Determine if we should auto-roll damage (skip if 0 dice = effect-only cast)

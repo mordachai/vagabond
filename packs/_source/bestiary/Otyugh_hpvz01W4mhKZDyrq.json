@@ -95,7 +95,7 @@
     "abilities": [
       {
         "name": "Otyugh Disease",
-        "description": "Beings that aren't otyughs that are Sickened this way must pass an an [Endure] Save every day or lose 3 (d6) from their Max HP. This reduction to their Max HP lasts while they are Sickened by this disease."
+        "description": "Beings that aren't otyughs that are Sickened this way must pass an [Endure] Save every day or lose 3 (d6) from their Max HP. This reduction to their Max HP lasts while they are Sickened by this disease."
       }
     ],
     "universalDamageBonus": 0,

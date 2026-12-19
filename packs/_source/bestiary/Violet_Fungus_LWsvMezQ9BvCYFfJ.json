@@ -35,7 +35,7 @@
       "sickened"
     ],
     "zone": "frontline",
-    "description": "(Plant) An otherwise inoccuous mushroom that releases poisonous spores and its viney, mycelium tendrils when disturbed.",
+    "description": "(Plant) An otherwise innocuous mushroom that releases poisonous spores and its viney, mycelium tendrils when disturbed.",
     "actions": [
       {
         "name": "Combo",

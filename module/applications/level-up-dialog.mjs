@@ -17,6 +17,7 @@
 import { CharacterBuilderDataService } from './char-builder/services/data-service.mjs';
 import { CurrencyHelper } from '../helpers/currency-helper.mjs';
 import { VagabondChatCard } from '../helpers/chat-card.mjs';
+import { isKnownSpell } from '../helpers/temp-spells.mjs';
 import { effectModeToChangeType } from '../helpers/effects.mjs';
 import { AlchemyHelper } from '../helpers/crafting/alchemy-helper.mjs';
 import { AlchemyLab } from '../helpers/alchemy-lab.mjs';
@@ -699,7 +700,7 @@ export class LevelUpDialog extends HandlebarsApplicationMixin(ApplicationV2) {
       };
     });
 
-    const ownedSpells = this.actor.items.filter(i => i.type === 'spell');
+    const ownedSpells = this.actor.items.filter(isKnownSpell);
     const known = new Set(ownedSpells.map(i => LevelUpDialog._spellKey(i.name)));
     const knownIds = new Set(ownedSpells.map(i => LevelUpDialog._docId(i._stats?.compendiumSource ?? i.flags?.core?.sourceId)));
     // `ids[i]` = every doc of that guide Spell (paired Spells like Tempo +/- have two)
@@ -1010,7 +1011,7 @@ export class LevelUpDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     const maxNewSpells = this.newSpellSlots;
 
     // Get existing spells - match by both sourceId (compendium UUID) and name (fallback)
-    const ownedSpellItems = this.actor.items.filter(i => i.type === 'spell');
+    const ownedSpellItems = this.actor.items.filter(isKnownSpell);
     const existingSpellUuids = new Set(
       ownedSpellItems.map(i => i.flags?.core?.sourceId).filter(Boolean)
     );
@@ -1255,14 +1256,14 @@ export class LevelUpDialog extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Check has any spell
     if (prereqs.hasAnySpell) {
-      const hasSpells = this.actor.items.some(i => i.type === 'spell');
+      const hasSpells = this.actor.items.some(isKnownSpell);
       if (!hasSpells) missing.push(game.i18n.localize('VAGABOND.Item.Perk.HasAnySpell'));
     }
 
     // Check specific spells
     if (prereqs.spells?.length > 0) {
       const ownedSpellUuids = new Set(
-        this.actor.items.filter(i => i.type === 'spell').map(i => i.flags?.core?.sourceId || i.uuid)
+        this.actor.items.filter(isKnownSpell).map(i => i.flags?.core?.sourceId || i.uuid)
       );
       for (const spellUuid of prereqs.spells) {
         if (!spellUuid) continue;
@@ -1280,7 +1281,7 @@ export class LevelUpDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     // Check spell OR groups
     if (prereqs.spellOrGroups?.length > 0) {
       const ownedSpellUuids = new Set(
-        this.actor.items.filter(i => i.type === 'spell').map(i => i.flags?.core?.sourceId || i.uuid)
+        this.actor.items.filter(isKnownSpell).map(i => i.flags?.core?.sourceId || i.uuid)
       );
       for (const group of prereqs.spellOrGroups) {
         let groupMet = false;
@@ -1385,12 +1386,12 @@ export class LevelUpDialog extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Has any spell
     if (prereqs.hasAnySpell) {
-      const has = this.actor.items.some(i => i.type === 'spell');
+      const has = this.actor.items.some(isKnownSpell);
       list.push({ text: 'Knows at least one spell', met: has });
     }
 
     // Specific spells
-    const ownedUuids = new Set(this.actor.items.filter(i => i.type === 'spell').map(i => i.flags?.core?.sourceId || i.uuid));
+    const ownedUuids = new Set(this.actor.items.filter(isKnownSpell).map(i => i.flags?.core?.sourceId || i.uuid));
     if (prereqs.spells?.length > 0) {
       for (const uuid of prereqs.spells) {
         if (!uuid) continue;
@@ -1819,7 +1820,7 @@ export class LevelUpDialog extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Check if already owned by the actor (compendium source id, never name)
     const srcId = uuid.split('.').pop();
-    const owned = this.actor.items.some(i => i.type === 'spell' && sourceDocId(i) === srcId);
+    const owned = this.actor.items.some(i => isKnownSpell(i) && sourceDocId(i) === srcId);
 
     if (owned) {
       ui.notifications.warn('You already know this spell.');

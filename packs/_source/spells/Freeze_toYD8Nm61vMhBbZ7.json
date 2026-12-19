@@ -3,10 +3,10 @@
   "type": "spell",
   "img": "icons/magic/water/barrier-ice-crystal-wall-faceted-blue.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Any freestanding water in the area is frozen. If the Target is a Being, its Speed is reduced by 10'. Alternatively, you can create an Object made of ice that can fit within the area, and is of a shape of your choice (such as an icicle dagger or a block of ice). If needed, the Object has HD: 1 (4 HP) and is Weak: Fire.</span></p><p><span class=\"fontstyle0\">Any of these effects last for the duration.</span></p>",
+    "description": "<p>For the duration, choose one of the following:</p><ul><li>Freeze freestanding water in the delivery, which can create ice Objects (4 HP; 1 Armor; Weak: Fire).</li><li>Reduce the Speed of Targets that aren't Immune to Cold by 10'.</li></ul>",
     "damageType": "cold",
     "duration": "Until your next turn",
-    "crit": "Duration is continual.",
+    "crit": "",
     "favorite": false,
     "noRollRequired": true,
     "targetBeings": true,
@@ -19,7 +19,7 @@
       "label": "Freeze",
       "runAsGM": true
     },
-    "critNoFocus": true,
+    "critNoFocus": false,
     "focusOnCast": true,
     "surface": {
       "enabled": true,
@@ -44,7 +44,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

@@ -148,7 +148,7 @@
       "type": "equipment",
       "img": "icons/commodities/stone/masonry-block-cube-grey.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Creates a wall that is 10 feet in length and height, and 1 foot in width. The wall appears in the orientation of the user's choice. It has 20 HP and Armor: 2. The wall crumbles to dust after 1 minute or if it is destroyed.</span></p>",
+        "description": "<p>Creates a 10' × 10' × 1' wall in your chosen orientation (20 HP, Armor: 2). It crumbles to dust after 1 Minute or when destroyed.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -312,7 +312,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-flask-stopped-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Acts as basic oil. However, while coated on a Weapon that is then ignited, its damage against scaled Beings can Explode and ignores 2 Armor.</span></p>",
+        "description": "<p>The attacks of coated Weapons have a +2 bonus to damage against Wyrms.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -324,8 +324,8 @@
         },
         "baseSlots": 1,
         "metal": "none",
-        "damageType": "fire",
-        "damageAmount": "d6",
+        "damageType": "-",
+        "damageAmount": "",
         "properties": [],
         "weaponSkill": "melee",
         "range": "close",
@@ -476,7 +476,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-flask-corked-teal.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">This thin blue liquid tightens the consumer’s muscles. For 1 Hour, the consumer’s Speed is increased by 10 feet.</span></p>",
+        "description": "<p>For 1 Hour, the consumer's Speed is increased by 5' per Rank.</p><table><thead><tr><th>Rank</th><th>Speed Bonus</th><th>Value</th></tr></thead><tbody><tr><td>Speed I</td><td>+5'</td><td>2g 50s</td></tr><tr><td>Speed II</td><td>+10'</td><td>7g 50s</td></tr><tr><td>Speed III</td><td>+15'</td><td>25g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -608,7 +608,57 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Speed II",
+          "img": "icons/consumables/potions/potion-flask-corked-teal.webp",
+          "_id": "Y9Mac7Q6ZfkH56sz",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.speedModifier",
+                "value": "10",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "speed"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.hgtpJIfcDneY2IOH.Y9Mac7Q6ZfkH56sz"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -640,7 +690,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-flask-corked-capped-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Acts as basic oil. However, when coated on a Weapon that is then ignited, attack damage with it can Explode on a 1 if the Target can Cast. If the Target is Focusing and any of the dice do Explode, its Focus ends.</span></p>",
+        "description": "<p>The attacks of coated Weapons that damage Beings able to Cast can Explode, which ends its Focus.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -652,8 +702,8 @@
         },
         "baseSlots": 1,
         "metal": "none",
-        "damageType": "fire",
-        "damageAmount": "d6",
+        "damageType": "-",
+        "damageAmount": "",
         "properties": [],
         "weaponSkill": "melee",
         "range": "close",
@@ -804,7 +854,7 @@
       "type": "equipment",
       "img": "icons/sundries/lights/candle-unlit-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Acts as a basic candle, and fills the air within Near with a cozy odor. Once per Shift, a Being that takes a Breather in this area gains Favor on its next Will Save that Shift.</span></p>",
+        "description": "<p>Sheds Light out to Close, granting those who take a Breather in its Light Favor on their next Will Save that Shift.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -1100,7 +1150,63 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Freedom",
+          "img": "icons/consumables/potions/potion-round-stopped-yellow-green.webp",
+          "_id": "ulOkXgWKhEByHV8C",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.statusImmunities",
+                "value": "restrained",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.statusImmunities",
+                "value": "paralyzed",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "freedom"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.Te9EamXTX1ia2gWF.ulOkXgWKhEByHV8C"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -1132,7 +1238,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-flask-corked-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For 1 Minute, the consumer gains a bonus to Armor and Saves equal to the potion's Rank (+1). Afterward, they can't benefit from another Invulnerability Potion for 1 Day.</span></p>",
+        "description": "<p>For 1 Minute, the consumer gains a bonus to Armor and Saves equal to its Rank. Beings can only benefit from these once per Day.</p><table><thead><tr><th>Rank</th><th>Bonus</th><th>Value</th></tr></thead><tbody><tr><td>Invulnerability I</td><td>+1</td><td>20g</td></tr><tr><td>Invulnerability II</td><td>+2</td><td>500g</td></tr><tr><td>Invulnerability III</td><td>+3</td><td>12500g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -1264,7 +1370,76 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Invulnerability I",
+          "img": "icons/consumables/potions/potion-flask-corked-yellow.webp",
+          "_id": "mfXgga94TYLxLh15",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.armorBonus",
+                "value": "1",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.saves.reflex.bonus",
+                "value": "1",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.saves.endure.bonus",
+                "value": "1",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.saves.will.bonus",
+                "value": "1",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": 60,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "invulnerability",
+                "perDay": true
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.Rn7mJ1yIbcRO4Kr8.mfXgga94TYLxLh15"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -1296,7 +1471,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/flask-red-bubbles-vortex.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A flammable, tar-like fluid that ignites when exposed to oxygen, dealing 2d6 damage and Burning (Cd6) a hit Target.</span></p>",
+        "description": "<p>Target takes d6 damage and is Burning (d6, until an Action is used to extinguish it).</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -1309,7 +1484,7 @@
         "baseSlots": 1,
         "metal": "none",
         "damageType": "fire",
-        "damageAmount": "2d6",
+        "damageAmount": "d6",
         "properties": [],
         "weaponSkill": "melee",
         "range": "close",
@@ -1326,10 +1501,10 @@
             "statusId": "burning",
             "requiresDamage": true,
             "saveType": "none",
-            "duration": "d6",
+            "duration": "",
             "tickDamageEnabled": true,
-            "damageOnTick": "",
-            "damageType": "-"
+            "damageOnTick": "d6",
+            "damageType": "fire"
           }
         ],
         "itemFx": {
@@ -1470,7 +1645,7 @@
       "type": "equipment",
       "img": "icons/magic/holy/chalice-glowing-yellow-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Undead and Hellspawn hit with it take d6 damage and are Burning (Cd4).</span></p>",
+        "description": "<p>Undead and Hellspawn Targets take d6 damage and are Burning (Cd4).</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -1634,7 +1809,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-tube-corked-bubbling-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer of the item regains HP equal to the roll of a countdown die (Cd6). The size of the die is determined by its Rank.</span></p>",
+        "description": "<p>The consumer heals HP equal to a countdown die determined by its Rank.</p><table><thead><tr><th>Rank</th><th>Die</th><th>Value</th></tr></thead><tbody><tr><td>Regeneration I</td><td>Cd4</td><td>5g</td></tr><tr><td>Regeneration II</td><td>Cd6</td><td>10g</td></tr><tr><td>Regeneration III</td><td>Cd8</td><td>100g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -1766,7 +1941,51 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Regeneration II",
+          "img": "icons/consumables/potions/potion-tube-corked-bubbling-green.webp",
+          "_id": "J1nfNdmaLNkrCchT",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "regeneration",
+                "healDie": "d6"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.x5peNybrfY9ZdBRx.J1nfNdmaLNkrCchT"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -1962,7 +2181,7 @@
       "type": "equipment",
       "img": "icons/tools/laboratory/vial-orange.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">When combined with another alchemical item used to make attacks, the catalyst increases the item’s volatility. If the item only Targets a single Being, you can instead Target a point within the same range. If you Pass, all Beings Close to the point are subjected to its effects as if they had been hit with it.</span></p>",
+        "description": "<p>When combined with another Alchemical Item, attacks with it instead Target everything Close to the Target while using the same Attack Check.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -2126,7 +2345,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-tube-corked-glowing-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer regains HP equal to a number of d6 rolls determined by the Potion's Rank, plus a modifier equal to its Rank (3d6+3).</span></p>",
+        "description": "<p>The consumer regains HP equal to a roll determined by its Rank.</p><table><thead><tr><th>Rank</th><th>Roll</th><th>Value</th></tr></thead><tbody><tr><td>Healing I</td><td>d6+1</td><td>2g 50s</td></tr><tr><td>Healing II</td><td>2d6+2</td><td>25g</td></tr><tr><td>Healing III</td><td>3d6+3</td><td>250g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -2290,7 +2509,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-bottle-skull-label-poison-teal.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The Target is Sickened (Cd8, it can't knowingly tell a lie).</span></p><p><span class=\"fontstyle2\"><strong>Consumed:</strong> </span><span class=\"fontstyle0\">Affects Targets who consume it.</span></p>",
+        "description": "<p>The Target is Sickened (Cd8, can't willingly lie).</p><p><strong>Consumed:</strong> Affects Targets who consume it.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -2454,7 +2673,7 @@
       "type": "equipment",
       "img": "icons/sundries/lights/torch-brown-lit.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A torch that burns with an unnaturally crimson flame that unsettles Beasts. While burning, Beasts in the Light it sheds are Frightened until they take damage. Afterwards, it can’t be Frightened this way for 1 Day.</span></p>",
+        "description": "<p>Beasts in its Light become Frightened until they take damage. Afterwards, it can't be Frightened this way for 1 Day.</p>",
         "equipmentType": "alchemical",
         "locked": false,
         "equipped": false,
@@ -2618,7 +2837,7 @@
       "type": "equipment",
       "img": "icons/sundries/lights/torch-white.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">While burning, it sheds Moonlight and counts as a source of ice rather than fire.</span></p>",
+        "description": "<p>Its flame sheds Moonlight, and counts as Cold rather than Fire.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -2782,7 +3001,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-bottle-labeled-medicine-capped-red-black.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Removes the Sickened Status from the consumer.</span></p>",
+        "description": "<p>Cures poison-inflicted Sickened Status.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -2805,7 +3024,7 @@
         "equipmentState": "unequipped",
         "immunities": [],
         "gearCategory": "",
-        "alchemicalType": "concoction",
+        "alchemicalType": "consumable",
         "lore": "",
         "isConsumable": true,
         "armorRating": 1,
@@ -2914,7 +3133,53 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Antitoxin",
+          "img": "icons/consumables/potions/potion-bottle-labeled-medicine-capped-red-black.webp",
+          "_id": "BbWH7rgFmoNJkqur",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "antitoxin",
+                "cure": [
+                  "sickened"
+                ]
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.qFTiCNG58qkM1ayC.BbWH7rgFmoNJkqur"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -2946,7 +3211,7 @@
       "type": "equipment",
       "img": "icons/sundries/lights/candle-lit-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Acts as a torch, but its Light only sheds out to Close.</span></p>",
+        "description": "<p>Sheds Light out to Close.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -3110,7 +3375,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/bottle-conical-bubbling-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer gains these benefits:</span></p><ul><li><span class=\"fontstyle0\">They aren't harmed by Blistering Cold.</span></li><li><span class=\"fontstyle0\">They gain a +2 bonus to Saves against Cold-based attacks and magic.</span></li><li><span class=\"fontstyle0\">They reduce any Cold damage they take by 1 per die used for the damage.</span></li></ul>",
+        "description": "<p>For 1 Hour, the consumer gains these benefits:</p><ul><li>They aren't harmed by Blistering Cold and reduce Cold damage taken by 1 per die.</li><li>They gain a +2 bonus to Saves against Cold-based attacks and magic.</li></ul>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -3242,7 +3507,63 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Cold Resistance",
+          "img": "icons/consumables/potions/bottle-conical-bubbling-blue.webp",
+          "_id": "r9bZUYASy3alXL3u",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.incomingDamageReductionPerDieByType",
+                "value": "cold: 1",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.saveVsStatusBonuses",
+                "value": "cold:any:2",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "cold-resistance"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.udCAX59Rg0rKPjEM.r9bZUYASy3alXL3u"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -3274,7 +3595,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/bottle-conical-corked-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer gains these benefits:</span></p><ul><li><span class=\"fontstyle0\">They gain a +2 bonus to Saves against being Dazed, Paralyzed, and Shock-based attacks and magic.</span></li><li><span class=\"fontstyle0\">They reduce any Shock damage they take by 1 per die used for the damage.</span></li></ul>",
+        "description": "<p>For 1 Hour, the consumer gains these benefits:</p><ul><li>They gain a +2 bonus to Saves against Dazed, Paralyzed, and Shock-based attacks and magic.</li><li>They reduce any Shock damage taken by 1 per die.</li></ul>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -3406,7 +3727,63 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Shock Resistance",
+          "img": "icons/consumables/potions/bottle-conical-corked-yellow.webp",
+          "_id": "Za5XbArUXrP8mjm0",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.incomingDamageReductionPerDieByType",
+                "value": "shock: 1",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.saveVsStatusBonuses",
+                "value": "shock,dazed,paralyzed:any:2",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "shock-resistance"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.4V7wFYMSddNTv7kF.Za5XbArUXrP8mjm0"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -3438,7 +3815,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-bottle-corked-fancy-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer can Move vertically up and down in the air as if by Fly, but must gain momentum to Move horizontally.</span></p>",
+        "description": "<p>For 1 Hour, the consumer can Move vertically up and down in the air as if by Fly.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -3570,7 +3947,50 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Levitation",
+          "img": "icons/consumables/potions/potion-bottle-corked-fancy-blue.webp",
+          "_id": "Gn2nPE8bCaMDh7b3",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "levitation"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.Ji73cNiCR5hEYAs9.Gn2nPE8bCaMDh7b3"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -3602,7 +4022,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-bottle-corked-stopper-ornate-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Acts as basic oil. However, when coated on a Weapon that is then ignited, the Weapon counts as Silvered (p. 79).</span></p>",
+        "description": "<p>Coated Weapons count as Silvered (p. 79).</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -3614,8 +4034,8 @@
         },
         "baseSlots": 1,
         "metal": "none",
-        "damageType": "fire",
-        "damageAmount": "d6",
+        "damageType": "-",
+        "damageAmount": "",
         "properties": [],
         "weaponSkill": "melee",
         "range": "close",
@@ -3766,7 +4186,7 @@
       "type": "equipment",
       "img": "icons/magic/sonic/explosion-impact-shock-wave.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The stone is known to create an ear-shattering bang, and can be thrown at a Being or a point. Anything Near the Target can't hear until the end of its next Turn.</span></p>",
+        "description": "<p>Anything Near the Target is deafened until the end of its next Turn.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -3930,7 +4350,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-round-corked-glowing-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer of the item regains HP equal to the roll of a countdown die (Cd8). The size of the die is determined by its Rank.</span></p>",
+        "description": "<p>The consumer heals HP equal to a countdown die determined by its Rank.</p><table><thead><tr><th>Rank</th><th>Die</th><th>Value</th></tr></thead><tbody><tr><td>Regeneration I</td><td>Cd4</td><td>5g</td></tr><tr><td>Regeneration II</td><td>Cd6</td><td>10g</td></tr><tr><td>Regeneration III</td><td>Cd8</td><td>100g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -4062,7 +4482,51 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Regeneration III",
+          "img": "icons/consumables/potions/potion-round-corked-glowing-green.webp",
+          "_id": "9uzMqTdg7VskTZlA",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "regeneration",
+                "healDie": "d8"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.42e4tCudzhHY5otV.9uzMqTdg7VskTZlA"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -4094,7 +4558,7 @@
       "type": "equipment",
       "img": "icons/weapons/wands/wand-carved-fire.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">This gold-tipped, iron rod glows brightly when struck. When you do, it sheds Light out to Near for a Shift, and the Light it sheds within Close is Sunlight.</span></p>",
+        "description": "<p>When you strike this rod, it sheds Light out to Near for a Shift, and the Light it sheds within Close is considered Sunlight.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -4258,7 +4722,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/bottle-pear-corked-pink.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer gains the ability to control a type of Being they can see for 1 Hour, which requires their Focus. Once a Being is chosen, the consumer must make a Will Save. On a pass, the Being is Charmed and under their control for the duration. A Being controlled this way will not obey commands that clearly cause harm to itself. After this time, the Being becomes Hostile. This potion affects Persons (Dwarves, Elves, Humans, Goblins).</span></p>",
+        "description": "<p>For 1 Hour, the consumer can use an Action or skip their Move and Focus to try and control a Target of a Being Type named by the Potion.</p><p>When the Focus begins, the consumer makes a Will Save. On a pass, that Being is Charmed and under their control for the duration. A Being controlled this way will not obey commands that cause self-harm.</p><table><thead><tr><th>Being Type</th><th>Value</th></tr></thead><tbody><tr><td>Beast</td><td>25g</td></tr><tr><td>Person (Dwarves, Elves, Humans, Goblins)</td><td>250g</td></tr><tr><td>Monster (Plant, Giant, Undead, Wyrm)</td><td>1250g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -4390,7 +4854,50 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Control Person",
+          "img": "icons/consumables/potions/bottle-pear-corked-pink.webp",
+          "_id": "Nd5SjMxv0a6M9XBd",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "control"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.2H10fUWMw8cOSwvn.Nd5SjMxv0a6M9XBd"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -4422,7 +4929,7 @@
       "type": "equipment",
       "img": "icons/tools/laboratory/mortar-liquid-pink.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The paste can coat either a 5-foot-square area or a Medium or smaller Being for as long as 1 week. When light is shed Near the paste, the paste rapidly crystallizes and emits a shriek audible within 300' for 1 minute. If the light moves out of range, the shriek ends at the end of the Turn. Afterward, the paste is inert.</span></p>",
+        "description": "<p>Can coat either a 5' square or a Medium or smaller Being for as long as 1 Week. If it is illuminated, it instantly crystallizes and emits a shriek audible out to 300' for 1 Minute, ending early if it isn't illuminated. Afterward, the paste is inert.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -4586,7 +5093,7 @@
       "type": "equipment",
       "img": "icons/magic/air/fog-gas-smoke-dense-brown.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For 1 Hour after inhaling the contents of the vial, the Being can hold its breath indefinitely while it's not Incapacitated.</span></p>",
+        "description": "<p>For 1 Hour after inhaling it, the Being doesn't need to breathe while it's not Incapacitated.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -4718,7 +5225,50 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Longbreath",
+          "img": "icons/magic/air/fog-gas-smoke-dense-brown.webp",
+          "_id": "KABNbDOeuI0vtzWb",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "longbreath"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.2AZ7j4uXYWKxqELy.KABNbDOeuI0vtzWb"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -4750,7 +5300,7 @@
       "type": "equipment",
       "img": "icons/magic/water/barrier-ice-shield.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">One dose can cover a Medium or smaller Being for a Shift. During that Shift, that Being is protected against Bitter Cold.</span></p>",
+        "description": "<p>Covers a Medium or smaller Being, protecting it from Bitter Cold for a Shift.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -4914,7 +5464,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/vial-cork-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">This pungent fluid can be administered by wafting the contents under a Being’s nose. If the Being is Unconscious from sleep, it immediately wakes up.</span></p>",
+        "description": "<p>Can be administered by wafting the contents under a Being's nose, waking them from sleep.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -5078,7 +5628,7 @@
       "type": "equipment",
       "img": "icons/tools/laboratory/cauldron-filled-gold.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">This soup creates a homunculus (p. 120) under the alchemist's control, and it uses their Craft Skill for any Checks it makes. If another homunculus is created from the same alchemist's blood, the oldest homunculus dies.</span></p>",
+        "description": "<p>Creates a homunculus (p. 120) under the crafter's control, using their Craft Skill for Checks. If another homunculus is born from that crafter's blood, the oldest one dies.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -5242,7 +5792,7 @@
       "type": "equipment",
       "img": "icons/sundries/lights/candle-pillar-lit-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Acts as a basic candle. Insects act as Frightened while within the light it sheds.</span></p>",
+        "description": "<p>Sheds Light out to Close, causing insects within it to be Frightened.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -5406,7 +5956,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-tube-corked-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer regains HP equal to a number of d6 rolls determined by the Potion's Rank, plus a modifier equal to its Rank (2d6+2).</span></p>",
+        "description": "<p>The consumer regains HP equal to a roll determined by its Rank.</p><table><thead><tr><th>Rank</th><th>Roll</th><th>Value</th></tr></thead><tbody><tr><td>Healing I</td><td>d6+1</td><td>2g 50s</td></tr><tr><td>Healing II</td><td>2d6+2</td><td>25g</td></tr><tr><td>Healing III</td><td>3d6+3</td><td>250g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -5570,7 +6120,7 @@
       "type": "equipment",
       "img": "icons/commodities/wood/kindling-stick-brown.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">This small, wooden stick ignites when struck against a rough surface. Tindertwigs do not burn out over time, meaning it can be reused as often and for as long as the user desires.</span></p>",
+        "description": "<p>Does not burn out, and can be reused.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -5598,7 +6148,7 @@
         "macro": {
           "enabled": true,
           "uuid": "",
-          "command": "game.vagabond.lightSource.use({ actor, item, token, light: {\"bright\": 1, \"dim\": 2, \"angle\": 360, \"color\": \"#ff9329\", \"alpha\": 0.65, \"attenuation\": 0.25, \"shadows\": 0.2, \"animation\": {\"type\": \"torch\", \"speed\": 5, \"intensity\": 5}}, durationMin: null });",
+          "command": "game.vagabond.lightSource.use({ actor, item, token, light: {\"bright\": 25, \"dim\": 30, \"angle\": 360, \"color\": \"#ff9329\", \"alpha\": 0.65, \"attenuation\": 0.25, \"shadows\": 0.2, \"animation\": {\"type\": \"torch\", \"speed\": 5, \"intensity\": 5}}, durationMin: null });",
           "label": "Ignite",
           "runAsGM": false
         },
@@ -5734,7 +6284,7 @@
       "type": "equipment",
       "img": "icons/containers/bags/pouch-cloth-tan.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A bag filled with sticky black tar that bursts on impact. A Target who is hit with this Item is Restrained (Cd4 Rounds). This has no effect underwater.</span></p>",
+        "description": "<p>Targets are Grappled (p. 13) by the sticky black tar of the bag. Has no effect underwater.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -5898,7 +6448,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/bottle-bulb-empty-glass.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Acts as basic oil. However, while coated on a Weapon that is then ignited, its attacks can hit incorporeal Beings (like ghosts).</span></p>",
+        "description": "<p>The attacks of coated Weapons ignore damage Immune of incorporeal Beings (like ghosts).</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -5910,8 +6460,8 @@
         },
         "baseSlots": 1,
         "metal": "none",
-        "damageType": "fire",
-        "damageAmount": "d6",
+        "damageType": "-",
+        "damageAmount": "",
         "properties": [],
         "weaponSkill": "melee",
         "range": "close",
@@ -6062,7 +6612,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-bottle-corked-white.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Once used, smoke fills the area out to Near for 1 Minute, or until disbursed by strong wind. Undead are Dazed while in the smoke, ignoring Immunities.</span></p>",
+        "description": "<p>Smoke obscures the Near area for 1 Minute, or until disbursed by wind. Undead are Dazed within the smoke, ignoring Immune.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -6226,7 +6776,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-flask-corked-labeled-pink.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer is transformed as per the Polymorph Spell (p. 97) for 1 Hour. If the consumer isn't aware they are drinking the potion or does not choose a form, roll d66:</span></p><table class=\"NormalTable\"><tbody><tr><td>d66</td><td>Beast</td><td>d66</td><td>Beast</td><td>d66</td><td>Beast</td></tr><tr><td>1 1</td><td>Toad</td><td>3 1</td><td>Camel</td><td>5 1</td><td>Dolphin</td></tr><tr><td>2</td><td>Sheep</td><td>2</td><td>Horse</td><td>2</td><td>Pidgeon</td></tr><tr><td>3</td><td>Chicken</td><td>3</td><td>Llama</td><td>3</td><td>Tiger</td></tr><tr><td>4</td><td>Fox</td><td>4</td><td>Cat</td><td>4</td><td>Lion</td></tr><tr><td>5</td><td>Boar</td><td>5</td><td>Crocodile</td><td>5</td><td>Bull</td></tr><tr><td>6</td><td>Hawk</td><td>6</td><td>Cow</td><td>6</td><td>Shark</td></tr><tr><td>2 1</td><td>Goat</td><td>4 1</td><td>Moose</td><td>6 1</td><td>Eagle</td></tr><tr><td>2</td><td>Rat</td><td>2</td><td>Elk</td><td>2</td><td>Bear</td></tr><tr><td>3</td><td>Badger</td><td>3</td><td>Giant Spider</td><td>3</td><td>Elephant</td></tr><tr><td>4</td><td>Octopus</td><td>4</td><td>Viper</td><td>4</td><td>Crab</td></tr><tr><td>5</td><td>Rabbit</td><td>5</td><td>Wolf</td><td>5</td><td>El. Eel</td></tr><tr><td>6</td><td>Owl</td><td>6</td><td>Ape</td><td>6</td><td>T-rex</td></tr></tbody></table>",
+        "description": "<p><span class=\"fontstyle0\">The consumer is transformed as per the Polymorph Spell (p. 97) for 1 Hour. If the consumer isn't aware they are drinking the potion or does not choose a form, roll d66:</span></p><table class=\"NormalTable\"><tbody><tr><td>d66</td><td>Beast</td><td>d66</td><td>Beast</td><td>d66</td><td>Beast</td></tr><tr><td>1 1</td><td>Toad</td><td>3 1</td><td>Camel</td><td>5 1</td><td>Dolphin</td></tr><tr><td>2</td><td>Sheep</td><td>2</td><td>Horse</td><td>2</td><td>Pigeon</td></tr><tr><td>3</td><td>Chicken</td><td>3</td><td>Llama</td><td>3</td><td>Tiger</td></tr><tr><td>4</td><td>Fox</td><td>4</td><td>Cat</td><td>4</td><td>Lion</td></tr><tr><td>5</td><td>Boar</td><td>5</td><td>Crocodile</td><td>5</td><td>Bull</td></tr><tr><td>6</td><td>Hawk</td><td>6</td><td>Cow</td><td>6</td><td>Shark</td></tr><tr><td>2 1</td><td>Goat</td><td>4 1</td><td>Moose</td><td>6 1</td><td>Eagle</td></tr><tr><td>2</td><td>Rat</td><td>2</td><td>Elk</td><td>2</td><td>Bear</td></tr><tr><td>3</td><td>Badger</td><td>3</td><td>Giant Spider</td><td>3</td><td>Elephant</td></tr><tr><td>4</td><td>Octopus</td><td>4</td><td>Viper</td><td>4</td><td>Crab</td></tr><tr><td>5</td><td>Rabbit</td><td>5</td><td>Wolf</td><td>5</td><td>El. Eel</td></tr><tr><td>6</td><td>Owl</td><td>6</td><td>Ape</td><td>6</td><td>T-rex</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -6390,7 +6940,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-bottle-corked-stopper-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For 1 Minute, the consumer gains a bonus to Armor and Saves equal to the potion's Rank (+2). Afterward, they can't benefit from another Invulnerability Potion for 1 Day.</span></p>",
+        "description": "<p>For 1 Minute, the consumer gains a bonus to Armor and Saves equal to its Rank. Beings can only benefit from these once per Day.</p><table><thead><tr><th>Rank</th><th>Bonus</th><th>Value</th></tr></thead><tbody><tr><td>Invulnerability I</td><td>+1</td><td>20g</td></tr><tr><td>Invulnerability II</td><td>+2</td><td>500g</td></tr><tr><td>Invulnerability III</td><td>+3</td><td>12500g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -6522,7 +7072,76 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Invulnerability II",
+          "img": "icons/consumables/potions/potion-bottle-corked-stopper-yellow.webp",
+          "_id": "zgtnKsS4uAbL5kh0",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.armorBonus",
+                "value": "2",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.saves.reflex.bonus",
+                "value": "2",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.saves.endure.bonus",
+                "value": "2",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.saves.will.bonus",
+                "value": "2",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": 60,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "invulnerability",
+                "perDay": true
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.Xv8WsmAW6j0SebAe.zgtnKsS4uAbL5kh0"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -6554,7 +7173,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-jar-corked-orange.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Rapidly rusting acid. A hit Target takes d6 damage, plus Burning (Cd6) if made of metal.</span></p><p><span class=\"fontstyle0\">If the Target is a non-Relic, the acid destroys a 1-foot circle of it down 1-inch deep, causing the following if it is Armor or a Weapon:</span></p><ul><li><span class=\"fontstyle0\">Armor is reduced by 1, breaking at 0.</span></li><li><span class=\"fontstyle0\">Weapons reduce their damage die by one size until repaired. If the damage die is a d4 when this happens, it is destroyed.</span></li></ul>",
+        "description": "<p>Target takes d6 damage and, if made of metal, it is Burning (Cd4, ignores Immune: Acid).</p><p>If the Target is a non-Relic metal Object, this destroys a 1' circle, 1-inch deep. If it is Armor or a Weapon, it also applies the following until repaired:</p><ul><li>Armor reduced by 1, destroying it at 0.</li><li>Damage die reduced one size, destroying it if already a d4.</li></ul>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -6718,7 +7337,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/vial-cork-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer becomes Small. During this time, their damage dice are reduced by one size (minimum d4).</span></p>",
+        "description": "<p>For 1 Hour, the consumer's size and attack damage dice are reduced by one.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -6850,7 +7469,81 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Diminution",
+          "img": "icons/consumables/potions/vial-cork-green.webp",
+          "_id": "x9WJFoOfNac6A6sL",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.meleeDamageDieSizeBonus",
+                "value": "-2",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.brawlDamageDieSizeBonus",
+                "value": "-2",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.finesseDamageDieSizeBonus",
+                "value": "-2",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.rangedDamageDieSizeBonus",
+                "value": "-2",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.spellDamageDieSizeBonus",
+                "value": "-2",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "diminution"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.OYm1UWLfBdMXSUO2.x9WJFoOfNac6A6sL"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -6882,7 +7575,7 @@
       "type": "equipment",
       "img": "icons/sundries/lights/torch-black.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">While burning, effects that cause Invisibility are suspended while in its Light.</span></p>",
+        "description": "<p>Anything that is Invisible is visible while within its Light.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -7046,7 +7739,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-flask-stopped-labeled-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The oil can coat either a 5-foot-square area or a Medium or smaller Target for as long as 1 week unless washed off. While coated, the Target can then be ignited, causing it to be Burning (Cd6, unless doused). Other Beings that touch the flames take d6 damage, and are Burning (d6) while still in contact with the flame. A full flask fuels a burning lantern for a Shift.</span></p>",
+        "description": "<p>Ignited Targets are Burning (Cd4, until doused).</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -7058,8 +7751,8 @@
         },
         "baseSlots": 1,
         "metal": "none",
-        "damageType": "fire",
-        "damageAmount": "d6",
+        "damageType": "-",
+        "damageAmount": "",
         "properties": [],
         "weaponSkill": "melee",
         "range": "close",
@@ -7342,7 +8035,50 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Clairvoyance",
+          "img": "icons/consumables/potions/bottle-pear-corked-labeled-ornamental-purple.webp",
+          "_id": "NkbIFnEkJgLQ9aco",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "clairvoyance"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.WXKGdoeNHtY9QGcQ.NkbIFnEkJgLQ9aco"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -7374,7 +8110,7 @@
       "type": "equipment",
       "img": "icons/magic/water/orb-ice-opaque.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A Target who is hit with this Item takes d6 damage and its Speed is halved until the end of its next Turn.</span></p>",
+        "description": "<p>Target takes d6 damage and its Speed is halved until the end of its next Turn.</p>",
         "equipmentType": "alchemical",
         "locked": false,
         "equipped": false,
@@ -7538,7 +8274,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/bottle-round-flask-fumes-purple.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer's body becomes a cloud of gas and the following rules apply:</span></p><ul><li><span class=\"fontstyle0\">They immediately drop anything they have equipped, and can't equip anything.</span></li><li><span class=\"fontstyle0\">They can Move by seeping into tiny spaces.</span></li><li><span class=\"fontstyle0\">They can't Attack or Cast.</span></li><li><span class=\"fontstyle0\">They are Immune to all damage from attacks that aren't made by Relics.</span></li></ul>",
+        "description": "<p>For 1 Hour, the consumer's body becomes a cloud of gas and the following rules apply:</p><ul><li>They immediately drop anything they have equipped, and can't equip anything.</li><li>They can Move by seeping through cracks.</li><li>They can't make attacks or Cast.</li><li>They are Immune to all damage from attacks that aren't made by Relics.</li></ul>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -7670,7 +8406,50 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Gaseous Form",
+          "img": "icons/consumables/potions/bottle-round-flask-fumes-purple.webp",
+          "_id": "wdcjpPvBcdW11WHj",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "gaseous-form"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.CQT6GJKHZ8eNEpJT.wdcjpPvBcdW11WHj"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -7702,7 +8481,7 @@
       "type": "equipment",
       "img": "icons/commodities/tech/smoke-bomb-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A treated wooden stick that can produce a thick plume of opaque smoke. For Cd6, it creates a 10-foot wide column of thick smoke, visible out to one mile outdoors. If thrown indoors, the smoke instead fills up to a 60-foot sphere.</span></p>",
+        "description": "<p>Outdoors, the smoke fills a 10' wide column outdoors for 1 Minute, or until disbursed by wind, which is visible out to 1 mile. Indoors, it instead fills up to a 60' sphere for this time.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -7866,7 +8645,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/bottle-round-label-cork-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer gains these benefits:</span></p><ul><li><span class=\"fontstyle0\">Their attacks deal an extra die of damage.</span></li><li><span class=\"fontstyle0\">They treat boulders as Melee Weapons with the Thrown Property (3d6 damage).</span></li></ul><p><span class=\"fontstyle0\">A Being can benefit from no more than one of these potions at a time.</span></p>",
+        "description": "<p>Increases the consumer's non-Ranged attack damage die by one size. A Being can only benefit from one of these potions at a time.</p>",
         "equipmentType": "alchemical",
         "locked": false,
         "equipped": false,
@@ -7998,7 +8777,69 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Giant Strength",
+          "img": "icons/consumables/potions/bottle-round-label-cork-red.webp",
+          "_id": "a8InO6UBzkJUTlvD",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.meleeDamageDieSizeBonus",
+                "value": "2",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.brawlDamageDieSizeBonus",
+                "value": "2",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.finesseDamageDieSizeBonus",
+                "value": "2",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "giant-strength"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.xe9FGQjACVLg5DUK.a8InO6UBzkJUTlvD"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -8030,7 +8871,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-flask-corked-shiny-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Acts as basic oil. However, when coated on a Weapon that is then ignited, it sheds Light out to Near and attacks with it cause the Target to be Burning (Cd4).</span></p>",
+        "description": "<p>Coated Weapons shed Near Light and its attacks cause the Target to be Burning (Cd4, until doused).</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -8042,8 +8883,8 @@
         },
         "baseSlots": 1,
         "metal": "none",
-        "damageType": "fire",
-        "damageAmount": "d6",
+        "damageType": "-",
+        "damageAmount": "",
         "properties": [],
         "weaponSkill": "melee",
         "range": "close",
@@ -8194,7 +9035,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/bottle-round-corked-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer becomes Berserk for a number of Rounds equal to the roll of a countdown die (Cd4). The size of the die is determined by its Rank.</span></p>",
+        "description": "<p>The consumer goes Berserk for a number of Rounds equal to the roll of a countdown die. Its Rank determines the die size.</p><table><thead><tr><th>Rank</th><th>Die</th><th>Value</th></tr></thead><tbody><tr><td>Anger I</td><td>Cd4</td><td>2g 50s</td></tr><tr><td>Anger II</td><td>Cd6</td><td>25g</td></tr><tr><td>Anger III</td><td>Cd8</td><td>250g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -8274,7 +9115,17 @@
           "value": 0
         },
         "passiveCausedStatuses": [],
-        "causedStatuses": [],
+        "causedStatuses": [
+          {
+            "statusId": "berserk",
+            "requiresDamage": false,
+            "saveType": "none",
+            "duration": "cd4",
+            "tickDamageEnabled": false,
+            "damageOnTick": "",
+            "damageType": "-"
+          }
+        ],
         "critCausedStatuses": [],
         "blockedStatuses": [],
         "resistedStatuses": [],
@@ -8358,7 +9209,7 @@
       "type": "equipment",
       "img": "icons/sundries/survival/rope-wrapped-grey.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">When poured, the liquid in this flask instantly forms into a 50' rope for 1 Minute before crumbling to dust.</span></p>",
+        "description": "<p>When poured, forms a 50' rope for 1 Minute before crumbling to dust.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -8522,7 +9373,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/flask-corked-red-glow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer becomes Berserk for a number of Rounds equal to the roll of a countdown die (Cd8). The size of the die is determined by its Rank.</span></p>",
+        "description": "<p>The consumer goes Berserk for a number of Rounds equal to the roll of a countdown die. Its Rank determines the die size.</p><table><thead><tr><th>Rank</th><th>Die</th><th>Value</th></tr></thead><tbody><tr><td>Anger I</td><td>Cd4</td><td>2g 50s</td></tr><tr><td>Anger II</td><td>Cd6</td><td>25g</td></tr><tr><td>Anger III</td><td>Cd8</td><td>250g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -8602,7 +9453,17 @@
           "value": 0
         },
         "passiveCausedStatuses": [],
-        "causedStatuses": [],
+        "causedStatuses": [
+          {
+            "statusId": "berserk",
+            "requiresDamage": false,
+            "saveType": "none",
+            "duration": "cd8",
+            "tickDamageEnabled": false,
+            "damageOnTick": "",
+            "damageType": "-"
+          }
+        ],
         "critCausedStatuses": [],
         "blockedStatuses": [],
         "resistedStatuses": [],
@@ -8686,7 +9547,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-flask-capped-yellow-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Covers a Medium or Smaller Being for a Shift, during which, insects Near it act as Frightened.</span></p>",
+        "description": "<p>Covers a Medium or smaller Being for a Shift. During which, insects Near it act as Frightened.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -8850,7 +9711,7 @@
       "type": "equipment",
       "img": "icons/commodities/stone/rock-chunk-purple.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A hit Target with Darksight is Blinded (Cd6).</span></p>",
+        "description": "<p>Targets with Darksight are Blinded (Cd6).</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -9014,7 +9875,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/bottle-round-empty-glass.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer and everything they are wearing and carrying become Invisible until they attempt to harm another Being.</span></p>",
+        "description": "<p>For 1 Hour, the consumer and everything they are wearing and carrying are Invisible until they attack or Cast.</p>",
         "equipmentType": "alchemical",
         "locked": false,
         "equipped": false,
@@ -9146,7 +10007,63 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Invisibility",
+          "img": "icons/consumables/potions/bottle-round-empty-glass.webp",
+          "_id": "VXG38Eq17bD2Xzmg",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.defenderStatusModifiers.attackersAreBlinded",
+                "value": "true",
+                "priority": null,
+                "type": "override"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [
+            "invisible"
+          ],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "invisibility"
+              },
+              "consumeOn": [
+                "attack",
+                "cast"
+              ]
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.lrKmM9HIkgI7oM0c.VXG38Eq17bD2Xzmg"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -9178,7 +10095,7 @@
       "type": "equipment",
       "img": "icons/commodities/treasure/stone-cracked-lightning-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">An unstable mass of electric energy that sparks when exposed to oxygen. A Target hit with this Item takes d6 damage and any other Close Beings take half. A Being that takes this damage is Dazed until the end of its next Turn.</span></p>",
+        "description": "<p>Target takes d6 damage and all Close Beings take half. Those who take this damage are Dazed until the end of their next Turn.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -9342,7 +10259,7 @@
       "type": "equipment",
       "img": "icons/magic/acid/dissolve-drip-droplet-smoke.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">When poured on or within an Alchemical Item, the item is reduced back to its raw materials after 1 minute.</span></p>",
+        "description": "<p>When poured on or into an Alchemical Item, it reverts to its raw Materials after 1 Minute.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -9506,7 +10423,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-flask-corked-cyan.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">This thin blue liquid tightens the consumer’s muscles. For 1 Hour, the consumer’s Speed is increased by 5 feet.</span></p>",
+        "description": "<p>For 1 Hour, the consumer's Speed is increased by 5' per Rank.</p><table><thead><tr><th>Rank</th><th>Speed Bonus</th><th>Value</th></tr></thead><tbody><tr><td>Speed I</td><td>+5'</td><td>2g 50s</td></tr><tr><td>Speed II</td><td>+10'</td><td>7g 50s</td></tr><tr><td>Speed III</td><td>+15'</td><td>25g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -9638,7 +10555,57 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Speed I",
+          "img": "icons/consumables/potions/potion-flask-corked-cyan.webp",
+          "_id": "8Vh1GF4NRRx4hCLR",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.speedModifier",
+                "value": "5",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "speed"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.4XQtuSzAXoX3yBtg.8Vh1GF4NRRx4hCLR"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -9670,7 +10637,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-flask-corked-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Acts as basic oil. However, while coated on a Weapon that is then ignited, its damage from attacks that hit Beings with half their HP or less can Explode on a 1 and cause them to bleed profusely for the Shift, granting Favor on Survival Checks to track it for this time.</span></p>",
+        "description": "<p>The attacks of coated Weapons that hit Beings at half HP or less can Explode, which grants Favor on Checks to track it.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -9682,8 +10649,8 @@
         },
         "baseSlots": 1,
         "metal": "none",
-        "damageType": "fire",
-        "damageAmount": "d6",
+        "damageType": "-",
+        "damageAmount": "",
         "properties": [],
         "weaponSkill": "melee",
         "range": "close",
@@ -9834,7 +10801,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/flask-corked-yellow-glow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For 1 Minute, the consumer gains a bonus to Armor and Saves equal to the potion's Rank (+3). Afterward, they can't benefit from another Invulnerability Potion for 1 Day.</span></p>",
+        "description": "<p>For 1 Minute, the consumer gains a bonus to Armor and Saves equal to its Rank. Beings can only benefit from these once per Day.</p><table><thead><tr><th>Rank</th><th>Bonus</th><th>Value</th></tr></thead><tbody><tr><td>Invulnerability I</td><td>+1</td><td>20g</td></tr><tr><td>Invulnerability II</td><td>+2</td><td>500g</td></tr><tr><td>Invulnerability III</td><td>+3</td><td>12500g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -9966,7 +10933,76 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Invulnerability III",
+          "img": "icons/consumables/potions/flask-corked-yellow-glow.webp",
+          "_id": "Nd5YNi1A6g9UaTLl",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.armorBonus",
+                "value": "3",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.saves.reflex.bonus",
+                "value": "3",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.saves.endure.bonus",
+                "value": "3",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.saves.will.bonus",
+                "value": "3",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": 60,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "invulnerability",
+                "perDay": true
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.5jJptSDLceGqDWZE.Nd5YNi1A6g9UaTLl"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -9998,7 +11034,7 @@
       "type": "equipment",
       "img": "icons/tools/laboratory/bowl-liquid-gold.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A sticky substance used to adhere materials together. The adhesive can be used on an unsecured Object weighing 10 pounds or less to bond it to anything weighing 10 pounds or more, securing it.</span></p>",
+        "description": "<p>Secures Objects of 1 or less Slots to something else until removed.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -10162,7 +11198,7 @@
       "type": "equipment",
       "img": "icons/sundries/lights/candle-lit-angelic.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Acts as a basic candle. The air in the Light is filled with a fresh, crisp odor. Those in its Light gain Favor on Saves against Berserk or Frightened.</span></p>",
+        "description": "<p>Sheds Light out to Close, granting those within it Favor on Saves against Berserk or Frightened.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -10326,7 +11362,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-tube-corked-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer of the item regains HP equal to the roll of a countdown die (Cd4). The size of the die is determined by its Rank.</span></p>",
+        "description": "<p>The consumer heals HP equal to a countdown die determined by its Rank.</p><table><thead><tr><th>Rank</th><th>Die</th><th>Value</th></tr></thead><tbody><tr><td>Regeneration I</td><td>Cd4</td><td>5g</td></tr><tr><td>Regeneration II</td><td>Cd6</td><td>10g</td></tr><tr><td>Regeneration III</td><td>Cd8</td><td>100g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -10458,7 +11494,51 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Regeneration I",
+          "img": "icons/consumables/potions/potion-tube-corked-green.webp",
+          "_id": "r27YaQW8zXQ2tK6c",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "regeneration",
+                "healDie": "d4"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.qpy4mnCknoP54MuX.r27YaQW8zXQ2tK6c"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -10490,7 +11570,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-vial-corked-labeled-purple.webp",
       "system": {
-        "description": "<p>For 1 Hour, the consumer gains Telepathy (Far). Using this sense requires Focus, and it is obstructed by dense stone and metal.</p>",
+        "description": "<p>For 1 Hour, the consumer gains Telepathy (Far, Focus), blocked by dense stone and metal.</p>",
         "equipmentType": "alchemical",
         "locked": false,
         "equipped": false,
@@ -10622,7 +11702,50 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, ESP",
+          "img": "icons/consumables/potions/potion-vial-corked-labeled-purple.webp",
+          "_id": "FwJJ5PYjD92AsU3i",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "esp"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.CpmXp7cxHIRg5l4D.FwJJ5PYjD92AsU3i"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -10654,7 +11777,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/bottle-bulb-corked-purple.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer gains the ability to control a type of Being they can see for 1 Hour, which requires their Focus. Once a Being is chosen, the consumer must make a Will Save. On a pass, the Being is Charmed and under their control for the duration. A Being controlled this way will not obey commands that clearly cause harm to itself. After this time, the Being becomes Hostile. This potion affects Monsters (Dragon, Plant, Giant, Undead).</span></p>",
+        "description": "<p>For 1 Hour, the consumer can use an Action or skip their Move and Focus to try and control a Target of a Being Type named by the Potion.</p><p>When the Focus begins, the consumer makes a Will Save. On a pass, that Being is Charmed and under their control for the duration. A Being controlled this way will not obey commands that cause self-harm.</p><table><thead><tr><th>Being Type</th><th>Value</th></tr></thead><tbody><tr><td>Beast</td><td>25g</td></tr><tr><td>Person (Dwarves, Elves, Humans, Goblins)</td><td>250g</td></tr><tr><td>Monster (Plant, Giant, Undead, Wyrm)</td><td>1250g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -10786,7 +11909,50 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Control Monster",
+          "img": "icons/consumables/potions/bottle-bulb-corked-purple.webp",
+          "_id": "U97Se0x3axqcZbwM",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "control"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.kykPfAGhnSFbTysl.U97Se0x3axqcZbwM"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -10950,7 +12116,50 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Flying",
+          "img": "icons/consumables/potions/bottle-conical-corked-tied-blue.webp",
+          "_id": "ByqBhrp8AYfEHiv2",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "flying"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.1XdEdM80tMt34Byq.ByqBhrp8AYfEHiv2"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -10982,7 +12191,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/bottle-conical-corked-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer gains the ability to control a type of Being they can see for 1 Hour, which requires their Focus. Once a Being is chosen, the consumer must make a Will Save. On a pass, the Being is Charmed and under their control for the duration. A Being controlled this way will not obey commands that clearly cause harm to itself. After this time, the Being becomes Hostile. This potion affects Beasts.</span></p>",
+        "description": "<p>For 1 Hour, the consumer can use an Action or skip their Move and Focus to try and control a Target of a Being Type named by the Potion.</p><p>When the Focus begins, the consumer makes a Will Save. On a pass, that Being is Charmed and under their control for the duration. A Being controlled this way will not obey commands that cause self-harm.</p><table><thead><tr><th>Being Type</th><th>Value</th></tr></thead><tbody><tr><td>Beast</td><td>25g</td></tr><tr><td>Person (Dwarves, Elves, Humans, Goblins)</td><td>250g</td></tr><tr><td>Monster (Plant, Giant, Undead, Wyrm)</td><td>1250g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -11114,7 +12323,50 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Control Beast",
+          "img": "icons/consumables/potions/bottle-conical-corked-green.webp",
+          "_id": "VzYHOKrtRf8ygXXH",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "control"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.Z3yfXVc2HdwYnnsV.VzYHOKrtRf8ygXXH"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -11310,7 +12562,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/vial-cork-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer regains HP equal to a number of d6 rolls determined by the Potion's Rank, plus a modifier equal to its Rank (d6+1).</span></p>",
+        "description": "<p>The consumer regains HP equal to a roll determined by its Rank.</p><table><thead><tr><th>Rank</th><th>Roll</th><th>Value</th></tr></thead><tbody><tr><td>Healing I</td><td>d6+1</td><td>2g 50s</td></tr><tr><td>Healing II</td><td>2d6+2</td><td>25g</td></tr><tr><td>Healing III</td><td>3d6+3</td><td>250g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -11474,7 +12726,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-jar-corked-labeled-poison-skull-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The Target is Sickened (Cd4 damage).</span></p><p><span class=\"fontstyle2\"><strong>Consumed:</strong> </span><span class=\"fontstyle0\">Affects Targets who consume it.</span></p><p><span class=\"fontstyle2\"><strong>Injury:</strong> </span><span class=\"fontstyle0\">Affects Targets who are injured with weapons coated with it.</span></p>",
+        "description": "<p>The Target is Sickened (Cd4 damage).</p><p><strong>Consumed:</strong> Affects Targets who consume it.</p><p><strong>Injury:</strong> Affects Targets who are injured with Weapons coated with it.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -11638,7 +12890,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-flask-corked-flat-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer gains these benefits:</span></p><ul><li><span class=\"fontstyle0\">They aren't harmed by Sweltering Heat.</span></li><li><span class=\"fontstyle0\">They gain a +2 bonus to Saves against Fire based attacks and magic.</span></li><li><span class=\"fontstyle0\">They reduce any Fire damage they take by 1 per die used for the damage.</span></li></ul>",
+        "description": "<p>For 1 Hour, the consumer gains these benefits:</p><ul><li>They aren't harmed by Sweltering Heat and reduce Fire damage taken by 1 per die.</li><li>They gain a +2 bonus to Saves against Fire-based attacks and magic.</li></ul>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -11770,7 +13022,63 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Fire Resistance",
+          "img": "icons/consumables/potions/potion-flask-corked-flat-red.webp",
+          "_id": "GZ0piSVrN36cFUnE",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.incomingDamageReductionPerDieByType",
+                "value": "fire: 1",
+                "priority": null,
+                "type": "add"
+              },
+              {
+                "key": "system.saveVsStatusBonuses",
+                "value": "fire:any:2",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "fire-resistance"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.j095ukmtyQJoV8Pp.GZ0piSVrN36cFUnE"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -11802,7 +13110,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/bottle-conical-fumes-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Corrosive liquid that eats away at matter. A Target hit with it takes d6 damage and is Burning (Cd4).</span></p>",
+        "description": "<p>Target takes d6 damage and is Burning (Cd4).</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -11976,7 +13284,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-bottle-fumes-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A Being that inhales it gains Favor on Saves against foul smells and gases for 1 Hour.</span></p>",
+        "description": "<p>Grants the consumer Favor on Saves against foul smells and gases for 1 Hour.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -11999,7 +13307,7 @@
         "equipmentState": "unequipped",
         "immunities": [],
         "gearCategory": "",
-        "alchemicalType": "potion",
+        "alchemicalType": "consumable",
         "lore": "",
         "isConsumable": true,
         "armorRating": 1,
@@ -12108,7 +13416,50 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Clearbreath",
+          "img": "icons/consumables/potions/potion-bottle-fumes-blue.webp",
+          "_id": "e4nf4beeusG8o8Lb",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "clearbreath"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.f6ACs5O76Lk1nZ0z.e4nf4beeusG8o8Lb"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -12272,7 +13623,50 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Clairaudience",
+          "img": "icons/consumables/potions/potion-flask-corked-tied-necklace-teal.webp",
+          "_id": "LfTindPW04q8K6Mw",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "clairaudience"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.OiLoG6ZKsxfGOx23.LfTindPW04q8K6Mw"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -12304,7 +13698,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/bottle-conical-corked-cyan.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">This thin blue liquid tightens the consumer’s muscles. For 1 Hour, the consumer’s Speed is increased by 15 feet.</span></p>",
+        "description": "<p>For 1 Hour, the consumer's Speed is increased by 5' per Rank.</p><table><thead><tr><th>Rank</th><th>Speed Bonus</th><th>Value</th></tr></thead><tbody><tr><td>Speed I</td><td>+5'</td><td>2g 50s</td></tr><tr><td>Speed II</td><td>+10'</td><td>7g 50s</td></tr><tr><td>Speed III</td><td>+15'</td><td>25g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -12436,7 +13830,57 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Speed III",
+          "img": "icons/consumables/potions/bottle-conical-corked-cyan.webp",
+          "_id": "QdjodDjIIDzYgPq2",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.speedModifier",
+                "value": "15",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "speed"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.en2SnluPmBtQAMwd.QdjodDjIIDzYgPq2"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -12468,7 +13912,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/round-cork-leaf-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Vile blighting acid. A hit Target takes d6 damage, plus Burning (Cd6) if made of wood or plants. If the Target is a point, all natural plants Close to it immediately die.</span></p><p><span class=\"fontstyle0\">If the Target is a non-Relic, the acid destroys a 1-foot circle of it down 1-inch deep, causing the following if it is Armor or a Weapon:</span></p><ul><li><span class=\"fontstyle0\">Armor is reduced by 1, breaking at 0.</span></li><li><span class=\"fontstyle0\">Weapons reduce their damage die by one size until repaired. If the damage die is a d4 when this happens, it is destroyed.</span></li></ul>",
+        "description": "<p>Target takes d6 damage and, if made of wood or plants, it is Burning (Cd4, ignores Immune: Acid). All natural plants Close to it immediately die.</p><p>If the Target is a non-Relic wood Object, this destroys a 1' circle, 1-inch deep. If it is Armor or a Weapon, it also applies the following until repaired:</p><ul><li>Armor reduced by 1, destroying it at 0.</li><li>Damage die reduced one size, destroying it if already a d4.</li></ul>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -12632,7 +14076,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/bottle-round-corked-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer regains Mana equal to a number of d6 rolls determined by the Potion's Rank, plus a modifier equal to its Rank (d6+1). Once it regains Mana with one of these potions, it must regain Mana from a Rest to do so again.</span></p>",
+        "description": "<p>The consumer regains Mana equal to a roll and modifier determined by its Rank:</p><table><thead><tr><th>Rank</th><th>Roll</th><th>Value</th></tr></thead><tbody><tr><td>Mana I</td><td>d6+1</td><td>7g 50s</td></tr><tr><td>Mana II</td><td>2d6+2</td><td>15g</td></tr><tr><td>Mana III</td><td>3d6+3</td><td>50g</td></tr></tbody></table><p>Once it regains Mana this way, it must regain Mana from a Rest to do so again.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -12792,11 +14236,11 @@
       "_key": "!actors.items!ngs1li3tDkrOWnXc.fGqJPyBMQgxFm1Aw"
     },
     {
-      "name": "Perfume (vial)",
+      "name": "Perfume",
       "type": "equipment",
       "img": "icons/consumables/potions/flask-decorated-label-pink.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A fragrant, pleasant spray.</span></p>",
+        "description": "<p>Fills the Close area with a fragrant scent.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -12960,7 +14404,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/flask-ornate-skull-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The Target is Sickened (Cd4 damage) and, if it is cursed with Lycanthropy, the curse is removed.</span></p><p><span class=\"fontstyle2\"><strong>Consumed:</strong> </span><span class=\"fontstyle0\">Affects Targets who consume it.</span></p><p><span class=\"fontstyle2\"><strong>Injury:</strong> </span><span class=\"fontstyle0\">Affects Targets who are injured with weapons coated with it.</span></p>",
+        "description": "<p>The Target is Sickened (Cd4 damage) and, if it is cursed with Lycanthropy, the curse is removed.</p><p><strong>Consumed:</strong> Affects Targets who consume it.</p><p><strong>Injury:</strong> Affects Targets who are injured with Weapons coated with it.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -13124,7 +14568,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/bottle-round-corked-orante-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer becomes Berserk for a number of Rounds equal to the roll of a countdown die (Cd6). The size of the die is determined by its Rank.</span></p>",
+        "description": "<p>The consumer goes Berserk for a number of Rounds equal to the roll of a countdown die. Its Rank determines the die size.</p><table><thead><tr><th>Rank</th><th>Die</th><th>Value</th></tr></thead><tbody><tr><td>Anger I</td><td>Cd4</td><td>2g 50s</td></tr><tr><td>Anger II</td><td>Cd6</td><td>25g</td></tr><tr><td>Anger III</td><td>Cd8</td><td>250g</td></tr></tbody></table>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -13204,7 +14648,17 @@
           "value": 0
         },
         "passiveCausedStatuses": [],
-        "causedStatuses": [],
+        "causedStatuses": [
+          {
+            "statusId": "berserk",
+            "requiresDamage": false,
+            "saveType": "none",
+            "duration": "cd6",
+            "tickDamageEnabled": false,
+            "damageOnTick": "",
+            "damageType": "-"
+          }
+        ],
         "critCausedStatuses": [],
         "blockedStatuses": [],
         "resistedStatuses": [],
@@ -13288,7 +14742,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/flask-corked-blue-glow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer regains Mana equal to a number of d6 rolls determined by the Potion's Rank, plus a modifier equal to its Rank (2d6+2). Once it regains Mana with one of these potions, it must regain Mana from a Rest to do so again.</span></p>",
+        "description": "<p>The consumer regains Mana equal to a roll and modifier determined by its Rank:</p><table><thead><tr><th>Rank</th><th>Roll</th><th>Value</th></tr></thead><tbody><tr><td>Mana I</td><td>d6+1</td><td>7g 50s</td></tr><tr><td>Mana II</td><td>2d6+2</td><td>15g</td></tr><tr><td>Mana III</td><td>3d6+3</td><td>50g</td></tr></tbody></table><p>Once it regains Mana this way, it must regain Mana from a Rest to do so again.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -13452,7 +14906,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-bottle-corked-labeled-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer gains these benefits:</span></p><ul><li><span class=\"fontstyle0\">Their size increases by one.</span></li><li><span class=\"fontstyle0\">Their attacks deal an extra die of damage.</span></li></ul><p><span class=\"fontstyle0\">A Being can benefit from no more than one of these potions at a time.</span></p>",
+        "description": "<p>For 1 Hour, the consumer gains these benefits:</p><ul><li>Their size increases by one.</li><li>Their attacks deal an extra die of damage.</li></ul><p>Beings can only benefit from one of these potions at a time.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -13584,7 +15038,57 @@
           "runAsGM": false
         }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Potion, Growth",
+          "img": "icons/consumables/potions/potion-bottle-corked-labeled-red.webp",
+          "_id": "CTWrXSUgAdhB9bRx",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.weaponExtraDice",
+                "value": "1",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": 3600,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "growth"
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!ngs1li3tDkrOWnXc.EvECjwrRaZtsP6Bu.CTWrXSUgAdhB9bRx"
+        }
+      ],
       "flags": {
         "vagabond": {
           "shop": {
@@ -13616,7 +15120,7 @@
       "type": "equipment",
       "img": "icons/tools/laboratory/bowl-powder-purple.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Can't be seen with normal vision or beyond Close. When viewed with Darksight, the powder glows. A vial contains enough powder to write roughly 10 words.</span></p>",
+        "description": "<p>The powder is invisible to normal vision and beyond Close, but glows under Darksight. One vial writes roughly 10 words.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -13780,7 +15284,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-jar-corked-glowing-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The consumer regains Mana equal to a number of d6 rolls determined by the Potion's Rank, plus a modifier equal to its Rank (3d6+3). Once it regains Mana with one of these potions, it must regain Mana from a Rest to do so again.</span></p>",
+        "description": "<p>The consumer regains Mana equal to a roll and modifier determined by its Rank:</p><table><thead><tr><th>Rank</th><th>Roll</th><th>Value</th></tr></thead><tbody><tr><td>Mana I</td><td>d6+1</td><td>7g 50s</td></tr><tr><td>Mana II</td><td>2d6+2</td><td>15g</td></tr><tr><td>Mana III</td><td>3d6+3</td><td>50g</td></tr></tbody></table><p>Once it regains Mana this way, it must regain Mana from a Rest to do so again.</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,

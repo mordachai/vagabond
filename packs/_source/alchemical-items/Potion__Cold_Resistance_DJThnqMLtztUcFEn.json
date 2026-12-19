@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/bottle-conical-bubbling-blue.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer gains these benefits:</span></p><ul><li><span class=\"fontstyle0\">They aren't harmed by Blistering Cold.</span></li><li><span class=\"fontstyle0\">They gain a +2 bonus to Saves against Cold-based attacks and magic.</span></li><li><span class=\"fontstyle0\">They reduce any Cold damage they take by 1 per die used for the damage.</span></li></ul>",
+    "description": "<p>For 1 Hour, the consumer gains these benefits:</p><ul><li>They aren't harmed by Blistering Cold and reduce Cold damage taken by 1 per die.</li><li>They gain a +2 bonus to Saves against Cold-based attacks and magic.</li></ul>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -32,7 +32,63 @@
     "lore": "",
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Potion, Cold Resistance",
+      "img": "icons/consumables/potions/bottle-conical-bubbling-blue.webp",
+      "_id": "r9bZUYASy3alXL3u",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.incomingDamageReductionPerDieByType",
+            "value": "cold: 1",
+            "priority": null,
+            "type": "add"
+          },
+          {
+            "key": "system.saveVsStatusBonuses",
+            "value": "cold:any:2",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "cold-resistance"
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!DJThnqMLtztUcFEn.r9bZUYASy3alXL3u"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

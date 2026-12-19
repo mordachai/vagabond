@@ -3,13 +3,13 @@
   "type": "class",
   "img": "icons/equipment/hand/gauntlet-simple-leather-brown-gold.webp",
   "system": {
-    "description": "<p><strong>I didn’t hear no bell.</strong></p><p><em>—Rocky Balboa, Rocky V</em></p><p>Pugilists are brawlers of swagger. While a monk may dedicate themself to a single focused blow, a pugilist will break their fingers and keep punching with the bloody stump.</p><h3>Iconic Pugilists</h3><ul><li><strong>Carl</strong>, <em>Dungeon Crawler Carl</em></li><li><strong>Rocky Balboa</strong>, <em>Rocky</em></li><li><strong>Hellboy</strong>, <em>Hellboy</em></li><li><strong>Stiffener Medick</strong>, <em>Redwall</em></li></ul><h3>Playing Pugilist</h3><p>Pugilists are frontline bruisers. Stay in the frontline, even while at low HP.</p><p><strong>Action:</strong> Attack (Brawl)<br /><strong>Move:</strong> Frontline<br /><strong>Starting Pack:</strong> Brawler or Monk<br /><strong>Key Stat:</strong> Might<br /><strong>Complexity:</strong> ★★☆☆☆<br /><strong>Training:</strong> Brawl, Influence</p><h3>Class Features</h3><table class=\"NormalTable\"><tbody><tr><td><p><strong>Level</strong></p></td><td><p><strong>Features</strong></p></td></tr><tr><td><p>1st</p></td><td><p>Fisticuffs, Rope-a-Dope</p></td></tr><tr><td><p>2nd</p></td><td><p>Haymaker (10+)</p></td></tr><tr><td><p>3rd</p></td><td><p>Perk</p></td></tr><tr><td><p>4th</p></td><td><p>Moxie (Cd4)</p></td></tr><tr><td><p>5th</p></td><td><p>Perk</p></td></tr><tr><td><p>6th</p></td><td><p>Title Holder (d6), Haymaker (9+)</p></td></tr><tr><td><p>7th</p></td><td><p>Perk</p></td></tr><tr><td><p>8th</p></td><td><p>Moxie (Cd6)</p></td></tr><tr><td><p>9th</p></td><td><p>Perk</p></td></tr><tr><td><p>10th</p></td><td><p>Haymaker (8+), Title Holder (d8)</p></td></tr></tbody></table>",
+    "description": "<p><strong>I didn’t hear no bell.</strong></p><p><em>—Rocky Balboa, Rocky V</em></p><p>Pugilists are brawlers of swagger. While a monk may dedicate themself to a single focused blow, a pugilist will break their fingers and keep punching with the bloody stump.</p><h3>Iconic Pugilists</h3><ul><li><strong>Carl</strong>, <em>Dungeon Crawler Carl</em></li><li><strong>Rocky Balboa</strong>, <em>Rocky</em></li><li><strong>Hellboy</strong>, <em>Hellboy</em></li><li><strong>Stiffener Medick</strong>, <em>Redwall</em></li></ul><h3>Playing Pugilist</h3><p>Pugilists are frontline bruisers. Stay in the frontline, even while at low HP.</p><p><strong>Action:</strong> Attack (Brawl)<br /><strong>Move:</strong> Frontline<br /><strong>Starting Pack:</strong> Brawler<br /><strong>Key Stat:</strong> Might<br /><strong>Complexity:</strong> ★★☆☆☆<br /><strong>Training:</strong> Brawl, Influence</p><h3>Class Features</h3><table class=\"NormalTable\"><tbody><tr><td><p><strong>Level</strong></p></td><td><p><strong>Features</strong></p></td></tr><tr><td><p>1st</p></td><td><p>Fisticuffs, Rope-a-Dope</p></td></tr><tr><td><p>2nd</p></td><td><p>Haymaker (10+)</p></td></tr><tr><td><p>3rd</p></td><td><p>Perk</p></td></tr><tr><td><p>4th</p></td><td><p>Moxie (Cd4)</p></td></tr><tr><td><p>5th</p></td><td><p>Perk</p></td></tr><tr><td><p>6th</p></td><td><p>Title Holder (d6), Haymaker (9+)</p></td></tr><tr><td><p>7th</p></td><td><p>Perk</p></td></tr><tr><td><p>8th</p></td><td><p>Moxie (Cd6)</p></td></tr><tr><td><p>9th</p></td><td><p>Perk</p></td></tr><tr><td><p>10th</p></td><td><p>Haymaker (8+), Title Holder (d8)</p></td></tr></tbody></table>",
     "isSpellcaster": false,
     "levelFeatures": [
       {
         "level": 1,
         "name": "Fisticuffs",
-        "description": "<p>You have the Dusted Knuckle Perk (p. 68), and your Equipped Brawl Weapons have the Vicious property.</p><p>Further, when a damage die of your Brawl Weapon resolves, you can either:</p><ul><li><p>Increase your subsequent Brawl damage dice one size until the start of your Turn.</p></li><li><p>Grapple or Shove them if you viably could.</p></li></ul>",
+        "description": "<p>You have the Dusted Knuckle Perk (p. 68), and your Brawl attacks have the Vicious property.</p><p>Further, when a damage die of your Brawl attack resolves, you can either:</p><ul><li><p>Increase your subsequent Brawl damage dice one size until the start of your Turn.</p></li><li><p>Grapple or Shove them, if viable.</p></li></ul>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -23,7 +23,7 @@
       {
         "level": 1,
         "name": "Rope-a-Dope",
-        "description": "<p>If you don’t take damage from a Close Enemy’s attack, you can immediately make one attack or Move 5’ without using Speed.</p>",
+        "description": "<p>If you don’t take damage from a Close Enemy’s attack, you can immediately make a Brawl attack or Move 5’ without using Speed.</p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -35,7 +35,7 @@
       {
         "level": 2,
         "name": "Haymaker (10+)",
-        "description": "<p>If you pass a Brawl Check for an attack by 10 or more, the Target is Dazed until your next Turn. The number needed to exceed is reduced by 1 every 4 Levels hereafter.</p>",
+        "description": "<p>If you pass a Brawl Check by 10 or more, the Target is Dazed (until your next Turn). This number is reduced by 1 every 4 Levels later.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -85,7 +85,7 @@
       {
         "level": 6,
         "name": "Title Holder (d6)",
-        "description": "<p>You use a d6 for the damage dice of your Brawl Weapons, and they can Explode on a roll of their two highest values. At 10th Level, this increases to a d8.</p>",
+        "description": "<p>You use a d6 for the damage of your Brawl attacks, and they can Explode on their two highest values. At 10th Level, this increases to a d8.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -98,7 +98,7 @@
       {
         "level": 6,
         "name": "Haymaker (9+)",
-        "description": "<p>If you pass a Brawl Check for an attack by 10 or more, the Target is Dazed until your next Turn. The number needed to exceed is reduced by 1 every 4 Levels hereafter.</p>",
+        "description": "<p>If you pass a Brawl Check by 10 or more, the Target is Dazed (until your next Turn). This number is reduced by 1 every 4 Levels later.</p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -148,7 +148,7 @@
       {
         "level": 10,
         "name": "Haymaker (8+)",
-        "description": "<p>If you pass a Brawl Check for an attack by 10 or more, the Target is Dazed until your next Turn. The number needed to exceed is reduced by 1 every 4 Levels hereafter.</p>",
+        "description": "<p>If you pass a Brawl Check by 10 or more, the Target is Dazed (until your next Turn). This number is reduced by 1 every 4 Levels later.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -161,7 +161,7 @@
       {
         "level": 10,
         "name": "Title Holder (d8)",
-        "description": "<p>You use a d6 for the damage dice of your Brawl Weapons, and they can Explode on a roll of their two highest values. At 10th Level, this increases to a d8.</p>",
+        "description": "<p>You use a d6 for the damage of your Brawl attacks, and they can Explode on their two highest values. At 10th Level, this increases to a d8.</p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -187,8 +187,7 @@
       "might"
     ],
     "suggestedStartingPacks": [
-      "Compendium.vagabond.starting-packs.Item.2pgitsw4mqFLgBnZ",
-      "Compendium.vagabond.starting-packs.Item.jYBKVaOdxIVd8QuY"
+      "Compendium.vagabond.starting-packs.Item.2pgitsw4mqFLgBnZ"
     ]
   },
   "effects": [
@@ -264,7 +263,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "A Brawl attack that beats the Difficulty by enough Dazes its Target until your next Turn.",
+      "description": "<p>A Brawl Check with a Target (an attack, or a Brawl Check from the sheet) that beats the Difficulty by enough Dazes that Target until your next Turn.</p>",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],

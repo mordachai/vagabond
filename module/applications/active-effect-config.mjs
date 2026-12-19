@@ -187,7 +187,7 @@ export default class VagabondActiveEffectConfig extends foundry.applications.she
             option.textContent = rule;
             datalist.appendChild(option);
           });
-        } else if (keyValue === 'system.critExplodeSkills') {
+        } else if (keyValue === 'system.critExplodeSkills' || keyValue === 'system.critIgnoresArmorSkills') {
           input.setAttribute('placeholder', 'Weapon skill key (e.g., ranged)');
           (CONFIG.VAGABOND.homebrew?.skills ?? []).filter(s => s.isWeaponSkill).forEach(skill => {
             const option = document.createElement('option');

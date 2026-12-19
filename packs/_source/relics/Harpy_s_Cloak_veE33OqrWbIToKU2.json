@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/commodities/leather/fur-white.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">A cloak of harpy's feathers. It acts as Light Armor and the feathers can be used as Daggers. It has the following Powers:</span></p><ul><li><span class=\"fontstyle2\">(+1) Armor:</span><span class=\"fontstyle0\"> Grants a +1 bonus to Armor.</span></li><li><span class=\"fontstyle2\">Infinite ((+1) Dagger):</span><span class=\"fontstyle0\"> The feathers it creates attack as (+1) Daggers. They become mundane feathers after the attack is made, and the feather grows back instantly.</span></li></ul>",
+    "description": "<p><strong>(+1) Armor:</strong> +1 bonus to Armor.</p><p><strong>Infinite ((+1) Dagger):</strong> The feathers it creates attack as (+1) Daggers, becoming mundane feathers after the attack and growing back instantly.</p>",
     "equipmentType": "armor",
     "locked": true,
     "equipped": false,
@@ -25,7 +25,7 @@
     "damageTwoHands": "d8",
     "equipmentState": "unequipped",
     "immunities": [],
-    "gearCategory": "",
+    "gearCategory": "Leather, hide, padded",
     "alchemicalType": "concoction",
     "lore": "Relic Light Armor",
     "armorRating": 1,
@@ -72,7 +72,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>Grants a +1 bonus to Armor.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],

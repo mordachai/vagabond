@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/commodities/materials/feather-orange.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">This item can be placed on the corpse of a dead Being to return them to life at full HP. This does not work on Constructs or Undead. The Phoenix Down is consumed in this process.</span></p><ul><li><span class=\"fontstyle2\">Resurrection:</span><span class=\"fontstyle0\"> (one use)</span></li></ul>",
+    "description": "<p>If placed on the corpse of a non-Artificial, non-Undead Being that died in the last Minute, they are revived at full HP.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -29,7 +29,18 @@
     "gearCategory": "",
     "alchemicalType": "",
     "lore": "Relic Furs (Consumable)",
-    "isConsumable": true
+    "isConsumable": true,
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": false,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": true,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
   },
   "effects": [],
   "folder": null,

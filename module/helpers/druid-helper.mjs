@@ -1,8 +1,11 @@
 import { isActiveGM } from './gm-relay.mjs';
 import { FeatureRules } from './feature-rules.mjs';
 import { FocusLink } from './focus-link.mjs';
+import { SpellLevel } from './spell-level.mjs';
 import { ConjurePicker } from '../applications/conjure-picker.mjs';
 import { NoticeChatCards } from './notice-chat-cards.mjs';
+import { buildMacroButtonHTML } from './item-macro.mjs';
+import { classFeatureText } from './feature-text.mjs';
 
 /**
  * Druid — Polymorph, Savagery, Beast Mode, Force of Nature, on top of the Metamorph module
@@ -13,11 +16,15 @@ import { NoticeChatCards } from './notice-chat-cards.mjs';
  * Beast (flag `flags.metamorph.temp.mainActorId` → the character it belongs to). So "attacks the
  * Druid makes as a Beast" = attacks rolled by an actor that is such a copy, and the Druid's own
  * numbers are read from that main actor:
- *   - `system.beastDamageBonus`   (Savagery)  flat damage added to those attacks
- *   - `system.beastIgnoreImmune`  (Beast Mode) those attacks ignore non-Relic Immune
- *   - `system.polymorphLevelBonus` (Savagery) added to Level for the Polymorph Spell's HD limit
- *   - `system.polymorphContinual` (Beast Mode) self-cast Polymorph needs no Focus
+ *   - `system.beastDamageBonus`      (Savagery)  flat damage added to those attacks
+ *   - `system.beastAttacksAreRelics` (Savagery)  those attacks count as Relics (pass "non-Relic" Immune)
+ *   - `system.polymorphLevelBonus`   (Savagery)  added to Level for the Polymorph Spell's HD limit
+ *   - `system.polymorphContinual`    (Beast Mode) self-cast Polymorph needs no Focus
+ * Tempest Within is a plain flat reduction (`system.incomingDamageReductionByType`), no code here.
  * All four are set by Active Effects on the class item.
+ *
+ * Force of Nature is a feature button; `system.forceOfNatureTrigger` ("Force of Nature: Auto", switchable) also
+ * posts that button in a card when the Druid's own HP drops to 0 (as a Beast: when the form hands its 0 HP back).
  *
  * A Focused Polymorph lasts while the caster Focuses: the morphed tokens are kept on the caster
  * (`flags.vagabond.polymorphFocus.<spellId>` = token uuids) and revert when that Focus ends.
@@ -50,14 +57,12 @@ export class DruidHelper {
   }
 
   /**
-   * Does this attacker ignore the target's Immune to damage of `damageType`? (Beast Mode: the
-   * Beast's attacks ignore Immune to non-Relic damage — i.e. the physical types.)
+   * Do this attacker's attacks count as Relics? (Savagery: "The attacks you make as Beasts count as
+   * Relics" — a Relic with no (+N), so they pass a statblock's Immune to non-Relic damage.)
    * @param {Actor|null} attacker
-   * @param {string} damageType
    */
-  static ignoresNonRelicImmune(attacker, damageType) {
-    if (!CONFIG.VAGABOND.nonRelicImmuneTypes?.includes(damageType)) return false;
-    return this.mainActorOf(attacker)?.system?.beastIgnoreImmune === true;
+  static beastAttacksAreRelics(attacker) {
+    return this.mainActorOf(attacker)?.system?.beastAttacksAreRelics === true;
   }
 
   /** The actor's token on the current scene — its own, or the one a Metamorph form took over. */
@@ -137,11 +142,15 @@ export class DruidHelper {
   /* -------------------------------------------- */
 
   /**
-   * Polymorph spell button (`system:druid.polymorph`): pick one Beast with HD ≤ Level (+ Savagery) in the
-   * system's picker and swap every Target's token to it through Metamorph (the caster's when there are none).
-   * @param {{actor: Actor, token: Token|null, targets: Token[]}} scope - item-macro scope
+   * Polymorph spell button (`system:druid.polymorph`), Alpha 5: "Targets with HD no higher than your Level and that
+   * fit within the delivery are transformed into a Beast with HD no higher than your Level. … Upcast: Your effective
+   * Level for the Cast increases by 1 per Mana spent to upcast." Level = Level + Savagery + the upcast (the Cast's
+   * dice-scaling dice past the first). Pick one Beast in the system's picker and swap every Target whose HD / Level
+   * fits to it through Metamorph (the caster's token when there are none); the others are listed as not affected.
+   * "Fit within the delivery" stays with the table.
+   * @param {{actor: Actor, token: Token|null, targets: Token[], spellDamageDice?: number}} scope - item-macro scope
    */
-  static async polymorph({ actor, item, token, targets }) {
+  static async polymorph({ actor, item, token, targets, spellDamageDice }) {
     const MM = this.metamorph();
     if (!MM) {
       ui.notifications.warn(this.#L('NoMetamorph'));
@@ -154,7 +163,7 @@ export class DruidHelper {
       return;
     }
 
-    const level = this.effectiveLevel(actor);
+    const level = this.effectiveLevel(actor) + SpellLevel.upcast(spellDamageDice);
     const kept = [];   // tokens this Focused Cast keeps morphed (revert when the Focus ends)
     const lines = [];  // one chat card for the whole Cast: a line per Target
     // "The Target becomes a Beast of your choice": one pick for the whole Cast, every Target takes that form
@@ -176,6 +185,17 @@ export class DruidHelper {
         if (!(await MM.revert(doc, swapOpts))?.ok) continue;
         description = this.#L('Reverted', { name: doc.name });
       } else {
+        // A Target stronger than the Level for the Cast is not transformed (its own form's rank, not a Beast form's)
+        const own = this.mainActorOf(doc.actor) ?? doc.actor;
+        const rank = SpellLevel.rankOf(own);
+        if (own && rank > level) {
+          lines.push(game.i18n.format('VAGABOND.SpellTracker.LevelTooHigh', {
+            target: foundry.utils.escapeHTML(doc.name),
+            kind: game.i18n.localize(own.type === 'npc' ? 'VAGABOND.SpellTracker.HD' : 'VAGABOND.SpellTracker.Level'),
+            value: rank, need: level,
+          }));
+          continue;
+        }
         if (!(await MM.morph(doc, choice, swapOpts))?.ok) continue;
         description = this.#L('Polymorphed', { caster: actor.name, name: doc.name, form: this.formName(choice) });
         // Beast Mode: sole Target of your own Polymorph → continual, no Focus
@@ -206,9 +226,13 @@ export class DruidHelper {
 
   /** Register the hooks. Synchronous, called once at module load. */
   static registerHooks() {
-    // Beast form: the Druid's Savagery bonus on NPC action damage; Beast Mode ignores non-Relic Immune
+    Hooks.on('updateActor', (actor, changed) => {
+      if (foundry.utils.getProperty(changed, 'system.health.value') !== 0 || !isActiveGM()) return;
+      this.#offerForce(actor).catch(err => console.error('vagabond | Force of Nature card failed', err));
+    });
+    // Beast form: the Druid's Savagery bonus on NPC action damage, and its attacks count as Relics
     FeatureRules.on('npcDamageBonus', (actor) => this.beastDamageBonus(actor));
-    FeatureRules.on('ignoresImmune', (attacker, damageType) => this.ignoresNonRelicImmune(attacker, damageType));
+    FeatureRules.on('attackCountsAsRelic', (attacker) => this.beastAttacksAreRelics(attacker));
     // Active GM (SpellTrackerHelper fires it): the caster stopped Focusing on these Spells
     Hooks.on('vagabond.focusDropped', (caster, spellIds) => {
       this.#onFocusDropped(caster, spellIds).catch(err => console.error('vagabond | Polymorph: could not revert', err));
@@ -304,6 +328,21 @@ export class DruidHelper {
   /* -------------------------------------------- */
   /*  Force of Nature (feature button)            */
   /* -------------------------------------------- */
+
+  /** Reduced to 0 HP with "Force of Nature: Auto" on and unused this Shift: a card with the feature's button. */
+  static async #offerForce(actor) {
+    if (actor.type !== 'character' || actor.system.forceOfNatureTrigger !== true || !this.metamorph()) return;
+    if (actor.getFlag('vagabond', 'forceOfNatureUsed') === true) return;
+    const title = game.i18n.localize('VAGABOND.Druid.ForceTitle');
+    const button = buildMacroButtonHTML({
+      cfg: { enabled: true, label: title, icon: 'paw', command: 'system:druid.forceOfNature' },
+      slot: 'macro', actorUuid: actor.uuid, itemName: title,
+    });
+    await NoticeChatCards.featureCard(actor, {
+      title,
+      description: `${classFeatureText(actor, { command: 'druid.forceOfNature' })}${button}`,
+    });
+  }
 
   /**
    * Force of Nature (`system:druid.forceOfNature`): once per Shift, at 0 HP, polymorph into a Beast

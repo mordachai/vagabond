@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/weapons/polearms/trident-silver-blue.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Trident that must be Bound to to access its Powers, which are as follows:</span></p><ul><li><span class=\"fontstyle2\">(+3) Weapon:</span><span class=\"fontstyle0\"> Deals an extra +3 damage.</span></li><li><span class=\"fontstyle2\">Aqua Lung:</span><span class=\"fontstyle0\"> They can breathe water.</span></li><li><span class=\"fontstyle2\">Fish Command:</span><span class=\"fontstyle0\"> (3 charges) You can Target a Beast with a Swim Speed and spend 1 charge to attempt to cause it to be Charmed for 1 Minute, giving you control of it.</span></li><li><span class=\"fontstyle2\">Marine Ambassador:</span><span class=\"fontstyle0\"> They can speak with Beasts with a Swim Speed.</span></li><li><span class=\"fontstyle2\">Safe Space:</span><span class=\"fontstyle0\"> Create an impenetrable barrier out to Close. This barrier has 36 HP, which is regained each day. The barrier ignores the results of damage rolls, and instead only takes 1 damage per die used for the damage. While the barrier has HP, the area within is safe, comfortable, nothing can enter or exit the barrier, and nothing within can be affected by any attacks or magic from outside it. Action to activate or deactivate.</span></li><li><span class=\"fontstyle2\">Visceral:</span><span class=\"fontstyle0\"> On a Crit Attack, the Target takes extra damage equal to (2 × its HD).</span></li><li><span class=\"fontstyle2\">Warning:</span><span class=\"fontstyle0\"> You can't be surprised while conscious, and it awakens you if you are asleep if Enemies are within Near.</span></li></ul>",
+    "description": "<p><strong>(+3) Weapon:</strong> +3 bonus to its damage die.</p><p><strong>Aqua Lung:</strong> They can breathe water.</p><p><strong>Fish Command (3 Charges):</strong> Target a Beast with a Swim Speed and spend 1 Charge to attempt to make an Influence Check; causing it be Charmed (1 Minute, you control it).</p><p><strong>Marine Ambassador:</strong> The Bound Being can speak with Beasts with a Swim Speed.</p><p><strong>Safe Space:</strong> Activate or deactivate this Relic's barrier (Close Sphere; HP: 36). This barrier regains HP each Day, and ignores damage roll results, instead only taking 1 damage per die. The area within is safe, comfortable, and nothing can it or be affected by attacks or magic from outside it.</p><p><strong>Visceral:</strong> Crit attacks deal extra damage equal to (2 × the Target's HD).</p><p><strong>Warning:</strong> You can't be surprised while conscious, and it awakens you if you are asleep if Enemies are within Near.</p>",
     "equipmentType": "weapon",
     "locked": true,
     "equipped": false,
@@ -33,6 +33,10 @@
     "lore": "Fabled Relic Trident (Bound)",
     "damageTypeOneHand": "piercing",
     "forgeable": true,
+    "uses": {
+      "max": 3,
+      "value": 3
+    },
     "relic": {
       "powers": [],
       "fabled": true,
@@ -73,7 +77,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>Deals an extra +3 damage.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],

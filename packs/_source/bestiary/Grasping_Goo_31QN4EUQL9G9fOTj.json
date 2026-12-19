@@ -75,7 +75,7 @@
         "description": "It can Move into occupied space as small as 1 inch without squeezing."
       },
       {
-        "name": "Freeze Susceptability",
+        "name": "Freeze Susceptibility",
         "description": "It is Dazed (1 Round) after being harmed by cold."
       },
       {

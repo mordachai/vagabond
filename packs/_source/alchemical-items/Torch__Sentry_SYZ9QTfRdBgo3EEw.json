@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/sundries/lights/torch-black.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">While burning, effects that cause Invisibility are suspended while in its Light.</span></p>",
+    "description": "<p>Anything that is Invisible is visible while within its Light.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,

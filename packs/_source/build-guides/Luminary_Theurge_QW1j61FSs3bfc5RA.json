@@ -51,7 +51,7 @@
       "silver": 71,
       "copper": 0
     },
-    "biography": "<h2>Luminary - Theurge — Build Guide</h2>\n<p><em>Core Rulebook v3 Alpha 4, Appendix C. This Hero is built at Level 1 with no Ancestry — pick one, rename the Hero, and adjust anything you like.</em></p>\n<p><strong>Bought with the Starting Pack's silver:</strong> Mace (20s).</p>\n<h3>Stats at Level 10</h3>\n<p><strong>MIT</strong> 3 · <strong>DEX</strong> 6 · <strong>AWR</strong> 7 · <strong>RSN</strong> 6 · <strong>PRS</strong> 6 · <strong>LUK</strong> 3</p>\n<h3>Perks by Level</h3><ul>\n<li><strong>1st:</strong> Assured Healer, Vehement Magic <em>(already on this sheet)</em></li>\n<li><strong>3rd:</strong> Briar Healer</li>\n<li><strong>5th:</strong> Celestial Illuminator</li>\n<li><strong>7th:</strong> Heightened Cognition</li>\n<li><strong>9th:</strong> Secret of Mana</li>\n</ul>\n<h3>Spells</h3><p>Bless, Life, Light, Tempo; get Enchant, Exalt, Guide, and Moon later</p>",
+    "biography": "<h2>Luminary - Theurge — Build Guide</h2>\n<p><em>Core Rulebook v3 Alpha 5, Appendix C. This Hero is built at Level 1 with no Ancestry — pick one, rename the Hero, and adjust anything you like.</em></p>\n<p><strong>Bought with the Starting Pack's silver:</strong> Mace (20s).</p>\n<h3>Stats at Level 10</h3>\n<p><strong>MIT</strong> 3 · <strong>DEX</strong> 6 · <strong>AWR</strong> 7 · <strong>RSN</strong> 6 · <strong>PRS</strong> 6 · <strong>LUK</strong> 3</p>\n<h3>Perks by Level</h3><ul>\n<li><strong>1st:</strong> Assured Healer, Vehement Magic <em>(already on this sheet)</em></li>\n<li><strong>3rd:</strong> Briar Healer</li>\n<li><strong>5th:</strong> Celestial Illuminator</li>\n<li><strong>7th:</strong> Heightened Cognition</li>\n<li><strong>9th:</strong> Secret of Mana</li>\n</ul>\n<h3>Spells</h3><p>Bless, Life, Light, Tempo; get Enchant, Guide, and Moon later <em>(the book also lists Exalt, removed in Alpha 5: pick another Spell)</em></p>",
     "details": {
       "constructed": true,
       "builderDismissed": false
@@ -557,7 +557,7 @@
       "type": "equipment",
       "img": "icons/magic/holy/chalice-glowing-yellow-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Undead and Hellspawn hit with it take d6 damage and are Burning (Cd4).</span></p>",
+        "description": "<p>Undead and Hellspawn Targets take d6 damage and are Burning (Cd4).</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -595,7 +595,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/potion-bottle-corked-stopper-ornate-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Acts as basic oil. However, when coated on a Weapon that is then ignited, the Weapon counts as Silvered (p. 79).</span></p>",
+        "description": "<p>Coated Weapons count as Silvered (p. 79).</p>",
         "equipmentType": "alchemical",
         "locked": true,
         "equipped": false,
@@ -607,8 +607,8 @@
         },
         "baseSlots": 1,
         "metal": "none",
-        "damageType": "fire",
-        "damageAmount": "d6",
+        "damageType": "-",
+        "damageAmount": "",
         "properties": [],
         "weaponSkill": "melee",
         "range": "close",
@@ -1177,7 +1177,7 @@
       "type": "spell",
       "img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For the duration, Targeted Objects count as Silvered (p. 82), and Targeted Beings of your choice have a d4 bonus to Saves.</span></p><p><span class=\"fontstyle0\">Further, if the Target is freestanding water, it permanently becomes holy water.</span></p>",
+        "description": "<p>For the duration, Targeted Objects count as Silvered (p. 82), and Targeted Beings have a d4 bonus to Saves. Targeted freestanding water permanently becomes holy water.</p>",
         "damageType": "-",
         "duration": "Until your next turn",
         "crit": "",
@@ -1207,7 +1207,7 @@
       "type": "spell",
       "img": "icons/magic/life/heart-area-circle-red-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">You revive a Target that died from damage after the end of your last Turn, reviving it with 1 HP and +1 Fatigue. This Spell does not regenerate missing parts, and revives them at the start of your Turn if you are Focusing on this Spell.</span></p><p><span class=\"fontstyle0\">In addition, you can upcast this Spell to heal Target(s) for d6 HP per Mana spent to do so.</span></p>",
+        "description": "<p>Revives a Target, giving them 1 HP and 1 Fatigue. The casting fails if the Target died before the end of your last Turn or has 5 Fatigue. This Spell does not create a new body for them. If you are Focusing on this Spell, they are revived at the start of your Turn.</p><p><strong>Upcast:</strong> Target(s) heal d6 HP per Mana spent to upcast.</p>",
         "damageType": "healing",
         "duration": "Until your next turn",
         "crit": "",
@@ -1229,10 +1229,10 @@
       "type": "spell",
       "img": "icons/magic/light/explosion-star-glow-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The Target sheds Light out to Near for the duration. You can choose to do so by creating a floating mote of light that follows the Target.</span></p>",
+        "description": "<p>Targets shed Light out to Near for the duration. You can choose to do so by creating a floating mote of light that follows a Target.</p>",
         "damageType": "fire",
         "duration": "Until your next turn",
-        "crit": "Beings of your choice within the Light when you Cast the Spell are Blinded (Cd4).",
+        "crit": "Targets are Blinded (Cd4).",
         "favorite": true,
         "noRollRequired": false,
         "targetBeings": true,
@@ -1262,7 +1262,7 @@
       "type": "spell",
       "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The Target's Speed increases or decreases by 5' for the duration. The Caster can increase or decrease this amount by 5' by spending additional Mana on the Cast for every 1 Mana spent to do so.</span></p>",
+        "description": "<p>For the duration, the Targets' Speed increases or decreases by 5'.</p><p><strong>Upcast:</strong> Increase or decrease the Speed by 5' per Mana spent to upcast.</p>",
         "damageType": "-",
         "duration": "Until your next turn",
         "crit": "Duration is 1 Minute (no Focus required).",
@@ -1293,7 +1293,7 @@
       "type": "spell",
       "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The Target's Speed increases or decreases by 5' for the duration. The Caster can increase or decrease this amount by 5' by spending additional Mana on the Cast for every 1 Mana spent to do so.</span></p>",
+        "description": "<p>For the duration, the Targets' Speed increases or decreases by 5'.</p><p><strong>Upcast:</strong> Increase or decrease the Speed by 5' per Mana spent to upcast.</p>",
         "damageType": "-",
         "duration": "Until your next turn",
         "crit": "Duration is 1 Minute (no Focus required).",
@@ -1403,7 +1403,6 @@
           ],
           "later": [
             "Enchant",
-            "Exalt",
             "Guide",
             "Moon"
           ],
@@ -1425,9 +1424,6 @@
           "laterIds": [
             [
               "o1OhAEoFdpHDDmEL"
-            ],
-            [
-              "lSVkxtOolrInid6w"
             ],
             [
               "K0iy3DCtjDZzLMm6"

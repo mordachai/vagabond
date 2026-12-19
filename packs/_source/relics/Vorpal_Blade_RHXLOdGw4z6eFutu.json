@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/skills/melee/strike-sword-dagger-runes-yellow.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Dagger with the following Powers:</span></p><ul><li><span class=\"fontstyle2\">(+3) Weapon:</span><span class=\"fontstyle0\"> Deals an extra +3 damage.</span></li><li><span class=\"fontstyle2\">Vorpal:</span><span class=\"fontstyle0\"> Beheads its Target on a Crit if the Target takes the damage.</span></li></ul>",
+    "description": "<p><strong>(+3) Weapon:</strong> +3 bonus to its damage die.</p><p><strong>Vorpal:</strong> Beheads Targets on a Crit.</p>",
     "equipmentType": "weapon",
     "locked": true,
     "equipped": false,
@@ -119,7 +119,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>Deals an extra +3 damage.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],

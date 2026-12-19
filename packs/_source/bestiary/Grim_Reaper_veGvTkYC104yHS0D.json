@@ -13,7 +13,7 @@
     "beingType": "Undead",
     "hd": 1,
     "morale": 12,
-    "appearing": "",
+    "appearing": "Special",
     "speed": 60,
     "senses": [
       "allsight",
@@ -39,7 +39,7 @@
       "restrained",
       "sickened"
     ],
-    "zone": null,
+    "zone": "frontline",
     "description": "HP: = 1/2 the summoner's",
     "actions": [
       {
@@ -59,7 +59,7 @@
     "abilities": [
       {
         "name": "Inevitable",
-        "description": "Its attacks can't be Blocked or Dodged."
+        "description": "Its attacks always hit."
       }
     ],
     "speedTypes": [

@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/magic/air/fog-gas-smoke-dense-brown.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">For 1 Hour after inhaling the contents of the vial, the Being can hold its breath indefinitely while it's not Incapacitated.</span></p>",
+    "description": "<p>For 1 Hour after inhaling it, the Being doesn't need to breathe while it's not Incapacitated.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -32,7 +32,50 @@
     "lore": "",
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Longbreath",
+      "img": "icons/magic/air/fog-gas-smoke-dense-brown.webp",
+      "_id": "KABNbDOeuI0vtzWb",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "longbreath"
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!KgWvcYqVQLPZ6spa.KABNbDOeuI0vtzWb"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

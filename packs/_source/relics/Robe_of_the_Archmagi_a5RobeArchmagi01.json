@@ -1,0 +1,213 @@
+{
+  "name": "Robe of the Archmagi",
+  "type": "equipment",
+  "img": "icons/equipment/chest/robe-layered-purple.webp",
+  "system": {
+    "description": "<p><strong>(+2) Trinket:</strong> +2 to total casting damage.</p><p><strong>Mage Armor:</strong> The Bound Being's Armor is 2 if they aren't wearing Armor.</p><p><strong>Spell Protection:</strong> Roll two d20s for Saves against Cast Actions, using the higher roll.</p>",
+    "equipmentType": "relic",
+    "locked": true,
+    "equipped": false,
+    "quantity": 1,
+    "baseCost": {
+      "gold": 57500,
+      "silver": 0,
+      "copper": 0
+    },
+    "baseSlots": 1,
+    "metal": "none",
+    "damageType": "-",
+    "damageAmount": "",
+    "properties": [],
+    "weaponSkill": "melee",
+    "range": "close",
+    "grip": "1H",
+    "damageOneHand": "d6",
+    "damageTwoHands": "d8",
+    "equipmentState": "unequipped",
+    "armorType": "light",
+    "immunities": [],
+    "gearCategory": "",
+    "alchemicalType": "",
+    "lore": "Fabled Robe (Bound)",
+    "relic": {
+      "powers": [],
+      "fabled": true,
+      "requiresBond": true,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
+  },
+  "effects": [
+    {
+      "name": "(+2) Trinket",
+      "origin": "Compendium.vagabond.relics.Item.a5RobeArchmagi01",
+      "img": "icons/svg/aura.svg",
+      "_id": "a5RobeTrinketFx1",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.universalSpellDamageBonus",
+            "value": 2,
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "when-equipped",
+          "relicBoost": 1
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!a5RobeArchmagi01.a5RobeTrinketFx1"
+    },
+    {
+      "name": "Mage Armor",
+      "origin": "Compendium.vagabond.relics.Item.a5RobeArchmagi01",
+      "img": "icons/svg/aura.svg",
+      "_id": "a5RobeMageArmFx1",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.armorWhenUnarmored",
+            "value": "2",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "when-equipped"
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!a5RobeArchmagi01.a5RobeMageArmFx1"
+    },
+    {
+      "name": "Spell Protection",
+      "origin": "Compendium.vagabond.relics.Item.a5RobeArchmagi01",
+      "img": "icons/svg/aura.svg",
+      "_id": "a5RobeSpellPrFx1",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.saveVsCastRollsTwice",
+            "value": "1",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "when-equipped"
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!a5RobeArchmagi01.a5RobeSpellPrFx1"
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.368",
+    "systemId": "vagabond",
+    "systemVersion": "6.10.0",
+    "createdTime": 1797552000000,
+    "modifiedTime": 1797552000000,
+    "lastModifiedBy": null
+  },
+  "_id": "a5RobeArchmagi01",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 300001,
+  "_key": "!items!a5RobeArchmagi01"
+}

@@ -87,7 +87,7 @@ export class ItemDisguise {
       const value = Number(c.value);
       if (c.type !== 'add' || !Number.isFinite(value) || value >= 0 || -value <= plus) continue;
       plus = -value;
-      kind = c.key === 'system.armorBonus' ? 'armor' : /^system\.universalWeapon/.test(c.key ?? '') ? 'weapon' : fallbackKind;
+      kind = (c.key === 'system.armorBonus' || c.key === 'system.armorOverride') ? 'armor' : /^system\.universalWeapon/.test(c.key ?? '') ? 'weapon' : fallbackKind;
     }
     return { plus, kind };
   }

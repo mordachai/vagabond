@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/death/skeleton-glow-yellow-black.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Corpses in the area of non-Artificial or Undead Beings with cumulative HD no higher than your Level rise as an Undead under your control for the duration. Afterward, any Undead you raised this way die and can't be raised by this Spell again. You can command your raised Undead when you Focus on this Cast, using your Cast Skill for Checks they make. The Undead you raise this way use their original statblock with the following changes:</span></p><ul><li><span class=\"fontstyle0\">It is an Undead</span></li><li><span class=\"fontstyle0\">It has Darksight, is Immune to Poison, Weak to Silvered Weapons, and can't be Sickened.</span></li></ul>",
+    "description": "<p>Animates corpses of non-Artificial, non-Undead Beings within the delivery for the duration, under your control (see Controlling Spell Beings (p. 93)). The total HD of the corpses can be no higher than your Level.</p><p>They use their statblocks, but are now Undead with Darksight and are Immune to Poison and Sickened.</p><p><strong>Upcast:</strong> Your Level for the Cast increases by 1 per Mana spent to upcast.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -20,7 +20,9 @@
     },
     "fxSchool": "necrotic",
     "locked": true,
-    "focusOnCast": true
+    "focusOnCast": true,
+    "usesDiceScaling": true,
+    "diceScaleLabel": "Level"
   },
   "effects": [],
   "folder": null,
@@ -33,7 +35,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

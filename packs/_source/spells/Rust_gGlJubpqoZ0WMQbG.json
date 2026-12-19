@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/unholy/strike-beam-blood-small-red-teal.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Non-Relic metal Objects within the area rust for the duration. Each Turn when you Focus on this Spell, roll a d6 for each Item. On a roll of 1, the Item breaks. If the Item that breaks is larger than Medium, this creates a 1' square hole that is 1' deep in it.</span></p>",
+    "description": "<p>Rusts non-Relic metal Objects within the delivery for the duration. Each Turn you Focus on this Spell, roll a d6 for each; on a 1, it breaks. If a broken Item is larger than Medium, this instead creates a 1' cube hole in it.</p>",
     "damageType": "acid",
     "duration": "Until your next turn",
     "crit": "",
@@ -24,7 +24,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

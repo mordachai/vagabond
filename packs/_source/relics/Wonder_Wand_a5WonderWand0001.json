@@ -1,0 +1,80 @@
+{
+  "name": "Wonder Wand ({uses})",
+  "type": "equipment",
+  "img": "icons/weapons/wands/wand-star-gold.webp",
+  "system": {
+    "description": "<p><strong>Anyway Here's (d20 Charges):</strong> Can Cast and spend 1 Charge to choose a point within Far. This Relic creates a magical effect there, rolled on the table below. This does not require a Check. If the last Charge is spent, the wand vaporizes.</p><table><thead><tr><th>d66</th><th>Effect</th></tr></thead><tbody><tr><td>11-12</td><td>Magic darkness in a 20' Sphere for 1 Minute.</td></tr><tr><td>13-14</td><td>Near Beings are Vulnerable for attacks for 1 Minute.</td></tr><tr><td>15-16</td><td>Deals 4d6 damage and Burning (Cd4, unless doused) in a 20' Sphere.</td></tr><tr><td>21-22</td><td>Halves the Speed of Near Beings for 1 Minute.</td></tr><tr><td>23-24</td><td>Fills a 20' Sphere with the effect of the Gas Spell (p. 95)</td></tr><tr><td>25-26</td><td>Nothing, and you are Dazed (1 Round).</td></tr><tr><td>31-32</td><td>Strong winds push anything back in a Line from you to the point.</td></tr><tr><td>33-34</td><td>Nothing, and you are Berserk (1 Round).</td></tr><tr><td>35-36</td><td>Heavy rain out to 60' for 1 Minute.</td></tr><tr><td>41-42</td><td>Giant butterflies fill a 30' radius on the point.</td></tr><tr><td>43-44</td><td>The Zap (p. 98) Spell is Cast as a Line from you to the point for 4d6 damage.</td></tr><tr><td>45-46</td><td>Nothing, and your size becomes Small (Cd4).</td></tr><tr><td>51-52</td><td>The closest Being's size and attack damage dice are increased one size for 1 Minute.</td></tr><tr><td>53-54</td><td>A random Beast from the Polymorph Potion (p. 89) table appears in the closest open space.</td></tr><tr><td>55-56</td><td>Overgrown grass covers the area out to 60'.</td></tr><tr><td>61-62</td><td>A nearby Large or smaller Object disappears.</td></tr><tr><td>63-64</td><td>The closest Being is turned into a random Beast as per the Polymorph Potion (p. 89).</td></tr><tr><td>65-66</td><td>The closest Being is cursed with petrification, turning to stone at the end of its next Turn.</td></tr></tbody></table>",
+    "equipmentType": "relic",
+    "locked": true,
+    "equipped": false,
+    "quantity": 1,
+    "baseCost": {
+      "gold": 50000,
+      "silver": 0,
+      "copper": 0
+    },
+    "baseSlots": 1,
+    "metal": "none",
+    "damageType": "-",
+    "damageAmount": "",
+    "properties": [],
+    "weaponSkill": "melee",
+    "range": "close",
+    "grip": "1H",
+    "damageOneHand": "d6",
+    "damageTwoHands": "d8",
+    "equipmentState": "unequipped",
+    "armorType": "light",
+    "immunities": [],
+    "gearCategory": "",
+    "alchemicalType": "",
+    "lore": "Relic Wand (Bound)",
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": true,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    },
+    "isTrinket": true,
+    "handsRequired": 1,
+    "uses": {
+      "max": 20,
+      "value": 20
+    },
+    "casting": {
+      "vaporize": "always"
+    },
+    "macro": {
+      "enabled": true,
+      "uuid": "",
+      "command": "system:relic.charge",
+      "label": "Spend 1 Charge",
+      "runAsGM": false
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.368",
+    "systemId": "vagabond",
+    "systemVersion": "6.10.0",
+    "createdTime": 1797552000000,
+    "modifiedTime": 1797552000000,
+    "lastModifiedBy": null
+  },
+  "_id": "a5WonderWand0001",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2200001,
+  "_key": "!items!a5WonderWand0001"
+}

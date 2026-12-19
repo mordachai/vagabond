@@ -56,7 +56,7 @@
     "abilities": [
       {
         "name": "Multi-Headed",
-        "description": "It starts with 3 Heads. Targetting an area that could behead it causes a -3 penalty to the Check, but severs it if at least 2 damage is dealt in a single damage instance."
+        "description": "It starts with 3 Heads. Targeting an area that could behead it causes a -3 penalty to the Check, but severs it if at least 2 damage is dealt in a single damage instance."
       },
       {
         "name": "Hydra Regrowth",

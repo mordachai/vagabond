@@ -28,7 +28,7 @@
       "name": "Infravision: Darksight",
       "origin": "Compendium.vagabond.perks.Item.QtU9SmnfbHFmCs6d",
       "img": "icons/svg/aura.svg",
-      "_id": "InfravDarksight01",
+      "_id": "InfravDarksight1",
       "type": "base",
       "system": {
         "changes": [
@@ -71,7 +71,7 @@
         "modifiedTime": null,
         "lastModifiedBy": null
       },
-      "_key": "!items.effects!QtU9SmnfbHFmCs6d.InfravDarksight01"
+      "_key": "!items.effects!QtU9SmnfbHFmCs6d.InfravDarksight1"
     }
   ],
   "folder": null,

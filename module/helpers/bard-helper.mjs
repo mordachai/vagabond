@@ -5,9 +5,11 @@ import { VagabondChatCard } from './chat-card.mjs';
 import { NoticeChatCards } from './notice-chat-cards.mjs';
 import { buildMacroButtonHTML } from './item-macro.mjs';
 import { RollHandler } from '../sheets/handlers/roll-handler.mjs';
+import { CaptivateHelper } from './captivate-helper.mjs';
 
 /**
- * Bard — Virtuoso, Overtuned, Climax (optional automation + feature button); details on `BardHelper`.
+ * Bard — Virtuoso, Overtuned, Climax (optional automation + feature button), Audacity's Virtuoso Crit;
+ * details on `BardHelper`.
  */
 /** d20 check categories each Virtuoso benefit's Favor die applies to (Overtuned reads these). */
 const BOON_CHECKS = { inspiration: [], resolve: ['save'], valor: ['attack', 'cast'] };
@@ -31,6 +33,9 @@ const BOON_CHECKS = { inspiration: [], resolve: ['save'], valor: ['attack', 'cas
  * Climax (Lv 10): the copies also set `system.bonusDiceExplode` so the recipient's Favor die and
  * healing bonus dice explode. Overtuned (Lv 2/6/10): when the recipient's Favor die pushes a d20
  * from below the threshold (21 / 20 / 19) to at-or-above it, the Bard gains 1 Luck.
+ *
+ * Audacity (Lv 4/8, A5): a Crit on the Virtuoso Performance Check (pass or not) or on a Save offers the
+ * Status card — `CaptivateHelper` (shared with Dancer Captivator, AE field `system.critStatusDie`).
  */
 export class BardHelper {
 
@@ -130,8 +135,11 @@ export class BardHelper {
     const difficulty = bard.system.skills?.performance?.difficulty ?? 10;
     const boonName = template.name.replace(/^Virtuoso:\s*/, '');
     const title = `${game.i18n.localize('VAGABOND.Virtuoso.Title')}: ${boonName}`;
+    // Audacity: a Crit on this Performance Check
+    const crit = CaptivateHelper.isSkillCrit(bard, 'performance', roll);
     if (roll.total < difficulty) {
       await NoticeChatCards.featureCard(bard, { title, description: `<p>${L('Failed', { name: bard.name })}</p>` });
+      if (crit) await CaptivateHelper.offer(bard);
       return;
     }
     const group = this.group(bard);
@@ -142,6 +150,7 @@ export class BardHelper {
       description: `<p>${L('Passed', { name: bard.name, boon: boonName })}</p>${template.description ?? ''}`
         + `<p><strong>${L('Recipients')}:</strong> ${group.map(a => foundry.utils.escapeHTML(a.name)).join(', ')}</p>`,
     });
+    if (crit) await CaptivateHelper.offer(bard);
   }
 
   /** Apply as the GM, or ask the GM client to (players can't write other actors' effects). */

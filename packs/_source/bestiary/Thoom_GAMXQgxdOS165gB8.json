@@ -70,7 +70,7 @@
       },
       {
         "name": "Tentacle",
-        "description": "Starts with 4. Targetting one causes a\n-1 penalty to the Check, but severs it if at least 2 damage is dealt."
+        "description": "Starts with 4. Targeting one causes a\n-1 penalty to the Check, but severs it if at least 2 damage is dealt."
       }
     ],
     "universalDamageBonus": 0,

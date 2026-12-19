@@ -35,7 +35,7 @@
     ],
     "statusImmunities": [],
     "zone": "frontline",
-    "description": "Tentacled creatures that are indistinguishable from stalagmites or stalagtites.",
+    "description": "Tentacled creatures that are indistinguishable from stalagmites or stalactites.",
     "actions": [
       {
         "name": "Combo",
@@ -88,7 +88,7 @@
     "abilities": [
       {
         "name": "Tendrils",
-        "description": "Starts with 6. Targetting one causes a -4 penalty to the Check, but severs it if at least 4 damage is dealt."
+        "description": "Starts with 6. Targeting one causes a -4 penalty to the Check, but severs it if at least 4 damage is dealt."
       }
     ],
     "universalDamageBonus": 0,

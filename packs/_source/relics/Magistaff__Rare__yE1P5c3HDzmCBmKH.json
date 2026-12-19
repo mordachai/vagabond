@@ -1,9 +1,9 @@
 {
-  "name": "Magistaff (Rare)",
+  "name": "Magistaff",
   "type": "equipment",
   "img": "icons/weapons/staves/staff-ornate-jeweled-blue.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">A 10 Minute Ritual can be conducted while it is held by a willing Being that knows a Spell. During the Ritual, that Being chooses a Spell and chooses how they would Cast it. Their Maximum Mana is reduced by the cost it would take to Cast it, which is only restored if the Bond to the magistaff ends.</span></p><p><span class=\"fontstyle0\">After the Ritual, the Bound wielder can spend a charge from the staff to Cast that Spell as it was Cast during the Ritual, using a Skill of their choice. The number of Charges corresponds to the rarity of the magistaff, as shown below, and its Countdown die resets at dawn.</span></p><ul><li><span class=\"fontstyle2\">Common:</span><span class=\"fontstyle0\"> Cd4 Charges</span></li><li><span class=\"fontstyle2\">Rare:</span><span class=\"fontstyle0\"> Cd6 Charges</span></li><li><span class=\"fontstyle2\">Legendary:</span><span class=\"fontstyle0\"> Cd8 Charges</span></li></ul>",
+    "description": "<p><strong>Ritual Cast:</strong> A Ritual can be conducted with it by a Being meditating on the casting of a Spell they know and could successfully Cast. Their Mana Max is reduced by the casting cost, and is only restored after the Bond to this Relic ends. The Bound wielder can Cast that casting with this Relic Equipped, making the Check and Difficulty of the Being who meditated during the Ritual, then rolling (Cd4) to determine if this Power is depleted. The staff regains this Power after 1 Day.</p>",
     "equipmentType": "weapon",
     "locked": true,
     "equipped": false,
@@ -37,6 +37,17 @@
       "melee"
     ],
     "forgeable": true,
+    "casting": {
+      "store": "ritual",
+      "die": "d4"
+    },
+    "macro": {
+      "enabled": true,
+      "uuid": "",
+      "command": "system:relic.cast",
+      "label": "Ritual Cast",
+      "runAsGM": false
+    },
     "relic": {
       "powers": [],
       "fabled": false,

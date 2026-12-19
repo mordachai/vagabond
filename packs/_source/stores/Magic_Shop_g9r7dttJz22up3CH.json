@@ -1271,7 +1271,17 @@
         "immunities": [],
         "gearCategory": "Books & Magic",
         "alchemicalType": "concoction",
-        "lore": ""
+        "lore": "",
+        "casting": {
+          "store": "spells"
+        },
+        "macro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "system:relic.cast",
+          "label": "Cast / Add",
+          "runAsGM": false
+        }
       },
       "effects": [],
       "flags": {
@@ -11582,7 +11592,7 @@
       "type": "equipment",
       "img": "icons/skills/melee/strike-chain-whip-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Chain Whip that crackles with arcs of lightning as it swings. It has the following Powers:</span></p><ul><li><span class=\"fontstyle2\">(+1) Weapon:</span><span class=\"fontstyle0\"> Deals an extra +1 damage.</span></li><li><span class=\"fontstyle2\">Shocktongue:</span><span class=\"fontstyle0\"> Its damage is Shock.</span></li><li><span class=\"fontstyle2\">Crack the Sky:</span><span class=\"fontstyle0\"> (1/Day) Strike the air, causing all Near foes who aren't Immune to Shock to become Dazed (d4 Rounds).</span></li></ul>",
+        "description": "<p><strong>(+1) Weapon:</strong> +1 bonus to its damage die.</p><p><strong>Shocktongue:</strong> Its damage is Shock.</p><p><strong>Crack the Sky (1/Day):</strong> An attack that causes Near foes that aren't Immune to Shock to become Dazed (Cd4).</p>",
         "equipmentType": "weapon",
         "locked": true,
         "equipped": false,
@@ -11611,12 +11621,12 @@
         "immunities": [],
         "gearCategory": "",
         "alchemicalType": "concoction",
-        "lore": "Relic Chain Whip",
+        "lore": "Fabled Relic Chain Whip",
         "damageTypeOneHand": "blunt",
         "forgeable": true,
         "relic": {
           "powers": [],
-          "fabled": false,
+          "fabled": true,
           "requiresBond": false,
           "boundTo": "",
           "cursed": false,
@@ -11697,7 +11707,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Deals an extra +1 damage.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -11746,7 +11756,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Its damage is Shock.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": false,
           "statuses": [],
@@ -11799,7 +11809,7 @@
       "type": "equipment",
       "img": "icons/equipment/back/cloak-layered-white.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A cloak of shimmers that reflects light anomalously. The Bound wearer has the following Power:</span></p><ul><li><span class=\"fontstyle2\">Invisibility I:</span><span class=\"fontstyle0\"> They use their Action or skip their Move to become Invisible until after they take an Action.</span></li></ul>",
+        "description": "<p><strong>Invisibility I:</strong> Bound Being wearing it can use their Action or skip their Move to become Invisible until after they attack or Cast.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -11825,7 +11835,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Light Armor (Bound)",
-        "requiresBound": true
+        "requiresBound": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -11860,7 +11881,7 @@
       "type": "equipment",
       "img": "icons/equipment/finger/ring-cabochon-notched-silver-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">This red ruby ring has the following Powers:</span></p><ul><li><span class=\"fontstyle2\">Innured to Flame:</span><span class=\"fontstyle0\"> The wearer is unharmed by non-magical Fire.</span></li><li><span class=\"fontstyle2\">Fire Resistance:</span><span class=\"fontstyle0\"> The wearer has Favor on Saves against taking Fire-based damage, and reduces the Fire damage they take by 1 per damage die rolled (minimum 1 damage).</span></li></ul>",
+        "description": "<p><strong>Fire Resistance:</strong> The wearer has Favor on Saves against Fire-based damage, and reduces the Fire damage they take by 1 per die.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -11885,9 +11906,70 @@
         "immunities": [],
         "gearCategory": "",
         "alchemicalType": "",
-        "lore": "Relic Ring"
+        "lore": "Relic Ring",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Fire Resistance",
+          "origin": "Compendium.vagabond.relics.Item.ACP3ZBEfsH9yLiAJ",
+          "img": "icons/svg/aura.svg",
+          "_id": "a5RingFireRes001",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.incomingDamageReductionPerDieByType",
+                "value": "fire: 1",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "when-equipped"
+            }
+          },
+          "_stats": {
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null,
+            "coreVersion": "14.368",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "createdTime": 1797552000000,
+            "modifiedTime": 1797552000000,
+            "lastModifiedBy": null
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.mSDmr0EIf4AKoxp9.a5RingFireRes001"
+        }
+      ],
       "folder": null,
       "flags": {
         "vagabond": {
@@ -11920,7 +12002,7 @@
       "type": "equipment",
       "img": "icons/weapons/polearms/trident-silver-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Trident that must be Bound to to access its Powers, which are as follows:</span></p><ul><li><span class=\"fontstyle2\">(+3) Weapon:</span><span class=\"fontstyle0\"> Deals an extra +3 damage.</span></li><li><span class=\"fontstyle2\">Aqua Lung:</span><span class=\"fontstyle0\"> They can breathe water.</span></li><li><span class=\"fontstyle2\">Fish Command:</span><span class=\"fontstyle0\"> (3 charges) You can Target a Beast with a Swim Speed and spend 1 charge to attempt to cause it to be Charmed for 1 Minute, giving you control of it.</span></li><li><span class=\"fontstyle2\">Marine Ambassador:</span><span class=\"fontstyle0\"> They can speak with Beasts with a Swim Speed.</span></li><li><span class=\"fontstyle2\">Safe Space:</span><span class=\"fontstyle0\"> Create an impenetrable barrier out to Close. This barrier has 36 HP, which is regained each day. The barrier ignores the results of damage rolls, and instead only takes 1 damage per die used for the damage. While the barrier has HP, the area within is safe, comfortable, nothing can enter or exit the barrier, and nothing within can be affected by any attacks or magic from outside it. Action to activate or deactivate.</span></li><li><span class=\"fontstyle2\">Visceral:</span><span class=\"fontstyle0\"> On a Crit Attack, the Target takes extra damage equal to (2 × its HD).</span></li><li><span class=\"fontstyle2\">Warning:</span><span class=\"fontstyle0\"> You can't be surprised while conscious, and it awakens you if you are asleep if Enemies are within Near.</span></li></ul>",
+        "description": "<p><strong>(+3) Weapon:</strong> +3 bonus to its damage die.</p><p><strong>Aqua Lung:</strong> They can breathe water.</p><p><strong>Fish Command (3 Charges):</strong> Target a Beast with a Swim Speed and spend 1 Charge to attempt to make an Influence Check; causing it be Charmed (1 Minute, you control it).</p><p><strong>Marine Ambassador:</strong> The Bound Being can speak with Beasts with a Swim Speed.</p><p><strong>Safe Space:</strong> Activate or deactivate this Relic's barrier (Close Sphere; HP: 36). This barrier regains HP each Day, and ignores damage roll results, instead only taking 1 damage per die. The area within is safe, comfortable, and nothing can it or be affected by attacks or magic from outside it.</p><p><strong>Visceral:</strong> Crit attacks deal extra damage equal to (2 × the Target's HD).</p><p><strong>Warning:</strong> You can't be surprised while conscious, and it awakens you if you are asleep if Enemies are within Near.</p>",
         "equipmentType": "weapon",
         "locked": true,
         "equipped": false,
@@ -11950,6 +12032,10 @@
         "lore": "Fabled Relic Trident (Bound)",
         "damageTypeOneHand": "piercing",
         "forgeable": true,
+        "uses": {
+          "max": 3,
+          "value": 3
+        },
         "relic": {
           "powers": [],
           "fabled": true,
@@ -11991,7 +12077,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Deals an extra +3 damage.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -12045,7 +12131,7 @@
       "type": "equipment",
       "img": "icons/commodities/metal/mail-chain-steel.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Mithral Chain Armor that, while Equipped, grants the wearer the following Power:</span></p><ul><li><span class=\"fontstyle2\">(+1) Armor:</span><span class=\"fontstyle0\"> Grants a +1 bonus to Armor.</span></li></ul>",
+        "description": "<p><strong>(+1) Armor:</strong> +1 bonus to Armor.</p>",
         "equipmentType": "armor",
         "locked": true,
         "equipped": false,
@@ -12067,9 +12153,9 @@
         "damageTwoHands": "d8",
         "equipmentState": "unequipped",
         "immunities": [],
-        "gearCategory": "",
+        "gearCategory": "Chain, scale",
         "alchemicalType": "concoction",
-        "lore": "Relic Medium Armor",
+        "lore": "Relic Medium Armor (Mythral)",
         "armorRating": 2,
         "mightRequirement": 4,
         "reflexPenalty": 2,
@@ -12115,7 +12201,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Grants a +1 bonus to Armor.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -12169,7 +12255,7 @@
       "type": "equipment",
       "img": "icons/equipment/feet/boots-leather-black.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The boots have the following Powers:</span></p><ul><li><span class=\"fontstyle2\">Clinging:</span><span class=\"fontstyle0\"> The wearer has Cling.</span></li><li><span class=\"fontstyle2\">Webwalking:</span><span class=\"fontstyle0\"> The wearer ignores Difficult Terrain made of webs, and can't be Restrained by webs and filament.</span></li></ul>",
+        "description": "<p><strong>Clinging:</strong> Wearer has Cling (p. 13).</p><p><strong>Webwalking:</strong> Wearer ignores Difficult Terrain made of webs, and can't be Restrained by webs and filament.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -12194,7 +12280,18 @@
         "immunities": [],
         "gearCategory": "",
         "alchemicalType": "",
-        "lore": "Relic Boots"
+        "lore": "Relic Boots",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -12229,7 +12326,7 @@
       "type": "equipment",
       "img": "icons/equipment/back/cloak-layered-tattered-purple.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Coat made of the fur of an omlarcat. The wearer has the following Power:</span></p><ul><li><span class=\"fontstyle2\">Displacement:</span><span class=\"fontstyle0\"> Attacks against them based on sight are made as if the attacker is Vulnerable.</span></li></ul>",
+        "description": "<p><strong>Displacement:</strong> Wearer is attacked based on sight as if the attacker is Vulnerable.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -12254,7 +12351,18 @@
         "immunities": [],
         "gearCategory": "",
         "alchemicalType": "",
-        "lore": "Relic Light Armor"
+        "lore": "Relic Light Armor",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -12289,7 +12397,7 @@
       "type": "equipment",
       "img": "icons/tools/hand/broom-straw-brown.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">An animated broom with a Fly Speed of 30'. Obeys the commands of the Being Bound to it.</span></p>",
+        "description": "<p><strong>Flying Relic:</strong> Has a Fly Speed of 30' and is controlled by the Bound Being.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -12315,7 +12423,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Broom (Bound)",
-        "requiresBound": true
+        "requiresBound": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -12350,7 +12469,7 @@
       "type": "equipment",
       "img": "icons/equipment/chest/breastplate-banded-simple-leather-brown.webp",
       "system": {
-        "description": "<p>Relic Light Armor with the following Power:</p><ul><li><strong>(+1) Armor:</strong> Grants a +1 bonus to Armor.</li></ul>",
+        "description": "<p>Relic Light Armor with the following Power:</p><ul><li><strong>(+1) Armor:</strong> +1 bonus to Armor.</li></ul>",
         "equipmentType": "armor",
         "locked": true,
         "equipped": false,
@@ -12372,7 +12491,7 @@
         "damageTwoHands": "d8",
         "equipmentState": "unequipped",
         "immunities": [],
-        "gearCategory": "",
+        "gearCategory": "Leather, hide, padded",
         "alchemicalType": "concoction",
         "lore": "Relic Light Armor",
         "armorRating": 1,
@@ -12395,36 +12514,36 @@
           "truth": {
             "name": "Armor of Vulnerability (-1)",
             "img": "icons/equipment/chest/breastplate-banded-simple-leather-brown.webp",
-            "description": "<p><span class=\"fontstyle0\">Cursed Armor that can't be unbonded from except by powers that can remove curses. It bears the following Curse:</span></p><ul><li><span class=\"fontstyle2\">Vulnerability (Armor):</span><span class=\"fontstyle0\"> Does not grant its Armor and instead increases Attack damage taken by the number indicated.</span></li></ul><p><span class=\"fontstyle0\">Any attempts to identify it only reveals it to be a Relic Armor with the opposite \"plus.\"</span></p>",
+            "description": "<p><strong>Curse of Vulnerability (Armor):</strong> Wearers are immediately Bound and cursed (p. 99). Instead of granting Armor, it increases damage taken by the \"bonus\". Attempts to identify it reveal it as Relic Armor with the inverse Armor Bonus Power.</p>",
             "lore": "Cursed Relic Armor (Bound)",
             "effects": {
               "78TIoxUlH8ZCJo5Q": {
-                "name": "Vulnerability: +1 damage taken",
+                "name": "Vulnerability: Armor -1",
                 "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
-                "description": "<p>Does not grant its Armor and instead increases Attack damage taken by 1.</p>"
+                "description": ""
               },
               "O9h5yfHv6oc25AmQ": {
                 "name": "Vulnerability: no Armor",
                 "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
-                "description": "<p>Does not grant its Armor and instead increases Attack damage taken by 1.</p>"
+                "description": ""
               }
             }
           },
           "shown": {
             "name": "Light Armor (+1)",
             "img": "icons/equipment/chest/breastplate-banded-simple-leather-brown.webp",
-            "description": "<p>Relic Light Armor with the following Power:</p><ul><li><strong>(+1) Armor:</strong> Grants a +1 bonus to Armor.</li></ul>",
+            "description": "<p>Relic Light Armor with the following Power:</p><ul><li><strong>(+1) Armor:</strong> +1 bonus to Armor.</li></ul>",
             "lore": "Relic Light Armor",
             "effects": {
               "78TIoxUlH8ZCJo5Q": {
                 "name": "(+1) Armor",
                 "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
-                "description": "<p>Grants a +1 bonus to Armor.</p>"
+                "description": "<p>+1 bonus to Armor.</p>"
               },
               "O9h5yfHv6oc25AmQ": {
                 "name": "(+1) Armor",
                 "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
-                "description": "<p>Grants a +1 bonus to Armor.</p>"
+                "description": "<p>+1 bonus to Armor.</p>"
               }
             }
           }
@@ -12440,7 +12559,7 @@
           "system": {
             "changes": [
               {
-                "key": "system.armorBonus",
+                "key": "system.armorOverride",
                 "value": -1,
                 "priority": null,
                 "type": "add"
@@ -12454,7 +12573,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Grants a +1 bonus to Armor.</p>",
+          "description": "<p>+1 bonus to Armor.</p>",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -12497,7 +12616,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Grants a +1 bonus to Armor.</p>",
+          "description": "<p>+1 bonus to Armor.</p>",
           "tint": "#ffffff",
           "transfer": false,
           "statuses": [],
@@ -12551,7 +12670,7 @@
       "type": "equipment",
       "img": "icons/equipment/chest/breastplate-metal-scaled-grey.webp",
       "system": {
-        "description": "<p>Relic Medium Armor with the following Power:</p><ul><li><strong>(+2) Armor:</strong> Grants a +2 bonus to Armor.</li></ul>",
+        "description": "<p>Relic Medium Armor with the following Power:</p><ul><li><strong>(+2) Armor:</strong> +2 bonus to Armor.</li></ul>",
         "equipmentType": "armor",
         "locked": true,
         "equipped": false,
@@ -12573,7 +12692,7 @@
         "damageTwoHands": "d8",
         "equipmentState": "unequipped",
         "immunities": [],
-        "gearCategory": "",
+        "gearCategory": "Chain, scale",
         "alchemicalType": "concoction",
         "lore": "Relic Medium Armor",
         "armorRating": 2,
@@ -12596,36 +12715,36 @@
           "truth": {
             "name": "Armor of Vulnerability (-2)",
             "img": "icons/equipment/chest/breastplate-metal-scaled-grey.webp",
-            "description": "<p><span class=\"fontstyle0\">Cursed Armor that can't be unbonded from except by powers that can remove curses. It bears the following Curse:</span></p><ul><li><span class=\"fontstyle2\">Vulnerability (Armor):</span><span class=\"fontstyle0\"> Does not grant its Armor and instead increases Attack damage taken by the number indicated.</span></li></ul><p><span class=\"fontstyle0\">Any attempts to identify it only reveals it to be a Relic Armor with the opposite \"plus.\"</span></p>",
+            "description": "<p><strong>Curse of Vulnerability (Armor):</strong> Wearers are immediately Bound and cursed (p. 99). Instead of granting Armor, it increases damage taken by the \"bonus\". Attempts to identify it reveal it as Relic Armor with the inverse Armor Bonus Power.</p>",
             "lore": "Cursed Relic Armor (Bound)",
             "effects": {
               "RvZGTfv9nrkPluHd": {
-                "name": "Vulnerability: +2 damage taken",
+                "name": "Vulnerability: Armor -2",
                 "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
-                "description": "<p>Does not grant its Armor and instead increases Attack damage taken by 2.</p>"
+                "description": ""
               },
               "zzecimJGFbfEpnSP": {
                 "name": "Vulnerability: no Armor",
                 "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
-                "description": "<p>Does not grant its Armor and instead increases Attack damage taken by 2.</p>"
+                "description": ""
               }
             }
           },
           "shown": {
             "name": "Medium Armor (+2)",
             "img": "icons/equipment/chest/breastplate-metal-scaled-grey.webp",
-            "description": "<p>Relic Medium Armor with the following Power:</p><ul><li><strong>(+2) Armor:</strong> Grants a +2 bonus to Armor.</li></ul>",
+            "description": "<p>Relic Medium Armor with the following Power:</p><ul><li><strong>(+2) Armor:</strong> +2 bonus to Armor.</li></ul>",
             "lore": "Relic Medium Armor",
             "effects": {
               "RvZGTfv9nrkPluHd": {
                 "name": "(+2) Armor",
                 "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
-                "description": "<p>Grants a +2 bonus to Armor.</p>"
+                "description": "<p>+2 bonus to Armor.</p>"
               },
               "zzecimJGFbfEpnSP": {
                 "name": "(+2) Armor",
                 "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
-                "description": "<p>Grants a +2 bonus to Armor.</p>"
+                "description": "<p>+2 bonus to Armor.</p>"
               }
             }
           }
@@ -12641,7 +12760,7 @@
           "system": {
             "changes": [
               {
-                "key": "system.armorBonus",
+                "key": "system.armorOverride",
                 "value": -2,
                 "priority": null,
                 "type": "add"
@@ -12655,7 +12774,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Grants a +2 bonus to Armor.</p>",
+          "description": "<p>+2 bonus to Armor.</p>",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -12698,7 +12817,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Grants a +2 bonus to Armor.</p>",
+          "description": "<p>+2 bonus to Armor.</p>",
           "tint": "#ffffff",
           "transfer": false,
           "statuses": [],
@@ -12752,7 +12871,7 @@
       "type": "equipment",
       "img": "icons/equipment/chest/breastplate-layered-grey.webp",
       "system": {
-        "description": "<p>Relic Heavy Armor with the following Power:</p><ul><li><strong>(+3) Armor:</strong> Grants a +3 bonus to Armor.</li></ul>",
+        "description": "<p>Relic Heavy Armor with the following Power:</p><ul><li><strong>(+3) Armor:</strong> +3 bonus to Armor.</li></ul>",
         "equipmentType": "armor",
         "locked": true,
         "equipped": false,
@@ -12774,7 +12893,7 @@
         "damageTwoHands": "d8",
         "equipmentState": "unequipped",
         "immunities": [],
-        "gearCategory": "",
+        "gearCategory": "Plate, splint",
         "alchemicalType": "concoction",
         "lore": "Relic Heavy Armor",
         "armorRating": 3,
@@ -12797,36 +12916,36 @@
           "truth": {
             "name": "Armor of Vulnerability (-3)",
             "img": "icons/equipment/chest/breastplate-layered-grey.webp",
-            "description": "<p><span class=\"fontstyle0\">Cursed Armor that can't be unbonded from except by powers that can remove curses. It bears the following Curse:</span></p><ul><li><span class=\"fontstyle2\">Vulnerability (Armor):</span><span class=\"fontstyle0\"> Does not grant its Armor and instead increases Attack damage taken by the number indicated.</span></li></ul><p><span class=\"fontstyle0\">Any attempts to identify it only reveals it to be a Relic Armor with the opposite \"plus.\"</span></p>",
+            "description": "<p><strong>Curse of Vulnerability (Armor):</strong> Wearers are immediately Bound and cursed (p. 99). Instead of granting Armor, it increases damage taken by the \"bonus\". Attempts to identify it reveal it as Relic Armor with the inverse Armor Bonus Power.</p>",
             "lore": "Cursed Relic Armor (Bound)",
             "effects": {
               "BVFO6AcTGK8qKn9T": {
-                "name": "Vulnerability: +3 damage taken",
+                "name": "Vulnerability: Armor -3",
                 "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
-                "description": "<p>Does not grant its Armor and instead increases Attack damage taken by 3.</p>"
+                "description": ""
               },
               "dqBpQdlJ7vIItref": {
                 "name": "Vulnerability: no Armor",
                 "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
-                "description": "<p>Does not grant its Armor and instead increases Attack damage taken by 3.</p>"
+                "description": ""
               }
             }
           },
           "shown": {
             "name": "Heavy Armor (+3)",
             "img": "icons/equipment/chest/breastplate-layered-grey.webp",
-            "description": "<p>Relic Heavy Armor with the following Power:</p><ul><li><strong>(+3) Armor:</strong> Grants a +3 bonus to Armor.</li></ul>",
+            "description": "<p>Relic Heavy Armor with the following Power:</p><ul><li><strong>(+3) Armor:</strong> +3 bonus to Armor.</li></ul>",
             "lore": "Relic Heavy Armor",
             "effects": {
               "BVFO6AcTGK8qKn9T": {
                 "name": "(+3) Armor",
                 "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
-                "description": "<p>Grants a +3 bonus to Armor.</p>"
+                "description": "<p>+3 bonus to Armor.</p>"
               },
               "dqBpQdlJ7vIItref": {
                 "name": "(+3) Armor",
                 "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
-                "description": "<p>Grants a +3 bonus to Armor.</p>"
+                "description": "<p>+3 bonus to Armor.</p>"
               }
             }
           }
@@ -12842,7 +12961,7 @@
           "system": {
             "changes": [
               {
-                "key": "system.armorBonus",
+                "key": "system.armorOverride",
                 "value": -3,
                 "priority": null,
                 "type": "add"
@@ -12856,7 +12975,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Grants a +3 bonus to Armor.</p>",
+          "description": "<p>+3 bonus to Armor.</p>",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -12899,7 +13018,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Grants a +3 bonus to Armor.</p>",
+          "description": "<p>+3 bonus to Armor.</p>",
           "tint": "#ffffff",
           "transfer": false,
           "statuses": [],
@@ -12953,7 +13072,7 @@
       "type": "equipment",
       "img": "icons/weapons/swords/sword-flanged-lightning.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Greatsword that a Being must Bind themselves to to access its Powers, which are as follows:</span></p><ul><li><span class=\"fontstyle2\">(+3) Weapon:</span><span class=\"fontstyle0\"> Deals an extra +3 damage.</span></li><li><span class=\"fontstyle2\">Haste:</span><span class=\"fontstyle0\"> (1/Day) For 1 Minute, the Wielder's Speed is doubled, they gain Favor on Reflex Saves, and can take a second Action each Round.</span></li><li><span class=\"fontstyle2\">Lifesteal:</span><span class=\"fontstyle0\"> Killing a foe with it heals the Wielder for 4 (d8) HP. If the slain foe is an Artificial or Undead Being, it instead deals 4 (d8) damage to the Wielder.</span></li><li><span class=\"fontstyle2\">Resolve:</span><span class=\"fontstyle0\"> The Wielder is Immune to Charmed and Frightened.</span></li><li><span class=\"fontstyle2\">Sense Life:</span><span class=\"fontstyle0\"> Detects Small and larger living Beings within Far.</span></li><li><span class=\"fontstyle2\">Soul Eater:</span><span class=\"fontstyle0\"> It devours the soul of foes it slays. Those who have their soul eaten can't be resurrected unless a wish is granted to do so.</span></li></ul>",
+        "description": "<p><strong>(+3) Weapon:</strong> +3 bonus to its damage die.</p><p><strong>Haste (1/Day):</strong> For 1 Minute, the Bound Being's Speed is doubled, they have Favor on Reflex Saves, and they can take another Action each Round.</p><p><strong>Lifesteal:</strong> Killing a foe with it heals the Bound Being for 4 (d8) HP. If the slain foe is an Artificial or Undead, it instead deals 4 (d8) damage to the Bound Being.</p><p><strong>Resolve:</strong> The Bound Being is Immune to Charmed and Frightened.</p><p><strong>Sense Life:</strong> The Bound Being can perceive any living Beings within Far.</p><p><strong>Soul Eater:</strong> Those killed by it can't be resurrected except by a granted wish.</p>",
         "equipmentType": "weapon",
         "locked": true,
         "equipped": false,
@@ -13068,7 +13187,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Deals an extra +3 damage.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -13117,7 +13236,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>The Wielder is Immune to Charmed and Frightened.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -13170,7 +13289,7 @@
       "type": "equipment",
       "img": "icons/commodities/materials/feather-orange.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">This item can be placed on the corpse of a dead Being to return them to life at full HP. This does not work on Constructs or Undead. The Phoenix Down is consumed in this process.</span></p><ul><li><span class=\"fontstyle2\">Resurrection:</span><span class=\"fontstyle0\"> (one use)</span></li></ul>",
+        "description": "<p>If placed on the corpse of a non-Artificial, non-Undead Being that died in the last Minute, they are revived at full HP.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -13196,7 +13315,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Furs (Consumable)",
-        "isConsumable": true
+        "isConsumable": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": true,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -13231,7 +13361,7 @@
       "type": "equipment",
       "img": "icons/commodities/gems/gem-faceted-radiant-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The philosopher's stone is a mystical object made from the essence of creation itself. It can form all materials when used by an alchemist.</span></p><p><span class=\"fontstyle0\">While within 1 mile of the stone, the bound Being does not age and can’t be Sickened.</span></p><p><span class=\"fontstyle0\">The stone is an alchemical item that can be used with the Use Action in the following ways, which consumes the Philosopher’s Stone in the process:</span></p><ul><li><span class=\"fontstyle0\">If it touches a corpse, it is revived, and heals, creates, or regenerates their body to its original form if the Fates allow.</span></li><li><span class=\"fontstyle0\">It provides up to 50g of raw materials suitable for making an alchemical item. These raw materials disappear after 1 week of their creation.</span></li></ul>",
+        "description": "<p><strong>Ageless:</strong> The Bound Being doesn't age and is Immune to Sickened.</p><p><strong>Prima Materia:</strong> It can be used in the following ways, which consume it in the process:</p><ul><li>Revive a corpse at full HP, recreating their body if necessary and the Fates allow.</li><li>Creates up to 50g of Materials that can only Craft an Alchemical Item. The Materials disappear 1 Week of their creation.</li></ul>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -13257,9 +13387,70 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Fabled Relic Alchemical Item (Bound)",
-        "requiresBound": true
+        "requiresBound": true,
+        "relic": {
+          "powers": [],
+          "fabled": true,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Ageless",
+          "origin": "Compendium.vagabond.relics.Item.Jzv8AARN0aDjDOwk",
+          "img": "icons/svg/aura.svg",
+          "_id": "a5PhiloAgeless01",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.statusImmunities",
+                "value": "sickened",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "when-equipped"
+            }
+          },
+          "_stats": {
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null,
+            "coreVersion": "14.368",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "createdTime": 1797552000000,
+            "modifiedTime": 1797552000000,
+            "lastModifiedBy": null
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.Gao3Jw9LmyhBOT9l.a5PhiloAgeless01"
+        }
+      ],
       "folder": null,
       "flags": {
         "vagabond": {
@@ -13292,7 +13483,7 @@
       "type": "equipment",
       "img": "icons/equipment/feet/boots-collared-rounded-brown.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Boots adorned with mithral rabbit filigree. The wearer has the following Powers:</span></p><ul><li><span class=\"fontstyle2\">Lesser Speed:</span><span class=\"fontstyle0\"> Their Speed becomes 30' if it was previously lower.</span></li><li><span class=\"fontstyle2\">Jumping II:</span><span class=\"fontstyle0\"> Their horizontal jump distance is multiplied by 3.</span></li></ul>",
+        "description": "<p><strong>Lesser Speed:</strong> Wearer's base Speed becomes 30' if it was previously lower.</p><p><strong>Jumping II:</strong> Wearer's horizontal Jump distance is multiplied by 3.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -13317,7 +13508,18 @@
         "immunities": [],
         "gearCategory": "",
         "alchemicalType": "",
-        "lore": "Relic Boots"
+        "lore": "Relic Boots",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -13352,18 +13554,18 @@
       "type": "equipment",
       "img": "icons/weapons/swords/sword-runed-glowing.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Longsword with a pure white blade and jewel-studded hilt. It has the following Powers:</span></p><ul><li><span class=\"fontstyle2\">(+2) Weapon:</span><span class=\"fontstyle0\"> Deals an extra +2 damage.</span></li><li><span class=\"fontstyle2\">Evil's Bane:</span><span class=\"fontstyle0\"> Deals an extra damage die to Hellspawn and Undead.</span></li><li><span class=\"fontstyle2\">Silvering:</span><span class=\"fontstyle0\"> Attacks with it count as Silvered.</span></li><li><span class=\"fontstyle2\">Smite I:</span><span class=\"fontstyle0\"> Targets that take damage from it are also Burning (Cd4) with holy flame that ignores Immune.</span></li></ul>",
+        "description": "<p><strong>(+2) Weapon:</strong> +2 bonus to its damage die.</p><p><strong>Evil's Bane:</strong> Deals an extra Weapon damage die to Hellspawn and Undead.</p><p><strong>Smite:</strong> Its attacks count as Silvered and hit Targets are Burning (Cd4, ignores Immune).</p>",
         "equipmentType": "weapon",
         "locked": true,
         "equipped": false,
         "quantity": 1,
         "baseCost": {
-          "gold": 25000,
+          "gold": 2825,
           "silver": 0,
           "copper": 0
         },
         "baseSlots": 2,
-        "metal": "none",
+        "metal": "silver",
         "damageType": "-",
         "damageAmount": "",
         "properties": [
@@ -13379,7 +13581,7 @@
         "immunities": [],
         "gearCategory": "",
         "alchemicalType": "concoction",
-        "lore": "Fabled Relic Longsword",
+        "lore": "Fabled Relic Longsword (Silver)",
         "damageTypeOneHand": "slashing",
         "damageTypeTwoHands": "slashing",
         "forgeable": true,
@@ -13466,7 +13668,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Deals an extra +2 damage.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -13488,8 +13690,8 @@
           "_key": "!actors.items.effects!g9r7dttJz22up3CH.xwvnfw8aUV7Cnutr.CY94GIRvl1oTJ24W"
         },
         {
-          "name": "Silvering",
-          "img": "icons/magic/control/buff-flight-wings-runes-blue-white.webp",
+          "name": "Smite",
+          "img": "icons/magic/control/buff-flight-wings-runes-purple-orange.webp",
           "_id": "SO98AgepG4YRgOlP",
           "type": "base",
           "system": {
@@ -13509,7 +13711,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Attacks with it count as Silvered.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": false,
           "statuses": [],
@@ -13562,7 +13764,7 @@
       "type": "equipment",
       "img": "icons/containers/bags/sack-twisted-skull-purple.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A bag that eats anything put inside it after 1 Hour. Small Beings and 1 Slot Items can fit in the bag. Anything devoured this way vanishes from existence.</span></p>",
+        "description": "<p>Anything that stays inside its 1'×1'×1' interior for 1 Hour vanishes.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -13587,7 +13789,18 @@
         "immunities": [],
         "gearCategory": "",
         "alchemicalType": "",
-        "lore": "Relic Bag"
+        "lore": "Relic Bag",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -13622,7 +13835,7 @@
       "type": "equipment",
       "img": "icons/equipment/head/helm-barbute-rounded-gold.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Gorgeous helmet which grants the wearer the following Power:</span></p><ul><li><span class=\"fontstyle2\">Telepathy:</span><span class=\"fontstyle0\"> Telepathy (Far), which requires Focus.</span></li></ul>",
+        "description": "<p><strong>Telepathy:</strong> Telepathy (Far, Focus) while worn.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -13648,7 +13861,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Helmet (Bound)",
-        "requiresBound": true
+        "requiresBound": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -13683,7 +13907,7 @@
       "type": "equipment",
       "img": "icons/sundries/scrolls/scroll-runed-brown-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Can be read to create an Aura out to 10' from the reader for 1 Hour that moves with them. Doing so causes the Scroll to vaporize. Those in the Aura have Favor on Saves forced by Beings designated by the scroll's name:</span></p><ul><li><span class=\"fontstyle2\">Protection from Evil:</span><span class=\"fontstyle0\"> Hellspawn, Undead</span></li><li><span class=\"fontstyle2\">Protection from Good:</span><span class=\"fontstyle0\"> Divines, Fae</span></li></ul>",
+        "description": "<p>Creates a 10' Aura from the reader for 1 Hour. It moves with them and grants the reader and their Allies in the Aura Favor on Saves forced by certain Beings. The Scroll vaporizes after reading.</p><ul><li><strong>Protection from Evil:</strong> Hellspawn, Undead</li><li><strong>Protection from Good:</strong> Divines, Fae</li></ul>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -13709,7 +13933,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Parchment (Consumable)",
-        "isConsumable": true
+        "isConsumable": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": true,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -13744,7 +13979,7 @@
       "type": "equipment",
       "img": "icons/weapons/guns/pistol-revolver-steel.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Revolver which silvers all bullets fired from it. It has the following Powers:</span></p><ul><li><span class=\"fontstyle2\">(+2) Weapon:</span><span class=\"fontstyle0\"> Deals an extra +2 damage.</span></li><li><span class=\"fontstyle2\">Silvering:</span><span class=\"fontstyle0\"> Attacks with it count as Silvered.</span></li><li><span class=\"fontstyle2\">Personality:</span><span class=\"fontstyle0\"> Will only fire at hostile foes.</span></li></ul>",
+        "description": "<p><strong>(+2) Weapon:</strong> +2 bonus to its damage die.</p><p><strong>Silvering:</strong> Attacks with it count as Silvered.</p><p><strong>Personality:</strong> Will only fire at Hostile foes.</p>",
         "equipmentType": "weapon",
         "locked": true,
         "equipped": false,
@@ -13857,7 +14092,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Deals an extra +2 damage.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -13900,7 +14135,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Attacks with it count as Silvered.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": false,
           "statuses": [],
@@ -13953,7 +14188,7 @@
       "type": "equipment",
       "img": "icons/consumables/potions/round-decorated-snake-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A beaker with three separate layers, each with the following Power:</span></p><ul><li><span class=\"fontstyle2\">Prima Materia:</span><span class=\"fontstyle0\"> When the Ritual to Bond with it is performed, the Being can provide up to three alchemical items and assign them to a layer. The beaker can be used to provide a use of that alchemical item, which replenishes automatically after 1 Day.</span></li></ul>",
+        "description": "<p><strong>Prima Materia:</strong> During the Bonding Ritual, up to three non-Relic Alchemical Items can be provided. This beaker can provide one use of that Item each Day.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -13979,7 +14214,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Beaker (Bound)",
-        "requiresBound": true
+        "requiresBound": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -14014,7 +14260,7 @@
       "type": "equipment",
       "img": "icons/weapons/daggers/dagger-magical-glowing-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Dagger that a Being must Bind themselves to access its Powers, which are as follows:</span></p><ul><li><span class=\"fontstyle2\">Blinking:</span><span class=\"fontstyle0\"> They can use their Action or skip their Move to teleport to the Item if it is within Far.</span></li><li><span class=\"fontstyle2\">Loyalty:</span><span class=\"fontstyle0\"> They can will it to return to their hand (no Action).</span></li></ul>",
+        "description": "<p><strong>Blinking:</strong> Bound Being can use their Action or skip their Move to teleport it within Far.</p><p><strong>Loyalty:</strong> Bound Being can will it to return to them (no Action).</p>",
         "equipmentType": "weapon",
         "locked": true,
         "equipped": false,
@@ -14142,7 +14388,7 @@
       "type": "container",
       "img": "icons/containers/bags/sack-leather-blue.webp",
       "system": {
-        "description": "<h3><span class=\"fontstyle0\">RELIC BAG</span></h3><p><span class=\"fontstyle0\"><br />A bag that contains its own pocket dimension, granting it the following Power:</span></p><ul><li><span class=\"fontstyle2\"><strong>Holding V:</strong></span><span class=\"fontstyle0\"> Occupies 1 Inventory Slot, but can hold 5 Slots of Items without counting against the carrier's Inventory Slots.</span></li></ul>",
+        "description": "<p><em>Relic Bag</em></p><p><strong>Holding V:</strong> Can hold up to 5 Slots of Items while only occupying 1 Slot.</p>",
         "slots": 1,
         "capacity": 5,
         "gridPosition": 0,
@@ -14187,7 +14433,7 @@
       "type": "equipment",
       "img": "icons/skills/melee/strike-sword-dagger-runes-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Dagger with the following Powers:</span></p><ul><li><span class=\"fontstyle2\">(+3) Weapon:</span><span class=\"fontstyle0\"> Deals an extra +3 damage.</span></li><li><span class=\"fontstyle2\">Vorpal:</span><span class=\"fontstyle0\"> Beheads its Target on a Crit if the Target takes the damage.</span></li></ul>",
+        "description": "<p><strong>(+3) Weapon:</strong> +3 bonus to its damage die.</p><p><strong>Vorpal:</strong> Beheads Targets on a Crit.</p>",
         "equipmentType": "weapon",
         "locked": true,
         "equipped": false,
@@ -14304,7 +14550,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Deals an extra +3 damage.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -14358,7 +14604,7 @@
       "type": "equipment",
       "img": "icons/equipment/shield/kite-wooden-sigil-purple.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Standard Shield that a Being must Bind themselves to to access its Powers, which are as follows:</span></p><ul><li><span class=\"fontstyle2\">(+1) Shield:</span><span class=\"fontstyle0\"> Grants a +1 bonus to Armor.</span></li><li><span class=\"fontstyle2\">Loyalty:</span><span class=\"fontstyle0\"> Can be thrown to attack. It then magically returns to the Wielder's hand after the attack.</span></li></ul>",
+        "description": "<p><strong>(+1) Weapon:</strong> +1 bonus to its damage die.</p><p><strong>Loyalty:</strong> The Bound Being can will it to return to them (no Action).</p>",
         "equipmentType": "weapon",
         "locked": true,
         "equipped": false,
@@ -14465,14 +14711,14 @@
       },
       "effects": [
         {
-          "name": "(+1) Shield",
+          "name": "(+1) Weapon",
           "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
-          "_id": "ww3FgmZqiU6gzF17",
+          "_id": "QvGsN9oMGc12TyUW",
           "type": "base",
           "system": {
             "changes": [
               {
-                "key": "system.armorBonus",
+                "key": "system.universalWeaponDamageBonus",
                 "value": 1,
                 "priority": null,
                 "type": "add"
@@ -14486,14 +14732,14 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Grants a +1 bonus to Armor.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
           "sort": 0,
           "flags": {
             "vagabond": {
-              "applicationMode": "when-equipped",
+              "applicationMode": "on-use",
               "relicBoost": 1
             }
           },
@@ -14505,7 +14751,7 @@
           "start": null,
           "showIcon": 1,
           "folder": null,
-          "_key": "!actors.items.effects!g9r7dttJz22up3CH.TBp9qp3Rr37QB5ib.ww3FgmZqiU6gzF17"
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.TBp9qp3Rr37QB5ib.QvGsN9oMGc12TyUW"
         }
       ],
       "folder": null,
@@ -14540,7 +14786,7 @@
       "type": "equipment",
       "img": "icons/sundries/flags/banner-standard-moon.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Spear with a banneret's standard capable of instilling bravery. It has the following Powers:</span></p><ul><li><span class=\"fontstyle2\">Warlord's Resolve:</span><span class=\"fontstyle0\"> While planted in the ground, Allies within Near have a +1 bonus to Armor, and Favor on Saves against Frightened.</span></li><li><span class=\"fontstyle2\">Loyalty:</span><span class=\"fontstyle0\"> Can be thrown to attack. It then magically returns to the Wielder's hand after the attack.</span></li><li><span class=\"fontstyle2\">Glamour:</span><span class=\"fontstyle0\"> The standard can change to a design of the Bound Being's choice. It never gets dirty.</span></li></ul>",
+        "description": "<p><strong>Warlord's Resolve:</strong> While planted in the ground, Near Allies have a +1 bonus to Armor, and Favor on Saves against Frightened.</p><p><strong>Loyalty:</strong> The Bound Being can will it to return to them (no Action).</p><p><strong>Glamour:</strong> It never gets dirty and can change to a design of the Bound Being's choice.</p>",
         "equipmentType": "weapon",
         "locked": true,
         "equipped": false,
@@ -14621,13 +14867,13 @@
       "type": "equipment",
       "img": "icons/weapons/hammers/hammer-double-engraved-ruby.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Warhammer that must be Bound to to access its Powers, which are as follows:</span></p><ul><li><span class=\"fontstyle2\">(+3) Bonus:</span><span class=\"fontstyle0\"> Deals an extra +3 damage.</span></li><li><span class=\"fontstyle2\">Giants Bane:</span><span class=\"fontstyle0\"> Deals an extra damage die to giants.</span></li><li><span class=\"fontstyle2\">Earth Shaker:</span><span class=\"fontstyle0\"> (1/Day) Strike the earth to cause all Near foes to be Dazed (d4 Rounds).</span></li><li><span class=\"fontstyle2\">Loyalty:</span><span class=\"fontstyle0\"> Can be thrown to attack. It then magically returns to the Wielder's hand after the attack.</span></li><li><span class=\"fontstyle2\">Sense Valuables:</span><span class=\"fontstyle0\"> Senses gold and gems within Near.</span></li><li><span class=\"fontstyle2\">High Velocity:</span><span class=\"fontstyle0\"> Deals an extra damage die with thrown attacks.</span></li></ul>",
+        "description": "<p><strong>(+3) Weapon:</strong> +3 bonus to its damage die.</p><p><strong>Giants Bane:</strong> Deals an extra damage die to giants.</p><p><strong>Earth Shaker (1/Day):</strong> An attack that causes Near foes to become Dazed (Cd4).</p><p><strong>Loyalty:</strong> The Bound Being can will it to return to them (no Action).</p><p><strong>Eye for Treasure:</strong> Senses Near gold and gems.</p><p><strong>Thrown Ace:</strong> Deals an extra damage die with Thrown attacks.</p>",
         "equipmentType": "weapon",
         "locked": true,
         "equipped": false,
         "quantity": 1,
         "baseCost": {
-          "gold": 13000,
+          "gold": 15000,
           "silver": 0,
           "copper": 0
         },
@@ -14714,7 +14960,7 @@
           "origin": "Compendium.vagabond.relics.Item.Vr4uoSadN44XJtDC"
         },
         {
-          "name": "(+3) Bonus",
+          "name": "(+3) Weapon",
           "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
           "_id": "cs3jEVZRihw05rh8",
           "type": "base",
@@ -14735,7 +14981,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Deals an extra +3 damage.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -14785,11 +15031,11 @@
       "_key": "!actors.items!g9r7dttJz22up3CH.reHx6bxsc7oVTgw4"
     },
     {
-      "name": "Necklace of Adaptation",
+      "name": "Necklace of Abysses",
       "type": "equipment",
       "img": "icons/equipment/neck/necklace-simple-carved-wood-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Necklace of heavy chain which grants the wearer the following Powers:</span></p><ul><li><span class=\"fontstyle2\">Eternal Breath:</span><span class=\"fontstyle0\"> They don't need to breathe.</span></li><li><span class=\"fontstyle2\">Extremes Innured:</span><span class=\"fontstyle0\"> They are not affected by extreme pressure or vacuums.</span></li></ul>",
+        "description": "<p><strong>Breathless:</strong> Wearer doesn't need to breathe.</p><p><strong>Barotolerant:</strong> Wearer isn't affected by extreme pressure or vacuums.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -14814,7 +15060,18 @@
         "immunities": [],
         "gearCategory": "",
         "alchemicalType": "",
-        "lore": "Relic Necklace"
+        "lore": "Relic Necklace",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -14845,96 +15102,11 @@
       "_key": "!actors.items!g9r7dttJz22up3CH.HTJMyCBPlpZ1Dehv"
     },
     {
-      "name": "Magistaff (Common)",
-      "type": "equipment",
-      "img": "icons/weapons/staves/staff-simple-spiral-brown.webp",
-      "system": {
-        "description": "<p><span class=\"fontstyle0\">A 10 Minute Ritual can be conducted while it is held by a willing Being that knows a Spell. During the Ritual, that Being chooses a Spell and chooses how they would Cast it. Their Maximum Mana is reduced by the cost it would take to Cast it, which is only restored if the Bond to the magistaff ends.</span></p><p><span class=\"fontstyle0\">After the Ritual, the Bound wielder can spend a charge from the staff to Cast that Spell as it was Cast during the Ritual, using a Skill of their choice. The number of Charges corresponds to the rarity of the magistaff, as shown below, and its Countdown die resets at dawn.</span></p><ul><li><span class=\"fontstyle2\">Common:</span><span class=\"fontstyle0\"> Cd4 Charges</span></li><li><span class=\"fontstyle2\">Rare:</span><span class=\"fontstyle0\"> Cd6 Charges</span></li><li><span class=\"fontstyle2\">Legendary:</span><span class=\"fontstyle0\"> Cd8 Charges</span></li></ul>",
-        "equipmentType": "weapon",
-        "locked": true,
-        "equipped": false,
-        "quantity": 1,
-        "baseCost": {
-          "gold": 5000,
-          "silver": 0,
-          "copper": 0
-        },
-        "baseSlots": 1,
-        "metal": "none",
-        "damageType": "-",
-        "damageAmount": "",
-        "properties": [
-          "Cleave"
-        ],
-        "weaponSkill": "finesse",
-        "range": "close",
-        "grip": "V",
-        "damageOneHand": "d4",
-        "damageTwoHands": "d6",
-        "equipmentState": "unequipped",
-        "armorType": "light",
-        "immunities": [],
-        "gearCategory": "",
-        "alchemicalType": "concoction",
-        "lore": "Relic Staff (Bound)",
-        "damageTypeOneHand": "blunt",
-        "damageTypeTwoHands": "blunt",
-        "altSkills": [
-          "melee"
-        ],
-        "forgeable": true,
-        "relic": {
-          "powers": [],
-          "fabled": false,
-          "requiresBond": true,
-          "boundTo": "",
-          "cursed": false,
-          "consumable": false,
-          "sockets": [],
-          "isRelic": true,
-          "slots": 0
-        },
-        "disguise": {
-          "active": false,
-          "shown": {},
-          "truth": {}
-        },
-        "containerId": null
-      },
-      "effects": [],
-      "folder": null,
-      "flags": {
-        "vagabond": {
-          "shop": {
-            "sourceUuid": "Compendium.vagabond.relics.Item.YyyuCEq9Jh38PPne"
-          }
-        }
-      },
-      "_stats": {
-        "compendiumSource": "Compendium.vagabond.relics.Item.YyyuCEq9Jh38PPne",
-        "duplicateSource": null,
-        "exportSource": null,
-        "coreVersion": "13.351",
-        "systemId": "vagabond",
-        "systemVersion": "3.3.1",
-        "createdTime": 1764967025119,
-        "modifiedTime": 1771087658465,
-        "lastModifiedBy": "13p65OEadZSZVLRk"
-      },
-      "_id": "GoVdQwS2HCY7J5qW",
-      "ownership": {
-        "default": 0,
-        "vJkLjvlErdx6ZHoC": 3
-      },
-      "sort": 2700000,
-      "_key": "!actors.items!g9r7dttJz22up3CH.GoVdQwS2HCY7J5qW"
-    },
-    {
-      "name": "Magistaff (Rare)",
+      "name": "Magistaff",
       "type": "equipment",
       "img": "icons/weapons/staves/staff-ornate-jeweled-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A 10 Minute Ritual can be conducted while it is held by a willing Being that knows a Spell. During the Ritual, that Being chooses a Spell and chooses how they would Cast it. Their Maximum Mana is reduced by the cost it would take to Cast it, which is only restored if the Bond to the magistaff ends.</span></p><p><span class=\"fontstyle0\">After the Ritual, the Bound wielder can spend a charge from the staff to Cast that Spell as it was Cast during the Ritual, using a Skill of their choice. The number of Charges corresponds to the rarity of the magistaff, as shown below, and its Countdown die resets at dawn.</span></p><ul><li><span class=\"fontstyle2\">Common:</span><span class=\"fontstyle0\"> Cd4 Charges</span></li><li><span class=\"fontstyle2\">Rare:</span><span class=\"fontstyle0\"> Cd6 Charges</span></li><li><span class=\"fontstyle2\">Legendary:</span><span class=\"fontstyle0\"> Cd8 Charges</span></li></ul>",
+        "description": "<p><strong>Ritual Cast:</strong> A Ritual can be conducted with it by a Being meditating on the casting of a Spell they know and could successfully Cast. Their Mana Max is reduced by the casting cost, and is only restored after the Bond to this Relic ends. The Bound wielder can Cast that casting with this Relic Equipped, making the Check and Difficulty of the Being who meditated during the Ritual, then rolling (Cd4) to determine if this Power is depleted. The staff regains this Power after 1 Day.</p>",
         "equipmentType": "weapon",
         "locked": true,
         "equipped": false,
@@ -14968,6 +15140,17 @@
           "melee"
         ],
         "forgeable": true,
+        "casting": {
+          "store": "ritual",
+          "die": "d4"
+        },
+        "macro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "system:relic.cast",
+          "label": "Ritual Cast",
+          "runAsGM": false
+        },
         "relic": {
           "powers": [],
           "fabled": false,
@@ -15015,96 +15198,11 @@
       "_key": "!actors.items!g9r7dttJz22up3CH.WhXp7liEGpP28ts7"
     },
     {
-      "name": "Magistaff (Legendary)",
-      "type": "equipment",
-      "img": "icons/weapons/staves/staff-ornate-banded-purple.webp",
-      "system": {
-        "description": "<p><span class=\"fontstyle0\">A 10 Minute Ritual can be conducted while it is held by a willing Being that knows a Spell. During the Ritual, that Being chooses a Spell and chooses how they would Cast it. Their Maximum Mana is reduced by the cost it would take to Cast it, which is only restored if the Bond to the magistaff ends.</span></p><p><span class=\"fontstyle0\">After the Ritual, the Bound wielder can spend a charge from the staff to Cast that Spell as it was Cast during the Ritual, using a Skill of their choice. The number of Charges corresponds to the rarity of the magistaff, as shown below, and its Countdown die resets at dawn.</span></p><ul><li><span class=\"fontstyle2\">Common:</span><span class=\"fontstyle0\"> Cd4 Charges</span></li><li><span class=\"fontstyle2\">Rare:</span><span class=\"fontstyle0\"> Cd6 Charges</span></li><li><span class=\"fontstyle2\">Legendary:</span><span class=\"fontstyle0\"> Cd8 Charges</span></li></ul>",
-        "equipmentType": "weapon",
-        "locked": true,
-        "equipped": false,
-        "quantity": 1,
-        "baseCost": {
-          "gold": 50000,
-          "silver": 0,
-          "copper": 0
-        },
-        "baseSlots": 1,
-        "metal": "none",
-        "damageType": "-",
-        "damageAmount": "",
-        "properties": [
-          "Cleave"
-        ],
-        "weaponSkill": "finesse",
-        "range": "close",
-        "grip": "V",
-        "damageOneHand": "d4",
-        "damageTwoHands": "d6",
-        "equipmentState": "unequipped",
-        "armorType": "light",
-        "immunities": [],
-        "gearCategory": "",
-        "alchemicalType": "concoction",
-        "lore": "Relic Staff (Bound)",
-        "damageTypeOneHand": "blunt",
-        "damageTypeTwoHands": "blunt",
-        "altSkills": [
-          "melee"
-        ],
-        "forgeable": true,
-        "relic": {
-          "powers": [],
-          "fabled": false,
-          "requiresBond": true,
-          "boundTo": "",
-          "cursed": false,
-          "consumable": false,
-          "sockets": [],
-          "isRelic": true,
-          "slots": 0
-        },
-        "disguise": {
-          "active": false,
-          "shown": {},
-          "truth": {}
-        },
-        "containerId": null
-      },
-      "effects": [],
-      "folder": null,
-      "flags": {
-        "vagabond": {
-          "shop": {
-            "sourceUuid": "Compendium.vagabond.relics.Item.2r0PVv2JDxvmFA0f"
-          }
-        }
-      },
-      "_stats": {
-        "compendiumSource": "Compendium.vagabond.relics.Item.2r0PVv2JDxvmFA0f",
-        "duplicateSource": null,
-        "exportSource": null,
-        "coreVersion": "13.351",
-        "systemId": "vagabond",
-        "systemVersion": "3.3.1",
-        "createdTime": 1764967025119,
-        "modifiedTime": 1771087658465,
-        "lastModifiedBy": "13p65OEadZSZVLRk"
-      },
-      "_id": "ccUrl0YVI3i5tdZd",
-      "ownership": {
-        "default": 0,
-        "vJkLjvlErdx6ZHoC": 3
-      },
-      "sort": 2700002,
-      "_key": "!actors.items!g9r7dttJz22up3CH.ccUrl0YVI3i5tdZd"
-    },
-    {
       "name": "Spellbook",
       "type": "equipment",
       "img": "icons/sundries/books/book-embossed-jewel-gold-purple.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The reader can Cast a Spell within as if they knew it. Crafting a Spell Book requires that the crafter knows the Spell(s) when crafting it, and can be done with the Study activity.</span></p>",
+        "description": "<p>Readers can Cast its Spells as if they knew them. Crafting a Spellbook requires knowing the Spell(s) and can be done with the Study activity (p. 19).</p><p>Value: 30g (×10 per additional Spell)</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -15129,7 +15227,28 @@
         "immunities": [],
         "gearCategory": "",
         "alchemicalType": "",
-        "lore": "Relic Trinket Book"
+        "lore": "Relic Trinket Book",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        },
+        "casting": {
+          "store": "spells"
+        },
+        "macro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "system:relic.cast",
+          "label": "Cast / Add",
+          "runAsGM": false
+        }
       },
       "effects": [],
       "folder": null,
@@ -15164,7 +15283,7 @@
       "type": "equipment",
       "img": "icons/containers/kitchenware/vase-clay-painted-blue-gold.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A flask that provides an endless supply of water in a manner of the wielder's choice. This can be fresh or salt water, and a command word must be spoken to detail the rate of flow:</span></p><ul><li><span class=\"fontstyle2\">Fountain:</span><span class=\"fontstyle0\"> Medium-sized fountain at 5 gallons per Round.</span></li><li><span class=\"fontstyle2\">Geyser:</span><span class=\"fontstyle0\"> Line out to Near of 30 gallons per Round. Wielder must pass an Endure Save against being Shoved or be knocked Prone.</span></li><li><span class=\"fontstyle2\">Stream:</span><span class=\"fontstyle0\"> Trickle of 1 gallon per Round.</span></li></ul>",
+        "description": "<p><strong>Endless Water:</strong> Provides endless fresh or salt water at a flow rate of the wielder's choice:</p><ul><li><strong>Fountain:</strong> 5 gallons per Round.</li><li><strong>Geyser:</strong> 5' × 15' × 5' Line at 30 gallons per Round. Wielder must pass an Endure Save against shoving or be knocked Prone. On a pass, Beings that fit within the Line are knocked prone and pushed 15' back.</li><li><strong>Stream:</strong> 1 gallon per Round.</li></ul>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -15189,7 +15308,18 @@
         "immunities": [],
         "gearCategory": "",
         "alchemicalType": "",
-        "lore": "Relic Vase"
+        "lore": "Relic Flask",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -15224,7 +15354,7 @@
       "type": "equipment",
       "img": "icons/commodities/treasure/crystal-ball-blue-purple.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Roll a d8 to determine its starting color. Each color corresponds to a Spell, which the Bound Being can Cast as long as the orb is that color by spending a Charge.</span></p><p><span class=\"fontstyle0\">Whenever you Cast a Spell that corresponds to the orb's current color, roll a d8 to determine its new color.</span></p><table class=\"NormalTable\"><tbody><tr><td><p><span class=\"fontstyle2\">d8</span></p></td><td><p><span class=\"fontstyle2\">Color</span></p></td><td><p><span class=\"fontstyle2\">Spell</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">1</span></p></td><td><p><span class=\"fontstyle3\">Red</span></p></td><td><p><span class=\"fontstyle3\">Burn</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">2</span></p></td><td><p><span class=\"fontstyle3\">Orange</span></p></td><td><p><span class=\"fontstyle3\">Amplify</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">3</span></p></td><td><p><span class=\"fontstyle3\">Yellow</span></p></td><td><p><span class=\"fontstyle3\">Zap</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">4</span></p></td><td><p><span class=\"fontstyle3\">Green</span></p></td><td><p><span class=\"fontstyle3\">Sprout</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">5</span></p></td><td><p><span class=\"fontstyle3\">Blue</span></p></td><td><p><span class=\"fontstyle3\">Freeze</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">6</span></p></td><td><p><span class=\"fontstyle3\">Indigo</span></p></td><td><p><span class=\"fontstyle3\">Ward</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">7</span></p></td><td><p><span class=\"fontstyle3\">Violet</span></p></td><td><p><span class=\"fontstyle3\">Color</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">8</span></p></td><td><p><span class=\"fontstyle3\">Special</span></p></td><td><p><span class=\"fontstyle3\">The orb becomes two colors at once. Roll twice, rerolling 8s. When you Cast a Spell corresponding to either of these colors, you may Cast the Spell corresponding to the other color as a part of the same Action.</span></p></td></tr></tbody></table><p><span class=\"fontstyle0\">The orb has Cd6 Charges. When it runs out of Charges, it dims to a grayish color and can't be used until the next dawn.</span></p>",
+        "description": "<p><strong>Spell Roulette:</strong> Roll a d8 to determine its starting color. Each color corresponds to a Spell, which the Bound Being can Cast as long as the orb is that color by spending a Charge.</p><p>Whenever you Cast the Spell of the orb's color, roll a d8 to determine its new color.</p><table><thead><tr><th>d8</th><th>Color</th><th>Spell</th></tr></thead><tbody><tr><td>1</td><td>Red</td><td>Burn</td></tr><tr><td>2</td><td>Orange</td><td>Amplify</td></tr><tr><td>3</td><td>Yellow</td><td>Zap</td></tr><tr><td>4</td><td>Green</td><td>Sprout</td></tr><tr><td>5</td><td>Blue</td><td>Freeze</td></tr><tr><td>6</td><td>Indigo</td><td>Ward</td></tr><tr><td>7</td><td>Violet</td><td>Color</td></tr><tr><td>8</td><td>Special</td><td>Two colors at once. Roll twice, rerolling 8s. When you Cast either Spell, you may Cast the other with the same Action.</td></tr></tbody></table><p>The orb has Cd6 Charges. When it runs out of Charges, it dims to a grayish color and can't be used until the next dawn.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -15250,7 +15380,38 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Trinket (Orb, Bound)",
-        "requiresBound": true
+        "requiresBound": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        },
+        "casting": {
+          "spells": [
+            "Compendium.vagabond.spells.Item.YfsJ1lDezffaKVmk",
+            "Compendium.vagabond.spells.Item.EJErE9ajMczEHl41",
+            "Compendium.vagabond.spells.Item.zqTI6h7qOnAnVTfP",
+            "Compendium.vagabond.spells.Item.oGdK9T2toIepnctx",
+            "Compendium.vagabond.spells.Item.toYD8Nm61vMhBbZ7",
+            "Compendium.vagabond.spells.Item.L43XdoqLgQ8Wl6vM",
+            "Compendium.vagabond.spells.Item.DNSJEgesm0XMCjoj"
+          ],
+          "roulette": true,
+          "die": "d6"
+        },
+        "macro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "system:relic.cast",
+          "label": "Cast",
+          "runAsGM": false
+        }
       },
       "effects": [],
       "folder": null,
@@ -15285,7 +15446,7 @@
       "type": "equipment",
       "img": "icons/sundries/gaming/rune-card.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Deck of 22 cards in a box. Each card depicts an esoteric image and is decorated with filigree of magical glyphs. A Being can draw up to 4 cards from the deck, and is affected by the magic effects of the card. Afterward, those cards return to the deck.</span></p><p><span class=\"fontstyle0\">You can use a deck of Tarot cards to represent the Deck, using only the Major Arcana to represent it. Those cards are indicated in parenthesis.</span></p><ul><li><span class=\"fontstyle2\">Balance (Justice):</span><span class=\"fontstyle0\"> Any three Relics of their choice with a bonus increase the bonus by 1.</span></li><li><span class=\"fontstyle2\">Comet (The World):</span><span class=\"fontstyle0\"> By themselves, they must defeat the next Enemy they encounter to gain a Level.</span></li><li><span class=\"fontstyle2\">Donjon (The Empress):</span><span class=\"fontstyle0\"> They drop their inventory, forget how to Cast any Spells, and are teleported to a prison. The deck then disappears and no cards can be drawn.</span></li><li><span class=\"fontstyle2\">Fates (The Lovers):</span><span class=\"fontstyle0\"> They can choose to avoid one situation or the outcome of a situation at one point in the future.</span></li><li><span class=\"fontstyle2\">Flames (The Devil):</span><span class=\"fontstyle0\"> A powerful Hellspawn takes a dedicated interest in them. It is now their Enemy, and will seek to ruin their life.</span></li><li><span class=\"fontstyle2\">Fool (The Fool):</span><span class=\"fontstyle0\"> They lose 1 Level and draw another card. The Fool disappears forever.</span></li><li><span class=\"fontstyle2\">Gem (The Wheel of Fortune):</span><span class=\"fontstyle0\"> (d66) gems worth 100g each and (d66) pieces of jewelry worth 200g each appear around them.</span></li><li><span class=\"fontstyle2\">Idiot (Temperance):</span><span class=\"fontstyle0\"> Their Reason decreases by d6. If reduced to 0, they die. They can draw another card.</span></li><li><span class=\"fontstyle2\">Jester (The Hierophant):</span><span class=\"fontstyle0\"> They gain 1 Level or draw two cards. The Jester disappears from the deck forever.</span></li><li><span class=\"fontstyle2\">Key (The High Priestess):</span><span class=\"fontstyle0\"> A Fabled Relic of their choice that isn't the Deck of Many Things appears in their hand.</span></li><li><span class=\"fontstyle2\">Knight (Strength):</span><span class=\"fontstyle0\"> You gain the service of an Ally champion, which obeys your commands as a companion.</span></li><li><span class=\"fontstyle2\">Medusa (The Magician):</span><span class=\"fontstyle0\"> They are cursed, causing a -2 penalty to all Saves.</span></li><li><span class=\"fontstyle2\">Moon (The Moon):</span><span class=\"fontstyle0\"> They gain three wishes, which must be made within 10 Minutes.</span></li><li><span class=\"fontstyle2\">Rogue (The Hanged Man):</span><span class=\"fontstyle0\"> A friend to them now permanently hates them. This hatred is only revealed at the worst possible time.</span></li><li><span class=\"fontstyle2\">Ruin (The Tower):</span><span class=\"fontstyle0\"> They lose all of their land, possessions, and wealth.</span></li><li><span class=\"fontstyle2\">Skull (Death):</span><span class=\"fontstyle0\"> A grim reaper appears and attacks them. If any other Being attempts to help them, another grim reaper appears and attacks that Being.</span> @UUID[Compendium.world.special.Actor.r8vxaZFzJzbTKJmf]{Grim Reaper}</li><li><span class=\"fontstyle2\">Star (The Star):</span><span class=\"fontstyle0\"> A Stat of their choice increases by 1.</span></li><li><span class=\"fontstyle2\">Sun (The Sun):</span><span class=\"fontstyle0\"> They gain 1 Level and one Relic of their choice that isn't a Fabled Relic.</span></li><li><span class=\"fontstyle2\">Talons (Judgement):</span><span class=\"fontstyle0\"> Any Relics owned by them disappear instantly and permanently.</span></li><li><span class=\"fontstyle2\">Throne (The Emperor):</span><span class=\"fontstyle0\"> Their Presence increases to 7 and they become the owner of a keep.</span></li><li><span class=\"fontstyle2\">Vizier (The Hermit):</span><span class=\"fontstyle0\"> They can ask one question of their choice either now or in the future, and are given the most true and thorough answer to that question by the GM.</span></li><li><span class=\"fontstyle2\">Void (The Chariot):</span><span class=\"fontstyle0\"> Their soul is ripped from their body, leaving behind a husk. The soul is trapped in a prison of the GM's choice, and may be saved by questing for it. The deck of many things then disappears and no other cards may be drawn from it.</span></li></ul>",
+        "description": "<p>Boxed deck of 22 cards, each bearing an esoteric image framed in magical glyph filigree. Up to 4 cards can be drawn from it at a time, which triggers each card's magical effect before it returns to the deck. You can represent this Relic using the Major Arcana from a Tarot deck (indicated in parentheses).</p><ul><li><strong>Balance (Justice):</strong> Any three Relics of their choice with a Bonus Power increase the bonus by 1.</li><li><strong>Comet (The World):</strong> They must defeat the next Enemy they encounter by themselves to gain a Level.</li><li><strong>Donjon (The Empress):</strong> They drop their inventory, forget how to Cast Spells, and are teleported to a prison. The deck then disappears and no cards can be drawn.</li><li><strong>Fates (The Lovers):</strong> They avoid one outcome of their choice in the future.</li><li><strong>Flames (The Devil):</strong> A powerful Hellspawn is now dedicated to ruining their life.</li><li><strong>Fool (The Fool):</strong> They lose 1 Level and draw another card. The Fool disappears forever.</li><li><strong>Gem (The Wheel of Fortune):</strong> (d66) gems worth 100g each and (d66) pieces of jewelry worth 200g each appear around them.</li><li><strong>Idiot (Temperance):</strong> Their Reason decreases by d6. If reduced to 0, they die. They can draw another card.</li><li><strong>Jester (The Hierophant):</strong> They gain 1 Level or draw two cards. The Jester disappears from the deck forever.</li><li><strong>Key (The High Priestess):</strong> A different Fabled Relic of their choice appears in their hand.</li><li><strong>Knight (Strength):</strong> You gain the service of an Ally champion, which obeys your commands as a companion.</li><li><strong>Medusa (The Magician):</strong> They have a permanent -2 penalty to all Saves.</li><li><strong>Moon (The Moon):</strong> They gain three wishes, which must be made this Scene.</li><li><strong>Rogue (The Hanged Man):</strong> A friend now permanently hates them. This hatred is only revealed at the worst possible time.</li><li><strong>Ruin (The Tower):</strong> They lose all of their land, possessions, and wealth.</li><li><strong>Skull (Death):</strong> A grim reaper appears and attacks them. If any other Being tries to help, another grim reaper appears and attacks the helper. @UUID[Compendium.vagabond.bestiary.Actor.veGvTkYC104yHS0D]{Grim Reaper}</li><li><strong>Star (The Star):</strong> Increase a Stat by 1.</li><li><strong>Sun (The Sun):</strong> They gain 1 Level and one non-Fabled Relic of their choice.</li><li><strong>Talons (Judgement):</strong> Any Relics owned by them disappear instantly and permanently.</li><li><strong>Throne (The Emperor):</strong> Their Presence increases to 7 and they now own a keep.</li><li><strong>Vizier (The Hermit):</strong> They can ask a question either now or in the future, and must be given the most true and thorough answer by the GM.</li><li><strong>Void (The Chariot):</strong> Their soul is ripped from their body, trapped in a prison of the GM's choice, and may be saved by questing for it. The Deck of Many Things disappears.</li></ul>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -15310,7 +15471,18 @@
         "immunities": [],
         "gearCategory": "",
         "alchemicalType": "",
-        "lore": "Fabled Tarot Card Deck"
+        "lore": "Fabled Tarot Card Deck",
+        "relic": {
+          "powers": [],
+          "fabled": true,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -15345,7 +15517,7 @@
       "type": "equipment",
       "img": "icons/sundries/scrolls/scroll-runed-brown-purple.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Can be read to grant one Item of the reader's choice that they are touching the Relic Power on the Scroll. The Scroll then vaporizes.</span></p>",
+        "description": "<p>Readers grant an Item in their hand the Relic Power on the Scroll. The Scroll then vaporizes.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -15371,7 +15543,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Parchment (Consumable)",
-        "isConsumable": true
+        "isConsumable": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": true,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -15406,7 +15589,7 @@
       "type": "equipment",
       "img": "icons/commodities/materials/bowl-powder-pink.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">You can Use a single use of pixie dust to sprinkle on a Being, giving it a Fly Speed equal to its Walk Speed for 1 Minute.</span></p>",
+        "description": "<p>Can be sprinkled on a Medium or smaller Being to give them Fly for 1 Hour.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -15432,7 +15615,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Dandruff (Consumable)",
-        "isConsumable": true
+        "isConsumable": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": true,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -15467,7 +15661,7 @@
       "type": "equipment",
       "img": "icons/equipment/head/glasses-spectacles.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A set of glasses that grant the following Powers to those who wear them:</span></p><ul><li><span class=\"fontstyle2\">Allsight:</span><span class=\"fontstyle0\"> Can see Invisible Beings.</span></li></ul>",
+        "description": "<p><strong>Allsight:</strong> The wearer can see Invisible Beings.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -15492,7 +15686,18 @@
         "immunities": [],
         "gearCategory": "",
         "alchemicalType": "",
-        "lore": "Relic Glasses"
+        "lore": "Relic Glasses",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -15527,7 +15732,7 @@
       "type": "equipment",
       "img": "icons/skills/melee/sword-engraved-glow-purple.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Greatsword that a Being must Bind themselves to to access its Powers, which are as follows:</span></p><ul><li><span class=\"fontstyle2\">(+3) Weapon:</span><span class=\"fontstyle0\"> Deals an extra +3 damage.</span></li><li><span class=\"fontstyle2\">Blasting:</span><span class=\"fontstyle0\"> Can make a Melee attack as an arc of moonlight energy at a Near Target. The Target is then illuminated with moonlight for the Round, can't benefit from being Invisible, and turns to its normal form if it was shapeshifted.</span></li><li><span class=\"fontstyle2\">Moonlit:</span><span class=\"fontstyle0\"> Sheds Moonlight out to Near.</span></li></ul>",
+        "description": "<p><strong>(+3) Weapon:</strong> Damage die has a +3 bonus.</p><p><strong>Blasting:</strong> Can attack as an arc of energy at a Near Target. The Target is then illuminated for the Round. During that time, it can't benefit from being Invisible, and reverts to its normal form if it was shapeshifted.</p><p><strong>Moonlit:</strong> Sheds Moonlight out to Near.</p>",
         "equipmentType": "weapon",
         "locked": true,
         "equipped": false,
@@ -15642,7 +15847,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Deals an extra +3 damage.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -15696,7 +15901,7 @@
       "type": "equipment",
       "img": "icons/equipment/feet/boots-collared-blue-gold.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The wearer has the following Power:</span></p><ul><li><span class=\"fontstyle2\">Levitation:</span><span class=\"fontstyle0\"> They can Fly up or down, but not laterally, using their Speed.</span></li></ul>",
+        "description": "<p><strong>Levitation:</strong> Wearer can Fly up or down, but not laterally, using their Speed.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -15721,7 +15926,18 @@
         "immunities": [],
         "gearCategory": "",
         "alchemicalType": "",
-        "lore": "Relic Boots"
+        "lore": "Relic Boots",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -15756,13 +15972,13 @@
       "type": "equipment",
       "img": "icons/weapons/crossbows/handcrossbow-green.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Crossbow of dark-stained wood, adorned in pitch black feathers. The crossbow grants the user the following powers while equipped:</span></p><ul><li><span class=\"fontstyle2\">Nightvision:</span><span class=\"fontstyle0\"> They have Darksight.</span></li></ul><p><span class=\"fontstyle0\">Further, the crossbow can also be activated to grant the following Power for 1 Minute:</span></p><ul><li><span class=\"fontstyle2\">Darkness II:</span><span class=\"fontstyle0\"> Darkens non-magical light within Near while Equipped.</span></li></ul>",
+        "description": "<p><strong>Nightvision:</strong> The Bound Being has Darksight.</p><p><strong>Darkness II:</strong> Can take the Use Action to snuff non-magic Near Light for 1 Minute.</p>",
         "equipmentType": "weapon",
         "locked": true,
         "equipped": false,
         "quantity": 1,
         "baseCost": {
-          "gold": 0,
+          "gold": 1350,
           "silver": 0,
           "copper": 0
         },
@@ -15825,7 +16041,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>They have Darksight.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -15878,7 +16094,7 @@
       "type": "equipment",
       "img": "icons/commodities/leather/fur-white.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">A cloak of harpy's feathers. It acts as Light Armor and the feathers can be used as Daggers. It has the following Powers:</span></p><ul><li><span class=\"fontstyle2\">(+1) Armor:</span><span class=\"fontstyle0\"> Grants a +1 bonus to Armor.</span></li><li><span class=\"fontstyle2\">Infinite ((+1) Dagger):</span><span class=\"fontstyle0\"> The feathers it creates attack as (+1) Daggers. They become mundane feathers after the attack is made, and the feather grows back instantly.</span></li></ul>",
+        "description": "<p><strong>(+1) Armor:</strong> +1 bonus to Armor.</p><p><strong>Infinite ((+1) Dagger):</strong> The feathers it creates attack as (+1) Daggers, becoming mundane feathers after the attack and growing back instantly.</p>",
         "equipmentType": "armor",
         "locked": true,
         "equipped": false,
@@ -15900,7 +16116,7 @@
         "damageTwoHands": "d8",
         "equipmentState": "unequipped",
         "immunities": [],
-        "gearCategory": "",
+        "gearCategory": "Leather, hide, padded",
         "alchemicalType": "concoction",
         "lore": "Relic Light Armor",
         "armorRating": 1,
@@ -15948,7 +16164,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>Grants a +1 bonus to Armor.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
@@ -16002,7 +16218,7 @@
       "type": "equipment",
       "img": "icons/commodities/treasure/glass-cube-teal.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Handheld cube of various magical materials. The cube has 36 Charges, which are refreshed each Day.</span></p><p><span class=\"fontstyle0\">Each of the sides can be pressed to activate or deactivate a barrier out to Close from the holder, which has a function that moves with them. When activated, it spends a number of charges based on the side, as shown on the following table, which are also spent each Round while the barrier is active:</span></p><table class=\"NormalTable\"><tbody><tr><td><p><span class=\"fontstyle2\">Side</span></p></td><td><p><span class=\"fontstyle2\">Charges</span></p></td><td><p><span class=\"fontstyle2\">Barrier Function</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">1</span></p></td><td><p><span class=\"fontstyle3\">1</span></p></td><td><p><span class=\"fontstyle3\">Blocks gases and wind.</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">2</span></p></td><td><p><span class=\"fontstyle3\">2</span></p></td><td><p><span class=\"fontstyle3\">Blocks nonliving matter.</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">3</span></p></td><td><p><span class=\"fontstyle3\">3</span></p></td><td><p><span class=\"fontstyle3\">Blocks Beings.</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">4</span></p></td><td><p><span class=\"fontstyle3\">4</span></p></td><td><p><span class=\"fontstyle3\">Blocks magic effects.</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">5</span></p></td><td><p><span class=\"fontstyle3\">6</span></p></td><td><p><span class=\"fontstyle3\">Blocks everything.</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">6</span></p></td><td><p><span class=\"fontstyle3\">0</span></p></td><td><p><span class=\"fontstyle3\">Deactivates the barrier.</span></p></td></tr></tbody></table><p><span class=\"fontstyle0\">The barrier can block other effects by spending 1 Charge per damage die of the effect.</span></p>",
+        "description": "<p><strong>Special:</strong> The cube has 36 Charges, which refresh each Day. Pressing a side activates or deactivates a Close barrier that moves with the cube and has a Function. When activated, it spends Charges based on the Side, which are also spent each Round it is active. It can block other effects for 1 Charge per damage die of the effect.</p><table><thead><tr><th>Side</th><th>Charges</th><th>Function</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>Blocks gases and wind.</td></tr><tr><td>2</td><td>2</td><td>Blocks nonliving matter.</td></tr><tr><td>3</td><td>3</td><td>Blocks Beings.</td></tr><tr><td>4</td><td>4</td><td>Blocks magic effects.</td></tr><tr><td>5</td><td>6</td><td>Blocks everything.</td></tr><tr><td>6</td><td>0</td><td>Deactivates the barrier.</td></tr></tbody></table>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -16027,10 +16243,21 @@
         "immunities": [],
         "gearCategory": "",
         "alchemicalType": "",
-        "lore": "Relic Trinket (Cube)",
+        "lore": "Relic Trinket Cube",
         "uses": {
           "max": 36,
           "value": 36
+        },
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
         }
       },
       "effects": [],
@@ -16066,7 +16293,7 @@
       "type": "equipment",
       "img": "icons/tools/hand/sewing-needle-thread.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">If the tip of the needle is pressed into a petrified Being, the needle melts into the stone and the curse of petrification ends. The needle is irretrievable after use.</span></p>",
+        "description": "<p><strong>Petrification Cure:</strong> If the tip of the needle is pressed into a petrified Being, the needle melts into them and ends the petrification.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -16092,7 +16319,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Sewing Needle (Consumable)",
-        "isConsumable": true
+        "isConsumable": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": true,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -16127,7 +16365,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The damage die is one size larger when using the Cleave property.</span></p>",
+        "description": "<p>The damage die is one size larger when using Cleave.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -16201,13 +16439,13 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-red.webp",
       "system": {
-        "description": "<p>Target is considered Vulnerable for ending the Restrained Status.</p>",
+        "description": "<p>Considered one size larger for Grappling.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
         "quantity": 1,
         "baseCost": {
-          "gold": 1000,
+          "gold": 2000,
           "silver": 0,
           "copper": 0
         },
@@ -16275,7 +16513,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Crits 2 lower rather than 1 lower from Keen.</span></p>",
+        "description": "<p>Crit threshold reduced 1 further with Keen.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -16349,7 +16587,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Far Thrown attacks aren't Hindered with it.</span></p>",
+        "description": "<p>Deals an extra damage die with Thrown attacks.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -16423,7 +16661,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Deals an extra damage die from Vicious.</span></p>",
+        "description": "<p>Crits deals an extra damage die with Vicious.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -17003,7 +17241,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
       "system": {
-        "description": "<p>+2 bonus to Spell damage.</p>",
+        "description": "<p>+2 bonus to casting total damage.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -17131,7 +17369,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
       "system": {
-        "description": "<p>+3 bonus to Spell damage.</p>",
+        "description": "<p>+3 bonus to casting total damage.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -17259,7 +17497,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
       "system": {
-        "description": "<p>+1 bonus to Attack damage.</p>",
+        "description": "<p>+1 bonus to its damage die.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -17393,7 +17631,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
       "system": {
-        "description": "<p>+2 bonus to Attack damage.</p>",
+        "description": "<p>+2 bonus to its damage die.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -17527,7 +17765,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
       "system": {
-        "description": "<p>+3 bonus to Attack damage.</p>",
+        "description": "<p>+3 bonus to its damage die.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -17661,7 +17899,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
       "system": {
-        "description": "<p>+1 bonus to Spell damage.</p>",
+        "description": "<p>+1 bonus to casting total damage.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -18344,7 +18582,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
       "system": {
-        "description": "<p>-3 penalty to Armor.</p>",
+        "description": "<p>-3 Armor, overriding other Armor.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -18377,11 +18615,14 @@
         "damageTypeOneHand": "-",
         "damageTypeTwoHands": "-",
         "isConsumable": false,
-        "linkedConsumable": ""
+        "linkedConsumable": "",
+        "relic": {
+          "cursed": true
+        }
       },
       "effects": [
         {
-          "name": "Active Effect",
+          "name": "Vulnerability: Armor -3",
           "origin": "Compendium.vagabond.relics.Item.Bmc8f4BDLTCXYHIV",
           "img": "icons/svg/aura.svg",
           "_id": "oPxe77FJQSZvQd76",
@@ -18389,7 +18630,7 @@
           "system": {
             "changes": [
               {
-                "key": "system.armorBonus",
+                "key": "system.armorOverride",
                 "value": -3,
                 "priority": null,
                 "type": "add"
@@ -18428,6 +18669,48 @@
           "showIcon": 1,
           "folder": null,
           "_key": "!actors.items.effects!g9r7dttJz22up3CH.dNOzoAimPLTo4yTQ.oPxe77FJQSZvQd76"
+        },
+        {
+          "name": "Vulnerability: no Armor",
+          "img": "icons/svg/aura.svg",
+          "_id": "z36GpI09J0v6B13E",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.armorRating",
+                "value": 0,
+                "priority": null,
+                "type": "override"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "self"
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.7.0"
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.dNOzoAimPLTo4yTQ.z36GpI09J0v6B13E"
         }
       ],
       "folder": null,
@@ -18468,7 +18751,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
       "system": {
-        "description": "<p>-3 penalty to Attack damage.</p>",
+        "description": "<p>-3 penalty to its damage die.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -18501,7 +18784,10 @@
         "damageTypeOneHand": "-",
         "damageTypeTwoHands": "-",
         "isConsumable": false,
-        "linkedConsumable": ""
+        "linkedConsumable": "",
+        "relic": {
+          "cursed": true
+        }
       },
       "effects": [
         {
@@ -18666,7 +18952,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
       "system": {
-        "description": "<p>-2 penalty to Armor.</p>",
+        "description": "<p>-2 Armor, overriding other Armor.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -18699,11 +18985,14 @@
         "damageTypeOneHand": "-",
         "damageTypeTwoHands": "-",
         "isConsumable": false,
-        "linkedConsumable": ""
+        "linkedConsumable": "",
+        "relic": {
+          "cursed": true
+        }
       },
       "effects": [
         {
-          "name": "Active Effect",
+          "name": "Vulnerability: Armor -2",
           "origin": "Compendium.vagabond.relics.Item.FGjs5e35APaRZk26",
           "img": "icons/svg/aura.svg",
           "_id": "9MZUwumTLp1R20Fa",
@@ -18711,7 +19000,7 @@
           "system": {
             "changes": [
               {
-                "key": "system.armorBonus",
+                "key": "system.armorOverride",
                 "value": -2,
                 "priority": null,
                 "type": "add"
@@ -18750,6 +19039,48 @@
           "showIcon": 1,
           "folder": null,
           "_key": "!actors.items.effects!g9r7dttJz22up3CH.EGeSv3f9dKgPtlBs.9MZUwumTLp1R20Fa"
+        },
+        {
+          "name": "Vulnerability: no Armor",
+          "img": "icons/svg/aura.svg",
+          "_id": "bvz13aBF6jcOJpTB",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.armorRating",
+                "value": 0,
+                "priority": null,
+                "type": "override"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "self"
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.7.0"
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.EGeSv3f9dKgPtlBs.bvz13aBF6jcOJpTB"
         }
       ],
       "folder": null,
@@ -18864,7 +19195,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
       "system": {
-        "description": "<p>-1 penalty to Attack damage.</p>",
+        "description": "<p>-1 penalty to its damage die.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -18897,7 +19228,10 @@
         "damageTypeOneHand": "-",
         "damageTypeTwoHands": "-",
         "isConsumable": false,
-        "linkedConsumable": ""
+        "linkedConsumable": "",
+        "relic": {
+          "cursed": true
+        }
       },
       "effects": [
         {
@@ -18988,7 +19322,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
       "system": {
-        "description": "<p>-2 penalty to Attack damage.</p>",
+        "description": "<p>-2 penalty to its damage die.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -19021,7 +19355,10 @@
         "damageTypeOneHand": "-",
         "damageTypeTwoHands": "-",
         "isConsumable": false,
-        "linkedConsumable": ""
+        "linkedConsumable": "",
+        "relic": {
+          "cursed": true
+        }
       },
       "effects": [
         {
@@ -19112,7 +19449,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
       "system": {
-        "description": "<p>Wearer only regains 1 Hit Point per die used for healing rolls Targeting it.</p>",
+        "description": "<p>Wearer only regains 1 HP per die of healing rolls Targeting it.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -19145,7 +19482,10 @@
         "damageTypeOneHand": "-",
         "damageTypeTwoHands": "-",
         "isConsumable": false,
-        "linkedConsumable": ""
+        "linkedConsumable": "",
+        "relic": {
+          "cursed": true
+        }
       },
       "effects": [],
       "folder": null,
@@ -19186,7 +19526,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
       "system": {
-        "description": "<p>-1 penalty to Armor.</p>",
+        "description": "<p>-1 Armor, overriding other Armor.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -19219,11 +19559,14 @@
         "damageTypeOneHand": "-",
         "damageTypeTwoHands": "-",
         "isConsumable": false,
-        "linkedConsumable": ""
+        "linkedConsumable": "",
+        "relic": {
+          "cursed": true
+        }
       },
       "effects": [
         {
-          "name": "Active Effect",
+          "name": "Vulnerability: Armor -1",
           "origin": "Compendium.vagabond.relics.Item.w1QVBTfd6rVQ3fYO",
           "img": "icons/svg/aura.svg",
           "_id": "T5C8mG0RQNKJrkED",
@@ -19231,7 +19574,7 @@
           "system": {
             "changes": [
               {
-                "key": "system.armorBonus",
+                "key": "system.armorOverride",
                 "value": -1,
                 "priority": null,
                 "type": "add"
@@ -19270,6 +19613,48 @@
           "showIcon": 1,
           "folder": null,
           "_key": "!actors.items.effects!g9r7dttJz22up3CH.XR3Y4hsSZfwOaCUB.T5C8mG0RQNKJrkED"
+        },
+        {
+          "name": "Vulnerability: no Armor",
+          "img": "icons/svg/aura.svg",
+          "_id": "cntFo7Ybk9h6RtRl",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.armorRating",
+                "value": 0,
+                "priority": null,
+                "type": "override"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "self"
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.7.0"
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.XR3Y4hsSZfwOaCUB.cntFo7Ybk9h6RtRl"
         }
       ],
       "folder": null,
@@ -20050,7 +20435,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-blue.webp",
       "system": {
-        "description": "<p>Sight-based attacks against the Wearer are made as if the attacker is Vulnerable.</p>",
+        "description": "<p>Wearer is attacked based on sight as if the attacker is Vulnerable.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -21464,7 +21849,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-blue.webp",
       "system": {
-        "description": "<p>Favor on Saves and damage reduction against a damage source (such as fire).</p>",
+        "description": "<p>Favor on Saves and damage reduction against a source.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -21665,7 +22050,7 @@
       "type": "equipment",
       "img": "icons/sundries/scrolls/scroll-plain-tan.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Can be read to produce the Casting of a Spell, with the reader declaring the Target(s). Doing so costs no Mana, doesn't require a Check, and causes the scroll to vaporize.</span></p><p><span class=\"fontstyle0\">Crafting a Spell Scroll requires that the crafter knows the Spell and would be able to perform that Casting of it when crafting it, and can be done with the Study activity.</span></p>",
+        "description": "<p>Produces the casting of a Spell with the reader declaring the Target(s), costing no Mana and without a Check. The Scroll then vaporizes.</p><p>Crafting a Spell Scroll requires knowing the Spell, being able to perform that casting, and can be done with the Study activity.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -21691,7 +22076,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Parchment (Consumable)",
-        "isConsumable": true
+        "isConsumable": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": true,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -21727,7 +22123,7 @@
       "type": "equipment",
       "img": "icons/sundries/scrolls/scroll-rolled-tan.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Can be read to produce the Casting of a Spell, with the reader declaring the Target(s). Doing so costs no Mana, doesn't require a Check, and causes the scroll to vaporize.</span></p><p><span class=\"fontstyle0\">Crafting a Spell Scroll requires that the crafter knows the Spell and would be able to perform that Casting of it when crafting it, and can be done with the Study activity.</span></p>",
+        "description": "<p>Produces the casting of a Spell with the reader declaring the Target(s), costing no Mana and without a Check. The Scroll then vaporizes.</p><p>Crafting a Spell Scroll requires knowing the Spell, being able to perform that casting, and can be done with the Study activity.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -21753,7 +22149,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Parchment (Consumable)",
-        "isConsumable": true
+        "isConsumable": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": true,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -21789,7 +22196,7 @@
       "type": "equipment",
       "img": "icons/sundries/scrolls/scroll-writing-tan.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Can be read to produce the Casting of a Spell, with the reader declaring the Target(s). Doing so costs no Mana, doesn't require a Check, and causes the scroll to vaporize.</span></p><p><span class=\"fontstyle0\">Crafting a Spell Scroll requires that the crafter knows the Spell and would be able to perform that Casting of it when crafting it, and can be done with the Study activity.</span></p>",
+        "description": "<p>Produces the casting of a Spell with the reader declaring the Target(s), costing no Mana and without a Check. The Scroll then vaporizes.</p><p>Crafting a Spell Scroll requires knowing the Spell, being able to perform that casting, and can be done with the Study activity.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -21815,7 +22222,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Parchment (Consumable)",
-        "isConsumable": true
+        "isConsumable": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": true,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -21851,7 +22269,7 @@
       "type": "equipment",
       "img": "icons/sundries/scrolls/scroll-runed-brown.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Can be read to produce the Casting of a Spell, with the reader declaring the Target(s). Doing so costs no Mana, doesn't require a Check, and causes the scroll to vaporize.</span></p><p><span class=\"fontstyle0\">Crafting a Spell Scroll requires that the crafter knows the Spell and would be able to perform that Casting of it when crafting it, and can be done with the Study activity.</span></p>",
+        "description": "<p>Produces the casting of a Spell with the reader declaring the Target(s), costing no Mana and without a Check. The Scroll then vaporizes.</p><p>Crafting a Spell Scroll requires knowing the Spell, being able to perform that casting, and can be done with the Study activity.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -21877,7 +22295,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Parchment (Consumable)",
-        "isConsumable": true
+        "isConsumable": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": true,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -21913,7 +22342,7 @@
       "type": "equipment",
       "img": "icons/sundries/scrolls/scroll-bound-sealed-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Can be read to produce the Casting of a Spell, with the reader declaring the Target(s). Doing so costs no Mana, doesn't require a Check, and causes the scroll to vaporize.</span></p><p><span class=\"fontstyle0\">Crafting a Spell Scroll requires that the crafter knows the Spell and would be able to perform that Casting of it when crafting it, and can be done with the Study activity.</span></p>",
+        "description": "<p>Produces the casting of a Spell with the reader declaring the Target(s), costing no Mana and without a Check. The Scroll then vaporizes.</p><p>Crafting a Spell Scroll requires knowing the Spell, being able to perform that casting, and can be done with the Study activity.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -21939,7 +22368,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Parchment (Consumable)",
-        "isConsumable": true
+        "isConsumable": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": true,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -21975,7 +22415,7 @@
       "type": "equipment",
       "img": "icons/sundries/scrolls/scroll-bound-sealed-red-gold.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Can be read to produce the Casting of a Spell, with the reader declaring the Target(s). Doing so costs no Mana, doesn't require a Check, and causes the scroll to vaporize.</span></p><p><span class=\"fontstyle0\">Crafting a Spell Scroll requires that the crafter knows the Spell and would be able to perform that Casting of it when crafting it, and can be done with the Study activity.</span></p>",
+        "description": "<p>Produces the casting of a Spell with the reader declaring the Target(s), costing no Mana and without a Check. The Scroll then vaporizes.</p><p>Crafting a Spell Scroll requires knowing the Spell, being able to perform that casting, and can be done with the Study activity.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -22001,7 +22441,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Parchment (Consumable)",
-        "isConsumable": true
+        "isConsumable": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": true,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -22037,7 +22488,7 @@
       "type": "equipment",
       "img": "icons/sundries/scrolls/scroll-plain-red.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Can be read to produce the Casting of a Spell, with the reader declaring the Target(s). Doing so costs no Mana, doesn't require a Check, and causes the scroll to vaporize.</span></p><p><span class=\"fontstyle0\">Crafting a Spell Scroll requires that the crafter knows the Spell and would be able to perform that Casting of it when crafting it, and can be done with the Study activity.</span></p>",
+        "description": "<p>Produces the casting of a Spell with the reader declaring the Target(s), costing no Mana and without a Check. The Scroll then vaporizes.</p><p>Crafting a Spell Scroll requires knowing the Spell, being able to perform that casting, and can be done with the Study activity.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -22063,7 +22514,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Parchment (Consumable)",
-        "isConsumable": true
+        "isConsumable": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": true,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -22099,7 +22561,7 @@
       "type": "equipment",
       "img": "icons/sundries/scrolls/scroll-yellow-teal.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Can be read to produce the Casting of a Spell, with the reader declaring the Target(s). Doing so costs no Mana, doesn't require a Check, and causes the scroll to vaporize.</span></p><p><span class=\"fontstyle0\">Crafting a Spell Scroll requires that the crafter knows the Spell and would be able to perform that Casting of it when crafting it, and can be done with the Study activity.</span></p>",
+        "description": "<p>Produces the casting of a Spell with the reader declaring the Target(s), costing no Mana and without a Check. The Scroll then vaporizes.</p><p>Crafting a Spell Scroll requires knowing the Spell, being able to perform that casting, and can be done with the Study activity.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -22125,7 +22587,18 @@
         "gearCategory": "",
         "alchemicalType": "",
         "lore": "Relic Parchment (Consumable)",
-        "isConsumable": true
+        "isConsumable": true,
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": true,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -24414,7 +24887,7 @@
       "type": "equipment",
       "img": "icons/magic/control/buff-flight-wings-runes-blue-white.webp",
       "system": {
-        "description": "<p>These are Powers that provide special interactions that can't be priced.</p>",
+        "description": "<p>Special interactions can't be priced.</p>",
         "equipmentType": "relic",
         "locked": true,
         "equipped": false,
@@ -25043,6 +25516,1902 @@
       "_id": "jnSNAjgBoLkbOu5s",
       "sort": 1100000,
       "_key": "!actors.items!g9r7dttJz22up3CH.jnSNAjgBoLkbOu5s"
+    },
+    {
+      "name": "Ace - Defense",
+      "type": "equipment",
+      "img": "icons/magic/control/buff-flight-wings-runes-red.webp",
+      "system": {
+        "description": "<p>The damage die is one size larger when using Defense.</p>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 2000,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 0,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "canExplode": false,
+        "explodeValues": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "oneHand",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "concoction",
+        "lore": "Enhances a Weapon Property.",
+        "gridPosition": 0,
+        "containerId": null,
+        "damageTypeOneHand": "-",
+        "damageTypeTwoHands": "-",
+        "isConsumable": false,
+        "linkedConsumable": ""
+      },
+      "effects": [
+        {
+          "name": "Ace - Defense",
+          "origin": "Compendium.vagabond.relics.Item.a5AceDefense0001",
+          "img": "icons/svg/aura.svg",
+          "_id": "a5AceDefenseFx01",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.defenseWeaponDieStep",
+                "value": 1,
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "on-use"
+            }
+          },
+          "_stats": {
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null,
+            "coreVersion": "14.368",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "createdTime": 1797552000000,
+            "modifiedTime": 1797552000000,
+            "lastModifiedBy": null
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.7vSKNUdHF5gaNFLE.a5AceDefenseFx01"
+        }
+      ],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5AceDefense0001"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5AceDefense0001",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "7vSKNUdHF5gaNFLE",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 100001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.7vSKNUdHF5gaNFLE"
+    },
+    {
+      "name": "Fabled - Smite",
+      "type": "equipment",
+      "img": "icons/magic/control/buff-flight-wings-runes-purple-orange.webp",
+      "system": {
+        "description": "<p>Its attacks count as Silvered and cause Burning (Cd4, ignores Immune).</p>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 25000,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 0,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "canExplode": false,
+        "explodeValues": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "oneHand",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "concoction",
+        "lore": "Unique properties of legend and myth. Always Fabled Lore.",
+        "gridPosition": 0,
+        "containerId": null,
+        "damageTypeOneHand": "-",
+        "damageTypeTwoHands": "-",
+        "isConsumable": false,
+        "linkedConsumable": ""
+      },
+      "effects": [
+        {
+          "name": "Smite: Silvered",
+          "origin": "Compendium.vagabond.relics.Item.a5FabledSmite001",
+          "img": "icons/svg/aura.svg",
+          "_id": "a5FabledSmiteFx1",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.countsAs",
+                "value": "silver",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "self"
+            }
+          },
+          "_stats": {
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null,
+            "coreVersion": "14.368",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "createdTime": 1797552000000,
+            "modifiedTime": 1797552000000,
+            "lastModifiedBy": null
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.64lAp3GCFP3G7yyB.a5FabledSmiteFx1"
+        }
+      ],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5FabledSmite001"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5FabledSmite001",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "64lAp3GCFP3G7yyB",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 100001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.64lAp3GCFP3G7yyB"
+    },
+    {
+      "name": "Amulet of Health",
+      "type": "equipment",
+      "img": "icons/equipment/neck/amulet-heart.webp",
+      "system": {
+        "description": "<p><strong>Health 6:</strong> Bound Being's Max HP is (Level × 6) if it was previously lower.</p>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 15000,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "",
+        "lore": "Relic Amulet (Bound)",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
+      },
+      "effects": [
+        {
+          "name": "Health 6",
+          "origin": "Compendium.vagabond.relics.Item.a5AmuletHealth01",
+          "img": "icons/svg/aura.svg",
+          "_id": "a5AmuletHealFx01",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.maxHpPerLevelMin",
+                "value": "6",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "when-equipped"
+            }
+          },
+          "_stats": {
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null,
+            "coreVersion": "14.368",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "createdTime": 1797552000000,
+            "modifiedTime": 1797552000000,
+            "lastModifiedBy": null
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.HY5WVxsQjVn4pYxp.a5AmuletHealFx01"
+        }
+      ],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5AmuletHealth01"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5AmuletHealth01",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "HY5WVxsQjVn4pYxp",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 1900001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.HY5WVxsQjVn4pYxp"
+    },
+    {
+      "name": "Bracers of Archery",
+      "type": "equipment",
+      "img": "icons/equipment/wrist/bracer-armored-steel-blue.webp",
+      "system": {
+        "description": "<p><strong>Marksmanship 2:</strong> +2 bonus to Ranged Weapon damage.</p>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 5000,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "",
+        "lore": "Relic Gloves (Bound)",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
+      },
+      "effects": [
+        {
+          "name": "Marksmanship 2",
+          "origin": "Compendium.vagabond.relics.Item.a5BracersArch001",
+          "img": "icons/svg/aura.svg",
+          "_id": "a5BracersArchFx1",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.weaponDamageBonusBySkill",
+                "value": "ranged: 2",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "when-equipped"
+            }
+          },
+          "_stats": {
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null,
+            "coreVersion": "14.368",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "createdTime": 1797552000000,
+            "modifiedTime": 1797552000000,
+            "lastModifiedBy": null
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.Q7FCBppNurnyvOGf.a5BracersArchFx1"
+        }
+      ],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5BracersArch001"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5BracersArch001",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "Q7FCBppNurnyvOGf",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 600001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.Q7FCBppNurnyvOGf"
+    },
+    {
+      "name": "Mantle of Spell Resistance",
+      "type": "equipment",
+      "img": "icons/equipment/back/cape-layered-purple.webp",
+      "system": {
+        "description": "<p><strong>Spell Protection:</strong> Roll two d20s for Saves against Cast Actions, using the higher roll.</p>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 50000,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "",
+        "lore": "Relic Cloak (Bound)",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
+      },
+      "effects": [
+        {
+          "name": "Spell Protection",
+          "origin": "Compendium.vagabond.relics.Item.a5MantleSpRes001",
+          "img": "icons/svg/aura.svg",
+          "_id": "a5MantleSpResFx1",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.saveVsCastRollsTwice",
+                "value": "1",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "when-equipped"
+            }
+          },
+          "_stats": {
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null,
+            "coreVersion": "14.368",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "createdTime": 1797552000000,
+            "modifiedTime": 1797552000000,
+            "lastModifiedBy": null
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.2qFgp6acegbXWivg.a5MantleSpResFx1"
+        }
+      ],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5MantleSpRes001"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5MantleSpRes001",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "2qFgp6acegbXWivg",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 2700002,
+      "_key": "!actors.items!g9r7dttJz22up3CH.2qFgp6acegbXWivg"
+    },
+    {
+      "name": "Pearl Mox",
+      "type": "equipment",
+      "img": "icons/commodities/gems/pearl-blue-gold.webp",
+      "system": {
+        "description": "<p><strong>Mana Cache:</strong> The Bound Being can Cast and spend 1 Charge to regain 10 Mana. This Power can't be used again until the next Dawn.</p>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 500,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "",
+        "lore": "Relic Pearl (Bound)",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        },
+        "casting": {
+          "manaBack": 10,
+          "recharge": "1"
+        },
+        "macro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "system:relic.charge",
+          "label": "Regain Mana",
+          "runAsGM": false
+        },
+        "uses": {
+          "max": 1,
+          "value": 1
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5PearlMox000001"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5PearlMox000001",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "ZW71i6EzphPdvM04",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 1800001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.ZW71i6EzphPdvM04"
+    },
+    {
+      "name": "Portable Hole",
+      "type": "equipment",
+      "img": "icons/sundries/survival/bedroll-grey.webp",
+      "system": {
+        "description": "<p><strong>Extra-Dimensional:</strong> Opens to a 5'×5'×10' pocket dimension when laid flat.</p>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 5000,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "",
+        "lore": "Relic Blanket",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5PortableHole01"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5PortableHole01",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "8zTuvD3Opiy91c3t",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 3400001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.8zTuvD3Opiy91c3t"
+    },
+    {
+      "name": "Ring of Spell Storing",
+      "type": "equipment",
+      "img": "icons/equipment/finger/ring-band-engraved-scrolls-gold.webp",
+      "system": {
+        "description": "<p><strong>Spell Storing:</strong> It can store up to 10 Mana of Spell castings. A Being that knows a Spell can store a casting into it of up to 5 Mana that they could perform. This casting is stored, and the Bound Being can Cast that casting later using the Cast Skill of the Being who stored it. That casting is then lost from this Relic.</p>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 10000,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "",
+        "lore": "Relic Ring (Bound)",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        },
+        "casting": {
+          "store": "castings",
+          "storeMana": 10,
+          "storeEach": 5
+        },
+        "macro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "system:relic.cast",
+          "label": "Cast / Store",
+          "runAsGM": false
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5RingSpellStr01"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5RingSpellStr01",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "JgLD1uQyNty55iFb",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 300001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.JgLD1uQyNty55iFb"
+    },
+    {
+      "name": "Robe of the Archmagi",
+      "type": "equipment",
+      "img": "icons/equipment/chest/robe-layered-purple.webp",
+      "system": {
+        "description": "<p><strong>(+2) Trinket:</strong> +2 to total casting damage.</p><p><strong>Mage Armor:</strong> The Bound Being's Armor is 2 if they aren't wearing Armor.</p><p><strong>Spell Protection:</strong> Roll two d20s for Saves against Cast Actions, using the higher roll.</p>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 57500,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "",
+        "lore": "Fabled Robe (Bound)",
+        "relic": {
+          "powers": [],
+          "fabled": true,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        }
+      },
+      "effects": [
+        {
+          "name": "(+2) Trinket",
+          "origin": "Compendium.vagabond.relics.Item.a5RobeArchmagi01",
+          "img": "icons/svg/aura.svg",
+          "_id": "a5RobeTrinketFx1",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.universalSpellDamageBonus",
+                "value": 2,
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "when-equipped",
+              "relicBoost": 1
+            }
+          },
+          "_stats": {
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null,
+            "coreVersion": "14.368",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "createdTime": 1797552000000,
+            "modifiedTime": 1797552000000,
+            "lastModifiedBy": null
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.E6LGMHYZIFIaGjPA.a5RobeTrinketFx1"
+        },
+        {
+          "name": "Mage Armor",
+          "origin": "Compendium.vagabond.relics.Item.a5RobeArchmagi01",
+          "img": "icons/svg/aura.svg",
+          "_id": "a5RobeMageArmFx1",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.armorWhenUnarmored",
+                "value": "2",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "when-equipped"
+            }
+          },
+          "_stats": {
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null,
+            "coreVersion": "14.368",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "createdTime": 1797552000000,
+            "modifiedTime": 1797552000000,
+            "lastModifiedBy": null
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.E6LGMHYZIFIaGjPA.a5RobeMageArmFx1"
+        },
+        {
+          "name": "Spell Protection",
+          "origin": "Compendium.vagabond.relics.Item.a5RobeArchmagi01",
+          "img": "icons/svg/aura.svg",
+          "_id": "a5RobeSpellPrFx1",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.saveVsCastRollsTwice",
+                "value": "1",
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "when-equipped"
+            }
+          },
+          "_stats": {
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null,
+            "coreVersion": "14.368",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "createdTime": 1797552000000,
+            "modifiedTime": 1797552000000,
+            "lastModifiedBy": null
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.E6LGMHYZIFIaGjPA.a5RobeSpellPrFx1"
+        }
+      ],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5RobeArchmagi01"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5RobeArchmagi01",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "E6LGMHYZIFIaGjPA",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 300001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.E6LGMHYZIFIaGjPA"
+    },
+    {
+      "name": "Wand of Apprentices",
+      "type": "equipment",
+      "img": "icons/weapons/wands/wand-star-white.webp",
+      "system": {
+        "description": "<p><strong>Tutor Ritual:</strong> A Ritual (p. 10) can be conducted by a Being who knows a Spell to tutor a Spell into this Relic until this Ritual is conducted again.</p><p><strong>Spell Tutor:</strong> Wielders can Cast the Spell tutored into this Relic, using Arcana if they don't have a Cast Skill.</p>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 30,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "",
+        "lore": "Relic Wand",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        },
+        "isTrinket": true,
+        "handsRequired": 1,
+        "casting": {
+          "store": "spell"
+        },
+        "macro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "system:relic.cast",
+          "label": "Cast / Tutor",
+          "runAsGM": false
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5WandApprent001"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5WandApprent001",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "Xpzd47UFp4gTZuWk",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 2200001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.Xpzd47UFp4gTZuWk"
+    },
+    {
+      "name": "Wand of Dowsing ({uses})",
+      "type": "equipment",
+      "img": "icons/weapons/wands/wand-crook-yellow.webp",
+      "system": {
+        "description": "<p><strong>Dowsing (3 Charges):</strong> Wielders can Cast and spend 1 Charge, causing the wand to point to the closest secret door or trap within Near.</p>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 200,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "",
+        "lore": "Relic Wand",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        },
+        "isTrinket": true,
+        "handsRequired": 1,
+        "uses": {
+          "max": 3,
+          "value": 3
+        },
+        "casting": {},
+        "macro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "system:relic.charge",
+          "label": "Spend 1 Charge",
+          "runAsGM": false
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5WandDowsing001"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5WandDowsing001",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "jiODbmnfUBrIJ4H2",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 2200001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.jiODbmnfUBrIJ4H2"
+    },
+    {
+      "name": "Wand of Fireballs ({uses})",
+      "type": "equipment",
+      "img": "icons/weapons/wands/wand-carved-fire.webp",
+      "system": {
+        "description": "<p><strong>Burn Tutor:</strong> Wielders can Cast the Burn Spell (p. 93), using Arcana if they don't have a Cast Skill.</p><p><strong>Spell Battery (Burn; 10 Charges):</strong> Bound Beings can use these Charges as Mana for castings of the Burn Spell. It regains d4+1 Charges each Day. If the last Charge is spent, roll a d20, vaporizing the wand on a 1.</p>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 50000,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "",
+        "lore": "Relic Wand (Bound)",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        },
+        "isTrinket": true,
+        "handsRequired": 1,
+        "uses": {
+          "max": 10,
+          "value": 10
+        },
+        "casting": {
+          "spells": [
+            "Compendium.vagabond.spells.Item.YfsJ1lDezffaKVmk"
+          ],
+          "charges": true,
+          "recharge": "1d4 + 1",
+          "vaporize": "d20"
+        },
+        "macro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "system:relic.cast",
+          "label": "Cast",
+          "runAsGM": false
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5WandFireball01"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5WandFireball01",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "sLPfCbLeyrnMLdnc",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 2200001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.sLPfCbLeyrnMLdnc"
+    },
+    {
+      "name": "Wand of Missiles ({uses})",
+      "type": "equipment",
+      "img": "icons/weapons/wands/wand-gem-violet.webp",
+      "system": {
+        "description": "<p><strong>Missile Tutor:</strong> Wielders can Cast the Missile Spell (p. 97), using Arcana if they do not have a Cast Skill.</p><p><strong>Spell Battery (Missile; 5 Charges):</strong> Wielders can use these Charges as Mana for casting the Missile Spell. It regains d4+1 Charges each Day. If the last Charge is spent, roll a d20, vaporizing the wand on a 1.</p>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 37500,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "",
+        "lore": "Relic Wand",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": false,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        },
+        "isTrinket": true,
+        "handsRequired": 1,
+        "uses": {
+          "max": 5,
+          "value": 5
+        },
+        "casting": {
+          "spells": [
+            "Compendium.vagabond.spells.Item.a5MissileSpl0001"
+          ],
+          "charges": true,
+          "recharge": "1d4 + 1",
+          "vaporize": "d20"
+        },
+        "macro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "system:relic.cast",
+          "label": "Cast",
+          "runAsGM": false
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5WandMissile001"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5WandMissile001",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "jn9XfgMyUHQrGwXh",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 2200001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.jn9XfgMyUHQrGwXh"
+    },
+    {
+      "name": "Winged Boots ({uses})",
+      "type": "equipment",
+      "img": "icons/equipment/feet/boots-collared-blue-gold.webp",
+      "system": {
+        "description": "<p><strong>Limited Flight (4 Charges):</strong> Bound Being gains Fly for 1 Hour while wearing them. These Charges are regained at Dawn.</p>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 5000,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "",
+        "lore": "Fabled Boots (Bound)",
+        "relic": {
+          "powers": [],
+          "fabled": true,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        },
+        "uses": {
+          "max": 4,
+          "value": 4
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5WingedBoots001"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5WingedBoots001",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "sjo3wHMhMKHQ2FLQ",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 2200001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.sjo3wHMhMKHQ2FLQ"
+    },
+    {
+      "name": "Wonder Wand ({uses})",
+      "type": "equipment",
+      "img": "icons/weapons/wands/wand-star-gold.webp",
+      "system": {
+        "description": "<p><strong>Anyway Here's (d20 Charges):</strong> Can Cast and spend 1 Charge to choose a point within Far. This Relic creates a magical effect there, rolled on the table below. This does not require a Check. If the last Charge is spent, the wand vaporizes.</p><table><thead><tr><th>d66</th><th>Effect</th></tr></thead><tbody><tr><td>11-12</td><td>Magic darkness in a 20' Sphere for 1 Minute.</td></tr><tr><td>13-14</td><td>Near Beings are Vulnerable for attacks for 1 Minute.</td></tr><tr><td>15-16</td><td>Deals 4d6 damage and Burning (Cd4, unless doused) in a 20' Sphere.</td></tr><tr><td>21-22</td><td>Halves the Speed of Near Beings for 1 Minute.</td></tr><tr><td>23-24</td><td>Fills a 20' Sphere with the effect of the Gas Spell (p. 95)</td></tr><tr><td>25-26</td><td>Nothing, and you are Dazed (1 Round).</td></tr><tr><td>31-32</td><td>Strong winds push anything back in a Line from you to the point.</td></tr><tr><td>33-34</td><td>Nothing, and you are Berserk (1 Round).</td></tr><tr><td>35-36</td><td>Heavy rain out to 60' for 1 Minute.</td></tr><tr><td>41-42</td><td>Giant butterflies fill a 30' radius on the point.</td></tr><tr><td>43-44</td><td>The Zap (p. 98) Spell is Cast as a Line from you to the point for 4d6 damage.</td></tr><tr><td>45-46</td><td>Nothing, and your size becomes Small (Cd4).</td></tr><tr><td>51-52</td><td>The closest Being's size and attack damage dice are increased one size for 1 Minute.</td></tr><tr><td>53-54</td><td>A random Beast from the Polymorph Potion (p. 89) table appears in the closest open space.</td></tr><tr><td>55-56</td><td>Overgrown grass covers the area out to 60'.</td></tr><tr><td>61-62</td><td>A nearby Large or smaller Object disappears.</td></tr><tr><td>63-64</td><td>The closest Being is turned into a random Beast as per the Polymorph Potion (p. 89).</td></tr><tr><td>65-66</td><td>The closest Being is cursed with petrification, turning to stone at the end of its next Turn.</td></tr></tbody></table>",
+        "equipmentType": "relic",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 50000,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "",
+        "lore": "Relic Wand (Bound)",
+        "relic": {
+          "powers": [],
+          "fabled": false,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": false,
+          "slots": 0
+        },
+        "isTrinket": true,
+        "handsRequired": 1,
+        "uses": {
+          "max": 20,
+          "value": 20
+        },
+        "casting": {
+          "vaporize": "always"
+        },
+        "macro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "system:relic.charge",
+          "label": "Spend 1 Charge",
+          "runAsGM": false
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5WonderWand0001"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5WonderWand0001",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "VqwJkQ00ShjlbL96",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 2200001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.VqwJkQ00ShjlbL96"
+    },
+    {
+      "name": "Luck Blade",
+      "type": "equipment",
+      "img": "icons/weapons/swords/greatsword-guard-jewel-green.webp",
+      "system": {
+        "description": "<p><strong>(+1) Weapon:</strong> +1 bonus to its damage die.</p><p><strong>Wish (3 Charges):</strong> It can grant 3 wishes.</p>",
+        "equipmentType": "weapon",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 3000100,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 2,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [
+          "Keen"
+        ],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "V",
+        "damageOneHand": "d8",
+        "damageTwoHands": "d10",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "concoction",
+        "lore": "Fabled Longsword (Bound)",
+        "damageTypeOneHand": "slashing",
+        "damageTypeTwoHands": "slashing",
+        "forgeable": true,
+        "uses": {
+          "max": 3,
+          "value": 3
+        },
+        "relic": {
+          "powers": [],
+          "fabled": true,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": true,
+          "slots": 0
+        },
+        "disguise": {
+          "active": false,
+          "shown": {},
+          "truth": {}
+        },
+        "containerId": null
+      },
+      "effects": [
+        {
+          "name": "Keen",
+          "img": "icons/svg/aura.svg",
+          "_id": "qoutjj8Zgl0SCZVB",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.attackCritBonus",
+                "type": "subtract",
+                "value": "1"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "Crits 1 lower on this weapon's Attack Check.",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "on-use"
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "5.43.4"
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.voiHuafHaHBcRDGQ.qoutjj8Zgl0SCZVB",
+          "origin": "Compendium.vagabond.relics.Item.a5LuckBlade00001"
+        },
+        {
+          "name": "(+1) Weapon",
+          "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
+          "_id": "JDBPZdHhcr89joHJ",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.universalWeaponDamageBonus",
+                "value": 1,
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "on-use",
+              "relicBoost": 1
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.7.0"
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.voiHuafHaHBcRDGQ.JDBPZdHhcr89joHJ"
+        }
+      ],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5LuckBlade00001"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5LuckBlade00001",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.7.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "voiHuafHaHBcRDGQ",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 2300001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.voiHuafHaHBcRDGQ"
+    },
+    {
+      "name": "Tally-Ho",
+      "type": "equipment",
+      "img": "icons/weapons/bows/longbow-gold-pink.webp",
+      "system": {
+        "description": "<p><strong>(+2) Weapon:</strong> +2 bonus to its damage die.</p><p><strong>Hunt (1/Day):</strong> Declare its Target as its prey for 1 Week or until the prey dies. While the prey lives, the Bound Being has Favor to attack it and Hinder on attacks they make with other Weapons.</p><p><strong>Lethality:</strong> Favored attacks with it add Favor to damage.</p>",
+        "equipmentType": "weapon",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 1750,
+          "silver": 0,
+          "copper": 0
+        },
+        "baseSlots": 2,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [
+          "Keen"
+        ],
+        "weaponSkill": "ranged",
+        "range": "far",
+        "grip": "2H",
+        "damageOneHand": "d8",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "concoction",
+        "lore": "Fabled Relic Longbow (Bound)",
+        "damageTypeOneHand": "piercing",
+        "damageTypeTwoHands": "piercing",
+        "forgeable": true,
+        "relic": {
+          "powers": [],
+          "fabled": true,
+          "requiresBond": true,
+          "boundTo": "",
+          "cursed": false,
+          "consumable": false,
+          "sockets": [],
+          "isRelic": true,
+          "slots": 0
+        },
+        "disguise": {
+          "active": false,
+          "shown": {},
+          "truth": {}
+        },
+        "containerId": null
+      },
+      "effects": [
+        {
+          "name": "Keen",
+          "img": "icons/svg/aura.svg",
+          "_id": "LJOsUntZ3r5j1M02",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.attackCritBonus",
+                "type": "subtract",
+                "value": "1"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "Crits 1 lower on this weapon's Attack Check.",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "on-use"
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "5.43.4"
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.X8GfwFIJ6QiFtH5m.LJOsUntZ3r5j1M02",
+          "origin": "Compendium.vagabond.relics.Item.a5TallyHo0000001"
+        },
+        {
+          "name": "(+2) Weapon",
+          "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
+          "_id": "TP1HXLtmle9gTI33",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.universalWeaponDamageBonus",
+                "value": 2,
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "on-use",
+              "relicBoost": 1
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.7.0"
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!g9r7dttJz22up3CH.X8GfwFIJ6QiFtH5m.TP1HXLtmle9gTI33"
+        }
+      ],
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "shop": {
+            "sourceUuid": "Compendium.vagabond.relics.Item.a5TallyHo0000001"
+          }
+        }
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.vagabond.relics.Item.a5TallyHo0000001",
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.7.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "_id": "X8GfwFIJ6QiFtH5m",
+      "ownership": {
+        "default": 0
+      },
+      "sort": 3500001,
+      "_key": "!actors.items!g9r7dttJz22up3CH.X8GfwFIJ6QiFtH5m"
     }
   ],
   "effects": [],

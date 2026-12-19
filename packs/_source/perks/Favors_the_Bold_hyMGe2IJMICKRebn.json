@@ -3,7 +3,7 @@
   "type": "perk",
   "img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
   "system": {
-    "description": "<p>If you use Luck to grant a bonus to a Check and that Check would have passed without the bonus, you regain the Luck.</p>",
+    "description": "<p>If you use Luck to grant a bonus to a Check and it would have passed without it, you regain the Luck.</p>",
     "prerequisites": {
       "stats": [
         {

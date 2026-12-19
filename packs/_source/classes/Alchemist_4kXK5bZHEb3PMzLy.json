@@ -9,7 +9,7 @@
       {
         "level": 1,
         "name": "Alchemy",
-        "description": "<p>Choose 4 Alchemical Items (p. 84) with a value no higher than (your Level × 50s). You only need 5s of Materials and Alchemy Tools equipped to Craft them.</p><p>You learn to Craft 1 other Alchemical Item this way every 3 Levels hereafter.</p>",
+        "description": "<p>Choose 4 Alchemical Items (p. 84) worth up to (your Level × 50s). You can Craft them using only 5s of Materials and equipped Alchemy Tools.</p><p>You learn to Craft 1 other Alchemical Item this way every 3 Levels.</p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -41,7 +41,7 @@
       {
         "level": 2,
         "name": "Eureka (10+)",
-        "description": "<p>When you pass a Craft Check by 10 or more, you gain a Studied die (p. 19). The roll required to do so is decreased by 1 every 4 Levels hereafter.</p>",
+        "description": "<p>When you pass a Craft Check by 10 or more, you gain a Studied die (p. 19). This threshold decreases by 1 every 4 Levels later.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -62,7 +62,7 @@
       {
         "level": 4,
         "name": "Potency (+1)",
-        "description": "<p>You have a +1 bonus to each of the damage and healing dice of your Alchemical Items, and they can Explode. This bonus increases by 1 every 4 Levels hereafter.</p>",
+        "description": "<p>You have a +1 bonus to damage and healing of Alchemical Items, and they can Explode. This bonus increases by 1 every 4 Levels later.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -85,7 +85,7 @@
       {
         "level": 6,
         "name": "Mix",
-        "description": "<p>You can combine two Alchemical Items together with the Use Action by spending a Studied die, causing both Items to occur simultaneously when used. The combined Item goes inert at the start of your next Turn.</p>",
+        "description": "<p>You can Use and spend a Studied die to mix two Alchemical Items, causing both to trigger simultaneously when used. The combined Item goes inert on your next Turn.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -103,7 +103,7 @@
       {
         "level": 6,
         "name": "Eureka (9+)",
-        "description": "<p>When you pass a Craft Check by 10 or more, you gain a Studied die (p. 19). The roll required to do so is decreased by 1 every 4 Levels hereafter.</p>",
+        "description": "<p>When you pass a Craft Check by 10 or more, you gain a Studied die (p. 19). This threshold decreases by 1 every 4 Levels later.</p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -126,7 +126,7 @@
       {
         "level": 8,
         "name": "Potency (+2)",
-        "description": "<p>You have a +1 bonus to each of the damage and healing dice of your Alchemical Items, and they can Explode. This bonus increases by 1 every 4 Levels hereafter.</p>",
+        "description": "<p>You have a +1 bonus to damage and healing of Alchemical Items, and they can Explode. This bonus increases by 1 every 4 Levels later.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -147,7 +147,7 @@
       {
         "level": 10,
         "name": "Prima Materia",
-        "description": "<p>You can spend a Studied die to Craft any Alchemical Item with a value as high as 10g without Materials.</p>",
+        "description": "<p>You can spend a Studied die to Craft any Alchemical Item worth up to 10g without Materials.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -159,7 +159,7 @@
       {
         "level": 10,
         "name": "Eureka (8+)",
-        "description": "<p>When you pass a Craft Check by 10 or more, you gain a Studied die (p. 19). The roll required to do so is decreased by 1 every 4 Levels hereafter.</p>",
+        "description": "<p>When you pass a Craft Check by 10 or more, you gain a Studied die (p. 19). This threshold decreases by 1 every 4 Levels later.</p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -298,7 +298,7 @@
       "system": {
         "changes": [
           {
-            "key": "system.alchemicalBonusPerDamageDie",
+            "key": "system.universalAlchemicalDamageBonus",
             "value": "floor(@lvl / 4)",
             "priority": null,
             "type": "add"

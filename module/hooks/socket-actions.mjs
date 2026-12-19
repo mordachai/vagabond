@@ -17,6 +17,7 @@ import { CrystalHelper } from '../helpers/crystal-helper.mjs';
 import { CurrencyHelper } from '../helpers/currency-helper.mjs';
 import { VagabondDamageHelper } from '../helpers/damage-helper.mjs';
 import { DancerHelper } from '../helpers/dancer-helper.mjs';
+import { CaptivateHelper } from '../helpers/captivate-helper.mjs';
 import { DruidHelper } from '../helpers/druid-helper.mjs';
 import { FeatureAction } from '../helpers/feature-action.mjs';
 import { FighterHelper } from '../helpers/fighter-helper.mjs';
@@ -28,9 +29,13 @@ import { ItemDisguise } from '../helpers/item-disguise.mjs';
 import { registerMacroHandler, registerCastGate } from '../helpers/item-macro.mjs';
 import { ItemNameTokens } from '../helpers/item-name-tokens.mjs';
 import { LightSource } from '../helpers/light-source.mjs';
+import { PotionHelper } from '../helpers/potion-helper.mjs';
 import { RaiseHelper } from '../helpers/raise-helper.mjs';
+import { RelicCasting } from '../helpers/relic-casting.mjs';
+import { SpellBeings } from '../helpers/spell-beings.mjs';
 import { RelicHelper } from '../helpers/relic-helper.mjs';
 import { RevelatorHelper } from '../helpers/revelator-helper.mjs';
+import { RogueHelper } from '../helpers/rogue-helper.mjs';
 import { VagabondRollBuilder } from '../helpers/roll-builder.mjs';
 import { ShopPricing } from '../helpers/shop-pricing.mjs';
 import { ShopTransactions } from '../helpers/shop-transactions.mjs';
@@ -41,6 +46,7 @@ import { VagabondSpellSequencer } from '../helpers/spell-sequencer.mjs';
 import { SpellSurface } from '../helpers/spell-surface.mjs';
 import { SpellTrackerHelper } from '../helpers/spell-tracker-helper.mjs';
 import { StatusHelper } from '../helpers/status-helper.mjs';
+import { TurnDamage } from '../helpers/turn-damage.mjs';
 import { TokenPortrait } from '../helpers/token-portrait.mjs';
 import { TradeHelper } from '../helpers/trade-helper.mjs';
 import { WitchHelper } from '../helpers/witch-helper.mjs';
@@ -74,7 +80,7 @@ export function registerSocketActions() {
       await actor.update({ [field]: value });
     });
 
-    GMRelay.register('vagabond.applyStatus', async ({ actorUuid, statusId, active, description, focusLink }) => {
+    GMRelay.register('vagabond.applyStatus', async ({ actorUuid, statusId, active, description, focusLink, turnDamage }) => {
       const actor = await fromUuid(actorUuid);
       if (!actor) return;
       if (active && !actor.statuses?.has(statusId)) {
@@ -85,6 +91,8 @@ export function registerSocketActions() {
         await actor.toggleStatusEffect(statusId, { active: false });
         return;
       }
+      // Burning with no countdown die: its Turn-start damage sits on the status
+      if (turnDamage) await StatusHelper.addTurnDamage(actor, statusId, turnDamage);
       // Optional per-application description (Flanking/Flanked live text).
       if (description) {
         const eff = actor.effects.find(e => e.statuses?.has(statusId));
@@ -92,6 +100,13 @@ export function registerSocketActions() {
           await eff.update({ description, 'flags.vagabond.flankInfo': true });
         }
       }
+    });
+
+    GMRelay.register('vagabond.drinkPotion', (payload) => PotionHelper.apply(payload));
+
+    GMRelay.register('vagabond.endTurnDamage', async ({ actorUuid, statusId }) => {
+      const actor = await fromUuid(actorUuid);
+      if (actor) await StatusHelper.endTurnDamage(actor, statusId);
     });
 
     GMRelay.register('vagabond.createCountdownDie', async (data) => (await CountdownDice.create(data))?.id ?? null);
@@ -123,15 +138,16 @@ export function registerSocketActions() {
     registerMacroHandler('bard.virtuoso', (scope) => BardHelper.virtuoso(scope));
     registerMacroHandler('bard.perform', (scope) => BardHelper.perform(scope));
     registerMacroHandler('dancer.stepUp', (scope) => DancerHelper.stepUp(scope));
+    registerMacroHandler('captivate.apply', (scope) => CaptivateHelper.apply(scope));
     registerMacroHandler('fighter.momentum', (scope) => FighterHelper.momentum(scope));
+    registerMacroHandler('status.turnDamage', (scope) => TurnDamage.rollButton(scope));
+    registerMacroHandler('status.extinguish', (scope) => TurnDamage.extinguishButton(scope));
     registerMacroHandler('druid.polymorph', (scope) => DruidHelper.polymorph(scope));
     registerMacroHandler('druid.forceOfNature', (scope) => DruidHelper.forceOfNature(scope));
     registerMacroHandler('gunslinger.deadeye', (scope) => GunslingerHelper.deadeye(scope));
-    registerMacroHandler('gunslinger.grit', (scope) => GunslingerHelper.grit(scope));
-    registerMacroHandler('gunslinger.gritRemove', (scope) => GunslingerHelper.gritRemove(scope));
-    registerMacroHandler('gunslinger.highNoon', (scope) => GunslingerHelper.highNoon(scope));
     registerMacroHandler('hunter.mark', (scope) => HunterHelper.mark(scope));
     registerMacroHandler('revelator.layOnHands', (scope) => RevelatorHelper.layOnHands(scope));
+    registerMacroHandler('rogue.lethalAction', (scope) => RogueHelper.lethalAction(scope));
     registerMacroHandler('sorcerer.overpowered', (scope) => SorcererHelper.overpowered(scope));
     registerMacroHandler('witch.hex', (scope) => WitchHelper.hex(scope));
     registerMacroHandler('wizard.extracurricular', (scope) => WizardHelper.extracurricular(scope));
@@ -140,7 +156,10 @@ export function registerSocketActions() {
     // Buff Spells' hit macros: system:spell.status.<trackerId>
     SpellTrackerHelper.registerMacroHandlers(registerMacroHandler);
     // Raise: system:spell.raise + its cast gate (corpses, Being types, HD)
+    RelicCasting.registerMacroHandlers(registerMacroHandler);
     RaiseHelper.registerMacroHandlers(registerMacroHandler, registerCastGate);
+    // Controlling Spell Beings: system:spellBeings.pay (1 Mana for an additional Action)
+    SpellBeings.registerMacroHandlers(registerMacroHandler);
     // Conjure Spells (Beast, Forge): system:spell.conjure opens the Conjure picker
     ConjureHelper.registerMacroHandlers(registerMacroHandler, registerCastGate);
     // Spell Surfaces (Goop, Erupt, Sprout, Adhere, Terraform, Fog, Gas): system:spell.surface leaves the area on the map

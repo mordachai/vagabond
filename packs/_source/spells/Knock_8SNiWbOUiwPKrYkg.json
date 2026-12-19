@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/sundries/misc/lock-open-yellow.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Opens barred, locked, or stuck chests, doors, and gates that you can sense. It does so with an audible knock that can be heard out to 300'. This affects secret and magic locks and doors, but you must be aware of them to affect them.</span></p>",
+    "description": "<p>Manipulates Targeted Objects as if with the Use Action. Doing so to open a lock causes a loud knock that can be heard out to 300'.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -25,7 +25,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

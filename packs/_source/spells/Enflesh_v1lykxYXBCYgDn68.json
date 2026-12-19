@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/light/hand-sparks-smoke-teal.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Targeted, non-Relic fabric, stone, metal, or wood is turned to hair, tissue, and bone for the duration. Alternatively, if the Target is turned to stone through a curse or magic, the effect ends.</span></p>",
+    "description": "<p>Targeted non-Relic fabric, stone, metal, or wood becomes hair, tissue, and bone for the duration. This Spell also ends petrification effects on the Target.</p>",
     "damageType": "acid",
     "duration": "Until your next turn",
     "crit": "Duration is continual.",
@@ -27,7 +27,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

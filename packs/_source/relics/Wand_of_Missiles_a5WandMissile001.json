@@ -1,0 +1,85 @@
+{
+  "name": "Wand of Missiles ({uses})",
+  "type": "equipment",
+  "img": "icons/weapons/wands/wand-gem-violet.webp",
+  "system": {
+    "description": "<p><strong>Missile Tutor:</strong> Wielders can Cast the Missile Spell (p. 97), using Arcana if they do not have a Cast Skill.</p><p><strong>Spell Battery (Missile; 5 Charges):</strong> Wielders can use these Charges as Mana for casting the Missile Spell. It regains d4+1 Charges each Day. If the last Charge is spent, roll a d20, vaporizing the wand on a 1.</p>",
+    "equipmentType": "relic",
+    "locked": true,
+    "equipped": false,
+    "quantity": 1,
+    "baseCost": {
+      "gold": 37500,
+      "silver": 0,
+      "copper": 0
+    },
+    "baseSlots": 1,
+    "metal": "none",
+    "damageType": "-",
+    "damageAmount": "",
+    "properties": [],
+    "weaponSkill": "melee",
+    "range": "close",
+    "grip": "1H",
+    "damageOneHand": "d6",
+    "damageTwoHands": "d8",
+    "equipmentState": "unequipped",
+    "armorType": "light",
+    "immunities": [],
+    "gearCategory": "",
+    "alchemicalType": "",
+    "lore": "Relic Wand",
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": false,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    },
+    "isTrinket": true,
+    "handsRequired": 1,
+    "uses": {
+      "max": 5,
+      "value": 5
+    },
+    "casting": {
+      "spells": [
+        "Compendium.vagabond.spells.Item.a5MissileSpl0001"
+      ],
+      "charges": true,
+      "recharge": "1d4 + 1",
+      "vaporize": "d20"
+    },
+    "macro": {
+      "enabled": true,
+      "uuid": "",
+      "command": "system:relic.cast",
+      "label": "Cast",
+      "runAsGM": false
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.368",
+    "systemId": "vagabond",
+    "systemVersion": "6.10.0",
+    "createdTime": 1797552000000,
+    "modifiedTime": 1797552000000,
+    "lastModifiedBy": null
+  },
+  "_id": "a5WandMissile001",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2200001,
+  "_key": "!items!a5WandMissile001"
+}

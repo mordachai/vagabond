@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/movement/trail-streak-zigzag-yellow.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target can skip their Move to teleport to an empty space they can see within Near. They can teleport through space occupied by other Beings, but can't teleport through spaces they couldn't otherwise Move through.</span></p>",
+    "description": "<p>The Target can skip their Move to teleport to an open space they can see within Near. They can pass through spaces occupied by Beings, but not through spaces they couldn't normally Move through.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -25,7 +25,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773713651021,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

@@ -16,6 +16,7 @@ import { isAxe } from './weapon-rules.mjs';
  *   2. die-size bump (regex on the first NdX term)
  *   3. crit stat bonus (negatives included)
  *   4. always-on crit dice (`rollData.critBonusDice` from the weapon's on-use effects, e.g. Vicious)
+ *   4b. skill-scoped flat Weapon damage (`weaponDamageBonusBySkill`, Bracers of Archery)
  *   5. type-bucket universal flat + dice bonuses
  *   6. legacy universal flat + dice bonuses
  *   7. weakness pre-roll (+1 source die when EVERY target is weak to the type)
@@ -63,12 +64,13 @@ export class VagabondDamagePipeline {
    * @param {boolean} [d.isCritical=false]
    * @param {string|null} [d.statKey=null] - Stat key for the crit damage bonus
    * @param {string|null} [d.skillKey=null] - Skill the attack was rolled with (weapon attacks); scopes
-   *   the per-skill Crit rules (`critExtraDiceBySkill`, `critExplodeSkills`)
+   *   the per-skill Crit rules (`critExtraDiceBySkill`, `critDamageBonusBySkill`, `critExplodeSkills`)
    * @param {object|null} [d.rollData=null] - Defaults to item-effects roll data when item given
    * @param {Array} [d.targets=[]] - targetsAtRollTime ({tokenId, sceneId} objects); gates weakness
    *   pre-roll and per-die doubling
    * @param {number} [d.dieSizeBonus=0] - Bump applied to the first die term (weapon skill die-size bonus)
    * @param {boolean} [d.weaponLinked=false] - NPC action linked to a weapon → weapon bucket also applies
+   * @param {boolean} [d.explodeAll=false] - Every damage die Explodes on its highest face (step 9; Lethal Weapon)
    * @param {object} [d.options={}] - Step toggles: weaknessPreRoll/explode/perDieBonus/typeBonuses (all default true)
    * @returns {Promise<Roll|null>} Evaluated Roll with _weaknessPreRolled + _perDieBonus* stashed, or null
    */
@@ -106,12 +108,18 @@ export class VagabondDamagePipeline {
     // 2. Die-size bump (first NdX term only)
     formula = this._applyDieSizeBump(formula, dieSizeBonus);
 
-    // 2a. Defense Weapons (Vanguard Wall): the dice grow whole sizes along the weapon die table
+    // 2a. Defense Weapons (Vanguard Wall, A5 "your equipped Defense Weapons"): the dice grow whole
+    // sizes along the weapon die table. Indestructible (step 10) has no equipped clause.
     const isDefenseWeapon = sourceType === 'weapon' && !!d.item?.system?.properties?.includes?.('Defense');
-    if (isDefenseWeapon) formula = this._stepDice(formula, actor.system?.defenseWeaponDieStep);
+    if (isDefenseWeapon && d.item.system.equipped) formula = this._stepDice(formula, actor.system?.defenseWeaponDieStep);
 
     // 2b. Skill-scoped die size (Pugilist Title Holder): that skill's weapon dice are at least this size
     if (sourceType === 'weapon' && d.skillKey) formula = this._raiseDiceTo(formula, actor.system?.weaponDieBySkill?.[d.skillKey]);
+
+    // 2c. Extra Weapon dice of the weapon's own size (Potion of Growth: "an extra die of damage")
+    const growDice = sourceType === 'weapon' ? Math.trunc(Number(actor.system?.weaponExtraDice)) || 0 : 0;
+    const growDie = growDice > 0 ? formula.match(/d(\d+)/) : null;
+    if (growDie) formula += ` + ${growDice}d${growDie[1]}`;
 
     // 3. Crit stat bonus (negatives included; 0 contributes nothing)
     if (isCritical && statKey) {
@@ -124,9 +132,18 @@ export class VagabondDamagePipeline {
       for (const bonus of this.collectCritAlwaysOnBonuses(rollData, formula)) {
         formula += ` + ${bonus.formula}`;
       }
-      // Skill-scoped extra crit dice (Gunslinger Bad Medicine): N dice matching the first die
+      // Skill-scoped extra crit dice (Pugilist Fisticuffs' Vicious): N dice matching the first die
       const extraDice = this.critExtraDiceFor(actor, d.skillKey, formula);
       if (extraDice) formula += ` + ${extraDice}`;
+      // Skill-scoped flat crit bonus (Gunslinger Grit: "+1 bonus to damage", +1 every 4 Levels)
+      const critBonus = d.skillKey ? Math.trunc(Number(actor.system?.critDamageBonusBySkill?.[d.skillKey])) || 0 : 0;
+      if (critBonus) formula += ` + ${critBonus}`;
+    }
+
+    // 4b. Skill-scoped flat Weapon damage bonus (Bracers of Archery "Marksmanship 2: +2 bonus to Ranged Weapon damage")
+    if (sourceType === 'weapon' && d.skillKey && options.typeBonuses) {
+      const skillBonus = Math.trunc(Number(actor.system?.weaponDamageBonusBySkill?.[d.skillKey])) || 0;
+      if (skillBonus) formula += ` ${skillBonus < 0 ? '-' : '+'} ${Math.abs(skillBonus)}`;
     }
 
     // 5. + 6. Universal bonuses (type bucket, then legacy)
@@ -179,7 +196,7 @@ export class VagabondDamagePipeline {
     // 9. Manual dice explosion
     if (options.explode) {
       let explodeValues = this.getExplodeValues(item, actor, sourceType);
-      // Skill-scoped Explode on a Crit (Gunslinger Devastator): the highest face, on top of the item's own
+      // Skill-scoped Explode on a Crit (Gunslinger Grit): the highest face, on top of the item's own
       if (isCritical && d.skillKey && actor.system?.critExplodeSkills?.includes?.(d.skillKey)) {
         explodeValues = [...new Set([...(explodeValues ?? []), 'max'])];
       }
@@ -197,7 +214,23 @@ export class VagabondDamagePipeline {
         const damageFaces = this.spellDamageExplodeValues(actor);
         if (damageFaces.length) explodeValues = [...new Set([...(explodeValues ?? []), ...damageFaces])];
       }
+      // Weapon damage Explodes on the highest face (Barbarian Rip and Tear, while Berserk)
+      const weaponExplode = sourceType === 'weapon' && actor.system?.weaponExplode === true;
+      if (weaponExplode) explodeValues = [...new Set([...(explodeValues ?? []), 'max'])];
+      // Every damage die of this roll Explodes on its highest face — set by a `vagabond.preDamageRoll` listener
+      // (Rogue Lethal Weapon, when Sneak Attack applies)
+      if (d.explodeAll === true) explodeValues = [...new Set([...(explodeValues ?? []), 'max'])];
+      const diceBefore = explodeValues ? this.countRolledDice(roll) : 0;
       if (explodeValues) await this.manuallyExplodeDice(roll, explodeValues);
+      // Each die an Explode added gains a flat bonus (Rip and Tear: "those Exploding dice also gain this bonus")
+      const perExploded = sourceType === 'weapon' ? Math.trunc(Number(actor.system?.weaponExplodedDieBonus)) || 0 : 0;
+      const exploded = explodeValues ? this.countRolledDice(roll) - diceBefore : 0;
+      if (perExploded && exploded > 0) {
+        roll._explodedDieBonusPerDie = perExploded;
+        roll._explodedDieBonusDiceCount = exploded;
+        roll._explodedDieBonusTotal = perExploded * exploded;
+        roll._total += roll._explodedDieBonusTotal;
+      }
     }
 
     // 10. Per-die flat bonus (post-explosion count; doubled vs listed beingTypes)
@@ -444,7 +477,7 @@ export class VagabondDamagePipeline {
 
     if (actor) {
       // Global values only apply while the global explode is ON — otherwise a
-      // permanently-present Override effect (Murder Mode) would clobber the item's own.
+      // permanently-present Override effect would clobber the item's own.
       if (actor.system.bonuses?.globalExplode) {
         canExplode = true;
         const globalValues = actor.system.bonuses?.globalExplodeValues;
@@ -473,39 +506,75 @@ export class VagabondDamagePipeline {
   }
 
   /**
+   * Defense property reduction roll (Alpha 5 p.80): "reduce the damage by the highest roll among
+   * your equipped Defense Weapons' damage dice." Every given Defense Weapon rolls its damage
+   * dice (Vanguard Wall die steps applied); the reduction is the single highest die result,
+   * plus that weapon's flat die bonus (relic "+N to its damage die"), plus Vanguard
+   * Indestructible (`defenseWeaponBonusPerDie`, "+N to the damage die") once, plus Shieldmaster
+   * (`defenseReductionBonus`, "+N to the damage reduction roll"). Lives here so Defense dice
+   * change in ONE place.
+   * @param {Actor} actor - The defender (owner of the weapons)
+   * @param {Item[]} weapons
+   * @returns {Promise<Roll|null>} the best weapon's Roll with `total` = the reduction and
+   *   `_defenseParts` [{name, formula, value}] / `_defenseDieBonus` / `_defenseRollBonus` for the
+   *   card; null when no weapon has damage
+   */
+  static async rollDefenseDice(actor, weapons) {
+    const rollData = actor.getRollData();
+    const parts = [];
+    for (const w of weapons) {
+      const f = w.system?.currentDamage?.trim();
+      if (!f || f === '-') continue;
+      // Vanguard Wall (actor) + the weapon's own On Use step (Relic "Ace - Defense": one size larger when using Defense)
+      const steps = (Number(actor.system?.defenseWeaponDieStep) || 0) + this.ownDefenseDieStep(actor, w);
+      const roll = new Roll(this._stepDice(f, steps), rollData);
+      await roll.evaluate();
+      const results = roll.dice.flatMap(d => d.results.filter(r => r.active !== false).map(r => r.result));
+      // A die's own flat bonus rides with it; a weapon without dice counts as its flat total
+      const flat = roll.total - results.reduce((a, b) => a + b, 0);
+      const value = results.length ? Math.max(...results) + flat : roll.total;
+      parts.push({ name: w.name, formula: roll.formula, value, roll });
+    }
+    if (!parts.length) return null;
+    const best = parts.reduce((a, b) => (b.value > a.value ? b : a));
+    const dieBonus = Number(actor.system?.defenseWeaponBonusPerDie) || 0;
+    const rollBonus = Number(actor.system?.defenseReductionBonus) || 0;
+    const roll = best.roll;
+    roll._defenseParts = parts.map(({ name, formula, value }) => ({ name, formula, value }));
+    roll._defenseDieBonus = dieBonus;
+    roll._defenseRollBonus = rollBonus;
+    roll._total = Math.max(0, best.value + dieBonus + rollBonus);
+    return roll;
+  }
+
+  /**
+   * Die sizes a Defense weapon's OWN On Use effects add to its Defense roll (`system.defenseWeaponDieStep` on an
+   * On Use Only effect of that weapon, e.g. an attached "Ace - Defense" Relic). Only the Defense reduction roll reads
+   * it (book: "when using Defense"); attacks with the weapon keep their die. Disabled effects don't count.
+   * @param {Actor} actor
+   * @param {Item} weapon
+   * @returns {number}
+   */
+  static ownDefenseDieStep(actor, weapon) {
+    let steps = 0;
+    for (const effect of actor.getItemEffects?.(weapon) ?? []) {
+      for (const c of effect.system?.changes ?? []) {
+        if (c.key !== 'system.defenseWeaponDieStep') continue;
+        const n = Math.trunc(Number(c.value)) || 0;
+        if (c.type === 'add') steps += n;
+        else if (c.type === 'subtract') steps -= n;
+      }
+    }
+    return steps;
+  }
+
+  /**
    * Grow (or shrink) every NdX term of a formula by whole sizes along `CONFIG.VAGABOND.weaponDieSteps`
    * (d4 → d6 → d8 → d10 → d12), clamped to the table's ends; dice off the table are left alone.
    * @param {string} formula
    * @param {number|undefined} steps
    * @returns {string}
    */
-  /**
-   * Defense property reduction roll: one combined roll of every given Defense Weapon's
-   * damage dice, with the same Defense-Weapon modifiers as an attack (Vanguard Wall die
-   * steps, Indestructible per-die bonus). Lives here so Defense dice change in ONE place.
-   * @param {Actor} actor - The defender (owner of the weapons)
-   * @param {Item[]} weapons
-   * @returns {Promise<Roll|null>} null when no weapon has damage
-   */
-  static async rollDefenseDice(actor, weapons) {
-    const formulas = weapons
-      .map(w => w.system?.currentDamage?.trim())
-      .filter(f => f && f !== '-')
-      .map(f => `(${this._stepDice(f, actor.system?.defenseWeaponDieStep)})`);
-    if (!formulas.length) return null;
-    const roll = new Roll(formulas.join(' + '), actor.getRollData());
-    await roll.evaluate();
-    const perDie = Number(actor.system?.defenseWeaponBonusPerDie) || 0;
-    if (perDie) {
-      const diceCount = this.countRolledDice(roll);
-      roll._perDieBonusPerDie = perDie;
-      roll._perDieBonusDiceCount = diceCount;
-      roll._perDieBonusTotal = perDie * diceCount;
-      roll._total += roll._perDieBonusTotal;
-    }
-    return roll;
-  }
-
   static _stepDice(formula, steps) {
     const n = Math.trunc(Number(steps));
     const table = CONFIG.VAGABOND?.weaponDieSteps;
@@ -574,7 +643,14 @@ export class VagabondDamagePipeline {
     const sourceType = item.type === 'spell' ? 'spell'
       : item.system?.equipmentType === 'alchemical' ? 'alchemical' : 'weapon';
     if (this.getExplodeValues(item, actor, sourceType)) return true;
-    if (sourceType === 'weapon' && Number(actor?.system?.weaponHighExplodeBySkill?.[item.system?.weaponSkill]) > 0) return true;
+    // Skill-scoped Explode (Title Holder): the skill the owner attacks with (`preferredSkill`, same pick
+    // as EquipmentHelper.attackSkillFor, which imports this file), else the weapon's own skill
+    if (sourceType === 'weapon') {
+      const skills = [item.system?.weaponSkill, ...(item.system?.altSkills ?? [])];
+      const preferred = item.getFlag?.('vagabond', 'preferredSkill');
+      const skill = preferred && skills.includes(preferred) ? preferred : item.system?.weaponSkill;
+      if (Number(actor?.system?.weaponHighExplodeBySkill?.[skill]) > 0) return true;
+    }
     if (item.type !== 'spell') return false;
     if (this._restoresHp(item.system?.damageType) && this.healingExplodeValues(actor).length > 0) return true;
     return this._dealsDamage(item.system?.damageType) && this.spellDamageExplodeValues(actor).length > 0;
@@ -737,11 +813,40 @@ export class VagabondDamagePipeline {
    */
   static weaponTriggersWeakness(weapon, weaknesses) {
     if (!weapon || !weaknesses?.length) return false;
-    const metal = weapon.system?.metal;
-    if (metal && weaknesses.includes(metal)) return true;
-    if ((weapon.system?.countsAs ?? []).some(m => weaknesses.includes(m))) return true;
-    if ((weapon.actor?.system?.weaponsCountAs ?? []).some(m => weaknesses.includes(m))) return true;
+    if (this.weaponMaterials(weapon).some(m => weaknesses.includes(m))) return true;
     return weaknesses.includes('axe') && isAxe(weapon);
+  }
+
+  /**
+   * Materials a weapon's damage counts as: its own `system.metal`, its `system.countsAs` ("This item" effects —
+   * Bless: Silvered) and the wielder's `system.weaponsCountAs` (Holy Diver).
+   * @param {Item|null} weapon
+   * @returns {string[]}
+   */
+  static weaponMaterials(weapon) {
+    if (!weapon) return [];
+    const metal = weapon.system?.metal;
+    return [
+      ...(metal && metal !== 'none' ? [metal] : []),
+      ...(weapon.system?.countsAs ?? []),
+      ...(weapon.actor?.system?.weaponsCountAs ?? []),
+    ];
+  }
+
+  /**
+   * Special Materials that ignore a Being type's Immune (Alpha 5 Silver: "Its damage ignores Immune of
+   * Hellspawn, Lycanthropes, and Undead"): `CONFIG.VAGABOND.metalData[m].ignoresImmuneOf` = being type keys,
+   * matched against the target's `system.beingType` (NPC) / `system.attributes.beingType` (Character).
+   * Lycanthropes have no being type: their statblocks carry Weak: Silvered, which already ignores Immune.
+   * @param {Item|null} weapon
+   * @param {Actor|null} target
+   * @returns {boolean}
+   */
+  static materialIgnoresImmune(weapon, target) {
+    const type = target?.system?.beingType || target?.system?.attributes?.beingType;
+    if (!weapon || !type) return false;
+    const data = CONFIG.VAGABOND?.metalData ?? {};
+    return this.weaponMaterials(weapon).some(m => data[m]?.ignoresImmuneOf?.includes(type));
   }
 
   /**
@@ -755,6 +860,23 @@ export class VagabondDamagePipeline {
   }
 
   /**
+   * Spell damage die size — the single source (auto-roll, Roll Damage button, card tag, sheet, Imbue, weakness die).
+   * A per-spell override still gets the actor's Spell Damage Die Size Bonus; otherwise the actor's derived die size
+   * (homebrew base + bonus). Then the Spell's own die step (`system.damageDieStep`, Missile -1 = one size smaller,
+   * 2 faces per size).
+   * @param {Actor|null} actor
+   * @param {Item} spell
+   * @returns {number}
+   */
+  static spellDieSize(actor, spell) {
+    const bonus = Number(actor?.system?.spellDamageDieSizeBonus) || 0;
+    const size = spell?.system?.damageDieSize
+      ? spell.system.damageDieSize + bonus
+      : (actor?.system?.spellDamageDieSize || (6 + bonus));
+    return Math.max(2, size + 2 * (Number(spell?.system?.damageDieStep) || 0));
+  }
+
+  /**
    * Base damage die size of the attack source (used for the weakness extra die).
    * @param {Item|null} sourceItem
    * @param {number|null} actionIdx - NPC action index (when sourceItem is null)
@@ -763,11 +885,7 @@ export class VagabondDamagePipeline {
    */
   static getDamageSourceDieSize(sourceItem, actionIdx, sourceActor) {
     if (sourceItem) {
-      if (sourceItem.type === 'spell') {
-        const base = sourceItem.system.damageDieSize || 6;
-        const bonus = sourceActor?.system?.spellDamageDieSizeBonus || 0;
-        return base + bonus;
-      }
+      if (sourceItem.type === 'spell') return this.spellDieSize(sourceActor, sourceItem);
       const formula = sourceItem.system.currentDamage || sourceItem.system.damageAmount || '';
       return this.extractDieSize(formula);
     }

@@ -89,17 +89,17 @@ export class ItemChatCards {
     // Normalize attack type for the helpers
     const attackType = VagabondChatCard.normalizeAttackType(action.attackType);
 
-    // 7b. Commanded Beings (Raise): an action is a Check with the caster's Cast Skill while the caster
-    // Focuses on the Cast; a miss deals no damage. Not Focusing: no command, the card says so.
+    // 7b. Spell Beings (Controlling Spell Beings: Raise, Beast): an action is a Check with the caster's Cast
+    // Skill; a miss deals no damage. A Raise not Focused on any more: no command, the card says so.
     let commandCheck = null;
     if (!(actor.system.abilities ?? []).includes(action)) {
         const first = targetsAtRollTime[0];
         const target = first ? game.scenes.get(first.sceneId)?.tokens.get(first.tokenId)?.actor ?? null : null;
-        // FeatureRules `npcActionCheck` → {check} rolled, or {tag} only (Raise: not commanded)
+        // FeatureRules `npcActionCheck` → {check?, tags?} (SpellBeings: the Check; "not commanded" / "Extra Action")
         const command = await FeatureRules.first('npcActionCheck', actor, target, attackType);
         commandCheck = command?.check ?? null;
         if (commandCheck) tags.unshift({ label: commandCheck.label, cssClass: 'tag-skill' });
-        else if (command?.tag) tags.push(command.tag);
+        for (const tag of command?.tags ?? []) tags.push(tag);
     }
     const commandMissed = !!commandCheck && !commandCheck.isHit;
 
@@ -393,7 +393,7 @@ export class ItemChatCards {
     }
 
     // Universal equipment stats
-    if (sys.metalDisplay && sys.metal !== 'none' && sys.metal !== 'iron') {
+    if (sys.metalDisplay && sys.metal !== 'none') {
       stats.push({ label: i18n('VAGABOND.Item.Weapon.FIELDS.metal.label'), value: sys.metalDisplay });
     }
     if (sys.costDisplay) stats.push({ label: i18n('VAGABOND.UI.Labels.Cost'), value: sys.costDisplay });

@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/vial-cork-green.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer becomes Small. During this time, their damage dice are reduced by one size (minimum d4).</span></p>",
+    "description": "<p>For 1 Hour, the consumer's size and attack damage dice are reduced by one.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -32,7 +32,81 @@
     "lore": "",
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Potion, Diminution",
+      "img": "icons/consumables/potions/vial-cork-green.webp",
+      "_id": "x9WJFoOfNac6A6sL",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.meleeDamageDieSizeBonus",
+            "value": "-2",
+            "priority": null,
+            "type": "add"
+          },
+          {
+            "key": "system.brawlDamageDieSizeBonus",
+            "value": "-2",
+            "priority": null,
+            "type": "add"
+          },
+          {
+            "key": "system.finesseDamageDieSizeBonus",
+            "value": "-2",
+            "priority": null,
+            "type": "add"
+          },
+          {
+            "key": "system.rangedDamageDieSizeBonus",
+            "value": "-2",
+            "priority": null,
+            "type": "add"
+          },
+          {
+            "key": "system.spellDamageDieSizeBonus",
+            "value": "-2",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "diminution"
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!S0qesZj9IoOrn12X.x9WJFoOfNac6A6sL"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

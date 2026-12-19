@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/creatures/mammals/wolf-shadow-black.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">You call forth Beasts that can fit in the area or nearest open space to the Target for the duration. They can have a cumulative HD no higher than half your Level (minimum 1).</span></p><p><span class=\"fontstyle0\">You must spend 1 Mana each Turn you Focus on this Spell after the Casting. You can choose to let the Beasts act independently, or to command them when you Focus. They use your Cast Skill for any Check they make.</span></p>",
+    "description": "<p>Conjures Beasts that can fit in the delivery or nearest open space to the Target for the duration, under your control (see Controlling Spell Beings (p. 93)). The casting ends early if you or your Allies willingly harm them or if they don't see you as an Ally. The total HD of the conjured Beasts can be no higher than your Level.</p><p><strong>Upcast:</strong> Your effective Level for the Cast increases by 1 per Mana spent to upcast.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -15,14 +15,14 @@
     "locked": true,
     "focusOnCast": true,
     "focusUpkeep": {
-      "mana": 1,
+      "mana": 0,
       "perTarget": false,
       "onCast": false
     },
     "conjure": {
       "kind": "beings",
       "beingType": "Beasts",
-      "budget": "max(1, floor(@lvl / 2))",
+      "budget": "@lvl + @upcast",
       "maxSlots": 1,
       "maxCost": {
         "gold": 0,
@@ -37,7 +37,9 @@
       "command": "system:spell.conjure",
       "label": "Beast",
       "runAsGM": false
-    }
+    },
+    "usesDiceScaling": true,
+    "diceScaleLabel": "Level"
   },
   "effects": [],
   "folder": null,
@@ -50,7 +52,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

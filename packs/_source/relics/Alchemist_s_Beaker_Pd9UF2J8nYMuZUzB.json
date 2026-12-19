@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/round-decorated-snake-green.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">A beaker with three separate layers, each with the following Power:</span></p><ul><li><span class=\"fontstyle2\">Prima Materia:</span><span class=\"fontstyle0\"> When the Ritual to Bond with it is performed, the Being can provide up to three alchemical items and assign them to a layer. The beaker can be used to provide a use of that alchemical item, which replenishes automatically after 1 Day.</span></li></ul>",
+    "description": "<p><strong>Prima Materia:</strong> During the Bonding Ritual, up to three non-Relic Alchemical Items can be provided. This beaker can provide one use of that Item each Day.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -29,7 +29,18 @@
     "gearCategory": "",
     "alchemicalType": "",
     "lore": "Relic Beaker (Bound)",
-    "requiresBound": true
+    "requiresBound": true,
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": true,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
   },
   "effects": [],
   "folder": null,

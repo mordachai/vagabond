@@ -3,10 +3,10 @@
   "type": "spell",
   "img": "icons/magic/control/debuff-energy-hold-green.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target is Paralyzed for the duration if its HD or Level is equal to or lower than your Level. You can spend Mana to increase your Level for the purposes of this casting by 1 per Mana spent to do so.</span></p><p><span class=\"fontstyle0\">If the Target is an Object, it becomes secured and effectively locked if it is a door, chest, or other means of preventing entry. You must pass a Cast Check any time an attempt is made to manipulate the secured Object to maintain the Focus.</span></p>",
+    "description": "<p>For the duration, Targeted Beings with HD no higher than your Level are Paralyzed and Targeted Objects that fit within the delivery are held in place. The first time something attempts to manipulate an Object held this way each Round, you must pass a Cast Check or the Spell ends.</p><p><strong>Upcast:</strong> Your Level for the Cast increases by 1 per Mana spent to upcast.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
-    "crit": "Duration is 1 Minute (no Focus required).",
+    "crit": "",
     "favorite": false,
     "fxSchool": "shadow",
     "locked": true,
@@ -21,17 +21,7 @@
         "damageType": "-"
       }
     ],
-    "critCausedStatuses": [
-      {
-        "statusId": "paralyzed",
-        "requiresDamage": false,
-        "saveType": "none",
-        "duration": "",
-        "tickDamageEnabled": false,
-        "damageOnTick": "",
-        "damageType": "-"
-      }
-    ],
+    "critCausedStatuses": [],
     "hitMacro": {
       "enabled": true,
       "uuid": "",
@@ -43,7 +33,8 @@
     "diceScaleLabel": "Level",
     "targetBeings": true,
     "targetObjects": false,
-    "critNoFocus": true
+    "critNoFocus": false,
+    "focusOnCast": true
   },
   "effects": [],
   "folder": null,
@@ -56,7 +47,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773714712470,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

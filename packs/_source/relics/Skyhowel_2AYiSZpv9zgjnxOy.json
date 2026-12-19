@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/skills/melee/strike-chain-whip-blue.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Chain Whip that crackles with arcs of lightning as it swings. It has the following Powers:</span></p><ul><li><span class=\"fontstyle2\">(+1) Weapon:</span><span class=\"fontstyle0\"> Deals an extra +1 damage.</span></li><li><span class=\"fontstyle2\">Shocktongue:</span><span class=\"fontstyle0\"> Its damage is Shock.</span></li><li><span class=\"fontstyle2\">Crack the Sky:</span><span class=\"fontstyle0\"> (1/Day) Strike the air, causing all Near foes who aren't Immune to Shock to become Dazed (d4 Rounds).</span></li></ul>",
+    "description": "<p><strong>(+1) Weapon:</strong> +1 bonus to its damage die.</p><p><strong>Shocktongue:</strong> Its damage is Shock.</p><p><strong>Crack the Sky (1/Day):</strong> An attack that causes Near foes that aren't Immune to Shock to become Dazed (Cd4).</p>",
     "equipmentType": "weapon",
     "locked": true,
     "equipped": false,
@@ -32,12 +32,12 @@
     "immunities": [],
     "gearCategory": "",
     "alchemicalType": "concoction",
-    "lore": "Relic Chain Whip",
+    "lore": "Fabled Relic Chain Whip",
     "damageTypeOneHand": "blunt",
     "forgeable": true,
     "relic": {
       "powers": [],
-      "fabled": false,
+      "fabled": true,
       "requiresBond": false,
       "boundTo": "",
       "cursed": false,
@@ -117,7 +117,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>Deals an extra +1 damage.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],
@@ -166,7 +166,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>Its damage is Shock.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": false,
       "statuses": [],

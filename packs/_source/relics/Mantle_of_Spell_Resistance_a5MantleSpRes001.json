@@ -1,0 +1,114 @@
+{
+  "name": "Mantle of Spell Resistance",
+  "type": "equipment",
+  "img": "icons/equipment/back/cape-layered-purple.webp",
+  "system": {
+    "description": "<p><strong>Spell Protection:</strong> Roll two d20s for Saves against Cast Actions, using the higher roll.</p>",
+    "equipmentType": "relic",
+    "locked": true,
+    "equipped": false,
+    "quantity": 1,
+    "baseCost": {
+      "gold": 50000,
+      "silver": 0,
+      "copper": 0
+    },
+    "baseSlots": 1,
+    "metal": "none",
+    "damageType": "-",
+    "damageAmount": "",
+    "properties": [],
+    "weaponSkill": "melee",
+    "range": "close",
+    "grip": "1H",
+    "damageOneHand": "d6",
+    "damageTwoHands": "d8",
+    "equipmentState": "unequipped",
+    "armorType": "light",
+    "immunities": [],
+    "gearCategory": "",
+    "alchemicalType": "",
+    "lore": "Relic Cloak (Bound)",
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": true,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
+  },
+  "effects": [
+    {
+      "name": "Spell Protection",
+      "origin": "Compendium.vagabond.relics.Item.a5MantleSpRes001",
+      "img": "icons/svg/aura.svg",
+      "_id": "a5MantleSpResFx1",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.saveVsCastRollsTwice",
+            "value": "1",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "when-equipped"
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!a5MantleSpRes001.a5MantleSpResFx1"
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.368",
+    "systemId": "vagabond",
+    "systemVersion": "6.10.0",
+    "createdTime": 1797552000000,
+    "modifiedTime": 1797552000000,
+    "lastModifiedBy": null
+  },
+  "_id": "a5MantleSpRes001",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2700002,
+  "_key": "!items!a5MantleSpRes001"
+}

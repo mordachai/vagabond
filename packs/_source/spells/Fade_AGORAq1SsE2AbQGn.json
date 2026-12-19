@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/unholy/orb-contained-pink.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target is Invisible for the duration, ending early if they use an Action.</span></p>",
+    "description": "<p>Targets are Invisible for the duration. This ends early in (Cd4 Rounds), or for one Target if they make an attack or Cast. You can spend 1 Mana per Target to reroll this countdown die.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -18,19 +18,20 @@
         "statusId": "invisible",
         "requiresDamage": false,
         "saveType": "none",
-        "duration": "focusing",
+        "duration": "d4",
         "tickDamageEnabled": false,
         "damageOnTick": "",
         "damageType": "-"
       }
     ],
     "hitMacro": {
-      "enabled": true,
+      "enabled": false,
       "uuid": "",
-      "command": "const tgts = (typeof targets !== \"undefined\" && targets?.length)\n  ? targets\n  : Array.from(game.user.targets);\nif (!tgts.length) return ui.notifications.warn(\"No token targeted.\");\n\nfor (const t of tgts) {\n  await t.actor.toggleStatusEffect(\"invisible\", { active: true });\n}\n\n//ui.notifications.info(`Fade applied to ${tgts.length} target(s).`);",
-      "label": "Fade",
-      "runAsGM": true
-    }
+      "command": "",
+      "label": "",
+      "runAsGM": false
+    },
+    "focusOnCast": true
   },
   "effects": [],
   "folder": null,
@@ -43,7 +44,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773714090569,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

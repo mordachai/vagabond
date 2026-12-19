@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/equipment/head/glasses-spectacles.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">A set of glasses that grant the following Powers to those who wear them:</span></p><ul><li><span class=\"fontstyle2\">Allsight:</span><span class=\"fontstyle0\"> Can see Invisible Beings.</span></li></ul>",
+    "description": "<p><strong>Allsight:</strong> The wearer can see Invisible Beings.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -28,7 +28,18 @@
     "immunities": [],
     "gearCategory": "",
     "alchemicalType": "",
-    "lore": "Relic Glasses"
+    "lore": "Relic Glasses",
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": false,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
   },
   "effects": [],
   "folder": null,

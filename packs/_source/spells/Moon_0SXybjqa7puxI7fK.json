@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/light/explosion-star-teal-purple.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target sheds Moonlight out to Near for the duration. Shapechangers are Burning (d6) while illuminated by this Moonlight.</span></p>",
+    "description": "<p>The Target sheds Moonlight out to Near for the duration. Shapechangers are Burning (d6) while in this Moonlight.</p>",
     "damageType": "cold",
     "duration": "Until your next turn",
     "crit": "",
@@ -25,7 +25,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

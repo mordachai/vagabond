@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">For the duration, Targeted Objects count as Silvered (p. 82), and Targeted Beings of your choice have a d4 bonus to Saves.</span></p><p><span class=\"fontstyle0\">Further, if the Target is freestanding water, it permanently becomes holy water.</span></p>",
+    "description": "<p>For the duration, Targeted Objects count as Silvered (p. 82), and Targeted Beings have a d4 bonus to Saves. Targeted freestanding water permanently becomes holy water.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -34,7 +34,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773713632302,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

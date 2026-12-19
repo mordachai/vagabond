@@ -14,12 +14,13 @@ export class VagabondRollBuilder {
    * Sum all saveVsStatusBonuses entries on an actor that match the given status + save type.
    *
    * Entry format: "statusId:saveKey:formula"
-   *   - statusId  — e.g. "frightened", "poisoned"
+   *   - statusId  — e.g. "frightened", or a list that may also name damage types ("shock,dazed,paralyzed");
+   *                 an entry counts once however many of its ids the Save is against
    *   - saveKey   — e.g. "will", "reflex", or "any" (matches every save type)
    *   - formula   — a number or @-reference expression, e.g. "1" or "@attributes.level.value"
    *
    * @param {Actor}  actor
-   * @param {string} statusId  The status being saved against
+   * @param {string|Iterable<string>} statusId  The status(es) / damage type being saved against
    * @param {string} saveKey   The save type being rolled
    * @returns {number}
    */
@@ -27,16 +28,17 @@ export class VagabondRollBuilder {
     const entries = actor.system?.saveVsStatusBonuses;
     if (!entries || entries.length === 0) return 0;
     const rollData = actor.getRollData();
+    const against = new Set(typeof statusId === 'string' ? [statusId] : statusId);
     let total = 0;
     for (const entry of entries) {
       const first = entry.indexOf(':');
       if (first === -1) continue;
       const second = entry.indexOf(':', first + 1);
       if (second === -1) continue;
-      const entryStatus  = entry.slice(0, first);
+      const entryIds     = entry.slice(0, first).split(',').map(s => s.trim());
       const entrySaveKey = entry.slice(first + 1, second);
       const formula      = entry.slice(second + 1).trim();
-      if (entryStatus !== statusId) continue;
+      if (!entryIds.some(id => against.has(id))) continue;
       if (entrySaveKey !== 'any' && entrySaveKey !== saveKey) continue;
       try {
         const subbed = formula.replace(/@([A-Za-z0-9._]+)/g,
@@ -65,12 +67,15 @@ export class VagabondRollBuilder {
    * (`system.saveRollsTwice` ADDs the save key, e.g. Dancer Footloose → reflex).
    * `1d20` becomes `2d20kh`; Favor/Hinder dice and flat modifiers still add on top.
    * Save bonus dice (`system.saveBonusDice`, e.g. Blessed → `1d4`) are appended to the base die.
+   * A Save against a Cast also rolls twice while `system.saveVsCastRollsTwice` > 0 (Relic Spell Protection).
    * @param {Actor} actor
    * @param {string} saveKey
+   * @param {{vsCast?: boolean}} [ctx] - the Save resists a Cast
    * @returns {string|null} The base die formula, or null when the save rolls normally
    */
-  static saveBaseDie(actor, saveKey) {
-    const twice = !!saveKey && !!actor?.system?.saveRollsTwice?.includes(saveKey);
+  static saveBaseDie(actor, saveKey, { vsCast = false } = {}) {
+    const twice = (!!saveKey && !!actor?.system?.saveRollsTwice?.includes(saveKey))
+      || (vsCast && Number(actor?.system?.saveVsCastRollsTwice) > 0);
     const bonusDice = (actor?.system?.saveBonusDice ?? [])
       .map(s => String(s ?? '').trim())
       .filter(s => s && Roll.validate(s));

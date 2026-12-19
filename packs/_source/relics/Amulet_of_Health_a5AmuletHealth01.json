@@ -1,0 +1,114 @@
+{
+  "name": "Amulet of Health",
+  "type": "equipment",
+  "img": "icons/equipment/neck/amulet-heart.webp",
+  "system": {
+    "description": "<p><strong>Health 6:</strong> Bound Being's Max HP is (Level × 6) if it was previously lower.</p>",
+    "equipmentType": "relic",
+    "locked": true,
+    "equipped": false,
+    "quantity": 1,
+    "baseCost": {
+      "gold": 15000,
+      "silver": 0,
+      "copper": 0
+    },
+    "baseSlots": 1,
+    "metal": "none",
+    "damageType": "-",
+    "damageAmount": "",
+    "properties": [],
+    "weaponSkill": "melee",
+    "range": "close",
+    "grip": "1H",
+    "damageOneHand": "d6",
+    "damageTwoHands": "d8",
+    "equipmentState": "unequipped",
+    "armorType": "light",
+    "immunities": [],
+    "gearCategory": "",
+    "alchemicalType": "",
+    "lore": "Relic Amulet (Bound)",
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": true,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
+  },
+  "effects": [
+    {
+      "name": "Health 6",
+      "origin": "Compendium.vagabond.relics.Item.a5AmuletHealth01",
+      "img": "icons/svg/aura.svg",
+      "_id": "a5AmuletHealFx01",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.maxHpPerLevelMin",
+            "value": "6",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "when-equipped"
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!a5AmuletHealth01.a5AmuletHealFx01"
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.368",
+    "systemId": "vagabond",
+    "systemVersion": "6.10.0",
+    "createdTime": 1797552000000,
+    "modifiedTime": 1797552000000,
+    "lastModifiedBy": null
+  },
+  "_id": "a5AmuletHealth01",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1900001,
+  "_key": "!items!a5AmuletHealth01"
+}

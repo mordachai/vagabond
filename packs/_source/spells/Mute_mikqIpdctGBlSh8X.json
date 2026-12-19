@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/control/mouth-smile-deception-purple.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Sound can't be heard from the Target for the duration, ending early if you Cast this again.</span></p>",
+    "description": "<p>For the duration, sound can't be produced from Targets or within the delivery.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "Duration is continual.",
@@ -26,7 +26,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

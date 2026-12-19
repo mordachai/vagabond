@@ -187,7 +187,7 @@
       {
         "level": 10,
         "name": "Holy Diver",
-        "description": "<p>You and Weapons you wield are permanently under the effects of the Bless and Exalt Spells.</p>",
+        "description": "<p>You and Weapons you wield are under the effects of the Bless Spell.</p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -483,7 +483,7 @@
       "_key": "!items.effects!yZzChIB5YwQBSOeA.im7KvMTWElc3lgM6"
     },
     {
-      "name": "Holy Diver: Bless",
+      "name": "Holy Diver",
       "origin": "Compendium.vagabond.classes.Item.yZzChIB5YwQBSOeA",
       "img": "icons/magic/holy/saint-glass-portrait-halo.webp",
       "_id": "holyDiverBless01",
@@ -511,7 +511,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>Holy Diver: you are permanently under the Bless Spell (d4 bonus to Saves) and Weapons you wield count as Silvered.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],
@@ -538,75 +538,6 @@
       "showIcon": 1,
       "folder": null,
       "_key": "!items.effects!yZzChIB5YwQBSOeA.holyDiverBless01"
-    },
-    {
-      "name": "Holy Diver: Exalt",
-      "origin": "Compendium.vagabond.classes.Item.yZzChIB5YwQBSOeA",
-      "img": "icons/skills/melee/sword-winged-holy-orange.webp",
-      "_id": "holyDiverExalt01",
-      "type": "base",
-      "system": {
-        "changes": [
-          {
-            "key": "system.bonusPerDamageDie",
-            "value": "1",
-            "priority": null,
-            "type": "add"
-          },
-          {
-            "key": "system.bonusPerDamageDieDoubleVsBeingTypes",
-            "value": "Hellspawn",
-            "priority": null,
-            "type": "add"
-          },
-          {
-            "key": "system.bonusPerDamageDieDoubleVsBeingTypes",
-            "value": "Undead",
-            "priority": null,
-            "type": "add"
-          },
-          {
-            "key": "system.saveVsStatusBonuses",
-            "value": "frightened:will:1",
-            "priority": null,
-            "type": "add"
-          }
-        ]
-      },
-      "disabled": false,
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "description": "<p>Holy Diver: you are permanently under the Exalt Spell (+1 to each damage die you deal and to Will Saves against Frightened, doubled against Hellspawn and Undead).</p>",
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "flags": {
-        "vagabond": {
-          "applicationMode": "permanent",
-          "minLevel": 10,
-          "effectKey": "revelator.holyDiver.exalt"
-        }
-      },
-      "_stats": {
-        "coreVersion": "14.361",
-        "systemId": "vagabond",
-        "systemVersion": "5.44.0",
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null,
-        "createdTime": 1791400000000,
-        "modifiedTime": 1791400000000,
-        "lastModifiedBy": null
-      },
-      "start": null,
-      "showIcon": 1,
-      "folder": null,
-      "_key": "!items.effects!yZzChIB5YwQBSOeA.holyDiverExalt01"
     }
   ],
   "folder": null,

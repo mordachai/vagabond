@@ -23,15 +23,16 @@
       },
       {
         "name": "Beefy",
-        "description": "<p>You gain the Bully Perk.</p>",
+        "description": "<p>You gain either the Bully or Pack Mule Perk.</p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
         "allowedPerks": [
-          "Compendium.vagabond.perks.Item.Mslyxx2O89wfor2L"
+          "Compendium.vagabond.perks.Item.Mslyxx2O89wfor2L",
+          "Compendium.vagabond.perks.Item.NOaDBIZcpv6T87QR"
         ],
         "perkAmount": 1,
-        "ignorePerkPrereqs": "stats",
+        "ignorePerkPrereqs": "all",
         "spellAmount": 0,
         "skillChoices": []
       },

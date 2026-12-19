@@ -3,33 +3,24 @@
   "type": "spell",
   "img": "icons/magic/control/energy-stream-link-white.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target is Sickened for the duration. While Sickened this way, any healing that affects it instead heals you. Any subsequent Castings of this Spell that damage the Sickened Target also heals you for the damage dealt.</span></p>",
+    "description": "<p>For the duration, you heal for half the HP the Target loses each time you damage them with the Leech Spell. Targets also age a number of years equal to (1d6 + the damage dealt by this Spell), returning to their normal age after a Shift.</p>",
     "damageType": "poison",
     "duration": "Until your next turn",
     "crit": "",
     "favorite": false,
     "fxSchool": "necrotic",
     "locked": true,
-    "causedStatuses": [
-      {
-        "statusId": "sickened",
-        "requiresDamage": false,
-        "saveType": "none",
-        "duration": "focusing",
-        "tickDamageEnabled": false,
-        "damageOnTick": "",
-        "damageType": "-"
-      }
-    ],
+    "causedStatuses": [],
     "hitMacro": {
-      "enabled": true,
+      "enabled": false,
       "uuid": "",
-      "command": "const tgts = (typeof targets !== \"undefined\" && targets?.length)\n  ? targets\n  : Array.from(game.user.targets);\nif (!tgts.length) return ui.notifications.warn(\"No token targeted.\");\n\nfor (const t of tgts) {\n  await t.actor.toggleStatusEffect(\"sickened\", { active: true });\n}\n\n//ui.notifications.info(`Leech applied to ${tgts.length} target(s).`);",
-      "label": "Leech",
-      "runAsGM": true
+      "command": "",
+      "label": "",
+      "runAsGM": false
     },
     "targetBeings": true,
-    "targetObjects": false
+    "targetObjects": false,
+    "focusOnCast": true
   },
   "effects": [],
   "folder": null,
@@ -42,7 +33,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773714815757,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

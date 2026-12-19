@@ -1,6 +1,7 @@
 import { isActiveGM } from './gm-relay.mjs';
 import { PackSync } from './pack-sync.mjs';
 import { sourceDocId } from './source-id.mjs';
+import { migrateAlpha5 } from './alpha5-migration.mjs';
 
 /**
  * World migrations behind ONE world setting, `systemMigrationVersion` = the system version whose
@@ -9,6 +10,7 @@ import { sourceDocId } from './source-id.mjs';
  * New migration = one entry in MIGRATIONS: `{ version: '<release that ships it>', label, run }`.
  * Entries run once, in order, for worlds stored below their `version`; the stored version advances
  * after each one, so a failure stops there and retries on the next load. Never add a guard setting.
+ * An entry newer than the running system.json version waits: unreleased work never converts a world.
  *
  * Worlds older than MIGRATION_FLOOR are not converted: the GM is told to open the world once with
  * that version first. When entries get old, raise the floor and delete the entries at or below it.
@@ -22,6 +24,7 @@ export const MIGRATION_SETTING = 'systemMigrationVersion';
 /** @type {{version: string, label: string, run: () => Promise<void>}[]} */
 const MIGRATIONS = [
   { version: '6.10.0', label: 'Alpha 4 ancestries: remove Darksight, Nimble speed and Hulking slot effects; Infravision perk for Dwarf/Goblin/Orc', run: migrateAlpha4Ancestries },
+  { version: '6.11.0', label: 'Alpha 5: removed Perks and Spells, Exalt, Limit Break for Barbarians, relic effects, Build Guide plans', run: migrateAlpha5 },
 ];
 
 /**
@@ -130,6 +133,7 @@ export async function runSystemMigrations() {
 
   for (const m of MIGRATIONS) {
     if (!foundry.utils.isNewerVersion(m.version, stored)) continue;
+    if (foundry.utils.isNewerVersion(m.version, current)) break; // not released yet
     try {
       console.log(`Vagabond | Migration ${m.version}: ${m.label}`);
       await m.run();

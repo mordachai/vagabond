@@ -3,33 +3,14 @@
   "type": "spell",
   "img": "icons/creatures/slimes/slime-movement-dripping-pseudopods-green.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">A glob of acidic sludge coats the nearest surface to the Target (minimum 5' square) for the duration, causing it to be Difficult Terrain.</span></p><p><span class=\"fontstyle0\">If also Cast to deal damage, those in the area are Burning (d6).</span></p>",
+    "description": "<p>Acidic sludge coats the surface nearest the Target (minimum 5' square) for the duration, creating Difficult Terrain and those within the sludge are Burning (d6, while in the sludge).</p>",
     "damageType": "acid",
     "duration": "Until your next turn",
-    "crit": "Targets in the area are also Restrained.",
+    "crit": "Targets in the sludge are also Restrained.",
     "favorite": false,
     "locked": true,
-    "causedStatuses": [
-      {
-        "statusId": "burning",
-        "requiresDamage": true,
-        "saveType": "reflex",
-        "duration": "d6",
-        "tickDamageEnabled": true,
-        "damageOnTick": "",
-        "damageType": "acid"
-      }
-    ],
+    "causedStatuses": [],
     "critCausedStatuses": [
-      {
-        "statusId": "burning",
-        "requiresDamage": true,
-        "saveType": "reflex",
-        "duration": "d6",
-        "tickDamageEnabled": true,
-        "damageOnTick": "",
-        "damageType": "acid"
-      },
       {
         "statusId": "restrained",
         "requiresDamage": false,
@@ -48,10 +29,11 @@
       "difficult": true,
       "enterDamage": "",
       "turnEndDamage": "",
-      "whileIn": "",
+      "whileIn": "burning",
       "obscure": false,
       "clip": "jb2a.grease.dark_brown.loop",
-      "tint": "#9fd05a"
+      "tint": "#9fd05a",
+      "turnStartDamage": "d6"
     },
     "hitMacro": {
       "enabled": true,
@@ -73,7 +55,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773714598408,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

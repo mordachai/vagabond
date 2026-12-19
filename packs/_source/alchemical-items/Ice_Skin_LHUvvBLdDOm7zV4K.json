@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/magic/water/barrier-ice-shield.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">One dose can cover a Medium or smaller Being for a Shift. During that Shift, that Being is protected against Bitter Cold.</span></p>",
+    "description": "<p>Covers a Medium or smaller Being, protecting it from Bitter Cold for a Shift.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,

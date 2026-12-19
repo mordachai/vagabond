@@ -1,0 +1,39 @@
+{
+  "name": "Missile",
+  "type": "spell",
+  "img": "icons/magic/light/projectiles-star-purple.webp",
+  "system": {
+    "description": "<p>Shoots a magic bolt per damage die, which are one size smaller, choosing a Target for each. This Spell does not require a Cast Check.</p>",
+    "damageType": "magical",
+    "duration": "Until your next turn",
+    "crit": "",
+    "favorite": false,
+    "noRollRequired": true,
+    "targetBeings": true,
+    "targetObjects": true,
+    "fxSchool": "arcane",
+    "locked": true,
+    "damageDieStep": -1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "13.351",
+    "systemId": "vagabond",
+    "systemVersion": "4.0.0",
+    "createdTime": 1797618795967,
+    "modifiedTime": 1797618795967,
+    "lastModifiedBy": "13p65OEadZSZVLRk"
+  },
+  "ownership": {
+    "default": 0,
+    "vJkLjvlErdx6ZHoC": 3
+  },
+  "_id": "a5MissileSpl0001",
+  "sort": 6300000,
+  "_key": "!items!a5MissileSpl0001"
+}

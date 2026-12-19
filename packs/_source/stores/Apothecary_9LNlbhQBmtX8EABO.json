@@ -376,7 +376,53 @@
         "alchemicalType": "concoction",
         "lore": ""
       },
-      "effects": [],
+      "effects": [
+        {
+          "name": "Antitoxin",
+          "img": "icons/consumables/potions/potion-bottle-corked-labeled-green.webp",
+          "_id": "BbWH7rgFmoNJkqur",
+          "type": "base",
+          "system": {
+            "changes": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "",
+          "origin": null,
+          "tint": "#ffffff",
+          "transfer": false,
+          "statuses": [],
+          "sort": 0,
+          "start": null,
+          "showIcon": 2,
+          "folder": null,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "drink",
+              "potion": {
+                "group": "antitoxin",
+                "cure": [
+                  "sickened"
+                ]
+              }
+            }
+          },
+          "_stats": {
+            "coreVersion": "14.361",
+            "systemId": "vagabond",
+            "systemVersion": "6.10.0",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          },
+          "_key": "!actors.items.effects!9LNlbhQBmtX8EABO.zQXmgrvaGc85Oegp.BbWH7rgFmoNJkqur"
+        }
+      ],
       "flags": {
         "core": {},
         "vagabond": {

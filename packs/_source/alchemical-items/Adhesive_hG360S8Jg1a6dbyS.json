@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/tools/laboratory/bowl-liquid-gold.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">A sticky substance used to adhere materials together. The adhesive can be used on an unsecured Object weighing 10 pounds or less to bond it to anything weighing 10 pounds or more, securing it.</span></p>",
+    "description": "<p>Secures Objects of 1 or less Slots to something else until removed.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,

@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/skills/melee/sword-engraved-glow-purple.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Greatsword that a Being must Bind themselves to to access its Powers, which are as follows:</span></p><ul><li><span class=\"fontstyle2\">(+3) Weapon:</span><span class=\"fontstyle0\"> Deals an extra +3 damage.</span></li><li><span class=\"fontstyle2\">Blasting:</span><span class=\"fontstyle0\"> Can make a Melee attack as an arc of moonlight energy at a Near Target. The Target is then illuminated with moonlight for the Round, can't benefit from being Invisible, and turns to its normal form if it was shapeshifted.</span></li><li><span class=\"fontstyle2\">Moonlit:</span><span class=\"fontstyle0\"> Sheds Moonlight out to Near.</span></li></ul>",
+    "description": "<p><strong>(+3) Weapon:</strong> Damage die has a +3 bonus.</p><p><strong>Blasting:</strong> Can attack as an arc of energy at a Near Target. The Target is then illuminated for the Round. During that time, it can't benefit from being Invisible, and reverts to its normal form if it was shapeshifted.</p><p><strong>Moonlit:</strong> Sheds Moonlight out to Near.</p>",
     "equipmentType": "weapon",
     "locked": true,
     "equipped": false,
@@ -117,7 +117,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>Deals an extra +3 damage.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],

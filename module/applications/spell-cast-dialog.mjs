@@ -2,6 +2,7 @@ import { VagabondMeasureTemplates } from './measure-templates.mjs';
 import { EquipmentHelper } from '../helpers/equipment-helper.mjs';
 import { SpellTargetPicker } from '../helpers/spell-target-picker.mjs';
 import { FocusUpkeep } from '../helpers/focus-upkeep.mjs';
+import { CastSource } from '../helpers/cast-source.mjs';
 import { SpellPlacement } from '../helpers/spell-placement.mjs';
 
 const { api } = foundry.applications;
@@ -110,12 +111,13 @@ export class SpellCastDialog extends api.HandlebarsApplicationMixin(api.Applicat
   #renderDebounce = foundry.utils.debounce(() => { if (this.rendered) this.render(); }, 50);
   #previewDebounce = foundry.utils.debounce(() => this._refreshPreview(), 80);
   #retargetDebounce = foundry.utils.debounce(() => this._autoTargetArea(), 80);
+  #maxMana = Infinity;  // Cost cap of a casting being stored in a Relic (RelicCasting)
   #markers = null;      // Remote spaces drawn on the canvas (SpellPlacement.drawMarkers)
 
   /** Singleton — at most one spell cast dialog open at a time. */
   static #current = null;
 
-  constructor({ actor, spell, initialState, onCast, onChange, anchorEl }, options = {}) {
+  constructor({ actor, spell, initialState, onCast, onChange, anchorEl, maxMana = Infinity }, options = {}) {
     super(options);
     // Close any prior dialog before opening this one
     if (SpellCastDialog.#current && SpellCastDialog.#current !== this) {
@@ -125,6 +127,7 @@ export class SpellCastDialog extends api.HandlebarsApplicationMixin(api.Applicat
     this.#actor = actor;
     this.#spell = spell;
     this.#onCast = onCast;
+    this.#maxMana = maxMana;
     this.#onChange = onChange ?? null;
     this.#anchorEl = anchorEl ?? null;
     // No damage type and no dice scaling: the dice node shows 0 and stays locked.
@@ -320,11 +323,16 @@ export class SpellCastDialog extends api.HandlebarsApplicationMixin(api.Applicat
     // 1. Capability gates — mirror the hard checks in SpellHandler._executeCast.
     //    These truly prevent a cast, so they are blocking errors.
     const classData = this.#actor.system.classData ?? {};
-    if (!classData.isSpellcaster) {
-      messages.push({ text: 'Your class cannot cast spells!', type: 'error', blocking: true });
-    } else if (!classData.manaSkill) {
-      messages.push({ text: 'No mana skill configured for this class!', type: 'error', blocking: true });
+    if (!CastSource.skill(this.#actor, this.#spell)) {
+      messages.push({
+        text: classData.isSpellcaster ? 'No mana skill configured for this class!' : 'Your class cannot cast spells!',
+        type: 'error',
+        blocking: true,
+      });
     }
+    // 1b. Cast from a Relic: what pays for it
+    const relicHint = CastSource.hint(this.#actor, this.#spell);
+    if (relicHint) messages.push({ text: relicHint, type: 'info', blocking: false });
 
     // 2. Built-in cost/delivery validation (delivery selected, mana, casting max).
     const validationError = this._validate(state, finalMana);
@@ -1025,9 +1033,9 @@ export class SpellCastDialog extends api.HandlebarsApplicationMixin(api.Applicat
 
   _validate(state, finalMana) {
     if (!state.deliveryType) return game.i18n.localize('VAGABOND.SpellCast.NoDelivery') || 'Select a delivery type.';
-    const mana = this.#actor.system.mana;
-    if (finalMana > mana.current) return `Not enough mana (need ${finalMana}, have ${mana.current}).`;
-    if (finalMana > mana.castingMax) return `Exceeds casting max (${mana.castingMax}).`;
+    if (finalMana > this.#maxMana) return game.i18n.format('VAGABOND.RelicCasting.OverStored', { mana: this.#maxMana });
+    const unpaid = CastSource.check(this.#actor, this.#spell, finalMana);
+    if (unpaid) return unpaid;
     if (state.deliveryType === 'imbue') {
       const hasAssignment = this._imbueCandidates().some(c => c.selected);
       if (!hasAssignment) return game.i18n.localize('VAGABOND.SpellCast.NoImbueTarget');

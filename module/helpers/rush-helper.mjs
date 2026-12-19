@@ -2,7 +2,8 @@ import { MovementRules } from './movement-rules.mjs';
 import { SkipMoveHelper } from './skip-move-helper.mjs';
 
 /**
- * Rush Action (book Move p.12-13): "extra Move this Turn equal to your Speed"; can't Rush at Fatigue 3+, while
+ * Rush Action (Alpha 5 Move p.12-13): "Gain bonus Speed this Turn equal to your base Speed" (`MovementRules.rushFeet`:
+ * the current Speed, bonuses and penalties included; publisher answer, user 2026-12-18); can't Rush at Fatigue 3+, while
  * Prone, or with full Inventory Slots (`MovementRules.rushBlockReasons`; Endless Stamina's
  * `system.rushIgnoresFatigue` lifts the Fatigue block).
  *
@@ -12,7 +13,7 @@ import { SkipMoveHelper } from './skip-move-helper.mjs';
  *   change (every combatant), a repeated activation (`VagabondCombat#nextTurn`), Combat start / end, the GM
  *   reset tool (New Round / Next Scene / Next Shift) and a Scene mode change. No Combat required.
  * - Allowed in every Scene mode; it changes the budget only in Encounter (`MovementBudget.budget`): Rushing =
- *   + Speed; not Rushing = + Speed unless world setting `enforceRushAction` is on (default off).
+ *   + base Speed; not Rushing = the same unless world setting `enforceRushAction` is on (default off).
  * - Entry points share `ActorActions._onToggleRush`: character sheet Speed label, NPC sheet Speed label,
  *   character / NPC HUD Speed, Foundry token HUD button, keybinding `toggleRush` (unbound), API
  *   `game.vagabond.rush`. No chat card (the lit Speed label / overlay is the feedback; user ruling 2026-11-14).
@@ -100,7 +101,7 @@ export class RushHelper {
   static info(actor) {
     const block = MovementRules.rushBlockInfo(actor);
     const active = this.isRushing(actor);
-    const feet = MovementRules.speedFeet(actor);
+    const feet = MovementRules.rushFeet(actor);
     const blocked = !active && block.blocked;
     const canToggle = !!actor?.isOwner && !blocked && (active || feet > 0);
     const esc = foundry.utils.escapeHTML;

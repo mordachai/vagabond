@@ -260,7 +260,8 @@ VAGABOND.statusConditions = {
   'sickened': 'VAGABOND.StatusConditions.Sickened',
   'suffocating': 'VAGABOND.StatusConditions.Suffocating',
   'unconscious': 'VAGABOND.StatusConditions.Unconscious',
-  'vulnerable': 'VAGABOND.StatusConditions.Vulnerable'
+  'vulnerable': 'VAGABOND.StatusConditions.Vulnerable',
+  'doomed': 'VAGABOND.StatusConditions.Doomed'
 };
 
 /**
@@ -308,7 +309,7 @@ VAGABOND.statusEffectDefinitions = [
     name: 'VAGABOND.StatusConditions.Focusing',
     img: '/icons/magic/lightning/projectile-tendrils-teal.webp',
     statuses: ['focusing'],
-    description: "<ul><li>Sustaining one or more Spells through Focus</li></ul>"
+    description: "<ul><li>Sustaining one or more Spells through Focus</li><li data-manual>Ends if dropped, on taking damage from a Save failed by 5 or more, or by Focusing on another effect</li></ul>"
   },
 
   // MANUAL TRACKING
@@ -317,14 +318,14 @@ VAGABOND.statusEffectDefinitions = [
     name: 'VAGABOND.StatusConditions.Berserk',
     img: '/icons/magic/perception/eye-ringed-glow-angry-large-red.webp',
     statuses: ['berserk'],
-    description: "<ul><li data-manual>Can't Cast or Focus</li><li data-manual>Can't be Frightened</li><li data-manual>Doesn't make Morale Checks</li></ul>"
+    description: "<ul><li data-manual>The only Actions it can take are Attack, Jump, and Rush</li><li data-manual>Can't Focus</li><li data-manual>Can't be Frightened</li><li data-manual>Doesn't make Morale Checks</li></ul>"
   },
   {
     id: 'burning',
     name: 'VAGABOND.StatusConditions.Burning',
     img: '/icons/magic/fire/flame-burning-creature-skeleton.webp',
     statuses: ['burning'],
-    description: "<ul><li data-manual>Takes the damage in parentheses at the start of its Turns</li><li data-manual>Ends when an action ends it (such as dousing fire)</li><li data-manual>Stacks from different sources, never from the same source</li></ul>"
+    description: "<ul><li data-manual>Takes the damage in parentheses at the start of its Turns</li><li data-manual>Ends when a condition ends it (such as dousing fire)</li><li data-manual>Stacks from different sources, never from the same source</li></ul>"
   },
   {
     // Frostburn's Burning: "Burning (d4, Speed reduced by 10') for the duration, ending early in extreme heat".
@@ -557,27 +558,13 @@ VAGABOND.statusEffectDefinitions = [
     ]
   },
   {
-    // Exalt: "+1 bonus to each damage die they deal and to Will Saves against Frightened. This bonus is doubled
-    // if a Hellspawn or Undead is the attack's Target or the one forcing the Save." (Save doubling is not automated.)
-    id: 'exalted',
-    name: 'VAGABOND.StatusConditions.Exalted',
-    img: '/icons/skills/melee/sword-winged-holy-orange.webp',
-    statuses: ['exalted'],
-    description: "<ul><li>+1 to each damage die it deals (doubled vs Hellspawn or Undead)</li><li>+1 to Will Saves vs Frightened</li><li>Ends when the caster stops Focusing</li><li data-manual>Will Save bonus doubled vs Hellspawn or Undead</li></ul>",
-    changes: [
-      { key: 'system.bonusPerDamageDie', type: 'add', value: '1' },
-      { key: 'system.bonusPerDamageDieDoubleVsBeingTypes', type: 'add', value: 'Hellspawn' },
-      { key: 'system.bonusPerDamageDieDoubleVsBeingTypes', type: 'add', value: 'Undead' },
-      { key: 'system.saveVsStatusBonuses', type: 'add', value: 'frightened:will:1' }
-    ]
-  },
-  {
-    // Ward: "The Target has +1 Armor." Upcast reduction = WardHelper (Ward button), Focus Mana = FocusUpkeep.
+    // Ward: "Targets have +1 Armor" + "you can spend Mana to make a Cast Check to reduce the damage taken by 1d6 per
+    // Mana spent" = WardHelper (Ward button), Focus Mana = FocusUpkeep.
     id: 'warded',
     name: 'VAGABOND.StatusConditions.Warded',
     img: '/icons/magic/defensive/shield-barrier-deflect-gold.webp',
     statuses: ['warded'],
-    description: "<ul><li>+1 Armor</li><li>Upcast: when it takes damage from an attack or Cast, the caster can make a Cast Check to reduce the damage by 1d6 per Mana (Ward button on the attack's damage card)</li><li>Focus costs the caster 1 Mana per Target each Round</li><li>Ends when the caster stops Focusing</li></ul>",
+    description: "<ul><li>+1 Armor</li><li>When it takes damage from an attack or Cast, the caster can spend Mana to make a Cast Check to reduce the damage by 1d6 per Mana (Ward button on the attack's damage card)</li><li>Focus costs the caster 1 Mana per Target each Round</li><li>Ends when the caster stops Focusing</li></ul>",
     changes: [
       { key: 'system.armorBonus', type: 'add', value: '1' }
     ]
@@ -626,34 +613,44 @@ VAGABOND.statusEffectDefinitions = [
     ]
   },
   {
-    // Shrink: "The Target's size and damage dice are reduced by one size." The weapon-skill die-size changes are
+    // Shrink: "Targets' size and attack damage dice are reduced by one size." The weapon-skill die-size changes are
     // added at init from the homebrew weapon skills (see vagabond.mjs). Size and NPC action damage stay manual.
+    // Crit "Duration is Cd6 Rounds (no Focus required)": SpellTrackerHelper adds a linked Cd6 die.
     id: 'shrunk',
     name: 'VAGABOND.StatusConditions.Shrunk',
     img: '/icons/magic/control/silhouette-grow-shrink-blue.webp',
     statuses: ['shrunk'],
-    description: "<ul><li>Damage dice one size smaller (character weapons and Spells)</li><li>Ends when the caster stops Focusing</li><li data-manual>Size one smaller</li><li data-manual>NPC action damage dice one size smaller</li></ul>",
+    description: "<ul><li>Damage dice one size smaller (character weapons and Spells)</li><li>Ends when the caster stops Focusing; on a Crit it lasts Cd6 Rounds instead (no Focus)</li><li data-manual>Size one smaller</li><li data-manual>NPC attack damage dice one size smaller</li></ul>",
     changes: [
       { key: 'system.spellDamageDieSizeBonus', type: 'add', value: '-2' }
     ]
   },
   {
-    // Raise: "It is an Undead. It has Darksight, is Immune to Poison, Weak to Silvered Weapons, and can't be
+    // Raise (Alpha 5): "They use their statblocks, but are now Undead with Darksight and are Immune to Poison and
     // Sickened." Put on the raised copy by RaiseHelper (stamped spellTracker + raiseUndead). Being type lives on
     // `system.beingType` (NPC) / `system.attributes.beingType` (Character): both overridden, the other is inert.
     id: 'raised',
     name: 'VAGABOND.StatusConditions.Raised',
     img: 'icons/magic/death/skeleton-glow-yellow-black.webp',
     statuses: ['raised'],
-    description: "<ul><li>It is an Undead</li><li>Darksight, Immune to Poison, Weak to Silvered Weapons, can't be Sickened</li><li>Under the caster's control; commanded when the caster Focuses on this Cast, using the caster's Cast Skill for its Checks</li><li>Ends when the caster stops Focusing: it dies and can't be raised by this Spell again</li></ul>",
+    description: "<ul><li>It is an Undead</li><li>Darksight, Immune to Poison and Sickened</li><li>Under the caster's control (Controlling Spell Beings): its Checks use the caster's Cast Skill; one Action per Round among the caster's Spell Beings, 1 Mana for each extra Action</li><li>Ends when the caster stops Focusing</li><li data-manual>Its Saves use the caster's Cast Skill</li></ul>",
     changes: [
       { key: 'system.beingType', type: 'override', value: 'Undead' },
       { key: 'system.attributes.beingType', type: 'override', value: 'Undead' },
       { key: 'system.senses', type: 'add', value: 'darksight' },
       { key: 'system.immunities', type: 'add', value: 'poison' },
-      { key: 'system.weaknesses', type: 'add', value: 'silver' },
       { key: 'system.statusImmunities', type: 'add', value: 'sickened' }
     ]
+  },
+  {
+    // Doom: "The Targets can't regain HP." No change of its own: SpellTrackerHelper zeroes HP healing applied to a
+    // Being with this status (`vagabond.preDamageApply`). Crit Vulnerable = the Tracker's `critAlso`.
+    id: 'doomed',
+    name: 'VAGABOND.StatusConditions.Doomed',
+    img: 'icons/magic/death/skull-horned-worn-fire-blue.webp',
+    statuses: ['doomed'],
+    description: "<ul><li>Can't regain HP</li><li>Ends when the caster stops Focusing</li></ul>",
+    changes: []
   },
   {
     // Bookkeeping only (no mechanical changes): mapped to Foundry's FLY special status
@@ -1163,6 +1160,7 @@ VAGABOND.weaponDieSteps = [4, 6, 8, 10, 12];
 VAGABOND.alchemicalTypes = {
   'acid': 'VAGABOND.Item.Alchemical.Types.Acid',
   'concoction': 'VAGABOND.Item.Alchemical.Types.Concoction',
+  'consumable': 'VAGABOND.Item.Alchemical.Types.Consumable',
   'explosive': 'VAGABOND.Item.Alchemical.Types.Explosive',
   'oil': 'VAGABOND.Item.Alchemical.Types.Oil',
   'poison': 'VAGABOND.Item.Alchemical.Types.Poison',
@@ -1177,6 +1175,7 @@ VAGABOND.alchemicalTypes = {
 VAGABOND.alchemicalTypeHints = {
   'acid': 'VAGABOND.Item.Alchemical.TypeHints.Acid',
   'concoction': 'VAGABOND.Item.Alchemical.TypeHints.Concoction',
+  'consumable': 'VAGABOND.Item.Alchemical.TypeHints.Consumable',
   'explosive': 'VAGABOND.Item.Alchemical.TypeHints.Explosive',
   'oil': 'VAGABOND.Item.Alchemical.TypeHints.Oil',
   'poison': 'VAGABOND.Item.Alchemical.TypeHints.Poison',
@@ -1192,14 +1191,11 @@ VAGABOND.alchemicalTypeHints = {
  */
 VAGABOND.metalTypes = {
   'adamant': 'VAGABOND.Metal.Adamant',
-  'bronze': 'VAGABOND.Metal.Bronze',
   'coldIron': 'VAGABOND.Metal.ColdIron',
   'gold': 'VAGABOND.Metal.Gold',
-  'iron': 'VAGABOND.Metal.Iron',
   'silver': 'VAGABOND.Metal.Silver',
   'mythral': 'VAGABOND.Metal.Mythral',
-  'orichalcum': 'VAGABOND.Metal.Orichalcum',
-  'steel': 'VAGABOND.Metal.Steel'
+  'orichalcum': 'VAGABOND.Metal.Orichalcum'
 };
 
 /**
@@ -1212,20 +1208,21 @@ VAGABOND.metalTypes = {
  *   weaponDieStep - Weapon damage die size shift along `weaponDieSteps` (clamped d4–d12)
  *   degrades     - Armor decreases by 1 after taking damage, breaking at 0, and the
  *                  weapon damage die is a countdown die. Gated by `materialDegradation`.
+ *   ignoresImmuneOf - being type keys whose Immune its damage ignores (Silver;
+ *                  VagabondDamagePipeline.materialIgnoresImmune)
+ * Alpha 5 "Special Materials" lists only these six: items are mundane (`none`) unless
+ * stated. Bronze / Iron / Steel (and the older `wood` / `common`) migrate to `none`
+ * in base-equipment migrateData.
  * @type {Object}
  */
 VAGABOND.metalData = {
   'none':       { multiplier: 1 },
   'adamant':    { multiplier: 50, slotDelta: 1, armorBonus: 1, weaponDamageBonus: 1, effect: 'VAGABOND.MetalDescriptions.Adamant' },
-  'bronze':     { multiplier: 1 },
   'coldIron':   { multiplier: 20, effect: 'VAGABOND.MetalDescriptions.ColdIron' },
   'gold':       { multiplier: 100, degrades: true, effect: 'VAGABOND.MetalDescriptions.Gold' },
-  'iron':       { multiplier: 1 },
-  'silver':     { multiplier: 10, effect: 'VAGABOND.MetalDescriptions.Silver' },
+  'silver':     { multiplier: 10, ignoresImmuneOf: ['Hellspawn', 'Undead'], effect: 'VAGABOND.MetalDescriptions.Silver' },
   'mythral':    { multiplier: 50, slotDelta: -1, weaponDieStep: -1, effect: 'VAGABOND.MetalDescriptions.Mythral' },
-  'orichalcum': { multiplier: 50, slotDelta: 1, weaponDieStep: 1, effect: 'VAGABOND.MetalDescriptions.Orichalcum' },
-  'steel':      { multiplier: 1 }
-  // Wood was removed in Alpha 3 (p. 86); base-equipment migrateData turns it into Iron.
+  'orichalcum': { multiplier: 50, slotDelta: 1, weaponDieStep: 1, effect: 'VAGABOND.MetalDescriptions.Orichalcum' }
 };
 
 /**
@@ -1245,14 +1242,11 @@ VAGABOND.materialDegradation = false;
  */
 VAGABOND.metalColors = {
   'adamant': '#2d2d44',     // Dark blue-grey
-  'bronze': '#b08d57',      // Warm bronze
   'coldIron': '#708090',    // Slate grey
   'gold': '#d4af37',        // Gold
-  'iron': '#8b7355',        // Brown/tan (former "common")
   'silver': '#c0c0c0',      // Silver
   'mythral': '#e0e0ff',     // Light blue-white
-  'orichalcum': '#daa520',  // Goldenrod
-  'steel': '#9aa4ad'        // Cool grey
+  'orichalcum': '#daa520'   // Goldenrod
 };
 
 /**
@@ -1685,9 +1679,9 @@ VAGABOND.defenseRules = [
 ];
 
 /**
- * Damage types that count as "non-Relic" damage for Immune: a Druid's Beast Mode attacks ignore
- * the target's Immune to these (see DruidHelper.ignoresNonRelicImmune). Relics themselves are not
- * modeled, so the physical types stand in for "damage that is not from a Relic".
+ * Damage types a statblock's "Immune to non-Relic damage" covers (NPC `relicImmunityMin`): a Relic
+ * weapon with a big enough (+N), or an attack that counts as a Relic (Druid Savagery, FeatureRules
+ * `attackCountsAsRelic`), passes it (NpcRules.relicBypassesImmunity).
  * @type {string[]}
  */
 VAGABOND.nonRelicImmuneTypes = ['physical', 'blunt', 'piercing', 'slashing'];
@@ -1803,6 +1797,11 @@ VAGABOND.effectApplicationModes = {
     icon: 'fa-solid fa-sparkles'
   },
   // Changes the item itself (VagabondItem#_applySelfEffects), never its bearer
+  'drink': {
+    label: 'VAGABOND.Effect.ApplicationMode.Drink',
+    hint: 'VAGABOND.Effect.ApplicationMode.DrinkHint',
+    icon: 'fa-solid fa-flask'
+  },
   'self': {
     label: 'VAGABOND.Effect.ApplicationMode.Self',
     hint: 'VAGABOND.Effect.ApplicationMode.SelfHint',

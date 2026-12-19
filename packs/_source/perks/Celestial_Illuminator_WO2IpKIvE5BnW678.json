@@ -3,19 +3,23 @@
   "type": "perk",
   "img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
   "system": {
-    "description": "<p>You can cause the light shed by Spells you Cast to be Moonlight or Sunlight.</p>",
+    "description": "<p>When you Cast Light, you can choose for it to shed Moonlight as per the Moon Spell (p. 97) or Sunlight, and can change this choice by using your Action or skipping your Move.</p>",
     "prerequisites": {
       "stats": [],
       "statOrGroups": [],
       "trainedSkills": [],
       "trainedSkillOrGroups": [],
       "spells": [
-        "Compendium.vagabond.spells.Item.M0HRBrZaRQ81vcAg"
+        "Compendium.vagabond.spells.Item.M0HRBrZaRQ81vcAg",
+        "Compendium.vagabond.spells.Item.0SXybjqa7puxI7fK"
       ],
       "spellOrGroups": [],
       "hasAnySpell": false,
       "resources": [],
       "resourceOrGroups": []
+    },
+    "action": {
+      "skipsMove": true
     }
   },
   "effects": [],

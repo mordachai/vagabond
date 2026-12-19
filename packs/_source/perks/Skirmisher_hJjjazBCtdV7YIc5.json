@@ -31,7 +31,7 @@
       "name": "Skirmisher: Reflex Penalty",
       "origin": "Compendium.vagabond.perks.Item.hJjjazBCtdV7YIc5",
       "img": "icons/svg/aura.svg",
-      "_id": "sKiRmReflexPen001",
+      "_id": "sKiRmReflexPen01",
       "type": "base",
       "system": {
         "changes": [
@@ -74,13 +74,13 @@
       "start": null,
       "showIcon": 1,
       "folder": null,
-      "_key": "!items.effects!hJjjazBCtdV7YIc5.sKiRmReflexPen001"
+      "_key": "!items.effects!hJjjazBCtdV7YIc5.sKiRmReflexPen01"
     },
     {
       "name": "Skirmisher: Speed",
       "origin": "Compendium.vagabond.perks.Item.hJjjazBCtdV7YIc5",
       "img": "icons/svg/aura.svg",
-      "_id": "sKiRmSpeedBonus001",
+      "_id": "sKiRmSpeedBonu01",
       "type": "base",
       "system": {
         "changes": [
@@ -123,7 +123,7 @@
       "start": null,
       "showIcon": 1,
       "folder": null,
-      "_key": "!items.effects!hJjjazBCtdV7YIc5.sKiRmSpeedBonus001"
+      "_key": "!items.effects!hJjjazBCtdV7YIc5.sKiRmSpeedBonu01"
     }
   ],
   "folder": null,

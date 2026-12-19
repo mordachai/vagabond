@@ -86,6 +86,14 @@ export default class VagabondSpell extends VagabondItemBase {
       hint: "Allow the cast dice control on a damage-less spell (damage type '-'). Dice become a counted resource for macros (scope.spellDamageDice); each die past the first costs 1 mana. No damage is rolled."
     });
 
+    // Die step: the damage die is this many sizes smaller (-) / larger (+) than the caster's Spell die (Missile:
+    // "a magic bolt per damage die, which are one size smaller"). One size = 2 faces. VagabondDamagePipeline.spellDieSize.
+    schema.damageDieStep = new fields.NumberField({ required: true, nullable: false, integer: true, min: -3, max: 3, initial: 0 });
+
+    // Crit doubles the Level for the Cast ("Crit: Your Level for the Cast is doubled.", Sleep / Adhere), after the
+    // upcast. Read by SpellLevel.castLevel.
+    schema.critDoublesLevel = new fields.BooleanField({ required: true, initial: false });
+
     // No Free Die - every damage/healing die costs 1 Mana, including the first
     // (Life: "heal Target(s) for d6 HP per Mana spent"). Default rules give
     // the first die for free.
@@ -108,7 +116,7 @@ export default class VagabondSpell extends VagabondItemBase {
     // continual."), so a critical Cast takes no Focus and ends none.
     schema.critNoFocus = new fields.BooleanField({ required: true, initial: false });
     // Focus Mana (FocusUpkeep): "You must spend 1 Mana per Target to Focus on this Spell" (Ward), "1 Mana on
-    // your Turns" (Polymorph), "1 Mana each Turn … after the Casting" (Beast). mana = per Round (start of the
+    // your Turns" (Polymorph). mana = per Round (start of the
     // caster's Turn in a started Combat); perTarget = × Targets; onCast = also paid by a Focused Cast.
     schema.focusUpkeep = new fields.SchemaField({
       mana: new fields.NumberField({ required: true, integer: true, min: 0, initial: 0 }),
@@ -120,8 +128,10 @@ export default class VagabondSpell extends VagabondItemBase {
     schema.wardUpcast = new fields.BooleanField({ required: true, initial: false });
     // Conjure (ConjureHelper, hit macro `system:spell.conjure`): the Cast calls forth Beings (Beast) or Items
     // (Forge) picked in the Conjure picker; they last while the Cast does (Focus, else the caster's next Turn).
-    // beings: `beingType` ('' = any) with a cumulative HD within the `budget` formula (caster roll data).
-    // items: one per Target Being / per 5' cube of the area, Slots <= maxSlots, cost <= maxCost, and with
+    // beings: `beingType` ('' = any) with a cumulative HD within the `budget` formula (caster roll data + @upcast =
+    // the Mana spent to upcast, the dice-scaling dice past the first).
+    // items: one per Target Being / per 5' cube of the area, Slots <= maxSlots, cost <= maxCost (or the `maxValue`
+    // formula in gold when set, same roll data: Forge `max(2, 5 * @upcast)`), and with
     // `forgeableOnly` only Items whose "Can be Forged" switch is on (`system.forgeable`). No `choices:` — Being types are homebrew-driven.
     schema.conjure = new fields.SchemaField({
       kind: new fields.StringField({ required: true, blank: true, initial: '' }),
@@ -134,11 +144,12 @@ export default class VagabondSpell extends VagabondItemBase {
         copper: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
       }),
       forgeableOnly: new fields.BooleanField({ required: true, initial: false }),
+      maxValue: new fields.StringField({ required: true, blank: true, initial: '' }),
     });
     // Spell Surface (SpellSurface, hit macro `system:spell.surface`): the Cast leaves its area on the map as a Region
     // (Goop, Erupt, Sprout, Adhere, Terraform, Fog, Gas) lasting while the Cast does. `around` = Close spaces added
     // around each Target; `difficult` = Difficult Terrain (2' per 1' + Vulnerable inside); damage formulas on entering /
-    // at Turn end; `whileIn` = status id while inside (no `choices:` — statuses are homebrew-driven); `obscure` = sight
+    // at Turn start (Burning "while standing on it": Erupt, Goop) / at Turn end; `whileIn` = status id while inside (no `choices:` — statuses are homebrew-driven); `obscure` = sight
     // Hinder (Fog); `clip` / `tint` = looping Sequencer clip (template art when it can't play).
     schema.surface = new fields.SchemaField({
       enabled: new fields.BooleanField({ required: true, initial: false }),
@@ -146,6 +157,7 @@ export default class VagabondSpell extends VagabondItemBase {
       difficult: new fields.BooleanField({ required: true, initial: false }),
       enterDamage: new fields.StringField({ required: true, blank: true, initial: '' }),
       turnEndDamage: new fields.StringField({ required: true, blank: true, initial: '' }),
+      turnStartDamage: new fields.StringField({ required: true, blank: true, initial: '' }),
       whileIn: new fields.StringField({ required: true, blank: true, initial: '' }),
       obscure: new fields.BooleanField({ required: true, initial: false }),
       clip: new fields.StringField({ required: true, blank: true, initial: '' }),

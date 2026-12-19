@@ -3,13 +3,13 @@
   "type": "equipment",
   "img": "icons/weapons/crossbows/handcrossbow-green.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Crossbow of dark-stained wood, adorned in pitch black feathers. The crossbow grants the user the following powers while equipped:</span></p><ul><li><span class=\"fontstyle2\">Nightvision:</span><span class=\"fontstyle0\"> They have Darksight.</span></li></ul><p><span class=\"fontstyle0\">Further, the crossbow can also be activated to grant the following Power for 1 Minute:</span></p><ul><li><span class=\"fontstyle2\">Darkness II:</span><span class=\"fontstyle0\"> Darkens non-magical light within Near while Equipped.</span></li></ul>",
+    "description": "<p><strong>Nightvision:</strong> The Bound Being has Darksight.</p><p><strong>Darkness II:</strong> Can take the Use Action to snuff non-magic Near Light for 1 Minute.</p>",
     "equipmentType": "weapon",
     "locked": true,
     "equipped": false,
     "quantity": 1,
     "baseCost": {
-      "gold": 0,
+      "gold": 1350,
       "silver": 0,
       "copper": 0
     },
@@ -71,7 +71,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>They have Darksight.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],

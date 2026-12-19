@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/equipment/feet/boots-leather-black.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The boots have the following Powers:</span></p><ul><li><span class=\"fontstyle2\">Clinging:</span><span class=\"fontstyle0\"> The wearer has Cling.</span></li><li><span class=\"fontstyle2\">Webwalking:</span><span class=\"fontstyle0\"> The wearer ignores Difficult Terrain made of webs, and can't be Restrained by webs and filament.</span></li></ul>",
+    "description": "<p><strong>Clinging:</strong> Wearer has Cling (p. 13).</p><p><strong>Webwalking:</strong> Wearer ignores Difficult Terrain made of webs, and can't be Restrained by webs and filament.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -28,7 +28,18 @@
     "immunities": [],
     "gearCategory": "",
     "alchemicalType": "",
-    "lore": "Relic Boots"
+    "lore": "Relic Boots",
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": false,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
   },
   "effects": [],
   "folder": null,

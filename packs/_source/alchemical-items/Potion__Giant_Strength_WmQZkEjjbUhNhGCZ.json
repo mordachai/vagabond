@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/bottle-round-label-cork-red.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer gains these benefits:</span></p><ul><li><span class=\"fontstyle0\">Their attacks deal an extra die of damage.</span></li><li><span class=\"fontstyle0\">They treat boulders as Melee Weapons with the Thrown Property (3d6 damage).</span></li></ul><p><span class=\"fontstyle0\">A Being can benefit from no more than one of these potions at a time.</span></p>",
+    "description": "<p>Increases the consumer's non-Ranged attack damage die by one size. A Being can only benefit from one of these potions at a time.</p>",
     "equipmentType": "alchemical",
     "locked": false,
     "equipped": false,
@@ -35,7 +35,69 @@
     },
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Potion, Giant Strength",
+      "img": "icons/consumables/potions/bottle-round-label-cork-red.webp",
+      "_id": "a8InO6UBzkJUTlvD",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.meleeDamageDieSizeBonus",
+            "value": "2",
+            "priority": null,
+            "type": "add"
+          },
+          {
+            "key": "system.brawlDamageDieSizeBonus",
+            "value": "2",
+            "priority": null,
+            "type": "add"
+          },
+          {
+            "key": "system.finesseDamageDieSizeBonus",
+            "value": "2",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "giant-strength"
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!WmQZkEjjbUhNhGCZ.a8InO6UBzkJUTlvD"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

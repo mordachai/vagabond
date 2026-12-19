@@ -79,8 +79,11 @@ import { StatusHelper } from './helpers/status-helper.mjs';
 import { RageHelper } from './helpers/rage-helper.mjs';
 import { NpcRules } from './helpers/npc-rules.mjs';
 import { NpcTurnRules } from './helpers/npc-turn-rules.mjs';
+import { TurnDamage } from './helpers/turn-damage.mjs';
+import { PotionHelper } from './helpers/potion-helper.mjs';
 import { AlchemyHelper } from './helpers/crafting/alchemy-helper.mjs';
 import { BardHelper } from './helpers/bard-helper.mjs';
+import { CaptivateHelper } from './helpers/captivate-helper.mjs';
 import { WardHelper } from './helpers/ward-helper.mjs';
 import { VagabondImbueHelper } from './helpers/imbue-helper.mjs';
 import { DancerHelper } from './helpers/dancer-helper.mjs';
@@ -89,6 +92,7 @@ import { GunslingerHelper } from './helpers/gunslinger-helper.mjs';
 import { HunterHelper } from './helpers/hunter-helper.mjs';
 import { SpellTrackerHelper } from './helpers/spell-tracker-helper.mjs';
 import { RaiseHelper } from './helpers/raise-helper.mjs';
+import { SpellBeings } from './helpers/spell-beings.mjs';
 import { ConjureHelper } from './helpers/conjure-helper.mjs';
 import { SystemFolders } from './helpers/system-folders.mjs';
 import { PartyNotes } from './helpers/party-notes.mjs';
@@ -100,7 +104,9 @@ import { RevelatorHelper } from './helpers/revelator-helper.mjs';
 import { RogueHelper } from './helpers/rogue-helper.mjs';
 import { SorcererHelper } from './helpers/sorcerer-helper.mjs';
 import { WitchHelper } from './helpers/witch-helper.mjs';
-import { WizardHelper } from './helpers/wizard-helper.mjs';
+import { CastSource } from './helpers/cast-source.mjs';
+import { RelicCasting } from './helpers/relic-casting.mjs';
+import { TempSpells } from './helpers/temp-spells.mjs';
 import { DruidHelper } from './helpers/druid-helper.mjs';
 import { consumeUsedEffects } from './helpers/use-effects.mjs';
 import { VagabondRollBuilder } from './helpers/roll-builder.mjs';
@@ -776,8 +782,10 @@ GunslingerHelper.registerHooks();
 HunterHelper.registerHooks();
 SpellTrackerHelper.registerHooks();
 DruidHelper.registerHooks();
-// Raise: raised Undead die for good when "Raise: Undead" ends or they are Dead again
+// Raise: raised Undead are corpses again when "Raise: Undead" ends or they are Dead again
 RaiseHelper.registerHooks();
+// Controlling Spell Beings: Raise / Beast actions = Cast Skill Checks, one Action per Round, 1 Mana per extra
+SpellBeings.registerHooks();
 // Conjure: conjured Beings / Items end with the Focus, or at the caster's next Turn without one
 ConjureHelper.registerHooks();
 // System folders: Conjured / Undead Army / Clocks & Dice (+ Metamorph's) under one root
@@ -792,14 +800,21 @@ DefenseHelper.registerHooks();
 // Focus Mana (Ward / Polymorph / Beast): Pay / Drop Focus card at the start of the caster's Turn in Combat
 FocusUpkeep.registerHooks();
 RogueHelper.registerHooks();
+// Potions / Consumables: "When drunk" effects go on the drinker when the item is used
+PotionHelper.registerHooks();
 // Sorcerer Twinned Spell (inert unless an actor has system.twinnedSpellTrigger)
 SorcererHelper.registerHooks();
 // Witch Soul Link (inert unless an actor has a Hex and system.hexRules 'soulLink')
 WitchHelper.registerHooks();
-// Wizard Archwizard: the temporary Spell removes itself once its Cast is resolved
-WizardHelper.registerHooks();
+// Temporary Spells (Archwizard, Cast from a Relic) remove themselves once their Cast is resolved
+TempSpells.registerHooks();
+// Cast from a Relic: who pays a rerolled Cast, Magistaff's Bond (inert without `system.casting`)
+CastSource.registerHooks();
+RelicCasting.registerHooks();
 // Bard Overtuned on chat-button Saves, Ward upcast, Imbue delivery (FeatureRules answers, no Foundry hooks)
 BardHelper.registerHooks();
+// Bard Audacity / Dancer Captivator: Crit on a Save → Status card (inert unless system.critStatusDie)
+CaptivateHelper.registerHooks();
 WardHelper.registerHooks();
 VagabondImbueHelper.registerHooks();
 
@@ -874,7 +889,10 @@ Hooks.on('updateCombat', (combat, changed) => {
   if (!isActiveGM()) return;
   if (changed.turn === undefined && changed.round === undefined) return;
   const actor = combat.combatant?.actor;
-  if (actor) NpcTurnRules.onTurnStart(actor).catch((err) => console.warn('Vagabond | NPC turn-start rules failed:', err));
+  if (!actor) return;
+  NpcTurnRules.onTurnStart(actor)
+    .then(() => TurnDamage.tick(actor)) // Burning with no countdown die (Alchemist's Fire)
+    .catch((err) => console.warn('Vagabond | Turn-start rules failed:', err));
 });
 
 
@@ -892,17 +910,45 @@ registerShopTokenHooks();
 // Only the GM runs this to avoid duplicate calls from all connected clients.
 // Centralizing here means every fatigue/HP writer (sheets, HUDs, party views,
 // ongoing panel, downtime, on-hit damage) gets the status toggle for free.
+//
+// Barbarian Rancor ("While Berserk, you can only die from Fatigue", `system.deathOnlyFromFatigue`):
+// 0 HP adds no Dead while it holds and Fatigue is under 5. The spared actor is marked
+// (`flags.vagabond.rancorSpared`); when Rancor stops holding (Berserk ends, the effect is switched off)
+// or Fatigue reaches 5, the effect / Fatigue hooks add Dead then. Only a marked actor is ever re-checked,
+// so a Dead the GM removed by hand is never put back.
+const _hasDead = (actor) => actor.statuses?.has('dead') ?? actor.effects.some(e => e.statuses?.has('dead'));
+const _rancorSpares = (actor) => actor.system?.deathOnlyFromFatigue === true && (Number(actor.system?.fatigue) || 0) < 5;
+async function _syncRancorDeath(actor) {
+  if (!actor?.getFlag?.('vagabond', 'rancorSpared')) return;
+  if (actor.system.health?.value > 0) return actor.unsetFlag('vagabond', 'rancorSpared');
+  if (_rancorSpares(actor)) return;
+  await actor.unsetFlag('vagabond', 'rancorSpared');
+  if (!_hasDead(actor)) await actor.toggleStatusEffect('dead', { active: true });
+}
+for (const hook of ['createActiveEffect', 'updateActiveEffect', 'deleteActiveEffect']) {
+  Hooks.on(hook, (effect) => {
+    if (!isActiveGM() || effect.statuses?.has('dead')) return;
+    const actor = effect.parent instanceof Actor ? effect.parent : effect.parent?.parent;
+    if (actor instanceof Actor) _syncRancorDeath(actor).catch((err) => console.warn('Vagabond | Rancor check failed:', err));
+  });
+}
+
 Hooks.on('updateActor', async (actor, changes, _options, _userId) => {
   if (!game.user.isGM) return;
 
   if (foundry.utils.hasProperty(changes, 'system.health.value')) {
     const isZero = actor.system.health.value === 0;
-    const hasDead = actor.statuses?.has('dead') ?? actor.effects.some(e => e.statuses?.has('dead'));
+    const hasDead = _hasDead(actor);
     if (isZero && !hasDead) {
-      await actor.toggleStatusEffect('dead', { active: true });
+      if (_rancorSpares(actor)) await actor.setFlag('vagabond', 'rancorSpared', true);
+      else await actor.toggleStatusEffect('dead', { active: true });
     } else if (!isZero && hasDead) {
       await actor.toggleStatusEffect('dead', { active: false });
+    } else if (!isZero && actor.getFlag('vagabond', 'rancorSpared')) {
+      await actor.unsetFlag('vagabond', 'rancorSpared');
     }
+  } else if (foundry.utils.hasProperty(changes, 'system.fatigue')) {
+    await _syncRancorDeath(actor);
   }
 
   if (foundry.utils.hasProperty(changes, 'system.fatigue')) {
@@ -1000,7 +1046,7 @@ Hooks.on('vagabond.postD20Roll', (ctx) => {
 // or more (roll total - difficulty >= eurekaMargin) grants a Studied Die. Fires only
 // on the roller's own client (postD20Roll isn't socket-relayed), so no extra guard
 // is needed beyond the actor owning the click that produced this roll.
-// An attack rolled with Craft (e.g. a thrown Alchemical Item) is a Craft Check too.
+// An attack rolled with Craft (a thrown Alchemical Item, a Crude Weapon) is a Craft Check too.
 // See docs/crafting-plan.md §4.9.
 Hooks.on('vagabond.postD20Roll', (ctx) => {
   if (!['skill', 'weapon'].includes(ctx?.rollType) || ctx.rollKey !== 'craft' || !ctx.isSuccess) return;

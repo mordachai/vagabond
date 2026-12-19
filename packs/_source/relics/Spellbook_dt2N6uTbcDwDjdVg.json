@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/sundries/books/book-embossed-jewel-gold-purple.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The reader can Cast a Spell within as if they knew it. Crafting a Spell Book requires that the crafter knows the Spell(s) when crafting it, and can be done with the Study activity.</span></p>",
+    "description": "<p>Readers can Cast its Spells as if they knew them. Crafting a Spellbook requires knowing the Spell(s) and can be done with the Study activity (p. 19).</p><p>Value: 30g (×10 per additional Spell)</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -28,7 +28,28 @@
     "immunities": [],
     "gearCategory": "",
     "alchemicalType": "",
-    "lore": "Relic Trinket Book"
+    "lore": "Relic Trinket Book",
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": false,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    },
+    "casting": {
+      "store": "spells"
+    },
+    "macro": {
+      "enabled": true,
+      "uuid": "",
+      "command": "system:relic.cast",
+      "label": "Cast / Add",
+      "runAsGM": false
+    }
   },
   "effects": [],
   "folder": null,

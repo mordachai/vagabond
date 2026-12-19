@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/magic/acid/dissolve-drip-droplet-smoke.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">When poured on or within an Alchemical Item, the item is reduced back to its raw materials after 1 minute.</span></p>",
+    "description": "<p>When poured on or into an Alchemical Item, it reverts to its raw Materials after 1 Minute.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,

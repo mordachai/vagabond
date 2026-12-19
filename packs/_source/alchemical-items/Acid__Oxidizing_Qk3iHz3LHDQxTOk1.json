@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/potion-jar-corked-orange.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Rapidly rusting acid. A hit Target takes d6 damage, plus Burning (Cd6) if made of metal.</span></p><p><span class=\"fontstyle0\">If the Target is a non-Relic, the acid destroys a 1-foot circle of it down 1-inch deep, causing the following if it is Armor or a Weapon:</span></p><ul><li><span class=\"fontstyle0\">Armor is reduced by 1, breaking at 0.</span></li><li><span class=\"fontstyle0\">Weapons reduce their damage die by one size until repaired. If the damage die is a d4 when this happens, it is destroyed.</span></li></ul>",
+    "description": "<p>Target takes d6 damage and, if made of metal, it is Burning (Cd4, ignores Immune: Acid).</p><p>If the Target is a non-Relic metal Object, this destroys a 1' circle, 1-inch deep. If it is Armor or a Weapon, it also applies the following until repaired:</p><ul><li>Armor reduced by 1, destroying it at 0.</li><li>Damage die reduced one size, destroying it if already a d4.</li></ul>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,

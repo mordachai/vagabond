@@ -43,9 +43,6 @@ export const SETTINGS_SUBJECTS = [
         { key: 'npcUseFlatDamage' },
         { key: 'autoApplySaveDamage' },
       ]},
-      { id: 'defense', scope: 'world', rows: [
-        { key: 'defenseWithBothWeapons' },
-      ]},
       { id: 'equipment', scope: 'world', rows: [
         { key: 'lightSourceHandMode' },
       ]},

@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/control/debuff-energy-hold-pink.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Enthrallment keeps the Target Charmed for the duration, ending early if it takes damage or if you Cast this Spell again.</span></p>",
+    "description": "<p>The Target is Charmed for the duration, ending early if it takes damage.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "Duration is continual.",
@@ -55,7 +55,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773714152018,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

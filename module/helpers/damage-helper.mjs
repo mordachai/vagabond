@@ -197,19 +197,9 @@ export class VagabondDamageHelper {
     this._playFx(fx, actor, item, storedTargets, isHit, message);
   }
 
-  /**
-   * Spell damage die size — single source for the auto-roll, the manual Roll Damage
-   * button formula and the card's damage tag. A per-spell override still gets the
-   * actor's Spell Damage Die Size Bonus; otherwise the actor's derived die size
-   * (homebrew base + bonus) applies.
-   * @param {Actor} actor
-   * @param {Item} spell
-   * @returns {number}
-   */
+  /** Spell damage die size (see `VagabondDamagePipeline.spellDieSize`). */
   static spellDieSize(actor, spell) {
-    const bonus = actor.system.spellDamageDieSizeBonus || 0;
-    if (spell.system.damageDieSize) return spell.system.damageDieSize + bonus;
-    return actor.system.spellDamageDieSize || (6 + bonus);
+    return VagabondDamagePipeline.spellDieSize(actor, spell);
   }
 
   /**
@@ -477,7 +467,7 @@ export class VagabondDamageHelper {
    * @param {string} damageType - Damage type key ('-' for typeless)
    * @param {Item|null} attackingWeapon - For material weakness + berserk die count
    * @param {object} [opts]
-   * @param {Actor|null} [opts.attackerActor=null] - The attacker (Beast Mode: ignore non-Relic Immune)
+   * @param {Actor|null} [opts.attackerActor=null] - The attacker (Savagery: Beast attacks count as Relics)
    * @param {number|null} [opts.rolledDiceCount=null] - Actual dice count of the damage
    *   roll (explosions included) for the berserk reduction; falls back to counting the
    *   weapon's authored damageAmount formula when absent
@@ -492,6 +482,22 @@ export class VagabondDamageHelper {
     Hooks.callAll('vagabond.calculateFinalDamage', { actor, damage, damageType, attackingWeapon, attackerActor: opts.attackerActor ?? null, isCrit: !!opts.isCrit, result });
     result.final = Math.max(0, result.final);
     return result;
+  }
+
+  /**
+   * Does this Crit ignore the Target's Armor? The attacker's `system.critIgnoresArmorSkills` (AE ADD of a
+   * weapon skill key, Headshot: `ranged`) holds the skill the attack was rolled with (`opts.attackSkill`,
+   * from `attackSkillOf(button)`: a melee weapon thrown with Ranged counts, thrown with Melee doesn't);
+   * the weapon's own attack skill when the card doesn't say.
+   * @param {{isCrit?: boolean, attackerActor?: Actor|null, attackSkill?: string|null}} opts
+   * @param {Item|null} weapon
+   * @returns {boolean}
+   */
+  static _critIgnoresArmor(opts, weapon) {
+    if (!opts?.isCrit || !weapon) return false;
+    const skills = (opts.attackerActor ?? weapon.actor)?.system?.critIgnoresArmorSkills;
+    if (!skills?.length) return false;
+    return skills.includes(opts.attackSkill ?? EquipmentHelper.attackSkillFor(weapon));
   }
 
   static _computeFinalDamage(actor, damage, damageType, attackingWeapon = null, opts = {}) {
@@ -515,9 +521,12 @@ export class VagabondDamageHelper {
     // Normalize damage type for lookup
     const normalizedType = damageType.toLowerCase();
 
+    // Crits that ignore Armor (Gunslinger Headshot: "Your Crits with Ranged attacks ignore Armor")
+    const armorRatingOf = () => (this._critIgnoresArmor(opts, attackingWeapon) ? 0 : (actor.system.armor || 0));
+
     // Handle typeless damage ("-") - just apply armor, skip immunities/weaknesses
     if (normalizedType === '-') {
-      const armorRating = actor.system.armor || 0;
+      const armorRating = armorRatingOf();
       const final = Math.max(0, damage - armorRating);
       return { final, armorReduction: damage - final, berserkReduction: 0, flankedBonus, path: 'typeless' };
     }
@@ -552,9 +561,12 @@ export class VagabondDamageHelper {
       return { final: finalDamage, armorReduction: 0, berserkReduction: 0, flankedBonus, path: 'weak' };
     }
 
-    // RAW: Immune - Unharmed by the damage type (Beast Mode attacks ignore non-Relic Immune)
-    if (VagabondDamagePipeline.typeListCovers(immunities, normalizedType) && !FeatureRules.any('ignoresImmune', opts.attackerActor, normalizedType)
-      && !NpcRules.relicBypassesImmunity(actor, normalizedType, attackingWeapon)) {
+    // RAW: Immune - Unharmed by the damage type (Relic attacks pass a statblock's "non-Relic" Immune — Druid
+    // Savagery's Beast attacks count as Relics; Silver ignores the Immune of Hellspawn / Undead, Alpha 5 Special Materials)
+    if (VagabondDamagePipeline.typeListCovers(immunities, normalizedType)
+      && !NpcRules.relicBypassesImmunity(actor, normalizedType, attackingWeapon,
+        FeatureRules.any('attackCountsAsRelic', opts.attackerActor ?? null))
+      && !VagabondDamagePipeline.materialIgnoresImmune(attackingWeapon, actor)) {
       return { final: 0, armorReduction: 0, berserkReduction: 0, flankedBonus: 0, path: 'immune' };
     }
 
@@ -566,8 +578,8 @@ export class VagabondDamageHelper {
     }
 
     // RAW: Armor - Subtracted from ALL incoming damage
-    // Armor always reduces damage unless target is immune or weak
-    const armorRating = actor.system.armor || 0;
+    // Armor always reduces damage unless target is immune or weak (or a Crit ignores it)
+    const armorRating = armorRatingOf();
     const afterArmor = Math.max(0, finalDamage - armorRating);
     const armorReduction = finalDamage - afterArmor;
     finalDamage = afterArmor;
@@ -579,7 +591,7 @@ export class VagabondDamageHelper {
     // Dice count prefers the ACTUAL rolled dice count (threaded from the damage roll,
     // explosions included) over counting the weapon's authored formula.
     let berserkReduction = 0;
-    // Typed reduction (Druid Tempest Within) stacks on the untyped one for matching damage types.
+    // Typed per-die reduction (Mithridatism) stacks on the untyped one for matching damage types.
     const reductionPerDie = (actor.system.incomingDamageReductionPerDie || 0)
       + (actor.system.incomingDamageReductionPerDieByType?.[normalizedType] || 0);
     if (reductionPerDie > 0) {
@@ -590,6 +602,13 @@ export class VagabondDamageHelper {
         berserkReduction = finalDamage - afterBerserk;
         finalDamage = afterBerserk;
       }
+    }
+    // Flat typed reduction, once per damage instance (Druid Tempest Within: Cold / Fire / Shock)
+    const flatTyped = actor.system.incomingDamageReductionByType?.[normalizedType] || 0;
+    if (flatTyped > 0 && finalDamage > 0) {
+      const afterFlat = Math.max(0, finalDamage - flatTyped);
+      berserkReduction += finalDamage - afterFlat;
+      finalDamage = afterFlat;
     }
 
     return { final: finalDamage, armorReduction, berserkReduction, resistReduction, flankedBonus, path: 'normal' };
@@ -821,7 +840,7 @@ ${npcOnly ? '' : `
    * Build the Defense button row. Empty string when no target has a Defense weapon
    * (own property or Patience — `DefenseHelper.defenseWeapons`) or Reflex is not a
    * configured Save. One button per weapon: the clicked weapon makes the Attack Check;
-   * the reduction uses every Defense weapon (see DefenseHelper.reductionWeapons).
+   * the reduction is the highest die among every Defense weapon (VagabondDamagePipeline.rollDefenseDice).
    * Buttons carry `data-defense-slot` (1-based index), never item ids, so every target
    * resolves its OWN weapons at click time. Art comes from the target holding the most.
    * @param {Array<Object>} targetsAtRollTime - Stored target data (TargetHelper shape)
@@ -908,6 +927,9 @@ ${npcOnly ? '' : `
   //     starts at a Cd6"), so a damage-only Crit applies none of them (Light's crit Blinded too).
   //   - Spells whose hit macro applies the status (Color, Confuse, Zap, Hold…) get no Apply
   //     Effect button — the macro button already is the Effect.
+
+  /** Built-in Spell hit macros that apply none of the Spell's Effect statuses (they place an area / Beings / Items). */
+  static AREA_ONLY_MACROS = ['system:spell.surface', 'system:spell.conjure'];
 
   /**
    * What a Spell Cast included, from the Cast state.
@@ -997,7 +1019,9 @@ ${npcOnly ? '' : `
    * card's spellCast flag). Also used by effect-only Glyph triggers and Imbue deliveries.
    * Returns '' when the Cast includes damage (the damage card carries the statuses), has no
    * Effect, has no Effect statuses, or the Spell's hit macro already applies its Effect
-   * (Color, Confuse, Fade, Zap, Hold… — the macro button IS the Effect there).
+   * (Color, Confuse, Zap, Hold… — the macro button IS the Effect there). Hit macros that only
+   * place things (`AREA_ONLY_MACROS`: Spell Surface, Conjure) don't count — Sprout's Grappled rides
+   * the button beside its area.
    * @param {Actor} actor - caster
    * @param {Item} spell
    * @param {{effect: boolean, damage: boolean}|null} spellCast
@@ -1007,7 +1031,8 @@ ${npcOnly ? '' : `
   static createSpellEffectButtons(actor, spell, spellCast, { isCritical = false, targetsAtRollTime = [], attackType = 'cast' } = {}) {
     if (spell?.type !== 'spell' || !spellCast?.effect || spellCast.damage) return '';
     const hit = spell.system.hitMacro;
-    if (hit?.enabled && (String(hit.command ?? '').trim() || hit.uuid)) return '';
+    const command = String(hit?.command ?? '').trim();
+    if (hit?.enabled && (command || hit.uuid) && !this.AREA_ONLY_MACROS.includes(command)) return '';
     const entries = this._spellEffectEntries(spell, spellCast, isCritical);
     if (!entries.length) return '';
 
@@ -1083,7 +1108,7 @@ ${npcOnly ? '' : `
    * Apply damage to an actor (preDamageApply / postDamageApply hooks; socket when not owner).
    * @returns {Promise<number>} the damage actually applied
    */
-  static async _applyDamageToActor(actor, amount, damageType, sourceItem = null, attackerActor = null) {
+  static async _applyDamageToActor(actor, amount, damageType, sourceItem = null, attackerActor = null, attackSkill = null) {
     const ctx = { actor, amount, damageType, sourceItem };
     if (Hooks.call('vagabond.preDamageApply', ctx) === false) return 0;
     const final = Math.max(0, ctx.amount);
@@ -1094,20 +1119,24 @@ ${npcOnly ? '' : `
     } else {
       GMRelay.send('vagabond.applyDamage', { actorUuid: actor.uuid, newHp: newHP });
     }
-    Hooks.callAll('vagabond.postDamageApply', { actor, amount: final, damageType, sourceItem, attackerActor, oldHp: currentHP, newHp: newHP });
+    Hooks.callAll('vagabond.postDamageApply', { actor, amount: final, damageType, sourceItem, attackerActor, attackSkill, oldHp: currentHP, newHp: newHP });
     return final;
   }
 
   /**
    * Protector perk: one button per Close ally who can use their Defense property for
-   * `defender` (DefenseHelper.protectorsFor). '' when nobody can.
+   * `defender` (DefenseHelper.protectorsFor). '' when nobody can. A5: a Save that included the
+   * protector as a Target doesn't qualify, so `ctx.saveButton` (the clicked Save / Defense button)
+   * supplies the stored Targets to leave out.
    * @param {Actor} defender - The Being that failed its Reflex Save
    * @param {{incoming: number, damageType: string, actorId: string, itemId: string, actionIdx: number|null,
-   *   attackWasCrit: boolean, priorFinal: number, weakExtra: number, autoApplied: boolean}} ctx
+   *   attackWasCrit: boolean, priorFinal: number, weakExtra: number, autoApplied: boolean,
+   *   saveButton?: HTMLElement}} ctx
    * @returns {string}
    */
   static createProtectButtons(defender, ctx) {
-    const protectors = DefenseHelper.protectorsFor(defender);
+    const saveTargets = ctx.saveButton ? this._getTargetsFromButton(ctx.saveButton) : [];
+    const protectors = DefenseHelper.protectorsFor(defender, saveTargets.map(t => t.tokenId).filter(Boolean));
     if (!protectors.length) return '';
     const esc = (s) => foundry.utils.escapeHTML?.(s) ?? s;
     const label = game.i18n.localize('VAGABOND.Defense.Protect');
@@ -1136,6 +1165,18 @@ ${npcOnly ? '' : `
   /** Id of the chat message holding `button` (null outside a message). */
   static messageIdOf(button) {
     return button?.closest?.('[data-message-id]')?.dataset.messageId ?? null;
+  }
+
+  /**
+   * Skill the weapon attack behind this card was rolled with (a melee weapon thrown with Ranged = 'ranged'):
+   * the attack card's `rerollData.weaponSkillKey`, or `flags.vagabond.attackSkill` on a damage card its
+   * Roll Damage button posted. null for any other card (NPC actions, Spells, older cards).
+   * @param {HTMLElement} button - a button of the card
+   * @returns {string|null}
+   */
+  static attackSkillOf(button) {
+    const flags = game.messages.get(this.messageIdOf(button))?.flags?.vagabond;
+    return flags?.attackSkill ?? flags?.rerollData?.weaponSkillKey ?? null;
   }
 
   /**

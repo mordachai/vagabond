@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/equipment/finger/ring-cabochon-notched-silver-red.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">This red ruby ring has the following Powers:</span></p><ul><li><span class=\"fontstyle2\">Innured to Flame:</span><span class=\"fontstyle0\"> The wearer is unharmed by non-magical Fire.</span></li><li><span class=\"fontstyle2\">Fire Resistance:</span><span class=\"fontstyle0\"> The wearer has Favor on Saves against taking Fire-based damage, and reduces the Fire damage they take by 1 per damage die rolled (minimum 1 damage).</span></li></ul>",
+    "description": "<p><strong>Fire Resistance:</strong> The wearer has Favor on Saves against Fire-based damage, and reduces the Fire damage they take by 1 per die.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -28,9 +28,70 @@
     "immunities": [],
     "gearCategory": "",
     "alchemicalType": "",
-    "lore": "Relic Ring"
+    "lore": "Relic Ring",
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": false,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Fire Resistance",
+      "origin": "Compendium.vagabond.relics.Item.ACP3ZBEfsH9yLiAJ",
+      "img": "icons/svg/aura.svg",
+      "_id": "a5RingFireRes001",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.incomingDamageReductionPerDieByType",
+            "value": "fire: 1",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "when-equipped"
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!ACP3ZBEfsH9yLiAJ.a5RingFireRes001"
+    }
+  ],
   "folder": null,
   "flags": {},
   "_stats": {

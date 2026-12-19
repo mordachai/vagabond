@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/tools/hand/broom-straw-brown.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">An animated broom with a Fly Speed of 30'. Obeys the commands of the Being Bound to it.</span></p>",
+    "description": "<p><strong>Flying Relic:</strong> Has a Fly Speed of 30' and is controlled by the Bound Being.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -29,7 +29,18 @@
     "gearCategory": "",
     "alchemicalType": "",
     "lore": "Relic Broom (Bound)",
-    "requiresBound": true
+    "requiresBound": true,
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": true,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
   },
   "effects": [],
   "folder": null,

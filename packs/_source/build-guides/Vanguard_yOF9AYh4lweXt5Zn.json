@@ -51,7 +51,7 @@
       "silver": 35,
       "copper": 0
     },
-    "biography": "<h2>Vanguard — Build Guide</h2>\n<p><em>Core Rulebook v3 Alpha 4, Appendix C. This Hero is built at Level 1 with no Ancestry — pick one, rename the Hero, and adjust anything you like.</em></p>\n<h3>Stats at Level 10</h3>\n<p><strong>MIT</strong> 7 · <strong>DEX</strong> 2 · <strong>AWR</strong> 7 · <strong>RSN</strong> 3 · <strong>PRS</strong> 7 · <strong>LUK</strong> 4</p>\n<h3>Perks by Level</h3><ul>\n<li><strong>1st:</strong> Protector, Sentinel <em>(already on this sheet)</em></li>\n<li><strong>3rd:</strong> Heavy Arms</li>\n<li><strong>5th:</strong> Bully</li>\n<li><strong>7th:</strong> Tough</li>\n<li><strong>9th:</strong> Second Wind</li>\n</ul>",
+    "biography": "<h2>Vanguard — Build Guide</h2>\n<p><em>Core Rulebook v3 Alpha 5, Appendix C. This Hero is built at Level 1 with no Ancestry — pick one, rename the Hero, and adjust anything you like.</em></p>\n<h3>Stats at Level 10</h3>\n<p><strong>MIT</strong> 7 · <strong>DEX</strong> 2 · <strong>AWR</strong> 7 · <strong>RSN</strong> 3 · <strong>PRS</strong> 7 · <strong>LUK</strong> 4</p>\n<h3>Perks by Level</h3><ul>\n<li><strong>1st:</strong> Protector, Sentinel <em>(already on this sheet)</em></li>\n<li><strong>3rd:</strong> Heavy Arms</li>\n<li><strong>5th:</strong> Bully</li>\n<li><strong>7th:</strong> Tough</li>\n<li><strong>9th:</strong> Second Wind</li>\n</ul>",
     "details": {
       "constructed": true,
       "builderDismissed": false
@@ -546,7 +546,7 @@
           {
             "level": 1,
             "name": "Crowd Control",
-            "description": "<p>You can try to Shove a Close Target (no Action) when they Move Close to you, or when you roll a Defense Weapon’s damage die.</p><p>Further, you can push Targets you Shove ahead of you while you Move during the same Turn. If you push it into an occupied space, it deals your Weapon’s damage to the Target and whatever occupied the space.</p>",
+            "description": "<p>You can try to Shove a Close Target (no Action) when they Move Close to you, or when you make an Attack Check with a Defense Weapon.</p><p>Further, you can push Targets you Shove ahead of you while you Move during the same Turn. If you push it into an occupied space, it deals your Weapon’s damage to the Target and whatever occupied the space.</p>",
             "statBonusPoints": 0,
             "extraTraining": 0,
             "requiredSpells": [],
@@ -572,7 +572,7 @@
           {
             "level": 2,
             "name": "Wall (1 size)",
-            "description": "<p>You are considered one size larger for Shoves and the damage dice of Defense Weapons are one size larger while you have them Equipped.</p><p>Both of these sizes increase by another size every 4 Levels hereafter.</p>",
+            "description": "<p>You are considered one size larger for Shoves and the damage die of your equipped Defense Weapons are one size larger.</p><p>Both of these sizes increase by another size every 4 Levels hereafter.</p>",
             "statBonusPoints": 1,
             "extraTraining": 0,
             "requiredSpells": [],
@@ -597,7 +597,7 @@
           {
             "level": 4,
             "name": "Indestructible (+1)",
-            "description": "<p>If you aren’t Incapacitated and are wearing Armor, you have a +1 bonus to the damage die of Defense Weapons. This bonus increases by 1 every 4 Levels hereafter.</p>",
+            "description": "<p>You have a +1 bonus to the damage die of Defense Weapons. This bonus increases by 1 every 4 Levels hereafter.</p>",
             "statBonusPoints": 1,
             "extraTraining": 0,
             "requiredSpells": [],
@@ -622,7 +622,7 @@
           {
             "level": 6,
             "name": "Wall (2 sizes)",
-            "description": "<p>You are considered one size larger for Shoves and the damage dice of Defense Weapons are one size larger while you have them Equipped.</p><p>Both of these sizes increase by another size every 4 Levels hereafter.</p>",
+            "description": "<p>You are considered one size larger for Shoves and the damage die of your equipped Defense Weapons are one size larger.</p><p>Both of these sizes increase by another size every 4 Levels hereafter.</p>",
             "statBonusPoints": 1,
             "extraTraining": 0,
             "requiredSpells": [],
@@ -635,7 +635,7 @@
           {
             "level": 6,
             "name": "Armored Titan",
-            "description": "<p>You gain a +1 bonus to Checks made to Shove a Target if you count as larger than them. This bonus increases by 1 for each size larger you are.</p><p>Further, you can equip 2H Shields as 1H Shields, and Versatile Shields use the higher damage die when held as 1H.</p>",
+            "description": "<p>You gain a +1 bonus to Checks made to Shove a Target for each size larger than them that you count as.</p>",
             "statBonusPoints": 0,
             "extraTraining": 0,
             "requiredSpells": [],
@@ -659,7 +659,7 @@
           {
             "level": 8,
             "name": "Indestructible (+2)",
-            "description": "<p>If you aren’t Incapacitated and are wearing Armor, you have a +1 bonus to the damage die of Defense Weapons. This bonus increases by 1 every 4 Levels hereafter.</p>",
+            "description": "<p>You have a +1 bonus to the damage die of Defense Weapons. This bonus increases by 1 every 4 Levels hereafter.</p>",
             "statBonusPoints": 1,
             "extraTraining": 0,
             "requiredSpells": [],
@@ -684,7 +684,7 @@
           {
             "level": 10,
             "name": "Wall (3 sizes)",
-            "description": "<p>You are considered one size larger for Shoves and the damage dice of Defense Weapons are one size larger while you have them Equipped.</p><p>Both of these sizes increase by another size every 4 Levels hereafter.</p>",
+            "description": "<p>You are considered one size larger for Shoves and the damage die of your equipped Defense Weapons are one size larger.</p><p>Both of these sizes increase by another size every 4 Levels hereafter.</p>",
             "statBonusPoints": 1,
             "extraTraining": 0,
             "requiredSpells": [],
@@ -775,7 +775,7 @@
             "changes": [
               {
                 "key": "system.defenseWeaponBonusPerDie",
-                "value": "@statuses.incapacitated ? 0 : (@armorWorn.slots > 0) ? 1 + floor((@lvl - 4) / 4) : 0",
+                "value": "1 + floor((@lvl - 4) / 4)",
                 "priority": null,
                 "type": "add"
               }
@@ -814,7 +814,7 @@
       "type": "perk",
       "img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
       "system": {
-        "description": "<p>When a Close Ally would be dealt damage due to a failed Reflex Save while you have a Defense Weapon Equipped, you can use the Defense property for them.</p>",
+        "description": "<p>If you have a Defense Weapon Equipped when a Close Ally fails a Reflex Save that didn’t include you as a Target and they take damage, you can use the Defense property for them.</p>",
         "prerequisites": {
           "stats": [
             {
@@ -858,7 +858,7 @@
             "expiry": null,
             "expired": false
           },
-          "description": "<p>A Close Ally’s failed Reflex Save (or failed Defense Check) card shows a Protect button for you.</p>",
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],

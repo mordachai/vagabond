@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/symbols/runes-star-pentagon-orange-purple.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">An Item that is a Target or equipped by the Target is considered a Relic for the duration.</span></p><p><span class=\"fontstyle0\">Additionally, you can upcast this Spell to grant the Item the Relic Power of Bonus for this time per Item granted this Power when you Cast this Spell:</span></p><table class=\"NormalTable\"><tbody><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\"><p><span class=\"fontstyle3\">Bonus</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\"><p><span class=\"fontstyle3\">Upcast Cost per Item</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\"><p><span class=\"fontstyle3\">+1</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\"><p><span class=\"fontstyle3\">3 Mana</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\"><p><span class=\"fontstyle3\">+2</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\"><p><span class=\"fontstyle3\">6 Mana</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\"><p><span class=\"fontstyle3\">+3</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\"><p><span class=\"fontstyle3\">12 Mana</span></p></td></tr></tbody></table>",
+    "description": "<p>For the duration, a Targeted Item in the delivery or an Item equipped by the Target is considered a Relic.</p><p><strong>Upcast:</strong> One Targeted Relic has Relic Powers of a total value no higher than (100g × the Mana spent to upcast).</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -25,7 +25,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

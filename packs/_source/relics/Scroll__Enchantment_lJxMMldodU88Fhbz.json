@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/sundries/scrolls/scroll-runed-brown-purple.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Can be read to grant one Item of the reader's choice that they are touching the Relic Power on the Scroll. The Scroll then vaporizes.</span></p>",
+    "description": "<p>Readers grant an Item in their hand the Relic Power on the Scroll. The Scroll then vaporizes.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -29,7 +29,18 @@
     "gearCategory": "",
     "alchemicalType": "",
     "lore": "Relic Parchment (Consumable)",
-    "isConsumable": true
+    "isConsumable": true,
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": false,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": true,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
   },
   "effects": [],
   "folder": null,

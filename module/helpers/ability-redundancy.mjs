@@ -1,8 +1,10 @@
 import { sourceDocId } from './source-id.mjs';
 
 /**
- * Ability Redundancy (Alpha 4 rulebook p.31): if a Trait, Feature or Perk grants a Perk or Spell the hero
- * already has, they choose a different one of the same type they qualify for.
+ * Ability Redundancy (Alpha 5, Hero Creation): "If an Ability grants you another Ability that you already have,
+ * you can choose a different one of the same type that you qualify for." A5 broadens the source (any Ability,
+ * not only a Trait / Feature / Perk) and the target (any Ability); in this system the only grantable Abilities are
+ * Perks and Spells (class features come with the class item, never from another grant), so both are covered here.
  *
  * `resolve` takes the uuids about to be granted and returns the list to actually grant: duplicates (already
  * owned by the actor, or repeated inside the batch, compared by compendium source id, never name) are swapped

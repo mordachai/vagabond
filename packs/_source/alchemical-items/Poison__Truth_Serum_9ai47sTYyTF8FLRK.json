@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/potion-bottle-skull-label-poison-teal.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target is Sickened (Cd8, it can't knowingly tell a lie).</span></p><p><span class=\"fontstyle2\"><strong>Consumed:</strong> </span><span class=\"fontstyle0\">Affects Targets who consume it.</span></p>",
+    "description": "<p>The Target is Sickened (Cd8, can't willingly lie).</p><p><strong>Consumed:</strong> Affects Targets who consume it.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,

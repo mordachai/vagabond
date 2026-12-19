@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/potion-flask-capped-yellow-green.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Covers a Medium or Smaller Being for a Shift, during which, insects Near it act as Frightened.</span></p>",
+    "description": "<p>Covers a Medium or smaller Being for a Shift. During which, insects Near it act as Frightened.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,

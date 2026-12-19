@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/potion-bottle-corked-white.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Once used, smoke fills the area out to Near for 1 Minute, or until disbursed by strong wind. Undead are Dazed while in the smoke, ignoring Immunities.</span></p>",
+    "description": "<p>Smoke obscures the Near area for 1 Minute, or until disbursed by wind. Undead are Dazed within the smoke, ignoring Immune.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,

@@ -1,37 +1,54 @@
 import { classFeatureText } from './feature-text.mjs';
 import { StatusHelper } from './status-helper.mjs';
 import { RollExpiry } from './roll-expiry.mjs';
-import { VagabondChatCard } from './chat-card.mjs';
 import { NoticeChatCards } from './notice-chat-cards.mjs';
-import { buildMacroButtonHTML } from './item-macro.mjs';
+import { TargetHelper } from './target-helper.mjs';
+import { MovementRules } from './movement-rules.mjs';
+import { FlankingHelper } from './flanking-helper.mjs';
 
 /**
- * Gunslinger — Deadeye, Grit, High Noon (optional automation + feature buttons).
+ * Gunslinger (Alpha 5) — Deadeye, Bad Medicine, High Noon (optional automation + Deadeye button).
  *
- * Deadeye is an actor-owned effect (`flags.vagabond.deadeye = { stacks, grace }`) whose single
- * change lowers the Crit threshold of Ranged attacks (`system.rangedCritBonus` −stacks, read by
- * `VagabondRollBuilder.calculateCritThreshold`). Stacks go 1–3 (Crit on 19 / 18 / 17); no effect
- * means no Deadeye. Everything is manual-first:
- *   - the Deadeye / High Noon / Grit feature buttons always work, no combat needed;
- *   - the automatic parts (a stack per Ranged HIT, reset by a miss / any other roll — see
- *     roll-expiry.mjs — or by ending a Turn in a Combat without a Ranged hit, High Noon on a kill) only run while the actor has `system.deadeyeTrigger` / `system.highNoonTrigger` —
- *     set by the class's "Deadeye: Auto" / "High Noon: Auto" effects. Switch those off and
- *     nothing here ever fires.
+ * Deadeye: "When you make a Ranged attack, you Crit on subsequent Ranged attacks on a d20 roll 1 lower.
+ * This can reduce it up to 3 times, and resets if your Turn ends and you didn't hit a Ranged attack that
+ * Turn." An actor-owned effect (`flags.vagabond.deadeye = { stacks, grace }`) whose single change lowers
+ * the Crit threshold of Ranged attacks (`system.rangedCritBonus` −stacks, read by
+ * `VagabondRollBuilder.calculateCritThreshold`). Stacks go 1–3 (Crit on 19 / 18 / 17); no effect = none.
+ *   - Auto (`system.deadeyeTrigger`, "Deadeye: Auto"): every Ranged attack, hit or miss, adds a stack;
+ *     a hit sets `grace` 1 = this Turn had a Ranged hit. In a started Combat the active GM resets it at
+ *     the owner's Turn end when the Turn had no hit (`combatTurnChange`). Outside a Combat nothing counts
+ *     Turns, so a roll that is not a Ranged attack or a Save stands in for the Turn ending (RollExpiry).
+ *     (User ruling 2026-12-18.)
+ *   - Manual: the Deadeye button adds a stack, right-click / effect delete ends it.
  *
- * Bad Medicine and Devastator need no code of their own: they are Active Effects feeding
- * `system.critExtraDiceBySkill` / `system.critExplodeSkills` (read by the damage pipeline).
+ * Bad Medicine: "When you pass a Ranged Attack Check by 10 or more, the Target is Vulnerable and the attack
+ * also hits any Beings in a line behind them within the Weapon's Range." Margin = `system.badMedicineMargin`
+ * (the class's "Bad Medicine" effect, 10 / 9 / 8; gated by the world Class Automation mode). The Target gets
+ * Vulnerable until the Gunslinger's next Turn starts (user ruling 2026-12-18; remembered in
+ * `flags.vagabond.badMedicineTargets`, lifted then in a Combat, else by hand). The line behind (`#lineBehind`):
+ * every visible token whose footprint the ray from the Gunslinger's token through the Target crosses beyond the
+ * Target, within the Weapon's Range (a thrown weapon: Near, or Far when the throw was at Far), not behind a wall
+ * that blocks movement. They join the attack's Targets before its damage rolls (same damage, their own Saves);
+ * Vulnerable stays on the Target alone.
+ *
+ * "Ranged attack" = an attack rolled with the Ranged skill (user ruling 2026-12-18): a melee weapon thrown with
+ * Ranged counts, thrown with a melee skill doesn't. Rolls read `ctx.rollKey`; damage reads the card's rolled
+ * skill (`VagabondDamageHelper.attackSkillOf` → `postDamageApply` `ctx.attackSkill`).
+ *
+ * High Noon (`system.highNoonTrigger`, "High Noon: Auto"): killing a non-allied Being with a Ranged attack
+ * posts a card: you can make another attack.
+ *
+ * Grit and Headshot need no code here: Active Effects feed `statusResistances` (Favor on those Saves),
+ * `critExplodeSkills` / `critDamageBonusBySkill` (damage pipeline) and `critIgnoresArmorSkills` (damage math).
  */
 
 const RANGED = 'ranged';
 const MAX_STACKS = 3;
 /**
- * Own Turn-ends a Ranged hit keeps Deadeye alive for. 1 = the Turn-end of the Turn you hit in:
- * "at the end of your Turn, reset if you didn’t hit a Ranged attack since the start of your last
- * Turn" read as "since this Turn started". A Turn with no Ranged hit ends Deadeye.
+ * Own Turn-ends a Ranged hit keeps Deadeye alive for. 1 = the Turn-end of the Turn you hit in
+ * (Alpha 5: "resets if your Turn ends and you didn't hit a Ranged attack that Turn").
  */
 const GRACE_TURNS = 1;
-/** Statuses Grit can remove. */
-const GRIT_STATUSES = ['blinded', 'burning', 'frostburning', 'confused', 'dazed', 'frightened'];
 
 export class GunslingerHelper {
 
@@ -83,10 +100,15 @@ export class GunslingerHelper {
     return !!actor && (actor.isOwner || game.user.isGM);
   }
 
-  /** Book text of a class feature by (prefix of its) name, for chat cards. */
+  /** Book text of a class feature, for chat cards (by button command or scaleKey: never by name). */
   static #featureText(actor, name) {
-    const command = { Deadeye: 'gunslinger.deadeye', 'High Noon': 'gunslinger.highNoon', Grit: 'gunslinger.grit' }[name];
-    return classFeatureText(actor, { command, name });
+    const key = { Deadeye: { command: 'gunslinger.deadeye' }, 'Bad Medicine': { scaleKey: 'bad-medicine' } }[name] ?? {};
+    return classFeatureText(actor, key);
+  }
+
+  /** Is the actor in a started Combat (Turns are counted)? */
+  static #inCombat(actor) {
+    return !!game.combat?.started && !!game.combat.combatants.find(c => c.actor?.id === actor?.id);
   }
 
   /** Effect data for `stacks` Deadeye. */
@@ -142,24 +164,148 @@ export class GunslingerHelper {
   /* -------------------------------------------- */
 
   /**
-   * A weapon check was rolled (`vagabond.postD20Roll`). A Ranged HIT builds Deadeye. Anything else
-   * the actor rolls (a miss, another attack, a skill / cast check) ends it — see the RollExpiry
-   * rule registered in registerHooks().
+   * A weapon check was rolled (`vagabond.postD20Roll`). Any Ranged attack builds Deadeye; a hit marks the
+   * Turn as having one (grace). Bad Medicine checks the margin of a hit.
    */
   static #onRoll(ctx) {
     const actor = ctx?.actor;
-    if (ctx?.rollType !== 'weapon' || ctx.rollKey !== RANGED || !ctx.isSuccess) return;
+    if (ctx?.rollType !== 'weapon' || ctx.rollKey !== RANGED) return;
+    if (ctx.isSuccess) this.#badMedicine(ctx);
     if (!this.isAuto(actor) || !this.#canWrite(actor)) return;
 
     ctx.extraTags?.push({ label: this.#L('Tag', { n: this.nextStacks(actor) }), cssClass: 'tag-range' });
 
-    this.setStacks(actor, this.stacks(actor) + 1, { grace: GRACE_TURNS })
+    this.setStacks(actor, this.stacks(actor) + 1, ctx.isSuccess ? { grace: GRACE_TURNS } : {})
       .catch(err => console.error('vagabond | Deadeye: could not update stacks', err));
+  }
+
+  /** The margin a Ranged Attack Check must pass by for Bad Medicine (0 = off right now). */
+  static badMedicineMargin(actor) {
+    return actor?.type === 'character' ? Number(actor.system?.badMedicineMargin) || 0 : 0;
+  }
+
+  /**
+   * Bad Medicine: a Ranged hit that passed by the margin makes its Target Vulnerable, and the Beings in a line
+   * behind it join the attack's Targets. Synchronous on purpose: `ctx.targets` is the array the damage roll and
+   * the attack card read next.
+   */
+  static #badMedicine(ctx) {
+    const attacker = ctx.actor;
+    const margin = this.badMedicineMargin(attacker);
+    if (margin <= 0 || !this.#canWrite(attacker)) return;
+    if ((ctx.roll?.total ?? 0) - (ctx.difficulty ?? 0) < margin) return;
+    const stored = ctx.targets?.[0];
+    const target = game.scenes.get(stored?.sceneId)?.tokens.get(stored?.tokenId)?.actor;
+    if (!target) return;
+    let line = [];
+    try {
+      line = this.#lineBehind(attacker, stored, ctx.item, ctx.targets);
+    } catch (err) {
+      console.error('vagabond | Bad Medicine: line behind the Target failed', err);
+    }
+    for (const token of line) {
+      ctx.targets.push({ tokenId: token.id, sceneId: token.scene.id, actorId: token.actor?.id, actorName: token.name, actorImg: token.document.texture.src });
+    }
+    this.#applyBadMedicine(attacker, target, margin, line.map(t => t.name))
+      .catch(err => console.error('vagabond | Bad Medicine failed', err));
+  }
+
+  /**
+   * Tokens in a line behind the Target, within the Weapon's Range: the ray from the attacker's token centre
+   * through the Target's centre crosses their footprint past the Target. Current scene only; hidden, dead and
+   * already-targeted tokens and the attacker are skipped; a wall that blocks movement stops the line.
+   * @param {Actor} attacker
+   * @param {{tokenId: string, sceneId: string}} stored - the attack's first Target
+   * @param {Item} weapon
+   * @param {object[]} targets - the attack's stored Targets
+   * @returns {Token[]} nearest first
+   */
+  static #lineBehind(attacker, stored, weapon, targets) {
+    if (!canvas?.ready || stored.sceneId !== canvas.scene?.id) return [];
+    const targetToken = canvas.tokens.get(stored.tokenId);
+    const own = attacker.getActiveTokens(true);
+    const from = own.find(t => t.controlled) ?? own[0];
+    if (!targetToken || !from) return [];
+    const a = from.center;
+    const b = targetToken.center;
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (!len) return [];
+    const dir = { x: (b.x - a.x) / len, y: (b.y - a.y) / len };
+
+    // The Weapon's Range: its own, or a throw's (Near; Far when this throw already reached past Near)
+    const option = weapon ? MovementRules.weaponOption(weapon) : { feet: Infinity };
+    let rangeFeet = Math.max(option.feet, option.thrownFeet ?? 0);
+    if (option.farHinder && FlankingHelper.distanceFeet(from, targetToken) > rangeFeet) rangeFeet = Infinity;
+    const feetPerPx = (canvas.scene.grid.distance || 5) / canvas.grid.size;
+    const reachPx = Number.isFinite(rangeFeet)
+      ? rangeFeet / feetPerPx + Math.max(from.w, from.h)
+      : Math.hypot(canvas.dimensions.width, canvas.dimensions.height);
+    const end = { x: a.x + dir.x * reachPx, y: a.y + dir.y * reachPx };
+
+    const taken = new Set(targets.map(t => t.tokenId));
+    const hits = [];
+    for (const token of canvas.tokens.placeables) {
+      if (token === from || taken.has(token.id) || !token.actor || token.document.hidden) continue;
+      if (token.actor.statuses?.has('dead')) continue;
+      const c = token.center;
+      const along = (c.x - b.x) * dir.x + (c.y - b.y) * dir.y;
+      if (along <= 0) continue;
+      if (!this.#rayCrosses(token.bounds, b, end, dir, c)) continue;
+      if (FlankingHelper.distanceFeet(from, token) > rangeFeet) continue;
+      if (CONFIG.Canvas.polygonBackends.move.testCollision(a, c, { type: 'move', mode: 'any' })) continue;
+      hits.push({ token, along });
+    }
+    return hits.sort((x, y) => x.along - y.along).map(h => h.token);
+  }
+
+  /** Does the segment `p`→`q` cross the rectangle? (Foundry's Rectangle test, else centre-to-ray distance.) */
+  static #rayCrosses(rect, p, q, dir, center) {
+    if (typeof rect?.lineSegmentIntersects === 'function') return rect.lineSegmentIntersects(p, q, { inside: true });
+    const perp = Math.abs((center.x - p.x) * dir.y - (center.y - p.y) * dir.x);
+    return perp <= Math.max(rect.width, rect.height) / 2;
+  }
+
+  static async #applyBadMedicine(attacker, target, margin, lineNames = []) {
+    const title = this.#L('BadMedicineTitle');
+    const tokenName = attacker.token?.name ?? attacker.getActiveTokens(true)[0]?.name ?? attacker.name;
+    const result = await StatusHelper.applyStatus(target, { statusId: 'vulnerable' }, false, title,
+      { skipSaveRoll: true, sourceActorName: tokenName });
+    if (result.outcome === 'applied') {
+      const key = target.token?.uuid ?? target.uuid;
+      const list = attacker.getFlag('vagabond', 'badMedicineTargets') ?? [];
+      if (!list.includes(key)) await attacker.setFlag('vagabond', 'badMedicineTargets', [...list, key]);
+    } else if (result.outcome !== 'already_active' && result.outcome !== 'immune' && !lineNames.length) {
+      return;
+    }
+    const line = lineNames.length ? `<p>${this.#L('BadMedicineLine', { names: lineNames.join(', ') })}</p>` : '';
+    await NoticeChatCards.featureCard(attacker, {
+      title,
+      description: `<p>${this.#L(result.outcome === 'immune' ? 'BadMedicineImmune' : 'BadMedicineLanded', { name: attacker.name, target: target.name, n: margin })}</p>`
+        + line + this.#featureText(attacker, 'Bad Medicine'),
+    });
+  }
+
+  /** `combatTurnChange`: the Gunslinger's Turn began — lift the Vulnerable Bad Medicine caused. */
+  static async onTurnStart(combat, prior, current) {
+    if (!game.user.isActiveGM) return;
+    const actor = combat.combatants.get(current?.combatantId)?.actor;
+    const list = actor?.getFlag?.('vagabond', 'badMedicineTargets');
+    if (!list?.length) return;
+    for (const uuid of list) {
+      try {
+        const doc = await fromUuid(uuid);
+        const targetActor = doc?.actor ?? doc;
+        if (targetActor && StatusHelper.actorHasStatus(targetActor, 'vulnerable')) await StatusHelper.removeStatus(targetActor, 'vulnerable');
+      } catch (err) {
+        console.warn('vagabond | Bad Medicine: could not lift Vulnerable from', uuid, err);
+      }
+    }
+    await actor.unsetFlag('vagabond', 'badMedicineTargets');
   }
 
   /**
    * End of a combatant's Turn (core `combatTurnChange`, active GM only): Deadeye resets unless
-   * the Gunslinger hit a Ranged attack since the start of their last Turn.
+   * the Gunslinger hit a Ranged attack that Turn.
    * @param {Combat} combat
    * @param {{combatantId: string}} previous
    */
@@ -183,24 +329,18 @@ export class GunslingerHelper {
   }
 
   /**
-   * Damage was applied (`vagabond.postDamageApply`): an attacker with High Noon automation who
-   * just dropped a non-allied target to 0 HP sets Deadeye to the maximum (17).
+   * Damage was applied (`vagabond.postDamageApply`): an attacker with High Noon automation who just
+   * dropped a non-allied target to 0 HP with a Ranged attack (`ctx.attackSkill` = the skill the attack was
+   * rolled with) gets the "make another attack" card.
    */
   static #onDamageApplied(ctx) {
     const attacker = ctx?.attackerActor ?? ctx?.sourceItem?.actor;
     if (!attacker || attacker === ctx.actor) return;
     if (attacker.type !== 'character' || attacker.system?.highNoonTrigger !== true || !this.#canWrite(attacker)) return;
     if (!((ctx.oldHp ?? 0) > 0 && (ctx.newHp ?? 1) <= 0)) return;
-    if (this.#sameSide(attacker, ctx.actor)) return;
-    this.highNoon({ actor: attacker, auto: true })
-      .catch(err => console.error('vagabond | High Noon: could not set Deadeye', err));
-  }
-
-  /** Both actors' tokens on the same side (equal disposition) — a kill of an Ally is not an Enemy kill. */
-  static #sameSide(a, b) {
-    const da = a.getActiveTokens?.()?.[0]?.document?.disposition;
-    const db = b.getActiveTokens?.()?.[0]?.document?.disposition;
-    return da !== undefined && da === db;
+    if (ctx.attackSkill !== RANGED || TargetHelper.sameSide(attacker, ctx.actor)) return;
+    this.highNoon(attacker, ctx.actor)
+      .catch(err => console.error('vagabond | High Noon card failed', err));
   }
 
   /* -------------------------------------------- */
@@ -229,106 +369,31 @@ export class GunslingerHelper {
     });
   }
 
-  /** High Noon feature button (`system:gunslinger.highNoon`) / auto kill trigger: Deadeye → 17. */
-  static async highNoon({ actor, auto = false }) {
-    if (!this.#canWrite(actor)) {
-      ui.notifications.warn(this.#L('NotYours'));
-      return;
-    }
-    await this.setStacks(actor, MAX_STACKS);
+  /** High Noon (auto): a Ranged kill lets the Gunslinger make another attack. */
+  static async highNoon(actor, victim) {
     await NoticeChatCards.featureCard(actor, {
       title: this.#L('HighNoonTitle'),
-      description: `<p>${this.#L('HighNoonDone', { name: actor.name })}</p>${auto ? '' : this.#featureText(actor, 'High Noon')}`,
-    });
-  }
-
-  /**
-   * Grit feature button (`system:gunslinger.grit`): a card with one button per Status Grit can
-   * remove that the Gunslinger currently has. No dialog.
-   */
-  static async grit({ actor }) {
-    if (!actor?.isOwner) {
-      ui.notifications.warn(this.#L('NotYours'));
-      return;
-    }
-    const present = GRIT_STATUSES.filter(id => actor.statuses?.has(id));
-    if (!present.length) {
-      ui.notifications.warn(this.#L('NoStatus', { name: actor.name }));
-      return;
-    }
-    // Grit (Alpha 3): the Status is paid for with Deadeye stacks
-    const cost = Math.max(0, Number(actor.system.deadeyeGrit) || 0);
-    if (this.stacks(actor) < cost) {
-      ui.notifications.warn(this.#L('GritNoStacks', { name: actor.name, n: cost, have: this.stacks(actor) }));
-      return;
-    }
-
-    const card = new VagabondChatCard()
-      .setType('generic')
-      .setActor(actor)
-      .setTitle(this.#L('GritTitle'))
-      .setSubtitle(actor.name)
-      .setDescription(`<p>${this.#L('GritPick', { n: cost })}</p>`);
-    // Mosaic: 3 tiles per row, 50px Status image with its name below
-    const tiles = present.map((id) => {
-      const def = CONFIG.statusEffects.find(e => e.id === id);
-      return buildMacroButtonHTML({
-        cfg: {
-          enabled: true,
-          label: game.i18n.localize(def?.name ?? id),
-          icon: 'heart-pulse',
-          img: def?.img ?? def?.icon,
-          command: 'system:gunslinger.gritRemove',
-        },
-        slot: 'macro',
-        actorUuid: actor.uuid,
-        itemName: 'Grit',
-        extraScope: { statusId: id },
-      });
-    });
-    card.addFooterAction(`<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%;">${tiles.join('')}</div>`);
-    await card.send();
-  }
-
-  /** A Grit status button was clicked: remove the Status and spend the Deadeye stacks. */
-  static async gritRemove({ actor, statusId }) {
-    if (!actor?.isOwner) {
-      ui.notifications.warn(this.#L('NotYours'));
-      return;
-    }
-    if (!GRIT_STATUSES.includes(statusId) || !actor.statuses?.has(statusId)) {
-      ui.notifications.warn(this.#L('NoStatus', { name: actor.name }));
-      return;
-    }
-    const cost = Math.max(0, Number(actor.system.deadeyeGrit) || 0);
-    if (this.stacks(actor) < cost) {
-      ui.notifications.warn(this.#L('GritNoStacks', { name: actor.name, n: cost, have: this.stacks(actor) }));
-      return;
-    }
-    await StatusHelper.removeStatus(actor, statusId);
-    const n = cost > 0 ? await this.setStacks(actor, this.stacks(actor) - cost) : this.stacks(actor);
-
-    const def = CONFIG.statusEffects.find(e => e.id === statusId);
-    await NoticeChatCards.featureCard(actor, {
-      title: this.#L('GritTitle'),
-      description: `<p>${this.#L('GritDone', { name: actor.name, status: game.i18n.localize(def?.name ?? statusId), spent: cost, n })}</p>`
-        + this.#featureText(actor, 'Grit'),
+      description: `<p>${this.#L('HighNoonDone', { name: actor.name, target: victim?.name ?? '' })}</p>`,
     });
   }
 
   /** Register the hooks. Synchronous, called once at module load. */
   static registerHooks() {
     Hooks.on('vagabond.postD20Roll', (ctx) => this.#onRoll(ctx));
-    // Roll rule: a Ranged hit keeps Deadeye; any other roll but a Save ends it (after that roll used it)
+    // Outside a Combat nothing counts Turns: a roll that is not a Ranged attack (or a Save) stands in for
+    // the Turn ending, after that roll used the stacks. In a Combat only the Turn-end check resets it.
     RollExpiry.register('deadeye', {
-      applies: (actor) => this.isAuto(actor) && this.stacks(actor) > 0,
+      applies: (actor) => this.isAuto(actor) && this.stacks(actor) > 0 && !this.#inCombat(actor),
       decide: (ctx, kind) => {
         if (kind === 'save') return undefined;
-        return (kind === 'attack' && ctx.rollKey === RANGED && ctx.isSuccess) ? 'keep' : 'end';
+        return (kind === 'attack' && ctx.rollKey === RANGED) ? 'keep' : 'end';
       },
       end: (actor, reason) => this.end(actor, reason),
     });
     Hooks.on('vagabond.postDamageApply', (ctx) => this.#onDamageApplied(ctx));
-    Hooks.on('combatTurnChange', (combat, previous) => this.onTurnEnd(combat, previous));
+    Hooks.on('combatTurnChange', (combat, previous, current) => {
+      this.onTurnEnd(combat, previous);
+      this.onTurnStart(combat, previous, current);
+    });
   }
 }

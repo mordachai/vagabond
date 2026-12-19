@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/bottle-conical-corked-green.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The consumer gains the ability to control a type of Being they can see for 1 Hour, which requires their Focus. Once a Being is chosen, the consumer must make a Will Save. On a pass, the Being is Charmed and under their control for the duration. A Being controlled this way will not obey commands that clearly cause harm to itself. After this time, the Being becomes Hostile. This potion affects Beasts.</span></p>",
+    "description": "<p>For 1 Hour, the consumer can use an Action or skip their Move and Focus to try and control a Target of a Being Type named by the Potion.</p><p>When the Focus begins, the consumer makes a Will Save. On a pass, that Being is Charmed and under their control for the duration. A Being controlled this way will not obey commands that cause self-harm.</p><table><thead><tr><th>Being Type</th><th>Value</th></tr></thead><tbody><tr><td>Beast</td><td>25g</td></tr><tr><td>Person (Dwarves, Elves, Humans, Goblins)</td><td>250g</td></tr><tr><td>Monster (Plant, Giant, Undead, Wyrm)</td><td>1250g</td></tr></tbody></table>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -32,7 +32,50 @@
     "lore": "",
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Potion, Control Beast",
+      "img": "icons/consumables/potions/bottle-conical-corked-green.webp",
+      "_id": "VzYHOKrtRf8ygXXH",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "control"
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!njuFxzcOVi2VGQGM.VzYHOKrtRf8ygXXH"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

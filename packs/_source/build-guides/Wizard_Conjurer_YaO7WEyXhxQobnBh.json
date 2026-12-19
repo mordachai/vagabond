@@ -57,7 +57,7 @@
       "silver": 31,
       "copper": 0
     },
-    "biography": "<h2>Wizard - Conjurer — Build Guide</h2>\n<p><em>Core Rulebook v3 Alpha 4, Appendix C. This Hero is built at Level 1 with no Ancestry — pick one, rename the Hero, and adjust anything you like.</em></p>\n<h3>Stats at Level 10</h3>\n<p><strong>MIT</strong> 4 · <strong>DEX</strong> 5 · <strong>AWR</strong> 7 · <strong>RSN</strong> 7 · <strong>PRS</strong> 5 · <strong>LUK</strong> 3</p>\n<h3>Perks by Level</h3><ul>\n<li><strong>1st:</strong> Bookworm, Conjurer <em>(already on this sheet)</em></li>\n<li><strong>3rd:</strong> Ritualist</li>\n<li><strong>5th:</strong> Familiar</li>\n<li><strong>7th:</strong> Secret of Mana</li>\n<li><strong>9th:</strong> Secret of Mana</li>\n</ul>\n<h3>Spells</h3><p>Beast, Blink, Forge, Portal; get Aqua, Gas, Gust, and Ward later</p>",
+    "biography": "<h2>Wizard - Conjurer — Build Guide</h2>\n<p><em>Core Rulebook v3 Alpha 5, Appendix C. This Hero is built at Level 1 with no Ancestry — pick one, rename the Hero, and adjust anything you like.</em></p>\n<h3>Stats at Level 10</h3>\n<p><strong>MIT</strong> 4 · <strong>DEX</strong> 5 · <strong>AWR</strong> 7 · <strong>RSN</strong> 7 · <strong>PRS</strong> 5 · <strong>LUK</strong> 3</p>\n<h3>Perks by Level</h3><ul>\n<li><strong>1st:</strong> Bookworm, Conjurer <em>(already on this sheet)</em></li>\n<li><strong>3rd:</strong> Ritualist</li>\n<li><strong>5th:</strong> Familiar</li>\n<li><strong>7th:</strong> Secret of Mana</li>\n<li><strong>9th:</strong> Secret of Mana</li>\n</ul>\n<h3>Spells</h3><p>Beast, Blink, Forge, Portal; get Aqua, Gas, Gust, and Ward later</p>",
     "details": {
       "constructed": true,
       "builderDismissed": false
@@ -1016,7 +1016,7 @@
       "_id": "VB55zae2bTEp2AxJ",
       "img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
       "system": {
-        "description": "<p>You can take the Cast Action to conjure a Summon, a Being with HD: (your Level or lower), spending Mana to do so equal to its HD. You must conduct a 10-minute Ritual to determine your Summon before doing so. The following rules apply to your Summon:</p><ul><li><p>You command it as an Action or by skipping your Move.</p></li><li><p>It uses your Cast Skill for Checks and Saves.</p></li><li><p>You must Focus on it, spending 1 Mana to do so each Turn. Otherwise, it is banished.</p></li><li><p>When it is reduced to 0 HP, it is banished.</p></li><li><p>Abilities that recharge or have limited uses do not recharge by banishing and resummoning the same statblock.</p></li></ul>",
+        "description": "<p>You can conduct a Ritual (p. 10) to choose a Being with HD: (your Level or lower). You can then Cast to conjure it, spending Mana equal to its HD, which causes the following rules to apply:</p><ul><li><p>You command it as an Action or by skipping your Move.</p></li><li><p>It uses your Cast Skill for Checks and Saves.</p></li><li><p>You must Focus on it, spending 1 Mana to do so each Turn. Otherwise, it is banished.</p></li><li><p>When it is reduced to 0 HP, it is banished.</p></li><li><p>Recharges and limited uses are not refreshed by conjuring it again.</p></li></ul>",
         "prerequisites": {
           "stats": [],
           "statOrGroups": [],
@@ -1054,7 +1054,7 @@
       "type": "spell",
       "img": "icons/creatures/mammals/wolf-shadow-black.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">You call forth Beasts that can fit in the area or nearest open space to the Target for the duration. They can have a cumulative HD no higher than half your Level (minimum 1).</span></p><p><span class=\"fontstyle0\">You must spend 1 Mana each Turn you Focus on this Spell after the Casting. You can choose to let the Beasts act independently, or to command them when you Focus. They use your Cast Skill for any Check they make.</span></p>",
+        "description": "<p>Conjures Beasts that can fit in the delivery or nearest open space to the Target for the duration, under your control (see Controlling Spell Beings (p. 93)). The casting ends early if you or your Allies willingly harm them or if they don't see you as an Ally. The total HD of the conjured Beasts can be no higher than your Level.</p><p><strong>Upcast:</strong> Your effective Level for the Cast increases by 1 per Mana spent to upcast.</p>",
         "damageType": "-",
         "duration": "Until your next turn",
         "crit": "",
@@ -1066,14 +1066,14 @@
         "locked": true,
         "focusOnCast": true,
         "focusUpkeep": {
-          "mana": 1,
+          "mana": 0,
           "perTarget": false,
           "onCast": false
         },
         "conjure": {
           "kind": "beings",
           "beingType": "Beasts",
-          "budget": "max(1, floor(@lvl / 2))",
+          "budget": "@lvl + @upcast",
           "maxSlots": 1,
           "maxCost": {
             "gold": 0,
@@ -1088,7 +1088,9 @@
           "command": "system:spell.conjure",
           "label": "Beast",
           "runAsGM": false
-        }
+        },
+        "usesDiceScaling": true,
+        "diceScaleLabel": "Level"
       },
       "effects": [],
       "flags": {},
@@ -1100,7 +1102,7 @@
       "type": "spell",
       "img": "icons/magic/movement/trail-streak-zigzag-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">The Target can skip their Move to teleport to an empty space they can see within Near. They can teleport through space occupied by other Beings, but can't teleport through spaces they couldn't otherwise Move through.</span></p>",
+        "description": "<p>The Target can skip their Move to teleport to an open space they can see within Near. They can pass through spaces occupied by Beings, but not through spaces they couldn't normally Move through.</p>",
         "damageType": "-",
         "duration": "Until your next turn",
         "crit": "",
@@ -1121,7 +1123,7 @@
       "type": "spell",
       "img": "icons/magic/symbols/runes-star-pentagon-orange-purple.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">You materialize an Item of 1 Slot or less worth no more than 1g either in an unoccupied space near the Target, worn by the Target, or one Item per 5' cube within the Target area. This magic can create a solid Item made of either copper, iron, glass, stone, or wood. For example, this could create an iron flagon, but not a flagon of ale. If you Target yourself with this Spell, you can Equip the Item when it is created (no Action). Doing so can't cause an Equipped Item to become unequipped. The Item is usable for the duration, then disappears.</span></p>",
+        "description": "<p>Materializes a solid Item of 2 Slots or less and worth up to 2g. The Item appears in an open space or held or worn by the Target. The Item disappears after the duration.</p><p><strong>Upcast:</strong> The total value of the Item increases to 5g for 1 Mana, and by 5g per Mana spent to upcast.</p>",
         "damageType": "-",
         "duration": "Until your next turn",
         "crit": "",
@@ -1136,13 +1138,14 @@
           "kind": "items",
           "beingType": "",
           "budget": "",
-          "maxSlots": 1,
+          "maxSlots": 2,
           "maxCost": {
-            "gold": 1,
+            "gold": 2,
             "silver": 0,
             "copper": 0
           },
-          "forgeableOnly": true
+          "forgeableOnly": true,
+          "maxValue": "max(2, 5 * @upcast)"
         },
         "hitMacro": {
           "enabled": true,
@@ -1150,7 +1153,9 @@
           "command": "system:spell.conjure",
           "label": "Forge",
           "runAsGM": false
-        }
+        },
+        "usesDiceScaling": true,
+        "diceScaleLabel": "Upcast"
       },
       "effects": [],
       "flags": {},
@@ -1162,7 +1167,7 @@
       "type": "spell",
       "img": "icons/magic/movement/portal-vortex-orange.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">You create a portal on a surface that fits within the area (minimum 5' square), and a second portal of the same size on a surface Near that portal. The portals remain for the duration and can teleport anything smaller than it to an open Close space at the other portal's location. Unsecured Objects don't cost Mana to teleport, but Beings cost 1 Mana. If the Being is unwilling, it also requires a passed Cast Check to teleport it.</span></p>",
+        "description": "<p>Creates two linked portals on surfaces (minimum 5' square) for the duration; one within the delivery, and a second one Near it. Anything that fits inside can be teleported to an open space Close to the other portal.</p><p>Objects teleport for free. Beings cost 1 Mana, and require a passed Cast Check if they are unwilling.</p>",
         "damageType": "-",
         "duration": "Until your next turn",
         "crit": "",

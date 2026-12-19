@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/flask-red-bubbles-vortex.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">A flammable, tar-like fluid that ignites when exposed to oxygen, dealing 2d6 damage and Burning (Cd6) a hit Target.</span></p>",
+    "description": "<p>Target takes d6 damage and is Burning (d6, until an Action is used to extinguish it).</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -17,7 +17,7 @@
     "baseSlots": 1,
     "metal": "none",
     "damageType": "fire",
-    "damageAmount": "2d6",
+    "damageAmount": "d6",
     "properties": [],
     "weaponSkill": "melee",
     "range": "close",
@@ -35,10 +35,10 @@
         "statusId": "burning",
         "requiresDamage": true,
         "saveType": "none",
-        "duration": "d6",
+        "duration": "",
         "tickDamageEnabled": true,
-        "damageOnTick": "",
-        "damageType": "-"
+        "damageOnTick": "d6",
+        "damageType": "fire"
       }
     ],
     "itemFx": {

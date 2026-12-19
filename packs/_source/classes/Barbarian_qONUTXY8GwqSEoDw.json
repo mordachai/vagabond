@@ -3,13 +3,13 @@
   "type": "class",
   "img": "icons/weapons/axes/axe-crooked-crystal-pink.webp",
   "system": {
-    "description": "<p><strong>Hatred outlives the hateful.</strong></p><p><em>—Brian Tinsman, Rancor flavor text (Magic the Gathering)</em></p><p>Barbarians are primal warriors that fight with the power of unbridled anger. The legends speak of their kills almost as their own unique deeds, using the barbarian’s name as a past-tense verb.</p><h3>Iconic Barbarians</h3><ul><li><strong>Brock Samson</strong>, <em>The Venture Bros.</em></li><li><strong>Conan</strong>, <em>Conan the Barbarian</em></li><li><strong>Guts</strong>, <em>Berserk</em></li><li><strong>Logen Ninefingers</strong>, <em>First Law Trilogy</em></li></ul><h3>Playing Barbarian</h3><p>The barbarian is a mid-high-defense bruiser. Stick to an Enemy, and hit them very hard.</p><p><strong>Action:</strong> Attack (Melee)<br /><strong>Move:</strong> Frontline<br /><strong>Starting Pack:</strong> Gladiator or Warrior<br /><strong>Key Stat:</strong> Might<br /><strong>Complexity:</strong> ★★☆☆☆<br /><strong>Training:</strong> Melee, Survival</p><p></p><h3><span class=\"fontstyle0\">Class Features</span></h3><table class=\"NormalTable\"><tbody><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle0\" style=\"color:rgb(255,255,255);font-size:9pt\">Level</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle0\" style=\"color:rgb(255,255,255);font-size:9pt\">Features</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">1st</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Rage, Wrath</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">2nd</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Aggressor (5’)</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">3rd</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Perk</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">4th</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Murder Mode (+1)</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">5th</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Perk</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">6th</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Aggressor (10’), Bloodthirsty</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">7th</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Perk</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">8th</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Murder Mode (+2)</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">9th</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Perk</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">10th</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Aggressor (15’), Rip and Tear</span></p></td></tr></tbody></table><p><br style=\"font-style:normal;font-variant:normal;font-weight:normal;letter-spacing:normal;line-height:normal;orphans:2;text-align:-webkit-auto;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;-webkit-text-size-adjust:auto;-webkit-text-stroke-width:0px\" /></p>",
+    "description": "<p><strong>Hatred outlives the hateful.</strong></p><p><em>—Brian Tinsman, Rancor flavor text (Magic the Gathering)</em></p><p>Barbarians are primal warriors that fight with the power of unbridled anger. The legends speak of their kills almost as their own unique deeds, using the barbarian’s name as a past-tense verb.</p><h3>Iconic Barbarians</h3><ul><li><strong>Brock Samson</strong>, <em>The Venture Bros.</em></li><li><strong>Conan</strong>, <em>Conan the Barbarian</em></li><li><strong>Guts</strong>, <em>Berserk</em></li><li><strong>Logen Ninefingers</strong>, <em>First Law Trilogy</em></li></ul><h3>Playing Barbarian</h3><p>The barbarian is a mid-high-defense bruiser. Stick to an Enemy, and hit them very hard.</p><p><strong>Action:</strong> Attack (Melee)<br /><strong>Move:</strong> Frontline<br /><strong>Starting Pack:</strong> Gladiator or Warrior<br /><strong>Key Stat:</strong> Might<br /><strong>Complexity:</strong> ★★☆☆☆<br /><strong>Training:</strong> Melee, Survival</p><p></p><h3><span class=\"fontstyle0\">Class Features</span></h3><table class=\"NormalTable\"><tbody><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle0\" style=\"color:rgb(255,255,255);font-size:9pt\">Level</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle0\" style=\"color:rgb(255,255,255);font-size:9pt\">Features</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">1st</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Rage, Wrath</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">2nd</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Aggressor (5’)</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">3rd</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Perk</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">4th</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Rip and Tear (+1)</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">5th</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Perk</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">6th</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Aggressor (10’), Bloodthirsty</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">7th</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Perk</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">8th</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Rip and Tear (+2)</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">9th</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Perk</span></p></td></tr><tr><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"67\"><p><span class=\"fontstyle2\">10th</span></p></td><td style=\"border-left-style:none;border-bottom-style:none;border-right-style:none;border-top-style:none\" data-colwidth=\"115\"><p><span class=\"fontstyle2\">Aggressor (15’), Rancor</span></p></td></tr></tbody></table><p><br style=\"font-style:normal;font-variant:normal;font-weight:normal;letter-spacing:normal;line-height:normal;orphans:2;text-align:-webkit-auto;text-indent:0px;text-transform:none;white-space:normal;widows:2;word-spacing:0px;-webkit-text-size-adjust:auto;-webkit-text-stroke-width:0px\" /></p>",
     "isSpellcaster": false,
     "levelFeatures": [
       {
         "level": 1,
         "name": "Rage",
-        "description": "<p><span class=\"fontstyle0\">While Berserk, your attack damage dice are one size larger and you reduce damage you take by 1 per damage die if you are wearing Light or no Armor.</span></p><p><span class=\"fontstyle0\">Further, you can go Berserk when you take damage or attack an Enemy. You remain Berserk this way for 1 minute, or until you end your Turn without attacking an Enemy or taking damage since your last Turn.</span></p>",
+        "description": "<p><span class=\"fontstyle0\">While Berserk, your Weapon damage dice are one size larger, and you reduce your damage taken by 1 per damage die if you are wearing Light Armor or no Armor.</span></p><p><span class=\"fontstyle0\">You can go Berserk when you attack an Enemy or take damage, ending if your Turn ends without you having attacked an Enemy or taken damage since your last Turn.</span></p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -19,19 +19,19 @@
       {
         "level": 1,
         "name": "Wrath",
-        "description": "<p><span class=\"fontstyle0\">You gain the Interceptor Perk (p. 69), and can make its attack against an Enemy that takes an Action.</span></p>",
+        "description": "<p><span class=\"fontstyle0\">You gain the Limit Break Perk (p. 66) and can use it at any point while you are Berserk.</span></p><p><span class=\"fontstyle0\">Further, Fatigue doesn’t prevent you from taking the Rush Action or using Limit Break.</span></p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
         "allowedPerks": [
-          "Compendium.vagabond.perks.Item.i8ipAygu2JALmYKI"
+          "Compendium.vagabond.perks.Item.mbB4v9dJGRQTlanN"
         ],
         "perkAmount": 1
       },
       {
         "level": 2,
         "name": "Aggressor (5’)",
-        "description": "<p><span class=\"fontstyle0\">You have a 5’ bonus to Speed, which increases by 5’ every 4 Levels hereafter. During the first Round of Combat, this bonus is doubled.</span></p>",
+        "description": "<p><span class=\"fontstyle0\">You have a 5’ bonus to Speed, which is doubled during the first Round of Combat, and increases by 5’ every 4 Levels.</span></p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -51,14 +51,14 @@
       },
       {
         "level": 4,
-        "name": "Murder Mode (+1)",
-        "description": "<p><span class=\"fontstyle0\">You can’t be Charmed, Confused, Frightened, or compelled to act against your will. Further, while Berserk, your attack damage dice can Explode and they each have a +1 bonus. This increases by 1 every 4 Levels hereafter.</span></p>",
+        "name": "Rip and Tear (+1)",
+        "description": "<p><span class=\"fontstyle0\">While Berserk, you have a +1 bonus to your Weapon damage and it can Explode. If it does, those Exploding dice also gain this bonus. This increases by 1 every 4 Levels later.</span></p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
         "allowedPerks": [],
         "perkAmount": 0,
-        "scaleKey": "murder-mode"
+        "scaleKey": "rip-and-tear"
       },
       {
         "level": 5,
@@ -73,7 +73,7 @@
       {
         "level": 6,
         "name": "Aggressor (10’)",
-        "description": "<p><span class=\"fontstyle0\">You have a 5’ bonus to Speed, which increases by 5’ every 4 Levels hereafter. During the first Round of Combat, this bonus is doubled.</span></p>",
+        "description": "<p><span class=\"fontstyle0\">You have a 5’ bonus to Speed, which is doubled during the first Round of Combat, and increases by 5’ every 4 Levels.</span></p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -84,7 +84,7 @@
       {
         "level": 6,
         "name": "Bloodthirsty",
-        "description": "<p><span class=\"fontstyle0\">Your attacks against Beings that are missing any HP are Favored, and you can sense them within Far as if by Blindsight.</span></p>",
+        "description": "<p><span class=\"fontstyle0\">Your attacks against Beings missing any HP are Favored, and you can sense them within Far as if by Blindsight.</span></p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -103,14 +103,14 @@
       },
       {
         "level": 8,
-        "name": "Murder Mode (+2)",
-        "description": "<p><span class=\"fontstyle0\">You can’t be Charmed, Confused, Frightened, or compelled to act against your will. Further, while Berserk, your attack damage dice can Explode and they each have a +1 bonus. This increases by 1 every 4 Levels hereafter.</span></p>",
+        "name": "Rip and Tear (+2)",
+        "description": "<p><span class=\"fontstyle0\">While Berserk, you have a +1 bonus to your Weapon damage and it can Explode. If it does, those Exploding dice also gain this bonus. This increases by 1 every 4 Levels later.</span></p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
         "allowedPerks": [],
         "perkAmount": 0,
-        "scaleKey": "murder-mode"
+        "scaleKey": "rip-and-tear"
       },
       {
         "level": 9,
@@ -124,8 +124,8 @@
       },
       {
         "level": 10,
-        "name": "Rip and Tear",
-        "description": "<p><span class=\"fontstyle0\">While Berserk, you reduce damage you take by 1 per damage die. This stacks with Rage.</span></p>",
+        "name": "Rancor",
+        "description": "<p><span class=\"fontstyle0\">While Berserk, you can only die from Fatigue.</span></p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -135,7 +135,7 @@
       {
         "level": 10,
         "name": "Aggressor (15’)",
-        "description": "<p><span class=\"fontstyle0\">You have a 5’ bonus to Speed, which increases by 5’ every 4 Levels hereafter. During the first Round of Combat, this bonus is doubled.</span></p>",
+        "description": "<p><span class=\"fontstyle0\">You have a 5’ bonus to Speed, which is doubled during the first Round of Combat, and increases by 5’ every 4 Levels.</span></p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -261,7 +261,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "Goes Berserk when you take damage or attack, for 1 minute. Berserk ends if you finish a Turn without attacking or taking damage since your last Turn.",
+      "description": "<p>Goes Berserk when you take damage or attack. Berserk ends if your Turn ends without attacking or taking damage since your last Turn.</p>",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],
@@ -447,7 +447,7 @@
       "_key": "!items.effects!qONUTXY8GwqSEoDw.pbYyQKBbtv3zj9Ri"
     },
     {
-      "name": "Murder Mode: Immunities",
+      "name": "Wrath",
       "origin": "Compendium.vagabond.classes.Item.qONUTXY8GwqSEoDw",
       "img": "icons/svg/aura.svg",
       "_id": "oUae56SA8i61Evaj",
@@ -455,20 +455,8 @@
       "system": {
         "changes": [
           {
-            "key": "system.statusImmunities",
-            "value": "charmed",
-            "priority": null,
-            "type": "add"
-          },
-          {
-            "key": "system.statusImmunities",
-            "value": "confused",
-            "priority": null,
-            "type": "add"
-          },
-          {
-            "key": "system.statusImmunities",
-            "value": "frightened",
+            "key": "system.rushIgnoresFatigue",
+            "value": "1",
             "priority": null,
             "type": "add"
           }
@@ -488,8 +476,7 @@
       "sort": 0,
       "flags": {
         "vagabond": {
-          "applicationMode": "permanent",
-          "minLevel": 4
+          "applicationMode": "permanent"
         }
       },
       "_stats": {
@@ -509,7 +496,7 @@
       "_key": "!items.effects!qONUTXY8GwqSEoDw.oUae56SA8i61Evaj"
     },
     {
-      "name": "Murder Mode: Fury",
+      "name": "Rip and Tear",
       "origin": "Compendium.vagabond.classes.Item.qONUTXY8GwqSEoDw",
       "img": "icons/svg/aura.svg",
       "_id": "lsYZN7BvBCSIrD5m",
@@ -517,19 +504,19 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.globalExplode",
+            "key": "system.universalWeaponDamageBonus",
+            "value": "(@statuses.berserk) ? floor(@lvl / 4) : 0",
+            "priority": null,
+            "type": "add"
+          },
+          {
+            "key": "system.weaponExplode",
             "value": "(@statuses.berserk) ? 1 : 0",
             "priority": null,
             "type": "add"
           },
           {
-            "key": "system.bonuses.globalExplodeValues",
-            "value": "max",
-            "priority": null,
-            "type": "override"
-          },
-          {
-            "key": "system.bonusPerDamageDie",
+            "key": "system.weaponExplodedDieBonus",
             "value": "(@statuses.berserk) ? floor(@lvl / 4) : 0",
             "priority": null,
             "type": "add"
@@ -621,7 +608,7 @@
       "_key": "!items.effects!qONUTXY8GwqSEoDw.4kCSGer44uGNDaQE"
     },
     {
-      "name": "Rip and Tear",
+      "name": "Rancor",
       "origin": "Compendium.vagabond.classes.Item.qONUTXY8GwqSEoDw",
       "img": "icons/svg/aura.svg",
       "_id": "LIBwZz4adPQgEBnA",
@@ -629,7 +616,7 @@
       "system": {
         "changes": [
           {
-            "key": "system.incomingDamageReductionPerDie",
+            "key": "system.deathOnlyFromFatigue",
             "value": "(@statuses.berserk) ? 1 : 0",
             "priority": null,
             "type": "add"

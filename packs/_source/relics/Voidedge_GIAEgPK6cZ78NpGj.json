@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/weapons/swords/sword-flanged-lightning.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Greatsword that a Being must Bind themselves to to access its Powers, which are as follows:</span></p><ul><li><span class=\"fontstyle2\">(+3) Weapon:</span><span class=\"fontstyle0\"> Deals an extra +3 damage.</span></li><li><span class=\"fontstyle2\">Haste:</span><span class=\"fontstyle0\"> (1/Day) For 1 Minute, the Wielder's Speed is doubled, they gain Favor on Reflex Saves, and can take a second Action each Round.</span></li><li><span class=\"fontstyle2\">Lifesteal:</span><span class=\"fontstyle0\"> Killing a foe with it heals the Wielder for 4 (d8) HP. If the slain foe is an Artificial or Undead Being, it instead deals 4 (d8) damage to the Wielder.</span></li><li><span class=\"fontstyle2\">Resolve:</span><span class=\"fontstyle0\"> The Wielder is Immune to Charmed and Frightened.</span></li><li><span class=\"fontstyle2\">Sense Life:</span><span class=\"fontstyle0\"> Detects Small and larger living Beings within Far.</span></li><li><span class=\"fontstyle2\">Soul Eater:</span><span class=\"fontstyle0\"> It devours the soul of foes it slays. Those who have their soul eaten can't be resurrected unless a wish is granted to do so.</span></li></ul>",
+    "description": "<p><strong>(+3) Weapon:</strong> +3 bonus to its damage die.</p><p><strong>Haste (1/Day):</strong> For 1 Minute, the Bound Being's Speed is doubled, they have Favor on Reflex Saves, and they can take another Action each Round.</p><p><strong>Lifesteal:</strong> Killing a foe with it heals the Bound Being for 4 (d8) HP. If the slain foe is an Artificial or Undead, it instead deals 4 (d8) damage to the Bound Being.</p><p><strong>Resolve:</strong> The Bound Being is Immune to Charmed and Frightened.</p><p><strong>Sense Life:</strong> The Bound Being can perceive any living Beings within Far.</p><p><strong>Soul Eater:</strong> Those killed by it can't be resurrected except by a granted wish.</p>",
     "equipmentType": "weapon",
     "locked": true,
     "equipped": false,
@@ -117,7 +117,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>Deals an extra +3 damage.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],
@@ -166,7 +166,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>The Wielder is Immune to Charmed and Frightened.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],

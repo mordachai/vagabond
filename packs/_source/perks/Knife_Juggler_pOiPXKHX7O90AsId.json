@@ -3,7 +3,7 @@
   "type": "perk",
   "img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
   "system": {
-    "description": "<p>You treat 1H Thrown Weapons as 0 Slots for occupying your Slots, and your attacks with them aren’t Hindered by Targeting out to Far.</p>",
+    "description": "<p>Your unequipped 1H Thrown Weapons count as 0 Slot Items, and Targeting out to Far doesn’t Hinder your attacks with them.</p>",
     "prerequisites": {
       "stats": [
         {

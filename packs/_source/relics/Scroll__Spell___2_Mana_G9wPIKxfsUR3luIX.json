@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/sundries/scrolls/scroll-writing-tan.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Can be read to produce the Casting of a Spell, with the reader declaring the Target(s). Doing so costs no Mana, doesn't require a Check, and causes the scroll to vaporize.</span></p><p><span class=\"fontstyle0\">Crafting a Spell Scroll requires that the crafter knows the Spell and would be able to perform that Casting of it when crafting it, and can be done with the Study activity.</span></p>",
+    "description": "<p>Produces the casting of a Spell with the reader declaring the Target(s), costing no Mana and without a Check. The Scroll then vaporizes.</p><p>Crafting a Spell Scroll requires knowing the Spell, being able to perform that casting, and can be done with the Study activity.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -29,7 +29,18 @@
     "gearCategory": "",
     "alchemicalType": "",
     "lore": "Relic Parchment (Consumable)",
-    "isConsumable": true
+    "isConsumable": true,
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": false,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": true,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
   },
   "effects": [],
   "folder": "Vn5EILQwBIyOgY0A",

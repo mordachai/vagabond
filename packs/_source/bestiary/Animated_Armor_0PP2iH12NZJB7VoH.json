@@ -55,7 +55,7 @@
     "abilities": [
       {
         "name": "Antimagic Vulnerability",
-        "description": "It is Dazed for Cd4 if affected by the Dispel Spell or other antimagic."
+        "description": "It is Dazed (Cd4) if affected by the Dispel Spell or other antimagic."
       },
       {
         "name": "Immutable",

@@ -204,6 +204,18 @@
           <p class='notes'>{{localize "VAGABOND.Item.Spell.FIELDS.critNoFocus.hint"}}</p>
         </div>
         <div class='form-group'>
+          <label class='checkbox-label'>
+            <input type='checkbox' name='system.critDoublesLevel' {{#if system.critDoublesLevel}}checked{{/if}} data-dtype='Boolean' />
+            <span>{{localize "VAGABOND.Item.Spell.FIELDS.critDoublesLevel.label"}}</span>
+          </label>
+          <p class='notes'>{{localize "VAGABOND.Item.Spell.FIELDS.critDoublesLevel.hint"}}</p>
+        </div>
+        <div class='form-group'>
+          <label class='resource-label'>{{localize "VAGABOND.Item.Spell.FIELDS.damageDieStep.label"}}</label>
+          <input type='number' name='system.damageDieStep' value='{{system.damageDieStep}}' min='-3' max='3' step='1' data-dtype='Number' />
+          <p class='notes'>{{localize "VAGABOND.Item.Spell.FIELDS.damageDieStep.hint"}}</p>
+        </div>
+        <div class='form-group'>
           <label class='resource-label'>{{localize "VAGABOND.Item.Spell.FIELDS.focusUpkeep.label"}}</label>
           <input type='number' name='system.focusUpkeep.mana' value='{{system.focusUpkeep.mana}}' min='0' step='1' data-dtype='Number' />
           <p class='notes'>{{localize "VAGABOND.Item.Spell.FIELDS.focusUpkeep.hint"}}</p>
@@ -249,7 +261,7 @@
         </div>
         <div class='form-group'>
           <label class='resource-label'>{{localize "VAGABOND.Item.Spell.FIELDS.conjure.budget.label"}}</label>
-          <input type='text' name='system.conjure.budget' value='{{system.conjure.budget}}' placeholder='max(1, floor(@lvl / 2))' />
+          <input type='text' name='system.conjure.budget' value='{{system.conjure.budget}}' placeholder='@lvl + @upcast' />
           <p class='notes'>{{localize "VAGABOND.Item.Spell.FIELDS.conjure.budget.hint"}}</p>
         </div>
         {{/if}}
@@ -273,6 +285,11 @@
             <input type='number' name='system.conjure.maxCost.copper' value='{{system.conjure.maxCost.copper}}' min='0' step='1' data-dtype='Number' data-tooltip='{{localize "VAGABOND.Currency.Copper.abbr"}}' />
           </div>
           <p class='notes'>{{localize "VAGABOND.Item.Spell.FIELDS.conjure.maxCost.hint"}}</p>
+        </div>
+        <div class='form-group'>
+          <label class='resource-label'>{{localize "VAGABOND.Item.Spell.FIELDS.conjure.maxValue.label"}}</label>
+          <input type='text' name='system.conjure.maxValue' value='{{system.conjure.maxValue}}' placeholder='max(2, 5 * @upcast)' />
+          <p class='notes'>{{localize "VAGABOND.Item.Spell.FIELDS.conjure.maxValue.hint"}}</p>
         </div>
         {{/if}}
 
@@ -301,6 +318,11 @@
           <label class='resource-label'>{{localize "VAGABOND.Item.Spell.FIELDS.surface.enterDamage.label"}}</label>
           <input type='text' name='system.surface.enterDamage' value='{{system.surface.enterDamage}}' placeholder='d6' />
           <p class='notes'>{{localize "VAGABOND.Item.Spell.FIELDS.surface.enterDamage.hint"}}</p>
+        </div>
+        <div class='form-group'>
+          <label class='resource-label'>{{localize "VAGABOND.Item.Spell.FIELDS.surface.turnStartDamage.label"}}</label>
+          <input type='text' name='system.surface.turnStartDamage' value='{{system.surface.turnStartDamage}}' placeholder='d6' />
+          <p class='notes'>{{localize "VAGABOND.Item.Spell.FIELDS.surface.turnStartDamage.hint"}}</p>
         </div>
         <div class='form-group'>
           <label class='resource-label'>{{localize "VAGABOND.Item.Spell.FIELDS.surface.turnEndDamage.label"}}</label>

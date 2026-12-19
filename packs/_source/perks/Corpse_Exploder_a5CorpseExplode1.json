@@ -1,22 +1,24 @@
 {
-  "name": "Infesting Burst",
+  "name": "Corpse Exploder",
   "type": "perk",
   "img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
   "system": {
-    "description": "<p>When you create an Undead with Raise, you can choose to raise them up as a Boomer (p. 181).</p>",
+    "description": "<p>You can Cast to Target a corpse or Undead you have created and spend 2 Mana to either:</p><ul><li><p>Cause it to explode, using your Cast Check. This deals 2d6! damage to all within Near and they are Sickened (Cd4 damage).</p></li><li><p>Give it the Boom Action from the Boomer Zombie (p. 181).</p></li></ul>",
     "prerequisites": {
       "stats": [],
       "statOrGroups": [],
       "trainedSkills": [],
       "trainedSkillOrGroups": [],
       "spells": [
+        "Compendium.vagabond.spells.Item.0SVJ6QW8j6i3JkGe",
         "Compendium.vagabond.spells.Item.GaL1pCOL67Vf586b"
       ],
       "spellOrGroups": [],
       "hasAnySpell": false,
       "resources": [],
       "resourceOrGroups": []
-    }
+    },
+    "action": {}
   },
   "effects": [],
   "folder": null,
@@ -27,16 +29,16 @@
     "exportSource": null,
     "coreVersion": "13.351",
     "systemId": "vagabond",
-    "systemVersion": "2.8.0",
-    "createdTime": 1765021523595,
-    "modifiedTime": 1769600579152,
+    "systemVersion": "4.0.0",
+    "createdTime": 1797700000000,
+    "modifiedTime": 1797700000000,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {
     "default": 0,
-    "13p65OEadZSZVLRk": 3
+    "vJkLjvlErdx6ZHoC": 3
   },
-  "_id": "XHMK2NVz58trGLKR",
+  "_id": "a5CorpseExplode1",
   "sort": 6300000,
-  "_key": "!items!XHMK2NVz58trGLKR"
+  "_key": "!items!a5CorpseExplode1"
 }

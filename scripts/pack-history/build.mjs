@@ -22,6 +22,16 @@ const SOURCE = 'packs/_source';
 const OUT = resolve(root, 'assets/pack-history.json');
 // Shop stock is a snapshot of other packs' items; those sync through their own source
 const SKIP_PACKS = new Set(['stores', 'macro-scripts', 'fx-macros']);
+// Effect ids corrected in the packs (17 characters, invalid in Foundry → 16): old versions count under the new id,
+// so the field history and first-seen time carry over and the sync never adds the effect a second time.
+const RENAMED_IDS = {
+  sKiRmReflexPen001: 'sKiRmReflexPen01',
+  sKiRmSpeedBonus001: 'sKiRmSpeedBonu01',
+  dUsTkNuCkLeDie001: 'dUsTkNuCkLeDie01',
+  dUsTkNuCkLeExp001: 'dUsTkNuCkLeExp01',
+  InfravDarksight01: 'InfravDarksight1',
+};
+const RENAMED_RE = new RegExp(Object.keys(RENAMED_IDS).join('|'), 'g');
 const git = (args, opts = {}) => execFileSync('git', args, { cwd: root, maxBuffer: 1 << 30, ...opts });
 
 // ── versions: pack commits (oldest first) + working tree ────────────────────────────────────────────────────────
@@ -77,7 +87,7 @@ function explode(path, blob) {
   const docs = [];
   if (SKIP_PACKS.has(pack)) { exploded.set(blob, docs); return docs; }
   let data = null;
-  try { data = JSON.parse(texts.get(blob) ?? 'null'); } catch { data = null; }
+  try { data = JSON.parse((texts.get(blob) ?? 'null').replace(RENAMED_RE, id => RENAMED_IDS[id])); } catch { data = null; }
   const visit = (doc) => {
     const key = keyFromSourceKey(doc?._key);
     if (!key) return;

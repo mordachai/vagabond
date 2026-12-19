@@ -3,7 +3,7 @@
   "type": "perk",
   "img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
   "system": {
-    "description": "<p>When a Close Ally would be dealt damage due to a failed Reflex Save while you have a Defense Weapon Equipped, you can use the Defense property for them.</p>",
+    "description": "<p>If you have a Defense Weapon Equipped when a Close Ally fails a Reflex Save that didn’t include you as a Target and they take damage, you can use the Defense property for them.</p>",
     "prerequisites": {
       "stats": [
         {
@@ -47,7 +47,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>A Close Ally’s failed Reflex Save (or failed Defense Check) card shows a Protect button for you.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],

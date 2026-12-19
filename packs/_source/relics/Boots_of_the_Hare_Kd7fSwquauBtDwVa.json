@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/equipment/feet/boots-collared-rounded-brown.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Boots adorned with mithral rabbit filigree. The wearer has the following Powers:</span></p><ul><li><span class=\"fontstyle2\">Lesser Speed:</span><span class=\"fontstyle0\"> Their Speed becomes 30' if it was previously lower.</span></li><li><span class=\"fontstyle2\">Jumping II:</span><span class=\"fontstyle0\"> Their horizontal jump distance is multiplied by 3.</span></li></ul>",
+    "description": "<p><strong>Lesser Speed:</strong> Wearer's base Speed becomes 30' if it was previously lower.</p><p><strong>Jumping II:</strong> Wearer's horizontal Jump distance is multiplied by 3.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -28,7 +28,18 @@
     "immunities": [],
     "gearCategory": "",
     "alchemicalType": "",
-    "lore": "Relic Boots"
+    "lore": "Relic Boots",
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": false,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
   },
   "effects": [],
   "folder": null,

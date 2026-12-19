@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/unholy/hand-fire-skeleton-pink.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target becomes a Beast of your choice with HD no higher than your Level for the duration. If the Target is unwilling and its HD are higher than your Level, the Spell fails. During this time, the Target uses:</span></p><ul><li><span class=\"fontstyle0\">The Beast's Speed, Passives, Senses, Armor, Immune, Weak, Actions, and Abilities.</span></li><li><span class=\"fontstyle0\">The Target's HP and, if possible, its Actions and Abilities.</span></li></ul><p><span class=\"fontstyle0\">You must spend 1 Mana on your Turns to Focus on this Spell, even for willing Targets.</span></p>",
+    "description": "<p>For the duration, Targets with HD no higher than your Level and that fit within the delivery are transformed into a Beast with HD no higher than your Level. It then uses:</p><ul><li>The Beast's Speed, Senses, Armor, Immune, Weak, Actions, and Abilities.</li><li>The Target's HP and, if possible, its Actions and Abilities.</li></ul><p>You must spend 1 Mana on your Turns to Focus on this Spell, even for willing Targets.</p><p><strong>Upcast:</strong> Your effective Level for the Cast increases by 1 per Mana spent to upcast.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -24,7 +24,9 @@
       "mana": 1,
       "perTarget": false,
       "onCast": true
-    }
+    },
+    "usesDiceScaling": true,
+    "diceScaleLabel": "Level"
   },
   "effects": [],
   "folder": null,
@@ -37,7 +39,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

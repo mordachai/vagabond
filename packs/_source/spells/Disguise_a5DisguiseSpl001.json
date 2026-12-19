@@ -1,0 +1,40 @@
+{
+  "name": "Disguise",
+  "type": "spell",
+  "img": "icons/magic/light/explosion-star-glow-silhouette.webp",
+  "system": {
+    "description": "<p>For the duration, Targets that fit entirely in the delivery take on an illusionary appearance of anything of the same size.</p>",
+    "damageType": "-",
+    "duration": "Until your next turn",
+    "crit": "The duration becomes continual.",
+    "favorite": false,
+    "noRollRequired": false,
+    "targetBeings": true,
+    "targetObjects": true,
+    "fxSchool": "psychic",
+    "locked": true,
+    "focusOnCast": true,
+    "critNoFocus": true
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "13.351",
+    "systemId": "vagabond",
+    "systemVersion": "4.0.0",
+    "createdTime": 1797618795967,
+    "modifiedTime": 1797618795967,
+    "lastModifiedBy": "13p65OEadZSZVLRk"
+  },
+  "ownership": {
+    "default": 0,
+    "vJkLjvlErdx6ZHoC": 3
+  },
+  "_id": "a5DisguiseSpl001",
+  "sort": 6000000,
+  "_key": "!items!a5DisguiseSpl001"
+}

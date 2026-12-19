@@ -3,7 +3,7 @@
   "type": "class",
   "img": "icons/magic/nature/root-vine-thorns-poison-green.webp",
   "system": {
-    "description": "<p><strong>Why do birds suddenly appear, every time you are near?</strong></p><p><em>—Karen Carpenter, Close to You</em></p><p>Keepers of the wilderness, druids are mystics of nature that are adopted into beast-kind.</p><h3>Iconic Druids</h3><ul><li><strong>Beast Boy</strong>, <em>DC Comics</em></li><li><strong>Beorn</strong>, <em>The Lord of the Rings</em></li><li><strong>Frank Zhang</strong>, <em>Percy Jackson</em></li><li><strong>Panne</strong>, <em>Fire Emblem Awakening</em></li></ul><h3>Playing Druid</h3><p>The druid is a mid-defense, mixed support and control class with a focus on Casting Spells and shapechanging to powerful beasts.</p><p><strong>Action:</strong> Cast or Beast Attacks<br /><strong>Move:</strong> Midline<br /><strong>Starting Pack:</strong> Hermit<br /><strong>Key Stat:</strong> Awareness<br /><strong>Complexity:</strong> ★★★☆☆<br /><strong>Training:</strong> Mysticism, Survival</p><h3>Class Features</h3><table class=\"NormalTable\"><tbody><tr><td><p><strong>Level</strong></p></td><td><p><strong>Features</strong></p></td><td><p><strong>Spells</strong></p></td><td><p><strong>Mana</strong></p></td><td><p><strong>Cast Max</strong></p></td></tr><tr><td><p>1st</p></td><td><p>Primal Mystic, Feral Shift</p></td><td><p>2</p></td><td><p>2</p></td><td><p>2</p></td></tr><tr><td><p>2nd</p></td><td><p>Savagery (+1)</p></td><td><p>2</p></td><td><p>4</p></td><td><p>2</p></td></tr><tr><td><p>3rd</p></td><td><p>Perk</p></td><td><p>2</p></td><td><p>6</p></td><td><p>3</p></td></tr><tr><td><p>4th</p></td><td><p>Tempest Within (1)</p></td><td><p>3</p></td><td><p>8</p></td><td><p>3</p></td></tr><tr><td><p>5th</p></td><td><p>Perk</p></td><td><p>3</p></td><td><p>10</p></td><td><p>4</p></td></tr><tr><td><p>6th</p></td><td><p>Savagery (+2), Beast Mode</p></td><td><p>3</p></td><td><p>12</p></td><td><p>4</p></td></tr><tr><td><p>7th</p></td><td><p>Perk</p></td><td><p>4</p></td><td><p>14</p></td><td><p>5</p></td></tr><tr><td><p>8th</p></td><td><p>Tempest Within (2)</p></td><td><p>4</p></td><td><p>16</p></td><td><p>5</p></td></tr><tr><td><p>9th</p></td><td><p>Perk</p></td><td><p>4</p></td><td><p>18</p></td><td><p>6</p></td></tr><tr><td><p>10th</p></td><td><p>Savagery (+3), Force of Nature</p></td><td><p>5</p></td><td><p>20</p></td><td><p>6</p></td></tr></tbody></table>",
+    "description": "<p><strong>Why do birds suddenly appear, every time you are near?</strong></p><p><em>—Karen Carpenter, Close to You</em></p><p>Keepers of the wilderness, druids are mystics of nature that are adopted into beast-kind.</p><h3>Iconic Druids</h3><ul><li><strong>Beast Boy</strong>, <em>DC Comics</em></li><li><strong>Beorn</strong>, <em>The Lord of the Rings</em></li><li><strong>Frank Zhang</strong>, <em>Percy Jackson</em></li><li><strong>Panne</strong>, <em>Fire Emblem Awakening</em></li></ul><h3>Playing Druid</h3><p>The druid is a mid-defense, mixed support and control class with a focus on Casting Spells and shapechanging to powerful beasts.</p><p><strong>Action:</strong> Cast or Beast Attacks<br /><strong>Move:</strong> Midline<br /><strong>Starting Pack:</strong> Hermit<br /><strong>Key Stat:</strong> Awareness<br /><strong>Complexity:</strong> ★★★☆☆<br /><strong>Training:</strong> Mysticism, Survival</p><h3>Class Features</h3><table class=\"NormalTable\"><tbody><tr><td><p><strong>Level</strong></p></td><td><p><strong>Features</strong></p></td><td><p><strong>Spells</strong></p></td><td><p><strong>Mana</strong></p></td><td><p><strong>Cast Max</strong></p></td></tr><tr><td><p>1st</p></td><td><p>Primal Mystic, Feral Shift</p></td><td><p>2</p></td><td><p>2</p></td><td><p>2</p></td></tr><tr><td><p>2nd</p></td><td><p>Tempest Within (-1)</p></td><td><p>2</p></td><td><p>4</p></td><td><p>2</p></td></tr><tr><td><p>3rd</p></td><td><p>Perk</p></td><td><p>2</p></td><td><p>6</p></td><td><p>3</p></td></tr><tr><td><p>4th</p></td><td><p>Savagery (+1)</p></td><td><p>3</p></td><td><p>8</p></td><td><p>3</p></td></tr><tr><td><p>5th</p></td><td><p>Perk</p></td><td><p>3</p></td><td><p>10</p></td><td><p>4</p></td></tr><tr><td><p>6th</p></td><td><p>Tempest Within (-2), Beast Mode</p></td><td><p>3</p></td><td><p>12</p></td><td><p>4</p></td></tr><tr><td><p>7th</p></td><td><p>Perk</p></td><td><p>4</p></td><td><p>14</p></td><td><p>5</p></td></tr><tr><td><p>8th</p></td><td><p>Savagery (+2)</p></td><td><p>4</p></td><td><p>16</p></td><td><p>5</p></td></tr><tr><td><p>9th</p></td><td><p>Perk</p></td><td><p>4</p></td><td><p>18</p></td><td><p>6</p></td></tr><tr><td><p>10th</p></td><td><p>Tempest Within (-3), Force of Nature</p></td><td><p>5</p></td><td><p>20</p></td><td><p>6</p></td></tr></tbody></table>",
     "isSpellcaster": true,
     "levelFeatures": [
       {
@@ -36,8 +36,8 @@
       },
       {
         "level": 2,
-        "name": "Savagery (+1)",
-        "description": "<p>The damage you deal with the attacks of Beasts and your effective Level for the purposes of the Polymorph Spell are both increased by 1 now and every 4 Levels hereafter.</p>",
+        "name": "Tempest Within (-1)",
+        "description": "<p>You reduce Cold, Fire, and Shock damage you take by 1. This reduction is increased by 1 every 4 Levels later.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -45,7 +45,7 @@
         "perkAmount": 0,
         "spellAmount": 0,
         "skillChoices": [],
-        "scaleKey": "savagery"
+        "scaleKey": "tempest-within"
       },
       {
         "level": 3,
@@ -61,8 +61,8 @@
       },
       {
         "level": 4,
-        "name": "Tempest Within (1)",
-        "description": "<p>You reduce Cold, Fire, and Shock damage you take by 1 per damage die. This reduction is increased by 1 every 4 Levels hereafter.</p>",
+        "name": "Savagery (+1)",
+        "description": "<p>The attacks you make as Beasts count as Relics.</p><p>Further, you have a +1 bonus to damage you deal with the attacks of Beasts and to your Level for the purposes of the Polymorph Spell. This bonus is increased by 1 every 4 Levels later.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -70,7 +70,7 @@
         "perkAmount": 0,
         "spellAmount": 0,
         "skillChoices": [],
-        "scaleKey": "tempest-within"
+        "scaleKey": "savagery"
       },
       {
         "level": 5,
@@ -86,8 +86,8 @@
       },
       {
         "level": 6,
-        "name": "Savagery (+2)",
-        "description": "<p>The damage you deal with the attacks of Beasts and your effective Level for the purposes of the Polymorph Spell are both increased by 1 now and every 4 Levels hereafter.</p>",
+        "name": "Tempest Within (-2)",
+        "description": "<p>You reduce Cold, Fire, and Shock damage you take by 1. This reduction is increased by 1 every 4 Levels later.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -95,12 +95,12 @@
         "perkAmount": 0,
         "spellAmount": 0,
         "skillChoices": [],
-        "scaleKey": "savagery"
+        "scaleKey": "tempest-within"
       },
       {
         "level": 6,
         "name": "Beast Mode",
-        "description": "<p>The attacks you make as Beasts ignore Immune to non-Relic damage.</p><p>Further, when you are the sole Target of a casting of your Polymorph Spell, you can make the duration continual (p. 10).</p>",
+        "description": "<p>When you are the sole Target of a casting of your Polymorph Spell, you can make the duration continual (p. 10).</p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -123,8 +123,8 @@
       },
       {
         "level": 8,
-        "name": "Tempest Within (2)",
-        "description": "<p>You reduce Cold, Fire, and Shock damage you take by 1 per damage die. This reduction is increased by 1 every 4 Levels hereafter.</p>",
+        "name": "Savagery (+2)",
+        "description": "<p>The attacks you make as Beasts count as Relics.</p><p>Further, you have a +1 bonus to damage you deal with the attacks of Beasts and to your Level for the purposes of the Polymorph Spell. This bonus is increased by 1 every 4 Levels later.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -132,7 +132,7 @@
         "perkAmount": 0,
         "spellAmount": 0,
         "skillChoices": [],
-        "scaleKey": "tempest-within"
+        "scaleKey": "savagery"
       },
       {
         "level": 9,
@@ -148,8 +148,8 @@
       },
       {
         "level": 10,
-        "name": "Savagery (+3)",
-        "description": "<p>The damage you deal with the attacks of Beasts and your effective Level for the purposes of the Polymorph Spell are both increased by 1 now and every 4 Levels hereafter.</p>",
+        "name": "Tempest Within (-3)",
+        "description": "<p>You reduce Cold, Fire, and Shock damage you take by 1. This reduction is increased by 1 every 4 Levels later.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -157,12 +157,12 @@
         "perkAmount": 0,
         "spellAmount": 0,
         "skillChoices": [],
-        "scaleKey": "savagery"
+        "scaleKey": "tempest-within"
       },
       {
         "level": 10,
         "name": "Force of Nature",
-        "description": "<p>Once per Shift, if you are reduced to 0 HP, you can polymorph into a Beast and regain HP equal to that shown in its Statblock.</p>",
+        "description": "<p>Once per Shift, if you are reduced to 0 HP, you polymorph into a Beast and regain the HP in its Statblock.</p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -298,8 +298,58 @@
       "system": {
         "changes": [
           {
-            "key": "system.incomingDamageReductionPerDieByType",
-            "value": "cold,fire,shock: floor(@lvl / 4)",
+            "key": "system.incomingDamageReductionByType",
+            "value": "cold,fire,shock: 1 + floor((@lvl - 2) / 4)",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "permanent",
+          "minLevel": 2
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "5.44.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "createdTime": 1791400000000,
+        "modifiedTime": 1791400000000,
+        "lastModifiedBy": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!YhELwGaQYbFGoKAB.tEmPeStWiThIn001"
+    },
+    {
+      "name": "Savagery: Damage",
+      "origin": "Compendium.vagabond.classes.Item.YhELwGaQYbFGoKAB",
+      "img": "icons/svg/aura.svg",
+      "_id": "sAvAgErYdMg00001",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.beastDamageBonus",
+            "value": "floor(@lvl / 4)",
             "priority": null,
             "type": "add"
           }
@@ -337,56 +387,6 @@
       "start": null,
       "showIcon": 1,
       "folder": null,
-      "_key": "!items.effects!YhELwGaQYbFGoKAB.tEmPeStWiThIn001"
-    },
-    {
-      "name": "Savagery: Damage",
-      "origin": "Compendium.vagabond.classes.Item.YhELwGaQYbFGoKAB",
-      "img": "icons/svg/aura.svg",
-      "_id": "sAvAgErYdMg00001",
-      "type": "base",
-      "system": {
-        "changes": [
-          {
-            "key": "system.beastDamageBonus",
-            "value": "1 + floor((@lvl - 2) / 4)",
-            "priority": null,
-            "type": "add"
-          }
-        ]
-      },
-      "disabled": false,
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "description": "",
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "flags": {
-        "vagabond": {
-          "applicationMode": "permanent",
-          "minLevel": 2
-        }
-      },
-      "_stats": {
-        "coreVersion": "14.361",
-        "systemId": "vagabond",
-        "systemVersion": "5.44.0",
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null,
-        "createdTime": 1791400000000,
-        "modifiedTime": 1791400000000,
-        "lastModifiedBy": null
-      },
-      "start": null,
-      "showIcon": 1,
-      "folder": null,
       "_key": "!items.effects!YhELwGaQYbFGoKAB.sAvAgErYdMg00001"
     },
     {
@@ -399,7 +399,7 @@
         "changes": [
           {
             "key": "system.polymorphLevelBonus",
-            "value": "1 + floor((@lvl - 2) / 4)",
+            "value": "floor(@lvl / 4)",
             "priority": null,
             "type": "add"
           }
@@ -420,7 +420,7 @@
       "flags": {
         "vagabond": {
           "applicationMode": "permanent",
-          "minLevel": 2
+          "minLevel": 4
         }
       },
       "_stats": {
@@ -440,7 +440,7 @@
       "_key": "!items.effects!YhELwGaQYbFGoKAB.sAvAgErYlVl00001"
     },
     {
-      "name": "Beast Mode: Ignore Immune",
+      "name": "Savagery: Relic Attacks",
       "origin": "Compendium.vagabond.classes.Item.YhELwGaQYbFGoKAB",
       "img": "icons/svg/aura.svg",
       "_id": "bEaStMoDeImM0001",
@@ -448,7 +448,7 @@
       "system": {
         "changes": [
           {
-            "key": "system.beastIgnoreImmune",
+            "key": "system.beastAttacksAreRelics",
             "value": "true",
             "priority": null,
             "type": "override"
@@ -470,7 +470,7 @@
       "flags": {
         "vagabond": {
           "applicationMode": "permanent",
-          "minLevel": 6
+          "minLevel": 4
         }
       },
       "_stats": {
@@ -538,6 +538,57 @@
       "showIcon": 1,
       "folder": null,
       "_key": "!items.effects!YhELwGaQYbFGoKAB.bEaStMoDeCoN0001"
+    },
+    {
+      "name": "Force of Nature: Auto",
+      "origin": "Compendium.vagabond.classes.Item.YhELwGaQYbFGoKAB",
+      "img": "icons/svg/aura.svg",
+      "_id": "drForceAutoA5001",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.forceOfNatureTrigger",
+            "value": "true",
+            "priority": null,
+            "type": "override"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "Dropping to 0 HP posts the Force of Nature button in chat (Metamorph module).",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "permanent",
+          "minLevel": 10,
+          "switchable": true
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "5.44.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "createdTime": 1791400000000,
+        "modifiedTime": 1791400000000,
+        "lastModifiedBy": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!YhELwGaQYbFGoKAB.drForceAutoA5001"
     }
   ],
   "folder": null,

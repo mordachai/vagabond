@@ -1,22 +1,22 @@
-import { VagabondRollBuilder } from './roll-builder.mjs';
 import { NpcSenses } from './npc-senses.mjs';
 import { macroNotify } from './item-macro.mjs';
 import { SystemFolders } from './system-folders.mjs';
 import { isActiveGM } from './gm-relay.mjs';
-import { FeatureRules } from './feature-rules.mjs';
+import { SpellLevel } from './spell-level.mjs';
 import { VagabondChatCard } from './chat-card.mjs';
 import { ItemChatCards } from './item-chat-cards.mjs';
 
 /**
- * Raise Spell — "Corpses in the area of non-Artificial or Undead Beings with cumulative HD no higher than your
- * Level rise as an Undead under your control for the duration. Afterward, any Undead you raised this way die and
- * can't be raised by this Spell again. You can command your raised Undead when you Focus on this Cast, using your
- * Cast Skill for Checks they make." Changes: it is an Undead; Darksight, Immune to Poison, Weak to Silvered
- * Weapons, can't be Sickened.
+ * Raise Spell (Alpha 5) — "Animates corpses of non-Artificial, non-Undead Beings within the delivery for the
+ * duration, under your control (see Controlling Spell Beings (p. 93)). The total HD of the corpses can be no higher
+ * than your Level. They use their statblocks, but are now Undead with Darksight and are Immune to Poison and
+ * Sickened. Upcast: Your Level for the Cast increases by 1 per Mana spent to upcast." The Level is
+ * `SpellLevel.castLevel` (Level + the dice-scaling dice past the first). A4's "Weak to Silvered" and "afterward they
+ * die and can't be raised again" are gone: a corpse can rise again once it is a corpse again.
  *
  * Cast gate (`registerCastGate('spell.raise')`, before any roll or Mana): Living Targets and corpses that can't
- * rise (Artificial / Undead, already raised once, a player's Character) are ignored; the Cast is blocked only
- * when no corpse can rise, or none fits within the caster's Level.
+ * rise (Artificial / Undead, a raised Undead not yet put back by Clean Up, a player's Character) are ignored; the
+ * Cast is blocked only when no corpse can rise, or none fits within the Level for the Cast.
  *
  * Hit macro `system:spell.raise` (runAsGM): corpses rise in Target order while the cumulative HD (NPCs) / Level
  * (Characters) stays within the caster's Level; the rest are listed "too strong". Each raised corpse becomes a
@@ -26,16 +26,17 @@ import { ItemChatCards } from './item-chat-cards.mjs';
  * copy; `flags.vagabond.raised` keeps what is needed to put the corpse back.
  *
  * Afterward (`release`, active GM): when the "Raise: Undead" effect goes (Focus dropped or removed by hand) or
- * the Undead is Dead again, it stays Dead, flagged `raiseSpent` (black skull on the token). `cleanup()` (GM, Vagabond
- * Tools scene button / API) later puts its tokens back on the original actor and deletes the copy.
+ * the Undead is Dead again, it is a corpse again: Dead, the copy flagged `raiseSpent` (black skull on the token).
+ * `cleanup()` (GM, Vagabond Tools scene button / API) later puts its tokens back on the original actor (a corpse
+ * that can rise again) and deletes the copy.
  *
- * Command: an action of a commanded Being (`flags.vagabond.commandedBy`) is a Check with the caster's Cast Skill
- * while the caster Focuses on the Cast (`rollCommandCheck`, used by ItemChatCards.npcAction).
+ * Command = Controlling Spell Beings (`SpellBeings`, `flags.vagabond.commandedBy = {casterUuid, spellId}`): Checks
+ * with the caster's Cast Skill while the caster Focuses on the Cast, one Action per Round, 1 Mana per extra Action.
  */
 export class RaiseHelper {
 
   static COMMAND = 'system:spell.raise';
-  /** Being types whose corpses never rise ("non-Artificial or Undead"). */
+  /** Being types whose corpses never rise ("non-Artificial, non-Undead Beings"). */
   static BLOCKED_TYPES = ['Artificials', 'Undead'];
 
   static #releasing = new Set();
@@ -58,13 +59,16 @@ export class RaiseHelper {
 
   /** HD of an NPC, Level of anyone else. */
   static rankOf(actor) {
-    if (actor.type === 'npc') return Number(actor.system.hd) || 0;
-    return Number(actor.system.attributes?.level?.value) || 0;
+    return SpellLevel.rankOf(actor);
   }
 
-  /** This corpse already rose once (token or, for a linked actor, the actor). */
+  /**
+   * The token shows a raised Undead whose Raise ended (black skull until Clean Up). Only the Undead Army copy counts:
+   * Alpha 4 marked corpses `raiseSpent` for good; Alpha 5 lets them rise again, so those old marks mean nothing.
+   */
   static isSpent(tokenDoc) {
-    return !!(tokenDoc.getFlag('vagabond', 'raiseSpent') || tokenDoc.actor?.getFlag('vagabond', 'raiseSpent'));
+    const actor = tokenDoc?.actor;
+    return !!(actor?.getFlag('vagabond', 'raised') && actor.getFlag('vagabond', 'raiseSpent'));
   }
 
   /**
@@ -76,7 +80,8 @@ export class RaiseHelper {
     const actor = tokenDoc?.actor;
     if (!actor || !['npc', 'character'].includes(actor.type)) return 'notBeing';
     if (!actor.statuses?.has('dead')) return 'alive';
-    if (this.isSpent(tokenDoc) || actor.getFlag('vagabond', 'raised')) return 'spent';
+    // A raised Undead (or its corpse waiting for Clean Up) is a copy: put back first, then it can rise again
+    if (actor.getFlag('vagabond', 'raised')) return 'spent';
     if (actor.type === 'character' && actor.hasPlayerOwner) return 'player';
     if (this.BLOCKED_TYPES.includes(this.beingTypeOf(actor))) return 'beingType';
     return null;
@@ -111,12 +116,13 @@ export class RaiseHelper {
 
 
   /** Cast gate: block the Cast (before any roll or Mana) only when no Target corpse can rise. */
-  static castGate({ actor, tokens }) {
-    // Corpses that can't rise (Artificial / Undead, already raised, a player's Character) are ignored like
+  static castGate({ actor, spell, state, tokens }) {
+    // Corpses that can't rise (Artificial / Undead, a raised copy, a player's Character) are ignored like
     // the living, so an area full of them needs no deselecting
-    const { rise, tooStrong } = this.plan(this.#docs(tokens), this.rankOf(actor));
+    const level = SpellLevel.castLevel(actor, spell, { dice: state?.damageDice });
+    const { rise, tooStrong } = this.plan(this.#docs(tokens), level);
     if (!rise.length && !tooStrong.length) return game.i18n.localize('VAGABOND.Raise.NoCorpse');
-    if (!rise.length) return game.i18n.format('VAGABOND.Raise.NoneFit', { level: this.rankOf(actor) });
+    if (!rise.length) return game.i18n.format('VAGABOND.Raise.NoneFit', { level });
     return null;
   }
 
@@ -130,7 +136,7 @@ export class RaiseHelper {
     const caster = scope?.actor;
     if (!caster) return;
     const spell = scope?.item?.id ? scope.item : null;
-    const level = this.rankOf(caster);
+    const level = SpellLevel.fromScope(scope);
     const { rise, tooStrong } = this.plan(this.#docs(scope?.targets), level);
     if (!rise.length && !tooStrong.length) {
       return macroNotify('warn', game.i18n.localize('VAGABOND.Raise.NoCorpse'));
@@ -187,8 +193,10 @@ export class RaiseHelper {
       name: doc.name, actorLink: true, disposition, texture: { src: doc.texture.src },
     }, { inplace: false });
     data.flags ??= {};
+    // An Alpha 4 "can't rise again" mark or a leftover way back never rides into the new Undead
+    const { raiseSpent: _spent, raisedFrom: _from, ...ownFlags } = data.flags.vagabond ?? {};
     data.flags.vagabond = {
-      ...(data.flags.vagabond ?? {}),
+      ...ownFlags,
       raised: {
         casterUuid: caster.uuid,
         spellId: stamp.spellId,
@@ -202,7 +210,9 @@ export class RaiseHelper {
     const undead = await Actor.implementation.create(data);
     // The token keeps its way back too, so Clean Up still finds the corpse if the copy is deleted by hand
     const raisedFrom = { sourceActorId: doc.actorId, wasLinked: !!doc.actorLink, disposition: doc.disposition };
-    await doc.update({ actorId: undead.id, actorLink: true, disposition, 'flags.vagabond.raisedFrom': raisedFrom });
+    await doc.update({
+      actorId: undead.id, actorLink: true, disposition, 'flags.vagabond.raisedFrom': raisedFrom, 'flags.vagabond.-=raiseSpent': null,
+    });
     await this.#setDefeated(doc, false);
     await undead.createEmbeddedDocuments('ActiveEffect', [this.#undeadEffect(source.type, spell, stamp)]);
 
@@ -260,7 +270,8 @@ export class RaiseHelper {
   /* -------------------------------------------- */
 
   /**
-   * The raised Undead dies and can't be raised again: Dead, `raiseSpent` (black skull), no longer commanded.
+   * The Raise ended (or the Undead died): a corpse again — Dead, `raiseSpent` on the copy (black skull until Clean
+   * Up), no longer commanded.
    * Nothing is swapped or deleted here — mid-combat token / actor swaps break open sheets, the tracker and
    * pending updates. The GM puts the corpses back with `cleanup()` (Vagabond Tools button, or
    * `game.vagabond.raise.cleanup()`).
@@ -331,14 +342,14 @@ export class RaiseHelper {
     ui.notifications.info(game.i18n.format('VAGABOND.Raise.CleanedUp', { restored, removed }));
   }
 
-  /** One token back to its original actor, as a corpse that can't rise again. */
+  /** One token back to its original actor, as a corpse (it can rise again: Alpha 5). */
   static async #restoreToken(t, source, from) {
     // actorId + link only: writing `delta` in the same update fails in core (EmbeddedCollectionDeltaField)
     await t.update({
       actorId: source.id, actorLink: !!from.wasLinked, disposition: from.disposition ?? t.disposition,
-      'flags.vagabond.raiseSpent': true, 'flags.vagabond.-=raisedFrom': null,
+      'flags.vagabond.-=raiseSpent': null, 'flags.vagabond.-=raisedFrom': null,
     });
-    if (from.wasLinked) await source.setFlag('vagabond', 'raiseSpent', true);
+    if (from.wasLinked && source.getFlag('vagabond', 'raiseSpent')) await source.unsetFlag('vagabond', 'raiseSpent');
     const actor = t.actor;
     if (!actor) return;
     if (!from.wasLinked) await actor.update({ 'system.health.value': 0 });
@@ -348,16 +359,6 @@ export class RaiseHelper {
 
   /** Register the hooks. Synchronous, called once at module load. */
   static registerHooks() {
-    // A commanded Being's action is a Check with the caster's Cast Skill while the caster Focuses on the Cast;
-    // not Focusing: no command, the card says so
-    FeatureRules.on('npcActionCheck', async (actor, target, attackType) => {
-      const cmd = this.commander(actor);
-      if (!cmd) return null;
-      if (!cmd.focusing) {
-        return { tag: { label: game.i18n.format('VAGABOND.Raise.NotCommanded', { caster: cmd.caster.name }), cssClass: 'tag-standard' } };
-      }
-      return { check: await this.rollCommandCheck(actor, cmd, target, attackType) };
-    });
     // "Raise: Undead" removed (Focus dropped → SpellTrackerHelper clears it, or by hand)
     Hooks.on('deleteActiveEffect', (effect) => {
       if (!effect.flags?.vagabond?.raiseUndead) return;
@@ -371,54 +372,4 @@ export class RaiseHelper {
       if (actor?.documentName === 'Actor' && actor.getFlag('vagabond', 'raised')) this.release(actor);
     });
   }
-
-  /* -------------------------------------------- */
-  /*  Command (Checks with the caster's Cast Skill) */
-  /* -------------------------------------------- */
-
-  /**
-   * Who commands this Being. `focusing` = the caster Focuses on the Cast (required to command).
-   * @returns {{caster: Actor, skillKey: string|null, focusing: boolean}|null}
-   */
-  static commander(actor) {
-    const cmd = actor?.getFlag?.('vagabond', 'commandedBy');
-    if (!cmd?.casterUuid) return null;
-    const caster = fromUuidSync(cmd.casterUuid);
-    if (!caster) return null;
-    const focusing = !cmd.spellId || (caster.system.focus?.spellIds ?? []).includes(cmd.spellId);
-    return { caster, skillKey: caster.system.classData?.manaSkill ?? null, focusing };
-  }
-
-  /**
-   * The Check a commanded Being makes for an action: the caster's Cast Skill (Difficulty, roll bonuses, crit
-   * range); Favor / Hinder from the Being's own statuses and the target votes.
-   * @param {Actor} actor - the commanded Being
-   * @param {{caster: Actor, skillKey: string}} cmd
-   * @param {Actor|null} target - first Target
-   * @param {string} attackType
-   * @returns {Promise<{roll: Roll, difficulty: number, isHit: boolean, isCritical: boolean, label: string}|null>}
-   */
-  static async rollCommandCheck(actor, cmd, target, attackType) {
-    const skill = cmd.skillKey ? cmd.caster.system.skills?.[cmd.skillKey] : null;
-    if (!skill) return null;
-    const rollData = cmd.caster.getRollData();
-    const favorHinder = VagabondRollBuilder.mergeFavorHinder(
-      actor.system.favorHinder || 'none',
-      ...VagabondRollBuilder.targetingVotes(actor, target, { melee: attackType === 'melee' }),
-    );
-    const roll = await VagabondRollBuilder.buildAndEvaluateD20WithRollData(rollData, favorHinder);
-    const d20 = roll.terms.find(t => t.faces === 20)?.results?.[0]?.result ?? 0;
-    return {
-      roll,
-      difficulty: skill.difficulty,
-      isHit: roll.total >= skill.difficulty,
-      isCritical: d20 >= VagabondRollBuilder.calculateCritThreshold(rollData, cmd.skillKey),
-      label: game.i18n.format('VAGABOND.Raise.CheckLabel', { skill: skill.label, caster: cmd.caster.name }),
-    };
-  }
-
-  /* -------------------------------------------- */
-  /*  Migration                                   */
-  /* -------------------------------------------- */
-
 }

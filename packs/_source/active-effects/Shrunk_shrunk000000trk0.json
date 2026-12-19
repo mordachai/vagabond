@@ -50,7 +50,7 @@
     "expiry": null,
     "expired": false
   },
-  "description": "<ul><li>Damage dice one size smaller (character weapons and Spells)</li><li>Ends when the caster stops Focusing</li><li data-manual>Size one smaller</li><li data-manual>NPC action damage dice one size smaller</li></ul>",
+  "description": "<ul><li>Damage dice one size smaller (character weapons and Spells)</li><li>Ends when the caster stops Focusing; on a Crit it lasts Cd6 Rounds instead (no Focus)</li><li data-manual>Size one smaller</li><li data-manual>NPC attack damage dice one size smaller</li></ul>",
   "origin": null,
   "tint": "#ffffff",
   "transfer": false,
@@ -71,7 +71,7 @@
     "systemId": "vagabond",
     "systemVersion": "5.5.0",
     "createdTime": 1778279425909,
-    "modifiedTime": 1778279425909,
+    "modifiedTime": 1797618983603,
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null,

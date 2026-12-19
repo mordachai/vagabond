@@ -1,18 +1,27 @@
-"""Extract Appendix C (Build Guides) from the Alpha 4 PDF into build-guides.json.
+"""Extract Appendix C (Build Guides) from the Alpha 5 PDF into build-guides.json.
 
 Usage: python -I scripts/build-guides/extract-from-pdf.py
 Writes scripts/build-guides/build-guides.json (reviewed + committed; generate.mjs reads it).
+
+The Alpha 5 guides still list Perks / Spells the same book removed (user ruling 2026-12-18: drop them, no
+replacement). They are taken out here and kept under "removed" (per Perk level) / "removedSpells", so the
+guide text can say a pick is free.
 """
 import json, re, sys
 from pathlib import Path
 import fitz
 
 ROOT = Path(__file__).resolve().parents[2]
-PDF = ROOT / 'docs' / 'Vagabond - Core Rulebook v3 Alpha 4 [Interactive PDF].pdf'
+PDF = ROOT / 'docs' / 'Vagabond - Core Rulebook v3 Alpha 5 [Interactive PDF].pdf'
 OUT = Path(__file__).resolve().parent / 'build-guides.json'
 
 STAT_KEYS = ['might', 'dexterity', 'awareness', 'reason', 'presence', 'luck']
 LEVEL_RE = re.compile(r'^\d+(st|nd|rd|th)$')
+REMOVED_PERKS = {'Check Hook', 'Chicanery', 'Guardian Angel', 'Infesting Burst', 'Interceptor', 'Mage Slayer'}
+REMOVED_SPELLS = ['Control', 'Exalt', 'Morph']
+# The Barbarian's Level 1 Interceptor was Wrath's grant; Alpha 5 Wrath grants Limit Break instead, so the
+# book's later Limit Break pick (Level 9) is free.
+CLASS_GRANT_SWAPS = {'Barbarian': ('Interceptor', 'Limit Break')}
 NOISE = {'Appendices', 'd4', 'd6', 'd8', 'd10', 'd12'}
 
 d = fitz.open(str(PDF))
@@ -96,7 +105,29 @@ def parse(g):
     out['perks'] = plist
     return out
 
-res = [parse(g) for g in guides]
+def drop_removed(out):
+    swap = CLASS_GRANT_SWAPS.get(out['title'])
+    for p in out['perks']:
+        if swap and p['level'] == 1:
+            p['perks'] = [swap[1] if n == swap[0] else n for n in p['perks']]
+            continue
+        gone = [n for n in p['perks'] if n in REMOVED_PERKS or (swap and n == swap[1])]
+        if gone:
+            p['perks'] = [n for n in p['perks'] if n not in gone]
+            p['removed'] = gone
+    gone = [s for s in REMOVED_SPELLS if re.search(rf'\b{s}\b', out['spells'])]
+    if gone:
+        def keep(part):
+            names = [re.sub(r'^and\s+', '', n.strip()) for n in part.split(',')]
+            names = [n for n in names if n and n not in gone]
+            return ', '.join(names[:-1] + ['and ' + names[-1]]) if len(names) > 1 and ' and ' in part else ', '.join(names)
+        start, _, later = out['spells'].partition(';')
+        m = re.match(r'\s*get\s+(.*?)\s+later', later)
+        out['spells'] = keep(start) + (f'; get {keep(m.group(1))} later' if m else '')
+        out['removedSpells'] = gone
+    return out
+
+res = [drop_removed(parse(g)) for g in guides]
 OUT.write_text(json.dumps(res, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
 print(f'{len(res)} guides -> {OUT}')
 for r in res:

@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/potion-vial-corked-labeled-purple.webp",
   "system": {
-    "description": "<p>For 1 Hour, the consumer gains Telepathy (Far). Using this sense requires Focus, and it is obstructed by dense stone and metal.</p>",
+    "description": "<p>For 1 Hour, the consumer gains Telepathy (Far, Focus), blocked by dense stone and metal.</p>",
     "equipmentType": "alchemical",
     "locked": false,
     "equipped": false,
@@ -35,7 +35,50 @@
     },
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Potion, ESP",
+      "img": "icons/consumables/potions/potion-vial-corked-labeled-purple.webp",
+      "_id": "FwJJ5PYjD92AsU3i",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "esp"
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!ZqO0vavKQtnvjVHF.FwJJ5PYjD92AsU3i"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

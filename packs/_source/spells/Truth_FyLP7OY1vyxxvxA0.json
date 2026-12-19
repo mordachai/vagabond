@@ -3,10 +3,10 @@
   "type": "spell",
   "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target can’t lie for the duration.</span></p>",
+    "description": "<p>For the duration, Targets can't willingly lie, and you can spend 1 Mana to compel it to answer a question when asked. Further, you can see glowing highlights on written words of untruthful information within the delivery.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
-    "crit": "The Target is compelled to answer any questions when asked.",
+    "crit": "",
     "favorite": false,
     "fxSchool": "psychic",
     "locked": true,
@@ -25,7 +25,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

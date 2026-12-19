@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/weapons/daggers/dagger-magical-glowing-blue.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Dagger that a Being must Bind themselves to access its Powers, which are as follows:</span></p><ul><li><span class=\"fontstyle2\">Blinking:</span><span class=\"fontstyle0\"> They can use their Action or skip their Move to teleport to the Item if it is within Far.</span></li><li><span class=\"fontstyle2\">Loyalty:</span><span class=\"fontstyle0\"> They can will it to return to their hand (no Action).</span></li></ul>",
+    "description": "<p><strong>Blinking:</strong> Bound Being can use their Action or skip their Move to teleport it within Far.</p><p><strong>Loyalty:</strong> Bound Being can will it to return to them (no Action).</p>",
     "equipmentType": "weapon",
     "locked": true,
     "equipped": false,

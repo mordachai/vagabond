@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/potion-bottle-labeled-medicine-capped-red-black.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Removes the Sickened Status from the consumer.</span></p>",
+    "description": "<p>Cures poison-inflicted Sickened Status.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -28,11 +28,57 @@
     "armorType": "light",
     "immunities": [],
     "gearCategory": "",
-    "alchemicalType": "concoction",
+    "alchemicalType": "consumable",
     "lore": "",
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Antitoxin",
+      "img": "icons/consumables/potions/potion-bottle-labeled-medicine-capped-red-black.webp",
+      "_id": "BbWH7rgFmoNJkqur",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "antitoxin",
+            "cure": [
+              "sickened"
+            ]
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!CDKqBkLYXL1sllNL.BbWH7rgFmoNJkqur"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/potion-bottle-fumes-blue.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">A Being that inhales it gains Favor on Saves against foul smells and gases for 1 Hour.</span></p>",
+    "description": "<p>Grants the consumer Favor on Saves against foul smells and gases for 1 Hour.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -28,11 +28,54 @@
     "armorType": "light",
     "immunities": [],
     "gearCategory": "",
-    "alchemicalType": "potion",
+    "alchemicalType": "consumable",
     "lore": "",
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Clearbreath",
+      "img": "icons/consumables/potions/potion-bottle-fumes-blue.webp",
+      "_id": "e4nf4beeusG8o8Lb",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "clearbreath"
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!uG7gVWT3F7dVNpxH.e4nf4beeusG8o8Lb"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

@@ -3,18 +3,19 @@ import { FlankingHelper } from './flanking-helper.mjs';
 import { VagabondRollBuilder } from './roll-builder.mjs';
 
 /**
- * Defense weapon property (Core Rulebook Alpha 4, p.80):
- * "You can make an Attack Check instead of a Reflex Save. If you pass, you reduce the damage you
- *  take by each equipped Defense Weapons' damage dice." + CRIT DEFENSE: "Crits rolled on an Attack
+ * Defense weapon property (Core Rulebook Alpha 5, p.80):
+ * "Can make Attack Checks for Reflex Saves; if you pass, reduce the damage by the highest roll
+ *  among your equipped Defense Weapons' damage dice." + CRIT DEFENSE: "Crits rolled on an Attack
  *  Check for the Defense property can add the Stat to damage reduction."
  *
- * Ruling (user, 2026-10-07): a pass ONLY reduces the damage by the Defense dice — no highest-die
- * removal; a fail takes the full damage. A Crit on the Check is an Attack Check Crit (+1 Luck) and,
- * on a pass, adds the Stat of the Check's Skill to the reduction (user ruling; `critStat` from rollCheck).
+ * Alpha 5 replaced the summed dice (and the old `defenseWithBothWeapons` setting): every equipped
+ * Defense weapon rolls, the single highest die is the reduction (`VagabondDamagePipeline.rollDefenseDice`,
+ * which also adds Vanguard Indestructible and Shieldmaster). A fail takes the full damage. A Crit on
+ * the Check is an Attack Check Crit (+1 Luck) and, on a pass, adds the Stat of the Check's Skill to
+ * the reduction (user ruling 2026-11-12; `critStat` from rollCheck).
  *
  * - Which weapons count: `defenseWeapons(actor)` — held weapons with the Defense property, plus
- *   Patience weapons (below). Reduction = every one of them (world setting
- *   `defenseWithBothWeapons` off → only the weapon that made the Check).
+ *   Patience weapons (below). All of them roll for the reduction.
  * - The Check: that weapon's attack skill vs its Difficulty, with the weapon's on-use effects
  *   (Keen crit). It replaces the Reflex Save, so the Save-side votes (actor favor/hinder state,
  *   the attacker's outgoingSavesModifier, status resistance) apply; the Armor Reflex penalty
@@ -71,11 +72,6 @@ export class DefenseHelper {
       .sort((a, b) => (a.getFlag('vagabond', 'equippedAt') ?? 0) - (b.getFlag('vagabond', 'equippedAt') ?? 0));
   }
 
-  /** The weapons whose dice reduce the damage when `weapon` made the Check. */
-  static reductionWeapons(actor, weapon) {
-    return game.settings.get('vagabond', 'defenseWithBothWeapons') ? this.defenseWeapons(actor) : [weapon];
-  }
-
   /**
    * Roll the Defense Attack Check (replaces the Reflex Save).
    * @param {Actor} actor - Defender
@@ -115,17 +111,21 @@ export class DefenseHelper {
 
   /**
    * Protector: actors that can use their Defense property for `defender` right now —
-   * `system.protectorDefense`, a Defense weapon held, Close to the defender, not the defender.
+   * `system.protectorDefense`, a Defense weapon held, Close to the defender, not the defender,
+   * and (A5) not a Target of the Save the defender failed (`excludeTokenIds`: that Save's targets).
+   * @param {Actor} defender
+   * @param {Iterable<string>} [excludeTokenIds]
    * @returns {Actor[]}
    */
-  static protectorsFor(defender) {
+  static protectorsFor(defender, excludeTokenIds = []) {
+    const excluded = new Set(excludeTokenIds);
     const defToken = this.tokenOf(defender);
     if (!defToken || !canvas.tokens) return [];
     const seen = new Set();
     const out = [];
     for (const token of canvas.tokens.placeables) {
       const a = token.actor;
-      if (!a || a.id === defender.id || seen.has(a.id)) continue;
+      if (!a || a.id === defender.id || seen.has(a.id) || excluded.has(token.id)) continue;
       if (!a.system?.protectorDefense || !this.defenseWeapons(a).length) continue;
       if (FlankingHelper.rangeBand(token, defToken) !== 'close') continue;
       seen.add(a.id);

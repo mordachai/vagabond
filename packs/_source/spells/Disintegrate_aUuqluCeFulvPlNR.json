@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/lightning/barrier-shield-orb-pink.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">A nonmagical, non-metal Target of 1 or fewer Slots is destroyed. The Slots of the Target can increase by spending Mana, increasing by 1 per Mana spent to do so. Any Target reduced to 0 HP or destroyed by this Spell is reduced to ash.</span></p>",
+    "description": "<p>Destroys non-metal, non-Relic Items of 1 or fewer Slots. Any Target reduced to 0 HP or destroyed by this Spell is reduced to ash.</p><p><strong>Upcast:</strong> The Slots increase by one per Mana spent to upcast.</p>",
     "damageType": "shock",
     "duration": "Until your next turn",
     "crit": "",
@@ -23,7 +23,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

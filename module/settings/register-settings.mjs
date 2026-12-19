@@ -124,18 +124,6 @@ export function registerGameSettings({ refreshClockDependents, applyTokenEffectV
     requiresReload: false,
   });
 
-  // Defense weapon property: does a passed Defense Check reduce by EVERY equipped Defense
-  // weapon's dice (RAW, on) or only the one that made the Check? Read by DefenseHelper.reductionWeapons.
-  game.settings.register('vagabond', 'defenseWithBothWeapons', {
-    name: 'VAGABOND.Settings.defenseWithBothWeapons.name',
-    hint: 'VAGABOND.Settings.defenseWithBothWeapons.hint',
-    scope: 'world',
-    config: false,
-    type: Boolean,
-    default: true,
-    requiresReload: false,
-  });
-
   // Light-source hand coupling: how lighting a hand-held light source (torch,
   // candle — handsRequired > 0) interacts with the 2-hand equipment limit.
   // Consumed by LightSource.use()/douse() in helpers/light-source.mjs.

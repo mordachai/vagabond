@@ -51,7 +51,7 @@
       "silver": 75,
       "copper": 0
     },
-    "biography": "<h2>Fighter - Backline — Build Guide</h2>\n<p><em>Core Rulebook v3 Alpha 4, Appendix C. This Hero is built at Level 1 with no Ancestry — pick one, rename the Hero, and adjust anything you like.</em></p>\n<p><strong>Traded in:</strong> the Starting Pack's Light Armor (refunded at cost) for the Armor below.</p>\n<p><strong>Bought with the Starting Pack's silver:</strong> Medium Armor (1g).</p>\n<h3>Stats at Level 10</h3>\n<p><strong>MIT</strong> 4 · <strong>DEX</strong> 7 · <strong>AWR</strong> 7 · <strong>RSN</strong> 3 · <strong>PRS</strong> 3 · <strong>LUK</strong> 7</p>\n<h3>Perks by Level</h3><ul>\n<li><strong>1st:</strong> Marksmanship, Skirmisher, Steady Aim <em>(already on this sheet)</em></li>\n<li><strong>3rd:</strong> Quick Draw</li>\n<li><strong>4th:</strong> Sharpshooter</li>\n<li><strong>5th:</strong> Guardian Angel</li>\n<li><strong>7th:</strong> Ricochet</li>\n<li><strong>8th:</strong> Sixth Sense</li>\n<li><strong>9th:</strong> Steady Aim</li>\n</ul>",
+    "biography": "<h2>Fighter - Backline — Build Guide</h2>\n<p><em>Core Rulebook v3 Alpha 5, Appendix C. This Hero is built at Level 1 with no Ancestry — pick one, rename the Hero, and adjust anything you like.</em></p>\n<p><strong>Traded in:</strong> the Starting Pack's Light Armor (refunded at cost) for the Armor below.</p>\n<p><strong>Bought with the Starting Pack's silver:</strong> Medium Armor (1g).</p>\n<h3>Stats at Level 10</h3>\n<p><strong>MIT</strong> 4 · <strong>DEX</strong> 7 · <strong>AWR</strong> 7 · <strong>RSN</strong> 3 · <strong>PRS</strong> 3 · <strong>LUK</strong> 7</p>\n<h3>Perks by Level</h3><ul>\n<li><strong>1st:</strong> Marksmanship, Skirmisher, Steady Aim <em>(already on this sheet)</em></li>\n<li><strong>3rd:</strong> Quick Draw</li>\n<li><strong>4th:</strong> Sharpshooter</li>\n<li><strong>5th:</strong> <em>(free pick: the book's Guardian Angel was removed in Alpha 5)</em></li>\n<li><strong>7th:</strong> Ricochet</li>\n<li><strong>8th:</strong> Sixth Sense</li>\n<li><strong>9th:</strong> Steady Aim</li>\n</ul>",
     "details": {
       "constructed": true,
       "builderDismissed": false
@@ -609,7 +609,7 @@
               "Compendium.vagabond.perks.Item.P6XKqJ7InSQFEReK",
               "Compendium.vagabond.perks.Item.Mslyxx2O89wfor2L",
               "Compendium.vagabond.perks.Item.8BKJcDXHDmUYbD3D",
-              "Compendium.vagabond.perks.Item.SoMDviAp6pOFjJMk",
+              "Compendium.vagabond.perks.Item.a5CoveringFire01",
               "Compendium.vagabond.perks.Item.5kAaWa6XyieTQmEm",
               "Compendium.vagabond.perks.Item.vtNfeEdWNUWvaeRM",
               "Compendium.vagabond.perks.Item.Cir7R8Jo1piMGQ4S",
@@ -617,9 +617,7 @@
               "Compendium.vagabond.perks.Item.a3nkW4FHWp8N3DUK",
               "Compendium.vagabond.perks.Item.x4gPNuUuQbdpKNAB",
               "Compendium.vagabond.perks.Item.YVgf2kRWwn8JRq1X",
-              "Compendium.vagabond.perks.Item.xXQvKOlRtCsc0oLq",
               "Compendium.vagabond.perks.Item.ValeBbspVEfTTmvQ",
-              "Compendium.vagabond.perks.Item.i8ipAygu2JALmYKI",
               "Compendium.vagabond.perks.Item.pOiPXKHX7O90AsId",
               "Compendium.vagabond.perks.Item.xfYrdHhVTh03lkvz",
               "Compendium.vagabond.perks.Item.eNAvLBvJPluNHD0W",
@@ -632,6 +630,7 @@
               "Compendium.vagabond.perks.Item.x1EA997D11L9zp7J",
               "Compendium.vagabond.perks.Item.t2kiBSjqMvPZ6Vbd",
               "Compendium.vagabond.perks.Item.LP1K8ZSBIEuu3AgF",
+              "Compendium.vagabond.perks.Item.a5Shieldmaster01",
               "Compendium.vagabond.perks.Item.hJjjazBCtdV7YIc5",
               "Compendium.vagabond.perks.Item.9ChcXEGqz39efjBH"
             ],
@@ -699,7 +698,7 @@
               "Compendium.vagabond.perks.Item.P6XKqJ7InSQFEReK",
               "Compendium.vagabond.perks.Item.Mslyxx2O89wfor2L",
               "Compendium.vagabond.perks.Item.8BKJcDXHDmUYbD3D",
-              "Compendium.vagabond.perks.Item.SoMDviAp6pOFjJMk",
+              "Compendium.vagabond.perks.Item.a5CoveringFire01",
               "Compendium.vagabond.perks.Item.5kAaWa6XyieTQmEm",
               "Compendium.vagabond.perks.Item.vtNfeEdWNUWvaeRM",
               "Compendium.vagabond.perks.Item.Cir7R8Jo1piMGQ4S",
@@ -707,9 +706,7 @@
               "Compendium.vagabond.perks.Item.a3nkW4FHWp8N3DUK",
               "Compendium.vagabond.perks.Item.x4gPNuUuQbdpKNAB",
               "Compendium.vagabond.perks.Item.YVgf2kRWwn8JRq1X",
-              "Compendium.vagabond.perks.Item.xXQvKOlRtCsc0oLq",
               "Compendium.vagabond.perks.Item.ValeBbspVEfTTmvQ",
-              "Compendium.vagabond.perks.Item.i8ipAygu2JALmYKI",
               "Compendium.vagabond.perks.Item.pOiPXKHX7O90AsId",
               "Compendium.vagabond.perks.Item.xfYrdHhVTh03lkvz",
               "Compendium.vagabond.perks.Item.eNAvLBvJPluNHD0W",
@@ -722,6 +719,7 @@
               "Compendium.vagabond.perks.Item.x1EA997D11L9zp7J",
               "Compendium.vagabond.perks.Item.t2kiBSjqMvPZ6Vbd",
               "Compendium.vagabond.perks.Item.LP1K8ZSBIEuu3AgF",
+              "Compendium.vagabond.perks.Item.a5Shieldmaster01",
               "Compendium.vagabond.perks.Item.hJjjazBCtdV7YIc5",
               "Compendium.vagabond.perks.Item.9ChcXEGqz39efjBH"
             ],
@@ -793,7 +791,7 @@
               "Compendium.vagabond.perks.Item.P6XKqJ7InSQFEReK",
               "Compendium.vagabond.perks.Item.Mslyxx2O89wfor2L",
               "Compendium.vagabond.perks.Item.8BKJcDXHDmUYbD3D",
-              "Compendium.vagabond.perks.Item.SoMDviAp6pOFjJMk",
+              "Compendium.vagabond.perks.Item.a5CoveringFire01",
               "Compendium.vagabond.perks.Item.5kAaWa6XyieTQmEm",
               "Compendium.vagabond.perks.Item.vtNfeEdWNUWvaeRM",
               "Compendium.vagabond.perks.Item.Cir7R8Jo1piMGQ4S",
@@ -801,9 +799,7 @@
               "Compendium.vagabond.perks.Item.a3nkW4FHWp8N3DUK",
               "Compendium.vagabond.perks.Item.x4gPNuUuQbdpKNAB",
               "Compendium.vagabond.perks.Item.YVgf2kRWwn8JRq1X",
-              "Compendium.vagabond.perks.Item.xXQvKOlRtCsc0oLq",
               "Compendium.vagabond.perks.Item.ValeBbspVEfTTmvQ",
-              "Compendium.vagabond.perks.Item.i8ipAygu2JALmYKI",
               "Compendium.vagabond.perks.Item.pOiPXKHX7O90AsId",
               "Compendium.vagabond.perks.Item.xfYrdHhVTh03lkvz",
               "Compendium.vagabond.perks.Item.eNAvLBvJPluNHD0W",
@@ -816,6 +812,7 @@
               "Compendium.vagabond.perks.Item.x1EA997D11L9zp7J",
               "Compendium.vagabond.perks.Item.t2kiBSjqMvPZ6Vbd",
               "Compendium.vagabond.perks.Item.LP1K8ZSBIEuu3AgF",
+              "Compendium.vagabond.perks.Item.a5Shieldmaster01",
               "Compendium.vagabond.perks.Item.hJjjazBCtdV7YIc5",
               "Compendium.vagabond.perks.Item.9ChcXEGqz39efjBH"
             ],
@@ -1090,7 +1087,7 @@
           "name": "Skirmisher: Reflex Penalty",
           "origin": "Compendium.vagabond.perks.Item.hJjjazBCtdV7YIc5",
           "img": "icons/svg/aura.svg",
-          "_id": "sKiRmReflexPen001",
+          "_id": "sKiRmReflexPen01",
           "type": "base",
           "system": {
             "changes": [
@@ -1122,13 +1119,13 @@
           "start": null,
           "showIcon": 1,
           "folder": null,
-          "_key": "!actors.items.effects!Nur3nHAyCn7lXdlS.se67S7KRxAyA31PD.sKiRmReflexPen001"
+          "_key": "!actors.items.effects!Nur3nHAyCn7lXdlS.se67S7KRxAyA31PD.sKiRmReflexPen01"
         },
         {
           "name": "Skirmisher: Speed",
           "origin": "Compendium.vagabond.perks.Item.hJjjazBCtdV7YIc5",
           "img": "icons/svg/aura.svg",
-          "_id": "sKiRmSpeedBonus001",
+          "_id": "sKiRmSpeedBonu01",
           "type": "base",
           "system": {
             "changes": [
@@ -1160,7 +1157,7 @@
           "start": null,
           "showIcon": 1,
           "folder": null,
-          "_key": "!actors.items.effects!Nur3nHAyCn7lXdlS.se67S7KRxAyA31PD.sKiRmSpeedBonus001"
+          "_key": "!actors.items.effects!Nur3nHAyCn7lXdlS.se67S7KRxAyA31PD.sKiRmSpeedBonu01"
         }
       ],
       "flags": {
@@ -1267,12 +1264,8 @@
           },
           {
             "level": 5,
-            "perks": [
-              "Guardian Angel"
-            ],
-            "perkIds": [
-              "xXQvKOlRtCsc0oLq"
-            ]
+            "perks": [],
+            "perkIds": []
           },
           {
             "level": 7,

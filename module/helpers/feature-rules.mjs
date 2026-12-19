@@ -7,13 +7,15 @@
  * Points (who answers):
  *   npcDamageBonus(actor)                          sum   flat bonus on an NPC action's damage (Druid Beast form)
  *   weakTo(attacker, target)                       any   the target is Weak to this attacker (Hunter Mark, Witch Hex)
- *   ignoresImmune(attacker, damageType)            any   the attacker ignores the target's Immune (Druid Beast Mode)
+ *   attackCountsAsRelic(attacker)                  any   the attacker's attacks count as Relics (Druid Savagery)
  *   damageBonusVs(attacker, target, source)        sum   flat damage before Armor (Witch Widdershins)
  *   damageReduction(damageMessageId, defenderUuid) list  {amount, title} taken off before Armor (Ward upcast)
  *   damageCardRows(targets, amount, damageType)    list  HTML rows under a damage card's Save buttons (Ward)
- *   checkRolled(actor, roll, kind)                 run   after a Save rolled from a chat button (Bard Overtuned)
+ *   checkRolled(actor, roll, kind, saveType)       run   after a Save rolled from a chat button (Bard Overtuned, Audacity / Captivator Crit)
  *   defended(actor)                                run   passed a Save / Defense Check vs an attack (Fighter Momentum)
- *   npcActionCheck(actor, target, attackType)      first {check?, tag?} for an NPC action (Raise command Check)
+ *   npcActionCheck(actor, target, attackType)      first {check?, tags?} for an NPC action (SpellBeings: Cast Skill Check)
+ *   itemConsumed(item)                             run   an equipment item was really used, before its charge is spent (Potions)
+ *   rerollMana(actor, spell, delta)                first Mana the actor itself pays for a rerolled Cast (CastSource: Relics)
  *   weaponHitSection(weapon, attackResult, targets) first card section HTML after a weapon attack (Imbue)
  */
 const points = new Map();

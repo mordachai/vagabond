@@ -3,10 +3,10 @@
   "type": "spell",
   "img": "icons/magic/light/explosion-star-glow-yellow.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target sheds Light out to Near for the duration. You can choose to do so by creating a floating mote of light that follows the Target.</span></p>",
+    "description": "<p>Targets shed Light out to Near for the duration. You can choose to do so by creating a floating mote of light that follows a Target.</p>",
     "damageType": "fire",
     "duration": "Until your next turn",
-    "crit": "Beings of your choice within the Light when you Cast the Spell are Blinded (Cd4).",
+    "crit": "Targets are Blinded (Cd4).",
     "favorite": false,
     "noRollRequired": false,
     "targetBeings": true,
@@ -37,7 +37,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773714861843,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

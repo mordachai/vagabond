@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/potion-bottle-corked-fancy-blue.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer can Move vertically up and down in the air as if by Fly, but must gain momentum to Move horizontally.</span></p>",
+    "description": "<p>For 1 Hour, the consumer can Move vertically up and down in the air as if by Fly.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -32,7 +32,50 @@
     "lore": "",
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Potion, Levitation",
+      "img": "icons/consumables/potions/potion-bottle-corked-fancy-blue.webp",
+      "_id": "Gn2nPE8bCaMDh7b3",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "levitation"
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!4FByJRCZBGeJDEQx.Gn2nPE8bCaMDh7b3"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

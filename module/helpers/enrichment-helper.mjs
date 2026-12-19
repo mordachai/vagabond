@@ -1,4 +1,5 @@
 import { VagabondTextParser } from './text-parser.mjs';
+import { VagabondDamagePipeline } from './damage-pipeline.mjs';
 import { FeatureAction } from './feature-action.mjs';
 
 /**
@@ -150,9 +151,7 @@ export class EnrichmentHelper {
 
     for (const spell of context.spells) {
       // Calculate effective damage die size for display
-      const override = spell.system.damageDieSize;
-      const defaultSize = actor.system.spellDamageDieSize || 6;
-      spell.effectiveDamageDieSize = override || defaultSize;
+      spell.effectiveDamageDieSize = VagabondDamagePipeline.spellDieSize(actor, spell);
 
       if (spell.system?.description) {
         spell.enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(

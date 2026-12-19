@@ -39,7 +39,7 @@
       "prone"
     ],
     "zone": "frontline",
-    "description": "(Slime) This mass of ooze looks like liquid stone, allowing it to perfectly camoflague with gray rock walls.",
+    "description": "(Slime) This mass of ooze looks like liquid stone, allowing it to perfectly camouflage with gray rock walls.",
     "actions": [
       {
         "name": "Pseudopod",

@@ -234,7 +234,7 @@
       {
         "level": 1,
         "perks": [
-          "Interceptor",
+          "Limit Break",
           "Tough"
         ]
       },
@@ -258,7 +258,8 @@
       },
       {
         "level": 9,
-        "perks": [
+        "perks": [],
+        "removed": [
           "Limit Break"
         ]
       }
@@ -587,7 +588,8 @@
       },
       {
         "level": 5,
-        "perks": [
+        "perks": [],
+        "removed": [
           "Guardian Angel"
         ]
       },
@@ -727,7 +729,8 @@
       },
       {
         "level": 7,
-        "perks": [
+        "perks": [],
+        "removed": [
           "Guardian Angel"
         ]
       },
@@ -962,7 +965,7 @@
     "startingPack": "Devout",
     "weapon": "Mace, Trinket",
     "armor": "Light Armor",
-    "spells": "Bless, Life, Light, Tempo; get Enchant, Exalt, Guide, and Moon later",
+    "spells": "Bless, Life, Light, Tempo; get Enchant, Guide, and Moon later",
     "perks": [
       {
         "level": 1,
@@ -995,6 +998,9 @@
           "Secret of Mana"
         ]
       }
+    ],
+    "removedSpells": [
+      "Exalt"
     ]
   },
   {
@@ -1017,41 +1023,46 @@
         "luck": 3
       }
     },
-    "training": [],
-    "startingPack": "",
-    "weapon": "",
+    "training": [
+      "Arcana",
+      "Melee",
+      "Ranged",
+      "Sneak"
+    ],
+    "startingPack": "Scout",
+    "weapon": "Longbow",
     "armor": "Light Armor",
-    "spells": "Bless, Life; get Guide, and Moon later",
+    "spells": "Guide, Zap; get Enchant, Hold, and Light later",
     "perks": [
       {
         "level": 1,
         "perks": [
-          "Assured Healer",
-          "Vehement Magic"
+          "Scout",
+          "Sharpshooter"
         ]
       },
       {
         "level": 3,
         "perks": [
-          "Briar Healer"
+          "Unfailing Guidance"
         ]
       },
       {
         "level": 5,
         "perks": [
-          "Celestial Illuminator"
+          "Ambusher"
         ]
       },
       {
         "level": 7,
         "perks": [
-          "Heightened Cognition"
+          "Marksmanship"
         ]
       },
       {
         "level": 9,
         "perks": [
-          "Secret of Mana"
+          "Esoteric Recall"
         ]
       }
     ]
@@ -1082,17 +1093,17 @@
       "Detect",
       "Finesse",
       "Influence",
-      "Medicine"
+      "Melee"
     ],
     "startingPack": "Fortune Teller",
     "weapon": "Tarot Cards",
     "armor": "Light Armor",
-    "spells": "Guide, Kinesis, Speak, Truth; get Bless, Dispel, Enchant, and Ward later",
+    "spells": "Guide, Kinesis; get Burn, Dispel, and Freeze later",
     "perks": [
       {
         "level": 1,
         "perks": [
-          "Bookworm",
+          "Gish",
           "Cardistry"
         ]
       },
@@ -1134,8 +1145,8 @@
         "luck": 3
       },
       "10": {
-        "might": 6,
-        "dexterity": 6,
+        "might": 7,
+        "dexterity": 4,
         "awareness": 6,
         "reason": 7,
         "presence": 3,
@@ -1153,37 +1164,38 @@
     "startingPack": "Sellsword",
     "weapon": "Longsword, Shield",
     "armor": "Medium Armor",
-    "spells": "Burn, Ward; get Confuse, Kinesis, and Sleep later",
+    "spells": "Burn, Ward; get Animate, Confuse, and Sleep later",
     "perks": [
       {
         "level": 1,
         "perks": [
-          "Assured Healer",
-          "Vehement Magic"
+          "Gish",
+          "Abjurer"
         ]
       },
       {
         "level": 3,
         "perks": [
-          "Briar Healer"
+          "Bravado"
         ]
       },
       {
         "level": 5,
-        "perks": [
-          "Celestial Illuminator"
+        "perks": [],
+        "removed": [
+          "Mage Slayer"
         ]
       },
       {
         "level": 7,
         "perks": [
-          "Heightened Intellect"
+          "Cryptozoologist"
         ]
       },
       {
         "level": 9,
         "perks": [
-          "Secret of Mana"
+          "Esoteric Recall"
         ]
       }
     ]
@@ -1357,7 +1369,8 @@
       },
       {
         "level": 3,
-        "perks": [
+        "perks": [],
+        "removed": [
           "Check Hook"
         ]
       },
@@ -1410,7 +1423,7 @@
     "startingPack": "Knight",
     "weapon": "Longsword",
     "armor": "Heavy Armor",
-    "spells": "Bless, Light; get Life, Ward, and Exalt later",
+    "spells": "Bless, Light; get Life, and Ward later",
     "perks": [
       {
         "level": 1,
@@ -1443,6 +1456,9 @@
           "Heightened Magnetism"
         ]
       }
+    ],
+    "removedSpells": [
+      "Exalt"
     ]
   },
   {
@@ -1474,7 +1490,7 @@
     "startingPack": "Knight",
     "weapon": "Longsword",
     "armor": "Heavy Armor",
-    "spells": "Guide, Light; get Life, Ward, and Exalt later",
+    "spells": "Guide, Light; get Life, and Ward later",
     "perks": [
       {
         "level": 1,
@@ -1497,7 +1513,8 @@
       },
       {
         "level": 7,
-        "perks": [
+        "perks": [],
+        "removed": [
           "Interceptor"
         ]
       },
@@ -1507,6 +1524,9 @@
           "Inspiring Presence"
         ]
       }
+    ],
+    "removedSpells": [
+      "Exalt"
     ]
   },
   {
@@ -1734,7 +1754,7 @@
     "startingPack": "Devout (buy Armor)",
     "weapon": "Trinket",
     "armor": "Medium Armor",
-    "spells": "Control, Enflesh, Leech, Ward; get Fear, Hold, LIfe, and Morph later",
+    "spells": "Enflesh, Leech, Ward; get Fear, Hold, and LIfe later",
     "perks": [
       {
         "level": 1,
@@ -1767,6 +1787,10 @@
           "Secret of Mana"
         ]
       }
+    ],
+    "removedSpells": [
+      "Control",
+      "Morph"
     ]
   },
   {
@@ -1862,7 +1886,7 @@
     "startingPack": "Brawler",
     "weapon": "Caestus (2)",
     "armor": "Medium Armor",
-    "spells": "Apoplex, Fear, Light, Ward; get Blink, Enchant, Exalt, and Tempo later",
+    "spells": "Apoplex, Fear, Light, Ward; get Blink, Enchant, and Tempo later",
     "perks": [
       {
         "level": 1,
@@ -1885,7 +1909,8 @@
       },
       {
         "level": 7,
-        "perks": [
+        "perks": [],
+        "removed": [
           "Check Hook"
         ]
       },
@@ -1895,6 +1920,9 @@
           "Endless Stamina"
         ]
       }
+    ],
+    "removedSpells": [
+      "Exalt"
     ]
   },
   {
@@ -2385,7 +2413,7 @@
     "startingPack": "Fortune Teller",
     "weapon": "Trinket",
     "armor": "Light Armor",
-    "spells": "Color, Fear, Mirage, Shade; get Amplify, Blink, Confuse, and Morph later",
+    "spells": "Color, Fear, Mirage, Shade; get Amplify, Blink, and Confuse later",
     "perks": [
       {
         "level": 1,
@@ -2414,8 +2442,13 @@
       },
       {
         "level": 9,
-        "perks": []
+        "perks": [
+          "Heightened Intellect"
+        ]
       }
+    ],
+    "removedSpells": [
+      "Morph"
     ]
   },
   {
@@ -2532,7 +2565,8 @@
       },
       {
         "level": 5,
-        "perks": [
+        "perks": [],
+        "removed": [
           "Infesting Burst"
         ]
       },

@@ -34,6 +34,12 @@
       },
       "melee": {
         "trained": true
+      },
+      "ranged": {
+        "trained": true
+      },
+      "sneak": {
+        "trained": true
       }
     },
     "health": {
@@ -41,11 +47,11 @@
     },
     "currentLuck": 3,
     "currency": {
-      "gold": 0,
-      "silver": 0,
+      "gold": 1,
+      "silver": 25,
       "copper": 0
     },
-    "biography": "<h2>Magus - Arcane Archer — Build Guide</h2>\n<p><em>Core Rulebook v3 Alpha 4, Appendix C. This Hero is built at Level 1 with no Ancestry — pick one, rename the Hero, and adjust anything you like.</em></p>\n<p><strong>Bought with the Starting Pack's silver:</strong> Light Armor (50s).</p>\n<p><em>The build's gear costs 50s more than the Starting Pack's money; it starts with no coins left.</em></p>\n<h3>Stats at Level 10</h3>\n<p><strong>MIT</strong> 3 · <strong>DEX</strong> 6 · <strong>AWR</strong> 7 · <strong>RSN</strong> 6 · <strong>PRS</strong> 6 · <strong>LUK</strong> 3</p>\n<h3>Perks by Level</h3><ul>\n<li><strong>1st:</strong> Assured Healer, Vehement Magic <em>(already on this sheet)</em></li>\n<li><strong>3rd:</strong> Briar Healer</li>\n<li><strong>5th:</strong> Celestial Illuminator</li>\n<li><strong>7th:</strong> Heightened Cognition</li>\n<li><strong>9th:</strong> Secret of Mana</li>\n</ul>\n<h3>Spells</h3><p>Bless, Life; get Guide, and Moon later</p>\n<p><em>Book note: the book leaves Training / Starting Pack / Weapon blank for this build.</em></p>",
+    "biography": "<h2>Magus - Arcane Archer — Build Guide</h2>\n<p><em>Core Rulebook v3 Alpha 5, Appendix C. This Hero is built at Level 1 with no Ancestry — pick one, rename the Hero, and adjust anything you like.</em></p>\n<h3>Stats at Level 10</h3>\n<p><strong>MIT</strong> 3 · <strong>DEX</strong> 6 · <strong>AWR</strong> 7 · <strong>RSN</strong> 6 · <strong>PRS</strong> 6 · <strong>LUK</strong> 3</p>\n<h3>Perks by Level</h3><ul>\n<li><strong>1st:</strong> Scout, Sharpshooter <em>(already on this sheet)</em></li>\n<li><strong>3rd:</strong> Unfailing Guidance</li>\n<li><strong>5th:</strong> Ambusher</li>\n<li><strong>7th:</strong> Marksmanship</li>\n<li><strong>9th:</strong> Esoteric Recall</li>\n</ul>\n<h3>Spells</h3><p>Guide, Zap; get Enchant, Hold, and Light later</p>",
     "details": {
       "constructed": true,
       "builderDismissed": false
@@ -66,6 +72,443 @@
     }
   },
   "items": [
+    {
+      "name": "Backpack",
+      "type": "equipment",
+      "img": "icons/containers/bags/pack-leather-white-tan.webp",
+      "system": {
+        "description": "<p>1 Slot while held. Worn, it occupies no Slot and adds +3 Slots to your Inventory. You can only benefit from one at a time.</p>",
+        "equipmentType": "gear",
+        "locked": true,
+        "equipped": true,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 0,
+          "silver": 5,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "worn",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "Outdoors",
+        "alchemicalType": "concoction",
+        "lore": "",
+        "canExplode": false,
+        "explodeValues": "",
+        "noSlotsWhenWorn": true,
+        "handsRequired": 0,
+        "forgeable": false
+      },
+      "effects": [
+        {
+          "name": "Bonus Inventory",
+          "origin": "Compendium.vagabond.gear.Item.8o8KVSgpYsNFtGz2",
+          "img": "icons/svg/aura.svg",
+          "_id": "YJlQPYRINJ72Nf57",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.inventory.bonusSlots",
+                "value": 3,
+                "priority": null,
+                "type": "add"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "<p>Backpack: +3 Inventory Slots while worn.</p>",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "when-equipped"
+            }
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!Y0RYSnxBpoxtJaSu.z82a6ZLID8NpBj97.YJlQPYRINJ72Nf57"
+        }
+      ],
+      "flags": {},
+      "_id": "z82a6ZLID8NpBj97",
+      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.z82a6ZLID8NpBj97"
+    },
+    {
+      "name": "Bedroll",
+      "type": "equipment",
+      "img": "icons/sundries/survival/bedroll-brown.webp",
+      "system": {
+        "description": "",
+        "equipmentType": "gear",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 0,
+          "silver": 1,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "canExplode": false,
+        "explodeValues": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "Personal Items",
+        "alchemicalType": "concoction",
+        "lore": "",
+        "forgeable": false
+      },
+      "effects": [],
+      "flags": {
+        "core": {}
+      },
+      "_id": "StUcyFFD7kieTEmJ",
+      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.StUcyFFD7kieTEmJ"
+    },
+    {
+      "name": "Ration 1d",
+      "type": "equipment",
+      "img": "icons/consumables/grains/bread-loaf-sliced-wheat-brown.webp",
+      "system": {
+        "description": "",
+        "equipmentType": "gear",
+        "locked": true,
+        "equipped": false,
+        "quantity": 5,
+        "baseCost": {
+          "gold": 0,
+          "silver": 1,
+          "copper": 0
+        },
+        "baseSlots": 0,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "canExplode": false,
+        "explodeValues": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "Cooking & Food",
+        "alchemicalType": "concoction",
+        "lore": "",
+        "isConsumable": true,
+        "isSupply": true,
+        "forgeable": false
+      },
+      "effects": [],
+      "flags": {
+        "core": {}
+      },
+      "_id": "GUytg1mxJBgfBvRw",
+      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.GUytg1mxJBgfBvRw"
+    },
+    {
+      "name": "Torch",
+      "type": "equipment",
+      "img": "icons/sundries/lights/torch-brown-lit.webp",
+      "system": {
+        "description": "",
+        "equipmentType": "gear",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 0,
+          "silver": 1,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "canExplode": false,
+        "explodeValues": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "Outdoors",
+        "alchemicalType": "concoction",
+        "lore": "",
+        "isConsumable": true,
+        "macro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "game.vagabond.lightSource.use({ actor, item, token, light: {\"bright\": 25, \"dim\": 30, \"angle\": 360, \"color\": \"#ff9329\", \"alpha\": 0.65, \"attenuation\": 0.25, \"shadows\": 0.2, \"animation\": {\"type\": \"torch\", \"speed\": 5, \"intensity\": 5}}, durationMin: 60, clockOptions: ['lit','realtime','hour'] });",
+          "label": "Ignite",
+          "runAsGM": false
+        },
+        "handsRequired": 1,
+        "forgeable": true
+      },
+      "effects": [],
+      "flags": {
+        "core": {}
+      },
+      "_id": "so8MCa1ADcHd9xQn",
+      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.so8MCa1ADcHd9xQn"
+    },
+    {
+      "name": "Torch",
+      "type": "equipment",
+      "img": "icons/sundries/lights/torch-brown-lit.webp",
+      "system": {
+        "description": "",
+        "equipmentType": "gear",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 0,
+          "silver": 1,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "canExplode": false,
+        "explodeValues": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "Outdoors",
+        "alchemicalType": "concoction",
+        "lore": "",
+        "isConsumable": true,
+        "macro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "game.vagabond.lightSource.use({ actor, item, token, light: {\"bright\": 25, \"dim\": 30, \"angle\": 360, \"color\": \"#ff9329\", \"alpha\": 0.65, \"attenuation\": 0.25, \"shadows\": 0.2, \"animation\": {\"type\": \"torch\", \"speed\": 5, \"intensity\": 5}}, durationMin: 60, clockOptions: ['lit','realtime','hour'] });",
+          "label": "Ignite",
+          "runAsGM": false
+        },
+        "handsRequired": 1,
+        "forgeable": true
+      },
+      "effects": [],
+      "flags": {
+        "core": {}
+      },
+      "_id": "5XD7LZg9R3HP28h8",
+      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.5XD7LZg9R3HP28h8"
+    },
+    {
+      "name": "Waterskin",
+      "type": "equipment",
+      "img": "icons/sundries/survival/waterskin-leather-brown.webp",
+      "system": {
+        "description": "",
+        "equipmentType": "gear",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 0,
+          "silver": 2,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "canExplode": false,
+        "explodeValues": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "Personal Items",
+        "alchemicalType": "concoction",
+        "lore": "",
+        "isBeverage": true,
+        "forgeable": false
+      },
+      "effects": [],
+      "flags": {
+        "core": {}
+      },
+      "_id": "vzNl4YLDxRcATuCf",
+      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.vzNl4YLDxRcATuCf"
+    },
+    {
+      "name": "Longbow",
+      "type": "equipment",
+      "img": "icons/weapons/bows/bow-ornamental-gold-blue.webp",
+      "system": {
+        "description": "",
+        "equipmentType": "weapon",
+        "locked": true,
+        "equipped": true,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 0,
+          "silver": 80,
+          "copper": 0
+        },
+        "baseSlots": 2,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "properties": [
+          "Keen"
+        ],
+        "weaponSkill": "ranged",
+        "range": "far",
+        "grip": "2H",
+        "damageOneHand": "d8",
+        "damageTwoHands": "d8",
+        "equipmentState": "twoHands",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "",
+        "alchemicalType": "concoction",
+        "lore": "",
+        "itemFx": {
+          "enabled": false,
+          "hitFile": "modules/JB2A_DnD5e/Library/Generic/Weapon_Attacks/Ranged/Arrow01_01_Regular_White_05ft_600x400.webm",
+          "hitDuration": 1000,
+          "auto": false
+        },
+        "damageTypeOneHand": "piercing",
+        "damageTypeTwoHands": "piercing",
+        "forgeable": true
+      },
+      "effects": [
+        {
+          "name": "Keen",
+          "img": "icons/svg/aura.svg",
+          "_id": "LJOsUntZ3r5j1M02",
+          "type": "base",
+          "system": {
+            "changes": [
+              {
+                "key": "system.attackCritBonus",
+                "type": "subtract",
+                "value": "1"
+              }
+            ]
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "Crits 1 lower on this weapon's Attack Check.",
+          "tint": "#ffffff",
+          "transfer": true,
+          "statuses": [],
+          "sort": 0,
+          "flags": {
+            "vagabond": {
+              "applicationMode": "on-use"
+            }
+          },
+          "start": null,
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!Y0RYSnxBpoxtJaSu.f76Kt8D8865h1qzG.LJOsUntZ3r5j1M02"
+        }
+      ],
+      "flags": {},
+      "_id": "f76Kt8D8865h1qzG",
+      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.f76Kt8D8865h1qzG"
+    },
+    {
+      "name": "Quiver",
+      "type": "equipment",
+      "img": "icons/weapons/ammunition/arrows-war-white.webp",
+      "system": {
+        "description": "",
+        "equipmentType": "gear",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 0,
+          "silver": 10,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "canExplode": false,
+        "explodeValues": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "Ammo",
+        "alchemicalType": "concoction",
+        "lore": "",
+        "forgeable": false
+      },
+      "effects": [],
+      "flags": {},
+      "_id": "kvIm5OloRhHHOTEk",
+      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.kvIm5OloRhHHOTEk"
+    },
     {
       "name": "Light Armor",
       "type": "equipment",
@@ -103,8 +546,50 @@
       },
       "effects": [],
       "flags": {},
-      "_id": "fhA7HQ4uBYCAiU8I",
-      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.fhA7HQ4uBYCAiU8I"
+      "_id": "tTeQ6ngOsV1fEKKu",
+      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.tTeQ6ngOsV1fEKKu"
+    },
+    {
+      "name": "Compass",
+      "type": "equipment",
+      "img": "icons/tools/navigation/compass-brass-blue-red.webp",
+      "system": {
+        "description": "",
+        "equipmentType": "gear",
+        "locked": true,
+        "equipped": false,
+        "quantity": 1,
+        "baseCost": {
+          "gold": 0,
+          "silver": 20,
+          "copper": 0
+        },
+        "baseSlots": 1,
+        "metal": "none",
+        "damageType": "-",
+        "damageAmount": "",
+        "canExplode": false,
+        "explodeValues": "",
+        "properties": [],
+        "weaponSkill": "melee",
+        "range": "close",
+        "grip": "1H",
+        "damageOneHand": "d6",
+        "damageTwoHands": "d8",
+        "equipmentState": "unequipped",
+        "armorType": "light",
+        "immunities": [],
+        "gearCategory": "Astronomy & Navigation",
+        "alchemicalType": "concoction",
+        "lore": "",
+        "forgeable": true
+      },
+      "effects": [],
+      "flags": {
+        "core": {}
+      },
+      "_id": "VjgL8vMaYjhCJEkH",
+      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.VjgL8vMaYjhCJEkH"
     },
     {
       "name": "Magus",
@@ -387,61 +872,32 @@
       "_key": "!actors.items!Y0RYSnxBpoxtJaSu.sgYsozqJNWXtFYnn"
     },
     {
-      "name": "Assured Healer",
+      "name": "Scout",
       "type": "perk",
       "img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
       "system": {
-        "description": "<p>Healing rolls of your Spells Explode on a 1.</p>",
+        "description": "<p>You can Forage or Hunt while you spend a Shift to Travel, and you can’t get lost during Travel.</p><p>Further, you gain a Studied die when you spend a Shift to Travel.</p>",
         "prerequisites": {
-          "stats": [],
-          "statOrGroups": [],
-          "trainedSkills": [],
-          "trainedSkillOrGroups": [],
-          "spells": [
-            "Compendium.vagabond.spells.Item.sBvdMIqhfJcydANC"
+          "stats": [
+            {
+              "stat": "awareness",
+              "value": 4
+            }
           ],
+          "statOrGroups": [],
+          "trainedSkills": [
+            "detect",
+            "survival"
+          ],
+          "trainedSkillOrGroups": [],
+          "spells": [],
           "spellOrGroups": [],
           "hasAnySpell": false,
           "resources": [],
           "resourceOrGroups": []
         }
       },
-      "effects": [
-        {
-          "name": "Assured Healer",
-          "origin": "Compendium.vagabond.perks.Item.tQ0QFm3jAAsu8y1i",
-          "img": "icons/svg/aura.svg",
-          "_id": "lZy8tqJ4pDf2dH1H",
-          "type": "base",
-          "system": {
-            "changes": [
-              {
-                "key": "system.healingExplode",
-                "value": "1",
-                "priority": null,
-                "type": "add"
-              }
-            ]
-          },
-          "disabled": false,
-          "duration": {
-            "value": null,
-            "units": "seconds",
-            "expiry": null,
-            "expired": false
-          },
-          "description": "",
-          "tint": "#ffffff",
-          "transfer": true,
-          "statuses": [],
-          "sort": 0,
-          "flags": {},
-          "start": null,
-          "showIcon": 1,
-          "folder": null,
-          "_key": "!actors.items.effects!Y0RYSnxBpoxtJaSu.rmYFGGH80HJFFL8s.lZy8tqJ4pDf2dH1H"
-        }
-      ],
+      "effects": [],
       "flags": {
         "vagabond": {
           "perkOrigin": {
@@ -450,63 +906,38 @@
           }
         }
       },
-      "_id": "rmYFGGH80HJFFL8s",
-      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.rmYFGGH80HJFFL8s"
+      "_id": "kAbd8HRUjiu9li3o",
+      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.kAbd8HRUjiu9li3o"
     },
     {
-      "name": "Vehement Magic",
+      "name": "Sharpshooter",
       "type": "perk",
       "img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
       "system": {
-        "description": "<p>Damage rolls from Spells you Cast Explode on a roll of 1.</p>",
+        "description": "<p>You can skip your Move and begin Focusing on this Ability to reduce the roll you need to Crit on Ranged attacks by 1 until you Move.</p>",
         "prerequisites": {
-          "stats": [],
+          "stats": [
+            {
+              "stat": "awareness",
+              "value": 7
+            }
+          ],
           "statOrGroups": [],
-          "trainedSkills": [],
+          "trainedSkills": [
+            "ranged"
+          ],
           "trainedSkillOrGroups": [],
           "spells": [],
           "spellOrGroups": [],
-          "hasAnySpell": true,
+          "hasAnySpell": false,
           "resources": [],
           "resourceOrGroups": []
+        },
+        "action": {
+          "skipsMove": true
         }
       },
-      "effects": [
-        {
-          "name": "Vehement Magic",
-          "origin": "Compendium.vagabond.perks.Item.UhI94xpNrdCln9jR",
-          "img": "icons/svg/aura.svg",
-          "_id": "xN7Y2ZyXLLA0odw4",
-          "type": "base",
-          "system": {
-            "changes": [
-              {
-                "key": "system.spellDamageExplode",
-                "value": "1",
-                "priority": null,
-                "type": "add"
-              }
-            ]
-          },
-          "disabled": false,
-          "duration": {
-            "value": null,
-            "units": "seconds",
-            "expiry": null,
-            "expired": false
-          },
-          "description": "",
-          "tint": "#ffffff",
-          "transfer": true,
-          "statuses": [],
-          "sort": 0,
-          "flags": {},
-          "start": null,
-          "showIcon": 1,
-          "folder": null,
-          "_key": "!actors.items.effects!Y0RYSnxBpoxtJaSu.zBZK6rLENIwSPhmY.xN7Y2ZyXLLA0odw4"
-        }
-      ],
+      "effects": [],
       "flags": {
         "vagabond": {
           "perkOrigin": {
@@ -515,60 +946,87 @@
           }
         }
       },
-      "_id": "zBZK6rLENIwSPhmY",
-      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.zBZK6rLENIwSPhmY"
+      "_id": "2AvNyGkFYce6IXIi",
+      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.2AvNyGkFYce6IXIi"
     },
     {
-      "name": "Bless",
+      "name": "Guide",
       "type": "spell",
-      "img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
+      "img": "icons/magic/light/explosion-star-glow-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">For the duration, Targeted Objects count as Silvered (p. 82), and Targeted Beings of your choice have a d4 bonus to Saves.</span></p><p><span class=\"fontstyle0\">Further, if the Target is freestanding water, it permanently becomes holy water.</span></p>",
+        "description": "<p>Checks that rely on sight made against the Target have Favor for the duration.</p>",
         "damageType": "-",
         "duration": "Until your next turn",
-        "crit": "",
-        "favorite": true,
-        "noRollRequired": true,
-        "targetBeings": true,
-        "targetObjects": true,
-        "fxSchool": "radiant",
-        "locked": true,
-        "causedStatuses": [],
-        "hitMacro": {
-          "enabled": true,
-          "uuid": "",
-          "command": "system:spell.bless",
-          "label": "Bless",
-          "runAsGM": false
-        },
-        "focusOnCast": true
-      },
-      "effects": [],
-      "flags": {},
-      "_id": "YI1uHH5pZHvMLbfE",
-      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.YI1uHH5pZHvMLbfE"
-    },
-    {
-      "name": "Life",
-      "type": "spell",
-      "img": "icons/magic/life/heart-area-circle-red-green.webp",
-      "system": {
-        "description": "<p><span class=\"fontstyle0\">You revive a Target that died from damage after the end of your last Turn, reviving it with 1 HP and +1 Fatigue. This Spell does not regenerate missing parts, and revives them at the start of your Turn if you are Focusing on this Spell.</span></p><p><span class=\"fontstyle0\">In addition, you can upcast this Spell to heal Target(s) for d6 HP per Mana spent to do so.</span></p>",
-        "damageType": "healing",
-        "duration": "Until your next turn",
-        "crit": "",
+        "crit": "Duration is 1 Minute (no Focus required).",
         "favorite": true,
         "noRollRequired": true,
         "targetBeings": true,
         "targetObjects": false,
-        "noFreeDie": true,
-        "fxSchool": "healing",
-        "locked": true
+        "fxSchool": "radiant",
+        "locked": true,
+        "hitMacro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "system:spell.status.guided",
+          "label": "Guide",
+          "runAsGM": true
+        },
+        "critNoFocus": true
       },
       "effects": [],
       "flags": {},
-      "_id": "BM60ibulXsT9wWsE",
-      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.BM60ibulXsT9wWsE"
+      "_id": "wXgwIH97SvvUaI1m",
+      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.wXgwIH97SvvUaI1m"
+    },
+    {
+      "name": "Zap",
+      "type": "spell",
+      "img": "icons/magic/lightning/bolt-strike-streak-yellow.webp",
+      "system": {
+        "description": "<p>Targets that aren't Immune to Shock are Dazed for the duration.</p>",
+        "damageType": "shock",
+        "duration": "Until your next turn",
+        "crit": "Targets are Paralyzed, rather than Dazed.",
+        "favorite": true,
+        "fxSchool": "shock",
+        "locked": true,
+        "causedStatuses": [
+          {
+            "statusId": "dazed",
+            "requiresDamage": false,
+            "saveType": "endure",
+            "duration": "focusing",
+            "tickDamageEnabled": false,
+            "damageOnTick": "",
+            "damageType": "-"
+          }
+        ],
+        "critCausedStatuses": [
+          {
+            "statusId": "paralyzed",
+            "requiresDamage": false,
+            "saveType": "endure",
+            "duration": "focusing",
+            "tickDamageEnabled": false,
+            "damageOnTick": "",
+            "damageType": "-"
+          }
+        ],
+        "hitMacro": {
+          "enabled": true,
+          "uuid": "",
+          "command": "system:spell.zap",
+          "label": "Zap",
+          "runAsGM": true
+        },
+        "targetBeings": true,
+        "targetObjects": false,
+        "focusOnCast": true
+      },
+      "effects": [],
+      "flags": {},
+      "_id": "73izHaH0cYDBZKYy",
+      "_key": "!actors.items!Y0RYSnxBpoxtJaSu.73izHaH0cYDBZKYy"
     }
   ],
   "effects": [],
@@ -600,79 +1058,83 @@
           {
             "level": 1,
             "perks": [
-              "Assured Healer",
-              "Vehement Magic"
+              "Scout",
+              "Sharpshooter"
             ],
             "perkIds": [
-              "tQ0QFm3jAAsu8y1i",
-              "UhI94xpNrdCln9jR"
+              "cZSBLLRDwqWonXsy",
+              "LP1K8ZSBIEuu3AgF"
             ]
           },
           {
             "level": 3,
             "perks": [
-              "Briar Healer"
+              "Unfailing Guidance"
             ],
             "perkIds": [
-              "jHHNUgfORW2cvR4X"
+              "W7jSMj1sVJiDI8O7"
             ]
           },
           {
             "level": 5,
             "perks": [
-              "Celestial Illuminator"
+              "Ambusher"
             ],
             "perkIds": [
-              "WO2IpKIvE5BnW678"
+              "3Ejo0QEPqsFSnFBd"
             ]
           },
           {
             "level": 7,
             "perks": [
-              "Heightened Cognition"
+              "Marksmanship"
             ],
             "perkIds": [
-              "6oY0VmQBej8yjZjp"
+              "xfYrdHhVTh03lkvz"
             ]
           },
           {
             "level": 9,
             "perks": [
-              "Secret of Mana"
+              "Esoteric Recall"
             ],
             "perkIds": [
-              "aOUEt5kDCIGtp9nn"
+              "l1ArPAPYoZHlbi2R"
             ]
           }
         ],
         "spells": {
           "start": [
-            "Bless",
-            "Life"
+            "Guide",
+            "Zap"
           ],
           "later": [
-            "Guide",
-            "Moon"
+            "Enchant",
+            "Hold",
+            "Light"
           ],
           "startIds": [
-            [
-              "TyPnI7gEtbzuxFZm"
-            ],
-            [
-              "sBvdMIqhfJcydANC"
-            ]
-          ],
-          "laterIds": [
             [
               "K0iy3DCtjDZzLMm6"
             ],
             [
-              "0SXybjqa7puxI7fK"
+              "zqTI6h7qOnAnVTfP"
+            ]
+          ],
+          "laterIds": [
+            [
+              "o1OhAEoFdpHDDmEL"
+            ],
+            [
+              "Hwmj6RwmUigPTFAv"
+            ],
+            [
+              "M0HRBrZaRQ81vcAg"
             ]
           ]
         },
         "classId": "gSD4ww0S2NUBbnvo",
-        "startingPackId": null
+        "startingPackId": "u632eTgHBKam3ZBc"
       }
     }
   },

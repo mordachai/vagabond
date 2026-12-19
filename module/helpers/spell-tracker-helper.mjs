@@ -2,21 +2,27 @@ import { StatusHelper } from './status-helper.mjs';
 import { VagabondDamagePipeline } from './damage-pipeline.mjs';
 import { macroNotify, runMacroFromButton } from './item-macro.mjs';
 import { GMRelay, isActiveGM } from './gm-relay.mjs';
+import { SpellLevel } from './spell-level.mjs';
+import { RaiseHelper } from './raise-helper.mjs';
 
 /**
- * Spell Trackers — buff Spells put a Tracker status on their Targets (Bless, Exalt, Ward, Guide, Tempo, Freeze,
- * Shrink). They are system aids, not book Statuses: each is named "<Spell>: <effect>" and its description quotes
+ * Spell Trackers — Spells put a Tracker status on their Targets (Bless, Ward, Guide, Tempo, Freeze, Shrink, Doom). They are system aids, not book Statuses: each is named "<Spell>: <effect>" and its description quotes
  * the Spell's rule, so the table always sees why it is there. The mechanics live in each status's changes
  * (`CONFIG.VAGABOND.statusEffectDefinitions`); this helper only applies and clears them.
  *
  * Apply: the Spell's hit macro button runs `system:spell.status.<statusId>` (runAsGM) on a successful Cast.
  * Each Target gets the status with `flags.vagabond.spellTracker = { casterUuid, casterName, spellId, spellName }`,
- * shown as "Cast by …" metadata on the status chat card (never mixed into the rule text). Tempo scales with the
- * Cast's dice (5' per die).
+ * shown as "Cast by …" metadata on the status chat card (never mixed into the rule text). Per-Tracker options
+ * (`TRACKERS`): `speedPerDie` (Tempo, 5' per die), `unlessImmune` (Freeze: "Targets that aren't Immune to Cold"),
+ * `critAlso` (Doom: "Crit: The Targets are also Vulnerable", same stamp), `critDuration` (Shrink: "Crit: Duration
+ * is Cd6 Rounds (no Focus required)", a linked countdown die). Doom's "can't regain HP" = HP healing applied to a
+ * `doomed` Being is zeroed (`vagabond.preDamageApply`).
  *
  * Status Spells (`system:spell.<key>`): Spells whose rule applies or ends book Statuses under a condition a plain
- * toggle can't check — Hold / Control (HD or Level), Zap (can be damaged by shocks), Cure / Hymn (end the Statuses
- * and grant Immune to them for the duration). Each Cast posts a short result card.
+ * toggle can't check — Hold (HD no higher than your Level), Sleep ("(1 + your Level) total HD of conscious Targets
+ * that aren't Undead or Immune to Charmed"), Zap (not Immune to Shock), Cure / Hymn (end the Statuses and grant
+ * Immune to them for the duration). The Level is `SpellLevel.fromScope` (upcast dice, Crit doubling). Each Cast
+ * posts a short result card.
  *
  * Bless (`system:spell.bless`, NOT runAsGM): "Targeted Objects count as Silvered, and Targeted Beings of your
  * choice have a d4 bonus to Saves." The Spell has Target Beings + Target Objects on, so the Cast dialog's Target
@@ -35,19 +41,19 @@ export class SpellTrackerHelper {
   /** Tracker statuses a Spell can apply, with the Speed per die for the Tempo pair. */
   static TRACKERS = {
     blessed: {},
-    exalted: {},
     warded: {},
     guided: {},
     hastened: { speedPerDie: 5 },
     slowed: { speedPerDie: -5 },
-    frozen: {},
-    shrunk: {},
+    frozen: { unlessImmune: 'cold' },
+    shrunk: { critDuration: 'd6' },
+    doomed: { critAlso: 'vulnerable' },
   };
 
   /** Statuses Cure / Hymn end, and grant Immune to for the duration. */
   static CURES = {
     cure: ['blinded', 'sickened'],
-    hymn: ['berserk', 'charmed', 'confused', 'frightened'],
+    hymn: ['berserk', 'frightened'],
   };
 
   /** The hit-macro command that applies `statusId`. */
@@ -62,7 +68,7 @@ export class SpellTrackerHelper {
     }
     registerMacroHandler('spell.bless', (scope) => this.bless(scope));
     registerMacroHandler('spell.hold', (scope) => this.hold(scope));
-    registerMacroHandler('spell.control', (scope) => this.control(scope));
+    registerMacroHandler('spell.sleep', (scope) => this.sleep(scope));
     registerMacroHandler('spell.zap', (scope) => this.zap(scope));
     registerMacroHandler('spell.cure', (scope) => this.cure(scope, 'cure'));
     registerMacroHandler('spell.hymn', (scope) => this.cure(scope, 'hymn'));
@@ -116,28 +122,56 @@ export class SpellTrackerHelper {
     if (!targets.length) return this.#noTarget(scope);
 
     const stamp = this.#stamp(scope);
+    const opts = this.TRACKERS[statusId] ?? {};
 
     // Tempo: 5' per die of the Cast (dice scaling)
-    const perDie = this.TRACKERS[statusId]?.speedPerDie;
+    const perDie = opts.speedPerDie;
     const dice = Math.max(1, Number(scope.spellDamageDice) || 1);
     const speed = perDie ? perDie * dice : null;
+    const crit = !!scope?.isCritical;
+    const lines = [];
 
     for (const actor of targets) {
-      if (!actor.isOwner && !game.user.isGM) {
-        // runAsGM relays to the GM; without one, a player can only reach their own Beings
-        GMRelay.send('vagabond.applyStatus', { actorUuid: actor.uuid, statusId, active: true });
+      if (opts.unlessImmune && this.#immuneToDamage(actor, opts.unlessImmune)) {
+        lines.push(game.i18n.format('VAGABOND.SpellTracker.TypeImmune', {
+          target: foundry.utils.escapeHTML(actor.name),
+          type: game.i18n.localize(CONFIG.VAGABOND.damageTypes?.[opts.unlessImmune] ?? opts.unlessImmune),
+        }));
         continue;
       }
-      if (!actor.statuses?.has(statusId)) await actor.toggleStatusEffect(statusId, { active: true });
-      const eff = actor.effects.find(e => e.statuses?.has(statusId));
-      if (!eff) continue;
-      const update = { 'flags.vagabond.spellTracker': stamp };
-      if (speed !== null) {
-        update.name = game.i18n.format('VAGABOND.SpellTracker.TempoName', { speed: `${speed > 0 ? '+' : ''}${speed}` });
-        update['system.changes'] = [{ key: 'system.speedModifier', type: 'add', value: String(speed), phase: 'initial', priority: null }];
+      const ids = [statusId, ...(crit && opts.critAlso ? [opts.critAlso] : [])];
+      if (!actor.isOwner && !game.user.isGM) {
+        // runAsGM relays to the GM; without one, a player can only reach their own Beings
+        for (const id of ids) GMRelay.send('vagabond.applyStatus', { actorUuid: actor.uuid, statusId: id, active: true });
+        continue;
       }
-      await eff.update(update);
+      for (const id of ids) {
+        if (id !== statusId && StatusHelper.isStatusImmune(actor, id)) continue;
+        if (!actor.statuses?.has(id)) await actor.toggleStatusEffect(id, { active: true });
+        const eff = actor.effects.find(e => e.statuses?.has(id));
+        if (!eff) continue;
+        const update = { 'flags.vagabond.spellTracker': stamp };
+        if (id === statusId && speed !== null) {
+          update.name = game.i18n.format('VAGABOND.SpellTracker.TempoName', { speed: `${speed > 0 ? '+' : ''}${speed}` });
+          update['system.changes'] = [{ key: 'system.speedModifier', type: 'add', value: String(speed), phase: 'initial', priority: null }];
+        }
+        await eff.update(update);
+      }
+      // A Crit's countdown duration (Shrink: Cd6 Rounds, no Focus): the die ends the Tracker
+      if (crit && opts.critDuration && !StatusHelper.linkedStatusDice(actor, statusId).length) {
+        await StatusHelper._createStatusCountdown(actor, { statusId, duration: opts.critDuration }, stamp.spellName, stamp.casterName);
+      }
     }
+    await this.#report(scope, lines);
+  }
+
+  /** Immune to a damage type: its own Immune list or its worn Armor's (`typeListCovers`). */
+  static #immuneToDamage(actor, type) {
+    const armor = actor.type === 'character'
+      ? actor.items.find(i => i.type === 'equipment' && i.system.equipmentType === 'armor' && i.system.equipped)
+      : null;
+    const immunities = [...(actor.system.immunities ?? []), ...(armor?.system.immunities ?? [])];
+    return VagabondDamagePipeline.typeListCovers(immunities, type);
   }
 
   /**
@@ -198,8 +232,8 @@ export class SpellTrackerHelper {
 
   /** `{kind, value}` of a Being: NPCs by HD, everyone else by Level. */
   static #rank(actor) {
-    if (actor.type === 'npc') return { kind: game.i18n.localize('VAGABOND.SpellTracker.HD'), value: Number(actor.system.hd) || 0 };
-    return { kind: game.i18n.localize('VAGABOND.SpellTracker.Level'), value: Number(actor.system.attributes?.level?.value) || 0 };
+    const kind = game.i18n.localize(actor.type === 'npc' ? 'VAGABOND.SpellTracker.HD' : 'VAGABOND.SpellTracker.Level');
+    return { kind, value: SpellLevel.rankOf(actor) };
   }
 
   /** Short public result card for a Status Spell Cast. */
@@ -242,28 +276,56 @@ export class SpellTrackerHelper {
   }
 
   /**
-   * Hold: "The Target is Paralyzed for the duration if its HD or Level is equal to or lower than your Level. You
-   * can spend Mana to increase your Level for the purposes of this casting by 1 per Mana spent to do so."
-   * The extra Mana is the Cast's dice past the first (dice scaling). Objects stay manual.
+   * Hold: "For the duration, Targeted Beings with HD no higher than your Level are Paralyzed … Upcast: Your Level
+   * for the Cast increases by 1 per Mana spent to upcast." The upcast Mana is the Cast's dice past the first (dice
+   * scaling). Objects stay manual.
    */
   static async hold(scope) {
-    const level = scope?.actor ? this.#rank(scope.actor).value : 0;
-    const bonus = Math.max(0, (Number(scope?.spellDamageDice) || 1) - 1);
-    return this.#giveByRank(scope, 'paralyzed', level + bonus);
+    return this.#giveByRank(scope, 'paralyzed', SpellLevel.fromScope(scope));
   }
 
   /**
-   * Control: "Targeted Beings become Charmed and obey your commands for the duration. This Spell automatically
-   * fails if the Target's Level or HD are equal to or higher than your Level." Objects stay manual.
+   * Sleep: "Knocks Targets Unconscious (1 Minute, ending early if they take damage or are shaken awake). This
+   * doesn't require Focus, and can affect up to (1 + your Level) total HD of conscious Targets that aren't Undead or
+   * Immune to Charmed. Upcast: Your Level for the Cast increases by 1 per Mana spent to upcast. Crit: Your Level for
+   * the Cast is doubled." Targets fall asleep in Target order while the total HD stays within the budget; the 1 Minute
+   * and the early end stay with the table (no Focus: nothing ends it by itself).
    */
-  static async control(scope) {
-    const level = scope?.actor ? this.#rank(scope.actor).value : 0;
-    return this.#giveByRank(scope, 'charmed', level - 1);
+  static async sleep(scope) {
+    const targets = this.#targetActors(scope);
+    if (!targets.length) return this.#noTarget(scope);
+    const budget = 1 + SpellLevel.fromScope(scope);
+    const lines = [];
+    let total = 0;
+    for (const actor of targets) {
+      const target = foundry.utils.escapeHTML(actor.name);
+      if (actor.statuses?.has('unconscious') || actor.statuses?.has('dead')) {
+        lines.push(game.i18n.format('VAGABOND.SpellTracker.SleepNotConscious', { target }));
+        continue;
+      }
+      if (RaiseHelper.beingTypeOf(actor) === 'Undead') {
+        lines.push(game.i18n.format('VAGABOND.SpellTracker.SleepUndead', { target }));
+        continue;
+      }
+      if (StatusHelper.isStatusImmune(actor, 'charmed')) {
+        lines.push(game.i18n.format('VAGABOND.SpellTracker.StatusImmune', { target, status: this.#statusLabel('charmed') }));
+        continue;
+      }
+      const { kind, value } = this.#rank(actor);
+      if (total + value > budget) {
+        lines.push(game.i18n.format('VAGABOND.SpellTracker.SleepOverBudget', { target, kind, value, left: Math.max(0, budget - total), budget }));
+        continue;
+      }
+      const line = await this.#give(actor, 'unconscious');
+      if (actor.statuses?.has('unconscious')) total += value;
+      lines.push(line);
+    }
+    await this.#report(scope, lines);
   }
 
   /**
-   * Zap: "The Target is Dazed for the duration if it can be damaged by shocks. Crit: The Target is Paralyzed,
-   * rather than Dazed." A Being Immune to Shock (its own Immune or its worn Armor's) is not affected.
+   * Zap: "Targets that aren't Immune to Shock are Dazed for the duration. Crit: Targets are Paralyzed, rather than
+   * Dazed." A Being Immune to Shock (its own Immune or its worn Armor's) is not affected.
    */
   static async zap(scope) {
     const targets = this.#targetActors(scope);
@@ -271,11 +333,7 @@ export class SpellTrackerHelper {
     const statusId = scope?.isCritical ? 'paralyzed' : 'dazed';
     const lines = [];
     for (const actor of targets) {
-      const armor = actor.type === 'character'
-        ? actor.items.find(i => i.type === 'equipment' && i.system.equipmentType === 'armor' && i.system.equipped)
-        : null;
-      const immunities = [...(actor.system.immunities ?? []), ...(armor?.system.immunities ?? [])];
-      if (VagabondDamagePipeline.typeListCovers(immunities, 'shock')) {
+      if (this.#immuneToDamage(actor, 'shock')) {
         lines.push(game.i18n.format('VAGABOND.SpellTracker.ShockImmune', { target: foundry.utils.escapeHTML(actor.name) }));
         continue;
       }
@@ -351,6 +409,12 @@ export class SpellTrackerHelper {
 
   /** Register the hooks. Synchronous, called once at module load. */
   static registerHooks() {
+    // Doom: "The Targets can't regain HP." HP healing applied to a doomed Being restores nothing
+    Hooks.on('vagabond.preDamageApply', (ctx) => {
+      if (!ctx?.actor?.statuses?.has('doomed')) return;
+      if (VagabondDamagePipeline.getRestorativeResource(ctx.damageType) !== 'hp') return;
+      ctx.amount = 0;
+    });
     Hooks.on('preUpdateActor', (actor, changes, options) => {
       if (!foundry.utils.hasProperty(changes, 'system.focus.spellIds')) return;
       options.vagabondFocusBefore = [...(actor.system.focus?.spellIds ?? [])];

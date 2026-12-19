@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/control/hypnosis-mesmerism-eye.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target is Confused for the duration.</span></p>",
+    "description": "<p>Targets are Confused for the duration. If the Target is a non-magical Object with moving parts, this causes it to malfunction, granting Favor on Saves it forces.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "Duration is continual.",
@@ -59,7 +59,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1772800138825,
-    "modifiedTime": 1773713842938,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

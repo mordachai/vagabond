@@ -1,0 +1,76 @@
+{
+  "name": "Ring of Spell Storing",
+  "type": "equipment",
+  "img": "icons/equipment/finger/ring-band-engraved-scrolls-gold.webp",
+  "system": {
+    "description": "<p><strong>Spell Storing:</strong> It can store up to 10 Mana of Spell castings. A Being that knows a Spell can store a casting into it of up to 5 Mana that they could perform. This casting is stored, and the Bound Being can Cast that casting later using the Cast Skill of the Being who stored it. That casting is then lost from this Relic.</p>",
+    "equipmentType": "relic",
+    "locked": true,
+    "equipped": false,
+    "quantity": 1,
+    "baseCost": {
+      "gold": 10000,
+      "silver": 0,
+      "copper": 0
+    },
+    "baseSlots": 1,
+    "metal": "none",
+    "damageType": "-",
+    "damageAmount": "",
+    "properties": [],
+    "weaponSkill": "melee",
+    "range": "close",
+    "grip": "1H",
+    "damageOneHand": "d6",
+    "damageTwoHands": "d8",
+    "equipmentState": "unequipped",
+    "armorType": "light",
+    "immunities": [],
+    "gearCategory": "",
+    "alchemicalType": "",
+    "lore": "Relic Ring (Bound)",
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": true,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    },
+    "casting": {
+      "store": "castings",
+      "storeMana": 10,
+      "storeEach": 5
+    },
+    "macro": {
+      "enabled": true,
+      "uuid": "",
+      "command": "system:relic.cast",
+      "label": "Cast / Store",
+      "runAsGM": false
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.368",
+    "systemId": "vagabond",
+    "systemVersion": "6.10.0",
+    "createdTime": 1797552000000,
+    "modifiedTime": 1797552000000,
+    "lastModifiedBy": null
+  },
+  "_id": "a5RingSpellStr01",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 300001,
+  "_key": "!items!a5RingSpellStr01"
+}

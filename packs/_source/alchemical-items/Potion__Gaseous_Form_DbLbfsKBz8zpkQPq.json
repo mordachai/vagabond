@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/bottle-round-flask-fumes-purple.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer's body becomes a cloud of gas and the following rules apply:</span></p><ul><li><span class=\"fontstyle0\">They immediately drop anything they have equipped, and can't equip anything.</span></li><li><span class=\"fontstyle0\">They can Move by seeping into tiny spaces.</span></li><li><span class=\"fontstyle0\">They can't Attack or Cast.</span></li><li><span class=\"fontstyle0\">They are Immune to all damage from attacks that aren't made by Relics.</span></li></ul>",
+    "description": "<p>For 1 Hour, the consumer's body becomes a cloud of gas and the following rules apply:</p><ul><li>They immediately drop anything they have equipped, and can't equip anything.</li><li>They can Move by seeping through cracks.</li><li>They can't make attacks or Cast.</li><li>They are Immune to all damage from attacks that aren't made by Relics.</li></ul>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -32,7 +32,50 @@
     "lore": "",
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Potion, Gaseous Form",
+      "img": "icons/consumables/potions/bottle-round-flask-fumes-purple.webp",
+      "_id": "wdcjpPvBcdW11WHj",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "gaseous-form"
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!DbLbfsKBz8zpkQPq.wdcjpPvBcdW11WHj"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

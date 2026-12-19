@@ -9,7 +9,7 @@
       {
         "level": 1,
         "name": "Crowd Control",
-        "description": "<p>You can try to Shove a Close Target (no Action) when they Move Close to you, or when you roll a Defense Weapon’s damage die.</p><p>Further, you can push Targets you Shove ahead of you while you Move during the same Turn. If you push it into an occupied space, it deals your Weapon’s damage to the Target and whatever occupied the space.</p>",
+        "description": "<p>You can try to Shove a Close Target (no Action) when they Move Close to you, or when you make an Attack Check with a Defense Weapon.</p><p>Further, you can push Targets you Shove ahead of you while you Move during the same Turn. If you push it into an occupied space, it deals your Weapon’s damage to the Target and whatever occupied the space.</p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -35,7 +35,7 @@
       {
         "level": 2,
         "name": "Wall (1 size)",
-        "description": "<p>You are considered one size larger for Shoves and the damage dice of Defense Weapons are one size larger while you have them Equipped.</p><p>Both of these sizes increase by another size every 4 Levels hereafter.</p>",
+        "description": "<p>You are considered one size larger for Shoves and the damage die of your equipped Defense Weapons are one size larger.</p><p>Both of these sizes increase by another size every 4 Levels hereafter.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -60,7 +60,7 @@
       {
         "level": 4,
         "name": "Indestructible (+1)",
-        "description": "<p>If you aren’t Incapacitated and are wearing Armor, you have a +1 bonus to the damage die of Defense Weapons. This bonus increases by 1 every 4 Levels hereafter.</p>",
+        "description": "<p>You have a +1 bonus to the damage die of Defense Weapons. This bonus increases by 1 every 4 Levels hereafter.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -85,7 +85,7 @@
       {
         "level": 6,
         "name": "Wall (2 sizes)",
-        "description": "<p>You are considered one size larger for Shoves and the damage dice of Defense Weapons are one size larger while you have them Equipped.</p><p>Both of these sizes increase by another size every 4 Levels hereafter.</p>",
+        "description": "<p>You are considered one size larger for Shoves and the damage die of your equipped Defense Weapons are one size larger.</p><p>Both of these sizes increase by another size every 4 Levels hereafter.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -98,7 +98,7 @@
       {
         "level": 6,
         "name": "Armored Titan",
-        "description": "<p>You gain a +1 bonus to Checks made to Shove a Target if you count as larger than them. This bonus increases by 1 for each size larger you are.</p><p>Further, you can equip 2H Shields as 1H Shields, and Versatile Shields use the higher damage die when held as 1H.</p>",
+        "description": "<p>You gain a +1 bonus to Checks made to Shove a Target for each size larger than them that you count as.</p>",
         "statBonusPoints": 0,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -122,7 +122,7 @@
       {
         "level": 8,
         "name": "Indestructible (+2)",
-        "description": "<p>If you aren’t Incapacitated and are wearing Armor, you have a +1 bonus to the damage die of Defense Weapons. This bonus increases by 1 every 4 Levels hereafter.</p>",
+        "description": "<p>You have a +1 bonus to the damage die of Defense Weapons. This bonus increases by 1 every 4 Levels hereafter.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -147,7 +147,7 @@
       {
         "level": 10,
         "name": "Wall (3 sizes)",
-        "description": "<p>You are considered one size larger for Shoves and the damage dice of Defense Weapons are one size larger while you have them Equipped.</p><p>Both of these sizes increase by another size every 4 Levels hereafter.</p>",
+        "description": "<p>You are considered one size larger for Shoves and the damage die of your equipped Defense Weapons are one size larger.</p><p>Both of these sizes increase by another size every 4 Levels hereafter.</p>",
         "statBonusPoints": 1,
         "extraTraining": 0,
         "requiredSpells": [],
@@ -249,7 +249,7 @@
         "changes": [
           {
             "key": "system.defenseWeaponBonusPerDie",
-            "value": "@statuses.incapacitated ? 0 : (@armorWorn.slots > 0) ? 1 + floor((@lvl - 4) / 4) : 0",
+            "value": "1 + floor((@lvl - 4) / 4)",
             "priority": null,
             "type": "add"
           }

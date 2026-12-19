@@ -3,37 +3,28 @@
   "type": "spell",
   "img": "icons/magic/earth/lava-explosion-orange.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Magma coats the nearest surface to the Target for the duration (minimum 5' square), causing it to be Difficult Terrain that deals d6 the first time a Being enters the area on a Turn and when it ends its Turn in the area.</span></p>",
+    "description": "<p>Magma covers spaces within the delivery or those the Targets occupy, creating Difficult Terrain for the duration that inflicts Burning (d6, while standing on it).</p>",
     "damageType": "fire",
     "duration": "Until your next turn",
-    "crit": "Targets Burning (Cd4 while in the area).",
+    "crit": "Instead inflicts Burning (d8, while standing on it).",
     "favorite": false,
     "noRollRequired": true,
     "targetBeings": true,
     "targetObjects": false,
     "fxSchool": "lava",
     "locked": true,
-    "critCausedStatuses": [
-      {
-        "statusId": "burning",
-        "requiresDamage": false,
-        "saveType": "none",
-        "duration": "d4",
-        "tickDamageEnabled": true,
-        "damageOnTick": "",
-        "damageType": "fire"
-      }
-    ],
+    "critCausedStatuses": [],
     "surface": {
       "enabled": true,
       "around": 0,
       "difficult": true,
-      "enterDamage": "d6",
-      "turnEndDamage": "d6",
-      "whileIn": "",
+      "enterDamage": "",
+      "turnEndDamage": "",
+      "whileIn": "burning",
       "obscure": false,
       "clip": "jb2a.flames.orange.03.2x2",
-      "tint": ""
+      "tint": "",
+      "turnStartDamage": "d6"
     },
     "hitMacro": {
       "enabled": true,
@@ -55,7 +46,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773714054109,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

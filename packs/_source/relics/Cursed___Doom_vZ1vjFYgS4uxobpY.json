@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
   "system": {
-    "description": "<p>Wearer only regains 1 Hit Point per die used for healing rolls Targeting it.</p>",
+    "description": "<p>Wearer only regains 1 HP per die of healing rolls Targeting it.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,

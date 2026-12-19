@@ -1,10 +1,10 @@
 {
   "folder": null,
-  "name": "Perfume (vial)",
+  "name": "Perfume",
   "type": "equipment",
   "img": "icons/consumables/potions/flask-decorated-label-pink.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">A fragrant, pleasant spray.</span></p>",
+    "description": "<p>Fills the Close area with a fragrant scent.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,

@@ -3,6 +3,13 @@
  * Consolidates repeated target handling patterns across the system
  */
 export class TargetHelper {
+  /** Both actors' tokens on the same side (equal disposition): an Ally is not an Enemy. False without tokens. */
+  static sameSide(a, b) {
+    const da = a.getActiveTokens?.()?.[0]?.document?.disposition;
+    const db = b.getActiveTokens?.()?.[0]?.document?.disposition;
+    return da !== undefined && da === db;
+  }
+
   /**
    * Captures current user targets as serializable data
    * @returns {Array<Object>} Array of target data objects

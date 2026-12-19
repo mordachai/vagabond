@@ -214,9 +214,10 @@ export function registerOverlayHooks() {
       try {
         const actor = await fromUuid(cdFlags.linkedActorUuid);
         // A stacking status (Burning) from several sources has one die per source: the
-        // status stays while another source's die is still running.
+        // status stays while another source's die (or no-die Turn damage) is still running.
         const otherSourceDie = actor && StatusHelper.isStackingStatus(cdFlags.linkedStatusId)
-          && StatusHelper.linkedStatusDice(actor, cdFlags.linkedStatusId).some(j => j.id !== journal.id);
+          && (StatusHelper.linkedStatusDice(actor, cdFlags.linkedStatusId).some(j => j.id !== journal.id)
+            || StatusHelper.turnDamageOf(actor, cdFlags.linkedStatusId).length > 0);
         // Only toggle off if the status is still present — guards against a double-delete
         // race when the status was already removed manually or by another cleanup path.
         if (actor && !otherSourceDie && actor.statuses?.has(cdFlags.linkedStatusId)) {

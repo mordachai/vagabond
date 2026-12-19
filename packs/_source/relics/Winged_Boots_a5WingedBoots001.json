@@ -1,0 +1,68 @@
+{
+  "name": "Winged Boots ({uses})",
+  "type": "equipment",
+  "img": "icons/equipment/feet/boots-collared-blue-gold.webp",
+  "system": {
+    "description": "<p><strong>Limited Flight (4 Charges):</strong> Bound Being gains Fly for 1 Hour while wearing them. These Charges are regained at Dawn.</p>",
+    "equipmentType": "relic",
+    "locked": true,
+    "equipped": false,
+    "quantity": 1,
+    "baseCost": {
+      "gold": 5000,
+      "silver": 0,
+      "copper": 0
+    },
+    "baseSlots": 1,
+    "metal": "none",
+    "damageType": "-",
+    "damageAmount": "",
+    "properties": [],
+    "weaponSkill": "melee",
+    "range": "close",
+    "grip": "1H",
+    "damageOneHand": "d6",
+    "damageTwoHands": "d8",
+    "equipmentState": "unequipped",
+    "armorType": "light",
+    "immunities": [],
+    "gearCategory": "",
+    "alchemicalType": "",
+    "lore": "Fabled Boots (Bound)",
+    "relic": {
+      "powers": [],
+      "fabled": true,
+      "requiresBond": true,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    },
+    "uses": {
+      "max": 4,
+      "value": 4
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.368",
+    "systemId": "vagabond",
+    "systemVersion": "6.10.0",
+    "createdTime": 1797552000000,
+    "modifiedTime": 1797552000000,
+    "lastModifiedBy": null
+  },
+  "_id": "a5WingedBoots001",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2200001,
+  "_key": "!items!a5WingedBoots001"
+}

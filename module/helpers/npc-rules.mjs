@@ -90,16 +90,18 @@ export class NpcRules {
   }
 
   /**
-   * Does `weapon` ignore this actor's physical Immunity because it is a strong enough Relic?
+   * Does the attack ignore this actor's physical Immunity because it is a strong enough Relic?
+   * An attack that only "counts as a Relic" (Druid Savagery: Beast attacks) is a Relic with no (+N).
    * @param {Actor} actor - the defender
    * @param {string} damageType - normalized (lowercase) incoming type
    * @param {Item|null} weapon
+   * @param {boolean} [countsAsRelic=false] - the attack counts as a Relic without being a Relic weapon
    */
-  static relicBypassesImmunity(actor, damageType, weapon) {
+  static relicBypassesImmunity(actor, damageType, weapon, countsAsRelic = false) {
     const min = actor?.system?.relicImmunityMin;
     if (min === null || min === undefined) return false;
     if (!CONFIG.VAGABOND.nonRelicImmuneTypes?.includes(damageType)) return false;
-    const bonus = relicWeaponBonus(weapon);
+    const bonus = relicWeaponBonus(weapon) ?? (countsAsRelic ? 0 : null);
     return bonus !== null && bonus >= min;
   }
 

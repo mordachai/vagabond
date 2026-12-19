@@ -7,7 +7,6 @@ import { VagabondChatCard } from './chat-card.mjs';
  * Focus Mana — Spells whose Focus costs Mana (`system.focusUpkeep`, book wording):
  * - Ward: "You must spend 1 Mana per Target to Focus on this Spell, even for willing Targets." (per Target, on Cast)
  * - Polymorph: "You must spend 1 Mana on your Turns to Focus on this Spell, even for willing Targets." (on Cast)
- * - Beast: "You must spend 1 Mana each Turn you Focus on this Spell after the Casting." (not on Cast)
  *
  * On Cast (`onCast`): a Cast with the Focus switch on adds the Focus Mana to the Cast cost (Cast dialog line
  * "Focus"), counted on the Cast's Targets; charged only when the Cast actually Focuses (`_executeCast`).

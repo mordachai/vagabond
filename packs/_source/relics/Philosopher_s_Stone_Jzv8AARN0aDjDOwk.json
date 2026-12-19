@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/commodities/gems/gem-faceted-radiant-red.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The philosopher's stone is a mystical object made from the essence of creation itself. It can form all materials when used by an alchemist.</span></p><p><span class=\"fontstyle0\">While within 1 mile of the stone, the bound Being does not age and can’t be Sickened.</span></p><p><span class=\"fontstyle0\">The stone is an alchemical item that can be used with the Use Action in the following ways, which consumes the Philosopher’s Stone in the process:</span></p><ul><li><span class=\"fontstyle0\">If it touches a corpse, it is revived, and heals, creates, or regenerates their body to its original form if the Fates allow.</span></li><li><span class=\"fontstyle0\">It provides up to 50g of raw materials suitable for making an alchemical item. These raw materials disappear after 1 week of their creation.</span></li></ul>",
+    "description": "<p><strong>Ageless:</strong> The Bound Being doesn't age and is Immune to Sickened.</p><p><strong>Prima Materia:</strong> It can be used in the following ways, which consume it in the process:</p><ul><li>Revive a corpse at full HP, recreating their body if necessary and the Fates allow.</li><li>Creates up to 50g of Materials that can only Craft an Alchemical Item. The Materials disappear 1 Week of their creation.</li></ul>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -29,9 +29,70 @@
     "gearCategory": "",
     "alchemicalType": "",
     "lore": "Fabled Relic Alchemical Item (Bound)",
-    "requiresBound": true
+    "requiresBound": true,
+    "relic": {
+      "powers": [],
+      "fabled": true,
+      "requiresBond": true,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Ageless",
+      "origin": "Compendium.vagabond.relics.Item.Jzv8AARN0aDjDOwk",
+      "img": "icons/svg/aura.svg",
+      "_id": "a5PhiloAgeless01",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.statusImmunities",
+            "value": "sickened",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "when-equipped"
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.368",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "createdTime": 1797552000000,
+        "modifiedTime": 1797552000000,
+        "lastModifiedBy": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!Jzv8AARN0aDjDOwk.a5PhiloAgeless01"
+    }
+  ],
   "folder": null,
   "flags": {},
   "_stats": {

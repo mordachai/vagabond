@@ -15,7 +15,7 @@ import { EffectChoices } from './effect-choices.mjs';
  *   copy = a value never shipped → the GM's edit → kept (reported only when the pack changed that field)
  * Per-copy state (quantity, equip, uses, coating…, `IGNORE`) is never touched. Pack effects / NPC items the copy
  * lacks are added only when they are newer than the copy (else the GM removed them, or an Effect Choice pick did).
- * Effects match by id, then `flags.vagabond.effectKey`, then name; their on/off switch is never touched.
+ * Effects match by id, then `flags.vagabond.effectKey`, then what the pack effect was (`#matchEffect`); their on/off switch is never touched.
  *
  * Runs after every system update (`runSystemMigrations`; updating = migrating, no opt-out, no back-compat) and from the
  * Settings Hub. The result is stored in `packSyncReport` and shown by `PackSyncReport` (by actor → section, links,
@@ -171,7 +171,7 @@ class SyncRun {
       }
       foundry.utils.mergeObject(entry, result.fields);
       const effects = entry.effects ?? (entry.effects = []);
-      for (const u of result.effectOps.update) foundry.utils.mergeObject(effects.find(e => e._id === u._id) ?? {}, u);
+      for (const u of result.effectOps.update) foundry.utils.mergeObject(effects.find(e => e._id === u._id) ?? {}, u, { applyOperators: true });
       effects.push(...result.effectOps.create);
       changed = true;
       this.report(group, container, result, { name: `${container.name} › ${entry.name}`, img: entry.img });
@@ -247,11 +247,11 @@ class SyncRun {
     const copyEffects = copy.effects ?? [];
     const used = new Set();
     const created = copy._stats?.createdTime ?? 0;
+    const packIds = new Set((packData.effects ?? []).map(e => e._id));
     for (const pe of packData.effects ?? []) {
-      const ce = copyEffects.find(e => !used.has(e._id) && e._id === pe._id)
-        ?? copyEffects.find(e => !used.has(e._id) && pe.flags?.vagabond?.effectKey && e.flags?.vagabond?.effectKey === pe.flags.vagabond.effectKey)
-        ?? copyEffects.find(e => !used.has(e._id) && canon(e.name) === canon(pe.name));
       const fxKey = `${key}.ActiveEffect.${pe._id}`;
+      const free = copyEffects.filter(e => !used.has(e._id) && (e._id === pe._id || !packIds.has(e._id)));
+      const ce = SyncRun.#matchEffect(pe, free, this.H[fxKey]?.p);
       if (!ce) {
         // New in the pack since this copy was made → add; older → the GM (or an Effect Choice pick) removed it
         if ((this.H[fxKey]?.f ?? 0) * 1000 > created) {
@@ -267,12 +267,36 @@ class SyncRun {
       const em = new Merge(this.H[fxKey]?.p ?? {}, 'ActiveEffect', packEffect, `${game.i18n.localize('VAGABOND.PackSync.Effect')}: ${ce.name}`);
       const before = syncFields('ActiveEffect', ce);
       const after = em.merge(before, syncFields('ActiveEffect', pe), '');
-      const diff = foundry.utils.diffObject(before, after);
+      const diff = foundry.utils.diffObject(before, after, { bidirectional: true }); // dropped flags → ForcedDeletion
       if (!foundry.utils.isEmpty(diff)) effectOps.update.push({ _id: ce._id, ...diff });
       m.changes.push(...em.changes);
       m.kept.push(...em.kept);
     }
     return { fields: foundry.utils.diffObject(fields, merged), changes: m.changes, kept: m.kept, effectOps, effectLines };
+  }
+
+  /**
+   * The copy's version of a pack effect. Ids can differ (old class migrations re-created effects with new ids), and
+   * a pack effect can be renamed or take over another feature (Alpha 5 "Murder Mode: Fury" → "Rip and Tear", while
+   * the old "Rip and Tear" → "Rancor"), so past names and changes from the pack history decide before today's name.
+   * @param {object} pe      pack effect
+   * @param {object[]} free  copy effects not matched yet
+   * @param {Record<string, string[]>} [past]  history of the pack effect: path → hashes
+   */
+  static #matchEffect(pe, free, past = {}) {
+    const known = (path, e) => {
+      const value = foundry.utils.getProperty(e, path);
+      return canon(value) === canon(foundry.utils.getProperty(pe, path)) || (past[path] ?? []).includes(hashValue(value));
+    };
+    const effectKey = pe.flags?.vagabond?.effectKey;
+    const sameKey = (e) => known('system.changes.0.key', e);
+    // Translated worlds: the name says nothing, the first change does (only when a single effect fits)
+    const byChange = free.filter(e => e.system?.changes?.length && sameKey(e) && known('system.changes.0.value', e));
+    return free.find(e => e._id === pe._id)
+      ?? (effectKey ? free.find(e => e.flags?.vagabond?.effectKey === effectKey) : undefined)
+      ?? free.find(e => known('name', e) && sameKey(e))
+      ?? (byChange.length === 1 ? byChange[0] : undefined)
+      ?? free.find(e => canon(e.name) === canon(pe.name));
   }
 
   async #writeItem(item, copy, result) {
@@ -348,6 +372,7 @@ class Merge {
     if (isPlainObject(pack) && (copy === undefined || isPlainObject(copy))) {
       const out = copy ? { ...copy } : {};
       for (const k of Object.keys(pack)) out[k] = this.merge(copy?.[k], pack[k], joinPath(path, k));
+      for (const k of Object.keys(out)) if (!(k in pack) && this.dropped(out[k], joinPath(path, k))) delete out[k];
       return out;
     }
 
@@ -378,6 +403,13 @@ class Merge {
       if (rec.from !== rec.to) this.kept.push(rec);
     }
     return copy;
+  }
+
+  /** A flag the pack used to ship with this value and no longer has (e.g. `minLevel` of a feature now gained at Level 1). */
+  dropped(value, path) {
+    if (!path.startsWith('flags.')) return false; // `system` is filled in by the schema, never missing
+    const gone = leaves(this.kind, value, path);
+    return gone.length > 0 && gone.every(([p, v]) => this.hist[p]?.includes(ABSENT) && this.hist[p].includes(hashValue(v)));
   }
 
   /** Copy value is an old pack value (or the default of a field older packs did not have). */

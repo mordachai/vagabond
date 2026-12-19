@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/sonic/scream-wail-shout-teal.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target is able to speak, understand, and be understood by you. If the Target was not previously capable of speech before gaining the ability to from this Spell, it can't speak through this Spell again after the Cast ends.</span></p>",
+    "description": "<p>For the duration, the Target is able to speak, understand, and be understood by you. If the Target couldn't speak prior to this Cast, it can't gain speech from this Spell again.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -25,7 +25,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

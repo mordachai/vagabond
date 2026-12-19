@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/commodities/tech/smoke-bomb-yellow.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">A treated wooden stick that can produce a thick plume of opaque smoke. For Cd6, it creates a 10-foot wide column of thick smoke, visible out to one mile outdoors. If thrown indoors, the smoke instead fills up to a 60-foot sphere.</span></p>",
+    "description": "<p>Outdoors, the smoke fills a 10' wide column outdoors for 1 Minute, or until disbursed by wind, which is visible out to 1 mile. Indoors, it instead fills up to a 60' sphere for this time.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,

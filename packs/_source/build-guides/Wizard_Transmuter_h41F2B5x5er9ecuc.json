@@ -57,7 +57,7 @@
       "silver": 10,
       "copper": 0
     },
-    "biography": "<h2>Wizard - Transmuter — Build Guide</h2>\n<p><em>Core Rulebook v3 Alpha 4, Appendix C. This Hero is built at Level 1 with no Ancestry — pick one, rename the Hero, and adjust anything you like.</em></p>\n<p><strong>Starting Pack note:</strong> Tinker (buy Trinket)</p>\n<p><strong>Bought with the Starting Pack's silver:</strong> Trinket (50s).</p>\n<h3>Stats at Level 10</h3>\n<p><strong>MIT</strong> 3 · <strong>DEX</strong> 6 · <strong>AWR</strong> 5 · <strong>RSN</strong> 7 · <strong>PRS</strong> 3 · <strong>LUK</strong> 7</p>\n<h3>Perks by Level</h3><ul>\n<li><strong>1st:</strong> Bookworm, Resourceful <em>(already on this sheet)</em></li>\n<li><strong>3rd:</strong> Arcane Artisan</li>\n<li><strong>5th:</strong> Instant Weapon</li>\n<li><strong>7th:</strong> Secret of Mana</li>\n<li><strong>9th:</strong> Heightened Intellect</li>\n</ul>\n<h3>Spells</h3><p>Animate, Forge, Knock, Rust; get Hold, Junk, Polymorph, and Terraform later</p>",
+    "biography": "<h2>Wizard - Transmuter — Build Guide</h2>\n<p><em>Core Rulebook v3 Alpha 5, Appendix C. This Hero is built at Level 1 with no Ancestry — pick one, rename the Hero, and adjust anything you like.</em></p>\n<p><strong>Starting Pack note:</strong> Tinker (buy Trinket)</p>\n<p><strong>Bought with the Starting Pack's silver:</strong> Trinket (50s).</p>\n<h3>Stats at Level 10</h3>\n<p><strong>MIT</strong> 3 · <strong>DEX</strong> 6 · <strong>AWR</strong> 5 · <strong>RSN</strong> 7 · <strong>PRS</strong> 3 · <strong>LUK</strong> 7</p>\n<h3>Perks by Level</h3><ul>\n<li><strong>1st:</strong> Bookworm, Resourceful <em>(already on this sheet)</em></li>\n<li><strong>3rd:</strong> Arcane Artisan</li>\n<li><strong>5th:</strong> Instant Weapon</li>\n<li><strong>7th:</strong> Secret of Mana</li>\n<li><strong>9th:</strong> Heightened Intellect</li>\n</ul>\n<h3>Spells</h3><p>Animate, Forge, Knock, Rust; get Hold, Junk, Polymorph, and Terraform later</p>",
     "details": {
       "constructed": true,
       "builderDismissed": false
@@ -1085,7 +1085,7 @@
       "type": "spell",
       "img": "icons/magic/movement/pinwheel-turning-blue.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">You animate up to 1 Slot of Items in the delivery or that are carried by the Target. For the duration, the Item gains a Speed of 30' (Fly), uses the Object Armor &amp; HP rules (p. 10), and uses your Cast Skill for Checks.</span></p><p><span class=\"fontstyle0\">These Items obey your commands, which you can issue when you Focus on this Spell. If you command an Item to take an Action, you must spend 1 Mana to do so for each Item.</span></p><p><strong>Upcast:</strong> You can animate one additional Slot's worth of Item(s) per Mana spent to do so.</p>",
+        "description": "<p>Animates a 1 Slot Item within the delivery or carried by the Target for the duration, under your control (see Controlling Spell Beings (p. 93)). It is an Artificial with Speed: 30' (Fly), and uses the Object Armor &amp; HP rules (p. 10).</p><p><strong>Upcast:</strong> Increases the Slots and number of Items by 1 per Mana spent to upcast.</p>",
         "damageType": "-",
         "duration": "Until your next turn",
         "crit": "",
@@ -1094,7 +1094,8 @@
         "targetBeings": true,
         "targetObjects": true,
         "fxSchool": "genericlight",
-        "locked": true
+        "locked": true,
+        "focusOnCast": true
       },
       "effects": [],
       "flags": {},
@@ -1106,7 +1107,7 @@
       "type": "spell",
       "img": "icons/magic/symbols/runes-star-pentagon-orange-purple.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">You materialize an Item of 1 Slot or less worth no more than 1g either in an unoccupied space near the Target, worn by the Target, or one Item per 5' cube within the Target area. This magic can create a solid Item made of either copper, iron, glass, stone, or wood. For example, this could create an iron flagon, but not a flagon of ale. If you Target yourself with this Spell, you can Equip the Item when it is created (no Action). Doing so can't cause an Equipped Item to become unequipped. The Item is usable for the duration, then disappears.</span></p>",
+        "description": "<p>Materializes a solid Item of 2 Slots or less and worth up to 2g. The Item appears in an open space or held or worn by the Target. The Item disappears after the duration.</p><p><strong>Upcast:</strong> The total value of the Item increases to 5g for 1 Mana, and by 5g per Mana spent to upcast.</p>",
         "damageType": "-",
         "duration": "Until your next turn",
         "crit": "",
@@ -1121,13 +1122,14 @@
           "kind": "items",
           "beingType": "",
           "budget": "",
-          "maxSlots": 1,
+          "maxSlots": 2,
           "maxCost": {
-            "gold": 1,
+            "gold": 2,
             "silver": 0,
             "copper": 0
           },
-          "forgeableOnly": true
+          "forgeableOnly": true,
+          "maxValue": "max(2, 5 * @upcast)"
         },
         "hitMacro": {
           "enabled": true,
@@ -1135,7 +1137,9 @@
           "command": "system:spell.conjure",
           "label": "Forge",
           "runAsGM": false
-        }
+        },
+        "usesDiceScaling": true,
+        "diceScaleLabel": "Upcast"
       },
       "effects": [],
       "flags": {},
@@ -1147,7 +1151,7 @@
       "type": "spell",
       "img": "icons/sundries/misc/lock-open-yellow.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Opens barred, locked, or stuck chests, doors, and gates that you can sense. It does so with an audible knock that can be heard out to 300'. This affects secret and magic locks and doors, but you must be aware of them to affect them.</span></p>",
+        "description": "<p>Manipulates Targeted Objects as if with the Use Action. Doing so to open a lock causes a loud knock that can be heard out to 300'.</p>",
         "damageType": "-",
         "duration": "Until your next turn",
         "crit": "",
@@ -1168,7 +1172,7 @@
       "type": "spell",
       "img": "icons/magic/unholy/strike-beam-blood-small-red-teal.webp",
       "system": {
-        "description": "<p><span class=\"fontstyle0\">Non-Relic metal Objects within the area rust for the duration. Each Turn when you Focus on this Spell, roll a d6 for each Item. On a roll of 1, the Item breaks. If the Item that breaks is larger than Medium, this creates a 1' square hole that is 1' deep in it.</span></p>",
+        "description": "<p>Rusts non-Relic metal Objects within the delivery for the duration. Each Turn you Focus on this Spell, roll a d6 for each; on a 1, it breaks. If a broken Item is larger than Medium, this instead creates a 1' cube hole in it.</p>",
         "damageType": "acid",
         "duration": "Until your next turn",
         "crit": "",

@@ -1,0 +1,46 @@
+{
+  "name": "Doom",
+  "type": "spell",
+  "img": "icons/magic/death/skull-horned-worn-fire-blue.webp",
+  "system": {
+    "description": "<p>The Targets can’t regain HP.</p>",
+    "damageType": "-",
+    "duration": "Until your next turn",
+    "crit": "The Targets are also Vulnerable.",
+    "favorite": false,
+    "noRollRequired": false,
+    "targetBeings": true,
+    "targetObjects": false,
+    "fxSchool": "necrotic",
+    "locked": true,
+    "focusOnCast": true,
+    "hitMacro": {
+      "enabled": true,
+      "uuid": "",
+      "command": "system:spell.status.doomed",
+      "label": "Doom",
+      "runAsGM": true
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "13.351",
+    "systemId": "vagabond",
+    "systemVersion": "4.0.0",
+    "createdTime": 1797618795967,
+    "modifiedTime": 1797618795967,
+    "lastModifiedBy": "13p65OEadZSZVLRk"
+  },
+  "ownership": {
+    "default": 0,
+    "vJkLjvlErdx6ZHoC": 3
+  },
+  "_id": "a5DoomSpell00001",
+  "sort": 6100000,
+  "_key": "!items!a5DoomSpell00001"
+}

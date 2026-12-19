@@ -13,20 +13,21 @@ _You need the book (digital or paperback) to have access to the compendia contai
 
 ---
 
-### Alpha 4 — fully updated
+### Alpha 5 — fully updated
 
-The system follows the Alpha 4 rulebook:
+The system follows the Alpha 5 rulebook:
 
-- **All Classes and their features**, including the rewritten **Magus** and **Revelator** (Enspell is now **Nimbus**)
-- **Ancestries** updated (Dwarf, Elf, Halfling, Draken, Goblin, Orc), Perks and Spells
-- Weapons, Armor, Alchemical gear, Starting Packs and Relics
+- **All Classes and their features**, with the new Barbarian, Bard, Dancer, Druid, Gunslinger and Rogue features
+- **Spells** rewritten, with the new **Disguise**, **Doom**, **Hand** and **Missile**, and the rules for controlling Spell Beings
+- **Perks** and Ancestries, with the new **Corpse Exploder**, **Covering Fire** and **Shieldmaster**
+- Weapons, Armor, Alchemical Items, Starting Packs and **15 new Relics**
 - Bestiary and Humanlike NPCs
-- **Build Guides** (Appendix C) as ready-to-play Level 1 characters, regenerated for Alpha 4
+- **Build Guides** (Appendix C) as ready-to-play Level 1 characters, regenerated for Alpha 5
 - Leveling, Statuses and core rules
-- **Defense rules**, now with **Crit Defense**
+- **Defense rules**: the highest die of your Defense Weapons reduces the damage, plus **Crit Defense**
 - **Ability Redundancy**: the Character Builder and Level Up ask for a replacement when a hero would get a Perk or Spell they already have
 
-Existing worlds update automatically: characters and compendium copies follow the new rules after the update (see the Compendium Update Report).
+Existing worlds update automatically: characters and compendium copies follow the new rules after the update (see the Compendium Update Report). Perks and Spells that Alpha 5 removed are taken off the characters, and a chat card tells each player what to pick again.
 
 ---
 

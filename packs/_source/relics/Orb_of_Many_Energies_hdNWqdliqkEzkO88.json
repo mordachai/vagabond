@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/commodities/treasure/crystal-ball-blue-purple.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Roll a d8 to determine its starting color. Each color corresponds to a Spell, which the Bound Being can Cast as long as the orb is that color by spending a Charge.</span></p><p><span class=\"fontstyle0\">Whenever you Cast a Spell that corresponds to the orb's current color, roll a d8 to determine its new color.</span></p><table class=\"NormalTable\"><tbody><tr><td><p><span class=\"fontstyle2\">d8</span></p></td><td><p><span class=\"fontstyle2\">Color</span></p></td><td><p><span class=\"fontstyle2\">Spell</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">1</span></p></td><td><p><span class=\"fontstyle3\">Red</span></p></td><td><p><span class=\"fontstyle3\">Burn</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">2</span></p></td><td><p><span class=\"fontstyle3\">Orange</span></p></td><td><p><span class=\"fontstyle3\">Amplify</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">3</span></p></td><td><p><span class=\"fontstyle3\">Yellow</span></p></td><td><p><span class=\"fontstyle3\">Zap</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">4</span></p></td><td><p><span class=\"fontstyle3\">Green</span></p></td><td><p><span class=\"fontstyle3\">Sprout</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">5</span></p></td><td><p><span class=\"fontstyle3\">Blue</span></p></td><td><p><span class=\"fontstyle3\">Freeze</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">6</span></p></td><td><p><span class=\"fontstyle3\">Indigo</span></p></td><td><p><span class=\"fontstyle3\">Ward</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">7</span></p></td><td><p><span class=\"fontstyle3\">Violet</span></p></td><td><p><span class=\"fontstyle3\">Color</span></p></td></tr><tr><td><p><span class=\"fontstyle3\">8</span></p></td><td><p><span class=\"fontstyle3\">Special</span></p></td><td><p><span class=\"fontstyle3\">The orb becomes two colors at once. Roll twice, rerolling 8s. When you Cast a Spell corresponding to either of these colors, you may Cast the Spell corresponding to the other color as a part of the same Action.</span></p></td></tr></tbody></table><p><span class=\"fontstyle0\">The orb has Cd6 Charges. When it runs out of Charges, it dims to a grayish color and can't be used until the next dawn.</span></p>",
+    "description": "<p><strong>Spell Roulette:</strong> Roll a d8 to determine its starting color. Each color corresponds to a Spell, which the Bound Being can Cast as long as the orb is that color by spending a Charge.</p><p>Whenever you Cast the Spell of the orb's color, roll a d8 to determine its new color.</p><table><thead><tr><th>d8</th><th>Color</th><th>Spell</th></tr></thead><tbody><tr><td>1</td><td>Red</td><td>Burn</td></tr><tr><td>2</td><td>Orange</td><td>Amplify</td></tr><tr><td>3</td><td>Yellow</td><td>Zap</td></tr><tr><td>4</td><td>Green</td><td>Sprout</td></tr><tr><td>5</td><td>Blue</td><td>Freeze</td></tr><tr><td>6</td><td>Indigo</td><td>Ward</td></tr><tr><td>7</td><td>Violet</td><td>Color</td></tr><tr><td>8</td><td>Special</td><td>Two colors at once. Roll twice, rerolling 8s. When you Cast either Spell, you may Cast the other with the same Action.</td></tr></tbody></table><p>The orb has Cd6 Charges. When it runs out of Charges, it dims to a grayish color and can't be used until the next dawn.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -29,7 +29,38 @@
     "gearCategory": "",
     "alchemicalType": "",
     "lore": "Relic Trinket (Orb, Bound)",
-    "requiresBound": true
+    "requiresBound": true,
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": true,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    },
+    "casting": {
+      "spells": [
+        "Compendium.vagabond.spells.Item.YfsJ1lDezffaKVmk",
+        "Compendium.vagabond.spells.Item.EJErE9ajMczEHl41",
+        "Compendium.vagabond.spells.Item.zqTI6h7qOnAnVTfP",
+        "Compendium.vagabond.spells.Item.oGdK9T2toIepnctx",
+        "Compendium.vagabond.spells.Item.toYD8Nm61vMhBbZ7",
+        "Compendium.vagabond.spells.Item.L43XdoqLgQ8Wl6vM",
+        "Compendium.vagabond.spells.Item.DNSJEgesm0XMCjoj"
+      ],
+      "roulette": true,
+      "die": "d6"
+    },
+    "macro": {
+      "enabled": true,
+      "uuid": "",
+      "command": "system:relic.cast",
+      "label": "Cast",
+      "runAsGM": false
+    }
   },
   "effects": [],
   "folder": null,

@@ -1,0 +1,39 @@
+{
+  "name": "Hand",
+  "type": "spell",
+  "img": "icons/magic/control/debuff-energy-hold-teal-blue.webp",
+  "system": {
+    "description": "<p>Conjures ethereal, floating appendages that fit within the delivery or the size of a human hand, under your control (see Controlling Spell Beings (p. 93)).</p><p>The hand has Speed: 0 (Fly 30') and you can ride it as a Mount if its size qualifies.</p><p><strong>Upcast:</strong> You conjure one more appendage per Mana spent to upcast.</p>",
+    "damageType": "blunt",
+    "duration": "Until your next turn",
+    "crit": "",
+    "favorite": false,
+    "noRollRequired": false,
+    "targetBeings": true,
+    "targetObjects": false,
+    "fxSchool": "arcane",
+    "locked": true,
+    "focusOnCast": true
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "13.351",
+    "systemId": "vagabond",
+    "systemVersion": "4.0.0",
+    "createdTime": 1797618795967,
+    "modifiedTime": 1797618795967,
+    "lastModifiedBy": "13p65OEadZSZVLRk"
+  },
+  "ownership": {
+    "default": 0,
+    "vJkLjvlErdx6ZHoC": 3
+  },
+  "_id": "a5HandSpell00001",
+  "sort": 6200000,
+  "_key": "!items!a5HandSpell00001"
+}

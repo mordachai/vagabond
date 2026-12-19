@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/equipment/back/cloak-layered-white.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">A cloak of shimmers that reflects light anomalously. The Bound wearer has the following Power:</span></p><ul><li><span class=\"fontstyle2\">Invisibility I:</span><span class=\"fontstyle0\"> They use their Action or skip their Move to become Invisible until after they take an Action.</span></li></ul>",
+    "description": "<p><strong>Invisibility I:</strong> Bound Being wearing it can use their Action or skip their Move to become Invisible until after they attack or Cast.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -29,7 +29,18 @@
     "gearCategory": "",
     "alchemicalType": "",
     "lore": "Relic Light Armor (Bound)",
-    "requiresBound": true
+    "requiresBound": true,
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": true,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
   },
   "effects": [],
   "folder": null,

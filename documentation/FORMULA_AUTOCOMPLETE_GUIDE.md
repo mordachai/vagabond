@@ -123,6 +123,8 @@ Use these in AE formulas on class items to apply bonuses only while a status is 
 ```
 
 > The per-weapon-skill die-size keys (`@<skillKey>DamageDieSizeBonus`) are generated dynamically from the homebrew config — any custom weapon skill gets its own automatically. `@spellDamageDieSizeBonus` is the separate spell key.
+>
+> A Spell can also shift its own die (spell sheet, edit mode: **Damage Die Step**, `system.damageDieStep`, -3…3 steps of 2 faces, applied after the actor's die and bonus, never below d2). Alpha 5 Missile uses `-1` ("one size smaller"): d6 → d4, Spell-Slinger's d8 → d6. It is an item field, not an Active Effect key.
 
 ### Crit Bonuses
 
@@ -208,6 +210,14 @@ Grants +1 HP per Level.
 - **Change Mode:** Add
 - **Effect Value:** `1`
 
+### Shieldmaster (Alpha 5)
+
+Bonus to the Defense property's damage reduction roll equal to your Level divided by 4, rounded up (added once, not per die).
+
+- **Attribute Key:** `system.defenseReductionBonus`
+- **Change Mode:** Add
+- **Effect Value:** `ceil(@lvl / 4)`
+
 ### Battle Hardened
 
 Grants +Level/2 flat HP.
@@ -281,25 +291,25 @@ Add **3 changes** per affected key — all with Change Mode **Add**. Apply to ea
 
 Result: −1 at L1, −2 at L4, −3 at L8.
 
-### Barbarian — Rage, Aggressor, Murder Mode…
+### Barbarian — Rage, Wrath, Aggressor, Rip and Tear…
 
 The Barbarian class item ships **one Active Effect per automated behavior**, so a table can switch any piece off from the effects list (and play Berserk by hand with the Berserk status). Conditions live in the formulas, not in code:
 
 | Effect | Key | Mode | Value |
 | --- | --- | --- | --- |
-| Rage | `system.<melee/ranged/brawl/finesse/spell>DamageDieSizeBonus` | Add | `(@statuses.berserk) ? 2 : 0` (one die size larger; Spells too — lowercase "attack" covers Casts) |
+| Rage | `system.<melee/ranged/brawl/finesse>DamageDieSizeBonus` | Add | `(@statuses.berserk) ? 2 : 0` (one die size larger; Weapon damage only, Alpha 5) |
 | Rage | `system.incomingDamageReductionPerDie` | Add | `(@statuses.berserk) ? ((@armorWorn.slots <= 1) ? 1 : 0) : 0` (Light / no Armor) |
 | Rage: Auto-Berserk | `system.rageTrigger` | Override | `true` (damage taken / attacking applies Berserk — switch off for manual) |
+| Wrath | `system.rushIgnoresFatigue` | Add | `1` (Fatigue doesn't block Rush; Limit Break any time while Berserk is played by hand) |
 | Aggressor | `system.speed.bonus` | Add | `(@lvl >= 2) ? 5 * (1 + floor((@lvl - 2) / 4)) : 0` |
 | Aggressor: First Round (auto) | `system.speed.bonus` | Add | `(@aggressorAuto > 0) ? ((@combat.round == 1) ? (<Aggressor formula>) : 0) : 0` |
 | Aggressor: First Round (auto) | `system.aggressorAuto` | Override | `1` (marker: makes the manual twin a no-op so both on never double-count; the world **Class Automation** setting clears it in manual mode / out of combat) |
 | Aggressor: First Round (manual) | `system.speed.bonus` | Add | `(@aggressorAuto > 0) ? 0 : <Aggressor formula>` — ships **disabled**; flip on at fight start, off after Round 1 |
-| Murder Mode: Immunities (Lv 4+) | `system.statusImmunities` | Add | `charmed`, `confused`, `frightened` |
-| Murder Mode: Fury (Lv 4+) | `system.bonuses.globalExplode` | Add | `(@statuses.berserk) ? 1 : 0` |
-| Murder Mode: Fury | `system.bonuses.globalExplodeValues` | Override | `max` |
-| Murder Mode: Fury | `system.bonusPerDamageDie` | Add | `(@statuses.berserk) ? floor(@lvl / 4) : 0` (+1 at 4, +2 at 8) |
+| Rip and Tear (Lv 4+) | `system.universalWeaponDamageBonus` | Add | `(@statuses.berserk) ? floor(@lvl / 4) : 0` (+1 at 4, +2 at 8) |
+| Rip and Tear | `system.weaponExplode` | Add | `(@statuses.berserk) ? 1 : 0` (Weapon dice Explode on the highest face) |
+| Rip and Tear | `system.weaponExplodedDieBonus` | Add | `(@statuses.berserk) ? floor(@lvl / 4) : 0` (each die an Explode adds gets the bonus too) |
 | Bloodthirsty (Lv 6+) | `system.attackFavorVs` | Add | `wounded` (rule key from `CONFIG.VAGABOND.attackFavorRules`) |
-| Rip and Tear (Lv 10+) | `system.incomingDamageReductionPerDie` | Add | `(@statuses.berserk) ? 1 : 0` (any armor; stacks with Rage) |
+| Rancor (Lv 10+) | `system.deathOnlyFromFatigue` | Add | `(@statuses.berserk) ? 1 : 0` (0 HP adds no Dead status while Berserk, unless Fatigue 5) |
 
 > **Level gates:** `flags.vagabond.minLevel` on an effect suppresses it (listed, dimmed, "Locked") until the owner reaches that Level.
 > **`@armorWorn.slots|rating|might`** = the worn Armor's occupied Slots / base Armor Rating / Might requirement (0 with no armor). Slots tracks real weight, so Adamant light armor (2 Slots) stops counting as Light.
@@ -313,20 +323,21 @@ The Alchemist class item ships **one Active Effect per automated behavior** (all
 | Effect | Key | Mode | Value |
 | --- | --- | --- | --- |
 | Catalyze | `system.craft.catalyze` | Add | `1` |
-| Eureka (Lv 2+) | `system.craft.eurekaMargin` | Add | `15 - floor(max(0, @lvl - 2) / 4)` (15+ / 14+ / 13+, Alpha 3) |
-| Potency (Lv 4+) | `system.alchemicalBonusPerDamageDie` | Add | `floor(@lvl / 4)` (+1 at 4, +2 at 8) |
-| Potency: Explode (Lv 4+) | `system.craft.alchemicalExplode` | Add | `min(1, floor(@lvl / 4))` (face COUNT: the highest face — Alpha 3 text is just "can Explode") |
+| Eureka (Lv 2+) | `system.craft.eurekaMargin` | Add | `10 - floor(max(0, @lvl - 2) / 4)` (10+ / 9+ / 8+) |
+| Potency (Lv 4+) | `system.universalAlchemicalDamageBonus` | Add | `floor(@lvl / 4)` (+1 at 4, +2 at 8; once per damage / healing roll, not per die) |
+| Potency: Explode (Lv 4+) | `system.craft.alchemicalExplode` | Add | `min(1, floor(@lvl / 4))` (face COUNT: the highest face — the book text is just "can Explode") |
 | Mix (Lv 6+) | `system.craft.mix` | Add | `1` |
 | Prima Materia (Lv 10+) | `system.craft.primaMateria` | Add | `1` |
 
 > **Don't start a formula with `(` and end it with `)`** — the evaluator strips one outer pair, so `(a) ? 2 : ((b) ? 1 : 0)` is mangled and reads as 0. End with a non-paren token or avoid the leading paren.
 
-### Bard — Enjoy the Silence, Virtuoso benefits
+### Bard — Audacity, Enjoy the Silence, Virtuoso benefits (Alpha 5)
 
-The Bard class item ships Enjoy the Silence as a class feature, plus three **untransferred** benefit templates (`flags.vagabond.virtuosoBoon`). The Virtuoso **Perform** button copies the chosen one onto each Group member (inside a started combat with `duration.expiry = roundEnd`; Lv 10 also adds the Climax change).
+The Bard class item ships Audacity and Enjoy the Silence as class features, plus three **untransferred** benefit templates (`flags.vagabond.virtuosoBoon`). The Virtuoso **Perform** button copies the chosen one onto each Group member (inside a started combat with `duration.expiry = roundEnd`; Lv 10 also adds the Climax change).
 
 | Effect | Key | Mode | Value |
 | --- | --- | --- | --- |
+| Audacity (Lv 4+) | `system.critStatusDie` | Add | `4 + 2 * floor(@lvl / 8)` (Cd4, Cd6 at 8th Level: a Crit on a Save or on the Virtuoso Performance Check posts the Status card) |
 | Enjoy the Silence (Lv 6+) | `system.statusResistances` | Add | `berserk`, `charmed`, `confused`, `frightened` (one change each — Favor on Saves vs those Statuses) |
 | Virtuoso: Inspiration | `system.healingBonusDice` | Add | `1d6` (added to HP-restoring rolls by the damage pipeline) |
 | Virtuoso: Resolve | `system.favorChecks` | Add | `save` |
@@ -337,14 +348,17 @@ The Bard class item ships Enjoy the Silence as a class feature, plus three **unt
 
 > `system.favorChecks` is a general field: ADD `attack`, `cast` or `save` for an independent Favor vote on that whole category (merged net-count with every other vote). `system.bonusDiceExplode` > 0 turns the Favor die into `1d6x[favored]` and the healing bonus dice into exploding dice.
 
-### Dancer — Footloose, Don’t Stop Me Now
+### Dancer — Footloose, Captivator, Don’t Stop Me Now (Alpha 5)
 
-The Dancer class item ships both as class features. Evasive, Captivator and Step Up's extra Action are text only (Step Up has a button that rolls the Finesse Check).
+The Dancer class item ships these as class features. Evasive, Step Up's extra Action, Double Time and Don’t Stop Me Now's terrain / grapple / moved parts are text only (Step Up has a button that rolls the Finesse Check).
 
 | Effect | Key | Mode | Value |
 | --- | --- | --- | --- |
 | Footloose | `system.saveRollsTwice` | Add | `reflex` (Reflex Saves roll `2d20kh`) |
+| Captivator (Lv 4+) | `system.critStatusDie` | Add | `4 + 2 * floor(@lvl / 8)` (Cd4, Cd6 at 8th Level: a Crit on a Save or on the Step Up Finesse Check posts the Status card) |
 | Don’t Stop Me Now (Lv 6+) | `system.statusResistances` | Add | `paralyzed`, `restrained` (one change each — Favor on Saves vs those Statuses; a grapple is Restrained) |
+
+> `system.critStatusDie` is a general field (countdown die faces, 0 = none): any feature "when you Crit on a Save, you can cause a Being to become Berserk, Charmed, Confused, or Frightened for (CdN)" can ADD to it. The card (`CaptivateHelper`) has one tile per Status; the owner Targets one Being and clicks — the Status goes on with a linked CdN countdown, no Save, Immunity respected. Cleared by the Class Automation setting. The class's own Check (Virtuoso / Step Up) reports its Crit from the feature button.
 
 > `system.saveRollsTwice` is a general field: ADD any save key (`reflex`, `endure`, `will`, or a homebrew save) to roll that Save with two d20s and keep the higher. Favor / Hinder dice and flat modifiers still add on top.
 
@@ -359,34 +373,37 @@ The Fighter class item ships both. Fighting Style (perk grants), Muster for Batt
 
 > The Momentum Favor itself is an actor effect (`system.favorChecks` = `attack`, `flags.vagabond.consumeOn: ["attack"]`) created by the feature button or the auto trigger.
 
-### Druid — Primal Mystic, Tempest Within, Savagery, Beast Mode
+### Druid — Primal Mystic, Tempest Within, Savagery, Beast Mode (Alpha 5)
 
 | Effect | Key | Mode | Value |
 | --- | --- | --- | --- |
 | Primal Mystic | `system.mana.castingMaxBonus` | Add | `1 - @stats.awareness.total` (Cast Max is 1 + half Level; the engine adds the casting stat, so it is cancelled) |
-| Tempest Within (Lv 4+) | `system.incomingDamageReductionPerDieByType` | Add | `cold,fire,shock: floor(@lvl / 4)` |
-| Savagery: Damage (Lv 2+) | `system.beastDamageBonus` | Add | `1 + floor((@lvl - 2) / 4)` (flat damage on attacks made in a Metamorph Beast form) |
-| Savagery: Polymorph Level (Lv 2+) | `system.polymorphLevelBonus` | Add | `1 + floor((@lvl - 2) / 4)` (added to Level for the Polymorph button's HD limit) |
-| Beast Mode: Ignore Immune (Lv 6+) | `system.beastIgnoreImmune` | Override | `true` (Beast-form attacks ignore Immune to `CONFIG.VAGABOND.nonRelicImmuneTypes`) |
+| Tempest Within (Lv 2+) | `system.incomingDamageReductionByType` | Add | `cold,fire,shock: 1 + floor((@lvl - 2) / 4)` (flat 1 / 2 / 3 at Levels 2 / 6 / 10, once per damage, after Armor) |
+| Savagery: Damage (Lv 4+) | `system.beastDamageBonus` | Add | `floor(@lvl / 4)` (flat damage on attacks made in a Metamorph Beast form, +1 / +2 at Levels 4 / 8) |
+| Savagery: Polymorph Level (Lv 4+) | `system.polymorphLevelBonus` | Add | `floor(@lvl / 4)` (added to Level for the Polymorph button's HD limit) |
+| Savagery: Relic Attacks (Lv 4+) | `system.beastAttacksAreRelics` | Override | `true` (Beast-form attacks count as a Relic with no (+N): they pass a statblock's "Immune to non-Relic" (`relicImmunityMin` 0), not a (+N) minimum) |
 | Beast Mode: Continual (Lv 6+) | `system.polymorphContinual` | Override | `true` (self Polymorph card notes it is continual) |
+| Force of Nature: Auto (Lv 10, switchable) | `system.forceOfNatureTrigger` | Override | `true` (dropping to 0 HP posts the Force of Nature button, once per Shift; needs Metamorph) |
 
-> `system.incomingDamageReductionPerDieByType` is a general field: each entry is `<type>[,<type>…]: <formula>` and reduces incoming damage of those types per damage die, on top of `system.incomingDamageReductionPerDie`.
+> `system.incomingDamageReductionByType` is a general field: each entry is `<type>[,<type>…]: <formula>` and reduces incoming damage of those types by that flat amount once (after Armor and any per-die reduction). `system.incomingDamageReductionPerDieByType` takes the same entries but reduces per damage die (Mithridatism).
 
 > The Beast-form fields only matter for actors that are Metamorph copies (`flags.metamorph.temp.mainActorId`): the attacker's copy reads these values from its main (Druid) actor. Force of Nature and the Polymorph spell button need the Metamorph module.
 
-### Gunslinger — Deadeye, Bad Medicine, Devastator, Grit, High Noon
+### Gunslinger — Deadeye, Bad Medicine, Grit, Headshot, High Noon (Alpha 5)
 
 Deadeye itself is an actor effect created by the feature button / auto trigger (`system.rangedCritBonus` add `-<stacks>`, flag `flags.vagabond.deadeye`). Shooting Irons is text-only.
 
 | Effect | Key | Mode | Value |
 | --- | --- | --- | --- |
-| Deadeye: Auto (switchable) | `system.deadeyeTrigger` | Override | `true` (each Ranged attack adds a stack; resets at the end of your Turn in a Combat without a Ranged hit) |
-| Bad Medicine (Lv 2+) | `system.critExtraDiceBySkill` | Add | `ranged: 1 + floor((@lvl - 2) / 4)` (extra dice matching the weapon's die on a Ranged Crit: 1 / 2 / 3) |
-| Devastator (Lv 6+) | `system.critExplodeSkills` | Add | `ranged` (Crit damage dice Explode on their highest face) |
-| Grit (Lv 4+) | `system.deadeyeGrit` | Add | `max(0, 4 - floor(@lvl / 4))` (Deadeye stacks the Grit button REMOVES, Alpha 3: 3 at Level 4, 2 at Level 8; needs that many stacks) |
-| High Noon: Auto (Lv 10, switchable) | `system.highNoonTrigger` | Override | `true` (dropping a non-allied target to 0 HP sets Deadeye to 17) |
+| Deadeye: Auto (switchable) | `system.deadeyeTrigger` | Override | `true` (each Ranged attack adds a stack; resets when your Turn ends in a Combat without a Ranged hit that Turn) |
+| Bad Medicine (Lv 2+) | `system.badMedicineMargin` | Add | `10 - floor((@lvl - 2) / 4)` (a Ranged Attack Check passed by 10 / 9 / 8 or more makes the Target Vulnerable) |
+| Grit (Lv 4+) | `system.statusResistances` | Add | `blinded`, `confused`, `dazed`, `frightened` (one change each: Favor on those Saves) |
+| Grit (Lv 4+) | `system.critExplodeSkills` | Add | `ranged` (Ranged Crit damage dice Explode on their highest face) |
+| Grit (Lv 4+) | `system.critDamageBonusBySkill` | Add | `ranged: floor(@lvl / 4)` (+1 / +2 damage on a Ranged Crit) |
+| Headshot (Lv 6+) | `system.critIgnoresArmorSkills` | Add | `ranged` (Ranged Crits ignore the Target's Armor) |
+| High Noon: Auto (Lv 10, switchable) | `system.highNoonTrigger` | Override | `true` (killing a non-allied target with a Ranged attack posts "you can make another attack") |
 
-> `system.critExtraDiceBySkill` is a general field: each entry is `<skill>[,<skill>…]: <formula>` = that many extra dice (matching the first die of the damage formula) on a Crit made with that weapon skill. `system.critExplodeSkills` ADDs weapon skill keys whose Crit damage dice Explode.
+> `system.critExtraDiceBySkill` is a general field: each entry is `<skill>[,<skill>…]: <formula>` = that many extra dice (matching the first die of the damage formula) on a Crit made with that weapon skill. `system.critDamageBonusBySkill` uses the same shape for a flat bonus. `system.critExplodeSkills` / `system.critIgnoresArmorSkills` ADD weapon skill keys whose Crit damage dice Explode / whose Crits ignore Armor.
 
 ### Hunter — Hunter’s Mark, Rover, Lethal Precision, Apex Predator
 
@@ -421,17 +438,19 @@ The Mark itself is an actor effect (`flags.vagabond.huntersMark`) created by the
 | --- | --- | --- | --- |
 | Deep Pockets | `system.inventory.bonusSlots` | Add | `2 + 2 * floor((@lvl - 1) / 3)` (2 Item Slots now and every 3 Levels hereafter) |
 
-### Pugilist — Fisticuffs, Haymaker, Moxie, Title Holder
+### Pugilist — Fisticuffs, Haymaker, Moxie, Title Holder (Alpha 5)
+
+"Brawl attacks" = attacks rolled with the Brawl skill (any weapon, equipped or not); the `…BySkill` fields are keyed on the rolled skill. Fisticuffs' die-size / Grapple-Shove choice, Rope-a-Dope and Moxie's 0 HP countdown are played by hand.
 
 | Effect | Key | Mode | Value |
 | --- | --- | --- | --- |
 | Fisticuffs | `system.critExtraDiceBySkill` | Add | `brawl: 1` (Vicious: a Brawl Crit adds one die matching the weapon) |
-| Haymaker: Auto (Lv 2+, switchable) | `system.haymakerMargin` | Add | `15 - floor((@lvl - 2) / 4)` (a Brawl attack beating the Difficulty by this much Dazes the Target; cleared by the Class Automation setting) |
+| Haymaker: Auto (Lv 2+, switchable) | `system.haymakerMargin` | Add | `10 - floor((@lvl - 2) / 4)` (10 / 9 / 8: a Brawl Check — attack, or sheet Check with a Target — beating the Difficulty by this much Dazes the Target until your next Turn; cleared by the Class Automation setting) |
 | Moxie (Lv 4+) | `system.statusResistances` | Add | `dazed`, `frightened`, `restrained` (one change each) |
 | Title Holder: Die (Lv 6+) | `system.weaponDieBySkill` | Add | `brawl: 6 + 2 * floor(@lvl / 10)` (damage dice of that skill’s weapons are at least this size) |
 | Title Holder: Explode (Lv 6+) | `system.weaponHighExplodeBySkill` | Add | `brawl: 2` (those dice Explode on their two highest values) |
 
-### Revelator — Righteous, Lay on Hands, Divine Resolve
+### Revelator — Righteous, Lay on Hands, Divine Resolve, Holy Diver
 
 | Effect | Key | Mode | Value |
 | --- | --- | --- | --- |
@@ -439,15 +458,23 @@ The Mark itself is an actor effect (`flags.vagabond.huntersMark`) created by the
 | Lay on Hands (Lv 2+) | `system.layOnHandsDie` | Add | `4 + 2 * floor((@lvl - 2) / 4)` (die size read by the Lay on Hands button: d4 / d6 / d8) |
 | Divine Resolve (Lv 6+) | `system.statusImmunities` | Add | `blinded`, `paralyzed`, `sickened` (one change each) |
 | Divine Resolve: Lay on Hands (Lv 6+) | `system.layOnHandsCures` | Add | `blinded`, `paralyzed`, `sickened` (Statuses the button cures on its Target) |
+| Holy Diver (Lv 10) | `system.saveBonusDice` | Add | `1d4` (Bless: d4 bonus to Saves) |
+| Holy Diver (Lv 10) | `system.weaponsCountAs` | Add | `silver` (Bless: wielded Weapons count as Silvered). Alpha 5 removed Exalt: no Exalt effect |
 
-### Rogue — Sneak Attack, Lethal Weapon, Knack
+### Rogue — Sneak Attack, Knack, Agile Maneuver, Lethal Weapon (Alpha 5)
+
+Evasive, Infiltrator's Favor and Knack's Breather / Rest Luck are played by hand. Lethal Weapon's "spend 1 Luck to take an Action" is also a button on the feature (Evasive Move).
 
 | Effect | Key | Mode | Value |
 | --- | --- | --- | --- |
 | Sneak Attack | `system.sneakAttackDice` | Add | `1 + floor((@lvl - 1) / 3)` (number of extra d4s) |
-| Sneak Attack: Auto (switchable) | `system.sneakAttackTrigger` | Override | `true` (first Favored hit per Turn with a Finesse / Keen / Ranged Weapon adds the dice and ignores that much Armor; cleared by the Class Automation setting) |
-| Lethal Weapon (Lv 6+) | `system.sneakAttackExplode` | Add | `1` (the Sneak Attack dice Explode) |
+| Sneak Attack: Auto (switchable) | `system.sneakAttackTrigger` | Override | `true` (first Favored hit each Turn with a Finesse / Keen / Ranged Weapon adds the dice and ignores that much Armor; cleared by the Class Automation setting) |
 | Knack (Lv 4+) | `system.critLuckBonus` | Add | `1` (extra Luck whenever you Crit) |
+| Agile Maneuver (Lv 6+) | `system.skipMoveWaivers` | Add | `1` (times per Round, on your own Turn, an Ability that would skip your Move keeps it; needs an Encounter budget, cleared by the Class Automation setting) |
+| Lethal Weapon: Auto (Lv 10, switchable) | `system.lethalWeaponTrigger` | Override | `true` (killing an Enemy posts a card to spend 1 Luck for an Action) |
+| Lethal Weapon (Lv 10) | `system.sneakAttackExplode` | Add | `1` (when Sneak Attack applies, every damage die of that attack Explodes on its highest face, the Weapon's dice too) |
+
+> `system.skipMoveWaivers` is a general field: any feature that lets you use a skip-your-Move Ability without skipping it can ADD to it. In a Combat the count resets each Round; with no Combat (Encounter mode picked by the GM) it resets with the GM's New Round tool.
 
 ### Sorcerer — Glamour, Spell-Slinger
 
@@ -464,8 +491,10 @@ Overpowered (Lv 10) is a feature button (`system:sorcerer.overpowered`): +1 Fati
 
 | Effect | Key | Mode | Value |
 | --- | --- | --- | --- |
-| Wall (Lv 2+) | `system.defenseWeaponDieStep` | Add | `1 + floor((@lvl - 2) / 4)` (Defense-property weapons roll their damage dice this many sizes larger) |
-| Indestructible (Lv 4+) | `system.defenseWeaponBonusPerDie` | Add | `@statuses.incapacitated ? 0 : (@armorWorn.slots > 0) ? 1 + floor((@lvl - 4) / 4) : 0` (flat bonus to each damage die of Defense-property weapons) |
+| Wall (Lv 2+) | `system.defenseWeaponDieStep` | Add | `1 + floor((@lvl - 2) / 4)` (equipped Defense-property weapons roll their damage dice this many sizes larger) |
+| Indestructible (Lv 4+) | `system.defenseWeaponBonusPerDie` | Add | `1 + floor((@lvl - 4) / 4)` (flat bonus to each damage die of Defense-property weapons; once on the Defense reduction. Alpha 5: no Armor / Incapacitated condition) |
+
+Crowd Control, Armored Titan, Force Unrelenting, Stalwart's Hold part and Wall's Shove size are text (no Shove automation exists); Stalwart grants the Protector Perk.
 
 ### Witch — Occultist, Hex, Soul Link, Misery Business
 
@@ -492,9 +521,22 @@ The Hex itself is an actor effect (`flags.vagabond.hex = { key, name }`) set by 
 |---|---|---|---|---|
 | Midas Touch (Lv 10) | `system.relicBoost` | Add | `1` | Each Equipped Relic effect flagged `flags.vagabond.relicBoost` (the flag's number = what one boost adds: 1 for a Bonus, 5 for a Swiftness Rank) gets `flag × relicBoost` added to each positive numeric `add` change |
 
-### Exalted — Bonus Per Damage Die (with Doubling vs Specific Being Types)
+### Relics — Health, Marksmanship, Spell Protection, Mage Armor, Vulnerability, Ace Defense (Alpha 5)
 
-Grants a flat bonus per damage die rolled. When attacking Undead (or other configured types), the bonus is doubled.
+| Effect | Attribute Key | Mode | Effect Value | Result |
+|---|---|---|---|---|
+| Health 6 (Amulet of Health) | `system.maxHpPerLevelMin` | Add | `6` | Max HP is at least Level × 6 (the highest entry counts, never a sum) |
+| Marksmanship 2 (Bracers of Archery) | `system.weaponDamageBonusBySkill` | Add | `ranged: 2` | +2 to Weapon damage rolled with that skill |
+| Spell Protection (Mantle of Spell Resistance, Robe of the Archmagi) | `system.saveVsCastRollsTwice` | Add | `1` | Saves against a Cast (a Spell, any Delivery, or an NPC Cast action) roll `2d20kh` |
+| Mage Armor (Robe of the Archmagi) | `system.armorWhenUnarmored` | Add | `2` | With no worn Armor, Armor is 2 (+ Armor bonuses); the highest entry counts |
+| Vulnerability -N (Cursed Power, Armor of Vulnerability) | `system.armorOverride` | Add | `-2` | Armor is -2, overriding every other Armor (negative Armor adds to damage taken); the lowest entry counts |
+| Ace - Defense (Relic Power, On Use Only) | `system.defenseWeaponDieStep` | Add | `1` | On the weapon's own On Use Only effect: only that weapon's Defense reduction die is one size larger (attacks keep their die) |
+
+> `system.weaponDamageBonusBySkill` is a general field: each entry is `<skill>[,<skill>…]: <formula>`, a flat bonus to every Weapon damage roll made with that skill (Crit or not).
+
+### Bonus Per Damage Die (with Doubling vs Specific Being Types)
+
+Grants a flat bonus per damage die rolled. When attacking Undead (or other configured types), the bonus is doubled (homebrew; no Alpha 5 rule uses the doubling).
 
 | Attribute Key | Mode | Effect Value | Result |
 | --- | --- | --- | --- |
@@ -514,6 +556,7 @@ Grants a bonus to saves against specific conditions. Each entry is a string in t
 | `system.saveVsStatusBonuses` | Add | `frightened:will:2` | +2 to Will saves to resist/end Frightened |
 | `system.saveVsStatusBonuses` | Add | `poisoned:any:1` | +1 to all saves vs Poisoned |
 | `system.saveVsStatusBonuses` | Add | `frightened:any:@lvl` | +Level to all saves vs Frightened |
+| `system.saveVsStatusBonuses` | Add | `shock,dazed,paralyzed:any:2` | +2 to all saves vs Shock damage, Dazed and Paralyzed (comma list; damage types work too) |
 
 > **Format:** `statusId:saveKey:value`
 >
@@ -609,6 +652,7 @@ system.universalDamageDice       → Extra dice on all damage (string, e.g. "1d4
 ```txt
 system.universalWeaponDamageBonus      → Flat bonus to weapon damage
 system.universalWeaponDamageDice       → Extra dice on weapon damage
+system.weaponExtraDice                 → Extra dice of the Weapon's own die size
 system.universalSpellDamageBonus       → Flat bonus to spell damage
 system.universalSpellDamageDice        → Extra dice on spell damage
 system.universalAlchemicalDamageBonus  → Flat bonus to alchemical damage
@@ -664,6 +708,8 @@ system.willCritBonus             → Will save crit
 
 ```txt
 system.incomingDamageReductionPerDie → Reduce incoming damage by N per incoming die (formula; conditions like Berserk / armor Slots live in the formula)
+system.incomingDamageReductionPerDieByType → Same, per die, only for listed damage types (ADD "poison: 2")
+system.incomingDamageReductionByType → Flat reduction once per damage, only for listed damage types (ADD "cold,fire,shock: 1")
 ```
 
 ### Armor & Speed

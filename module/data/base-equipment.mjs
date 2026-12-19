@@ -198,8 +198,7 @@ export default class VagabondEquipment extends VagabondItemBase {
       required: true,
       blank: false,
       initial: 'none',
-      choices: ['none', 'adamant', 'bronze', 'coldIron', 'gold', 'iron', 'silver',
-        'mythral', 'orichalcum', 'steel']
+      choices: ['none', 'adamant', 'coldIron', 'gold', 'silver', 'mythral', 'orichalcum']
     });
 
     // Materials this item also counts as, for Weakness (keys of CONFIG.VAGABOND.materialWeaknesses). Filled by
@@ -434,6 +433,33 @@ export default class VagabondEquipment extends VagabondItemBase {
       value: new fields.NumberField({ required: true, integer: true, min: 0, initial: 0 }),
     });
 
+    // Cast from this item (wands, Orb of Many Energies, Ring of Spell Storing…): rules in RelicCasting / CastSource.
+    // No sheet UI (documentation/HOMEBREW_GUIDE.md); the macro slot runs `system:relic.cast` / `system:relic.charge`.
+    schema.casting = new fields.SchemaField({
+      // Spells its wielder can Cast (uuids)
+      spells: new fields.ArrayField(new fields.StringField()),
+      // Its Charges (`uses`) pay as Mana for those Casts
+      charges: new fields.BooleanField({ initial: false }),
+      // One Spell at a time, picked by a die (Spell Roulette)
+      roulette: new fields.BooleanField({ initial: false }),
+      // What can be stored in it: '' | 'spell' | 'spells' | 'castings' | 'ritual'
+      store: new fields.StringField({ initial: '', blank: true }),
+      storeMana: new fields.NumberField({ integer: true, min: 0, initial: 0 }),
+      storeEach: new fields.NumberField({ integer: true, min: 0, initial: 0 }),
+      // Countdown die rolled after each Cast ('d6'); out → nothing until a Rest
+      die: new fields.StringField({ initial: '', blank: true }),
+      // Charges regained by a Rest ('1d4 + 1')
+      recharge: new fields.StringField({ initial: '', blank: true }),
+      // The last Charge: '' | 'd20' (gone on a 1) | 'always'
+      vaporize: new fields.StringField({ initial: '', blank: true }),
+      // Mana regained per Charge spent with no Cast
+      manaBack: new fields.NumberField({ integer: true, min: 0, initial: 0 }),
+      // State of this copy (never synced by PackSync)
+      stored: new fields.ArrayField(new fields.ObjectField()),
+      colors: new fields.ArrayField(new fields.StringField()),
+      dieNow: new fields.StringField({ initial: '', blank: true }),
+    });
+
     // ===== ALCHEMICAL-SPECIFIC FIELDS =====
 
     // Alchemical type
@@ -441,7 +467,7 @@ export default class VagabondEquipment extends VagabondItemBase {
       required: false,
       blank: true,
       initial: 'concoction',
-      choices: ['acid', 'concoction', 'explosive', 'oil', 'poison', 'potion', 'torch']
+      choices: ['acid', 'concoction', 'consumable', 'explosive', 'oil', 'poison', 'potion', 'torch']
     });
 
     // ===== RELIC-SPECIFIC FIELDS =====
@@ -619,10 +645,9 @@ export default class VagabondEquipment extends VagabondItemBase {
     }
     // Fist grip was removed in the new rules version — Fist weapons are now 1H.
     if (source.grip === 'F') source.grip = '1H';
-    // Materials table replaced the generic "Common" metal — it maps to Iron.
-    if (source.metal === 'common') source.metal = 'iron';
-    // Alpha 3 removed Wood from the Materials table (p. 86) — Wood items become Iron.
-    if (source.metal === 'wood') source.metal = 'iron';
+    // Alpha 5 Special Materials list only six materials; items are mundane unless stated. Bronze / Iron /
+    // Steel (no rules effect), the older generic "Common" and Alpha-3-removed Wood all become mundane.
+    if (['bronze', 'iron', 'steel', 'common', 'wood'].includes(source.metal)) source.metal = 'none';
     // Armor values used to be derived from the removed `armorType` field.
     // Fill each explicit field independently (a user may have persisted only
     // some of them) from the legacy type's RAW table.

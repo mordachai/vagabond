@@ -16,12 +16,12 @@ const BERSERK = 'berserk';
  * Everything here is inert unless the actor has `system.rageTrigger` (set by the class's
  * "Rage: Auto-Berserk" Active Effect). Switch that effect off and Berserk is played fully by
  * hand with the normal status toggle. Nothing here needs a Combat: with no combat the turn-end
- * check simply never runs (the 1-minute duration + manual removal still work).
+ * check never runs and the roll rule (RollExpiry) stands in for it.
  *
- * RAW: you can go Berserk when you take damage or attack an Enemy. You stay Berserk for
- * 1 minute, or until you end your Turn without attacking an Enemy or taking damage since your
- * last Turn. Only a Berserk status THIS helper applied (`flags.vagabond.rageAuto`) is ever
- * auto-expired — a Berserk applied by hand / a potion is left alone.
+ * RAW (Alpha 5): "You can go Berserk when you attack an Enemy or take damage, ending if your Turn
+ * ends without you having attacked an Enemy or taken damage since your last Turn." No time limit
+ * (Alpha 4's 1 minute is gone). Only a Berserk status THIS helper applied (`flags.vagabond.rageAuto`)
+ * is ever auto-ended — a Berserk applied by hand / a potion is left alone.
  */
 export class RageHelper {
 
@@ -82,18 +82,20 @@ export class RageHelper {
       await actor.update({ 'flags.vagabond.rageActed': false }, { render: false });
     } else {
       await StatusHelper.removeStatus(actor, BERSERK);
-      ui.notifications.info(game.i18n.format('VAGABOND.Rage.Ended', { name: actor.name }));
+      await NoticeChatCards.featureCard(actor, {
+        title: game.i18n.localize('VAGABOND.StatusConditions.Berserk'),
+        description: `<p>${game.i18n.format('VAGABOND.Rage.Ended', { name: actor.name })}</p>`,
+      });
     }
   }
 
-  /** Create the Berserk status with Rage's 1-minute duration (10 Rounds inside a combat). */
+  /** Create the Berserk status (no duration: it ends by the Turn-end check, the roll rule or by hand). */
   static async #applyBerserk(actor) {
     // A stale (expired, therefore suppressed) Berserk would make toggleStatusEffect a no-op
     const stale = actor.effects.filter(e => e.statuses?.has(BERSERK)).map(e => e.id);
     if (stale.length) await actor.deleteEmbeddedDocuments('ActiveEffect', stale);
 
     const def = CONFIG.statusEffects.find(e => e.id === BERSERK);
-    const inCombat = combatRollData(actor).active;
     await actor.createEmbeddedDocuments('ActiveEffect', [{
       name: game.i18n.localize(def?.name ?? 'VAGABOND.StatusConditions.Berserk'),
       img: def?.img ?? 'icons/magic/perception/eye-ringed-glow-angry-large-red.webp',
@@ -101,7 +103,6 @@ export class RageHelper {
       // v14 tokens only draw non-temporary effects set to ALWAYS (a manual create must set it)
       showIcon: CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS,
       system: { changes: def?.changes ?? [] },
-      duration: inCombat ? { value: 10, units: 'rounds' } : { value: 60, units: 'seconds' },
       flags: { vagabond: { rageAuto: true } }
     }]);
   }

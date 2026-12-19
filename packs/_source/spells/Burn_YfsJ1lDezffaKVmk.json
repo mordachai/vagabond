@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/fire/explosion-flame-lightning-strike.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">If the Target isn't immune to Fire, they are Burning (Cd4, or until it is doused). This Burning Status does not require Focus.</span></p>",
+    "description": "<p>The Target is Burning (Cd4, or until doused). This Burning does not require Focus.</p>",
     "damageType": "fire",
     "duration": "Until your next turn",
     "crit": "The Cd4 instead starts at a Cd6.",
@@ -45,7 +45,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773714215800,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/magic/control/buff-flight-wings-runes-red.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Crits 2 lower rather than 1 lower from Keen.</span></p>",
+    "description": "<p>Crit threshold reduced 1 further with Keen.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,

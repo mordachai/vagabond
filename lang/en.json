@@ -138,7 +138,7 @@
       "DefenseTitle": "Defense",
       "CritTitle": "Crit",
       "ReflexDescription": "Save to avoid an Enemy Action. Pass, and it doesn't affect you.",
-      "DefenseDescription": "Make an Attack Check with a Defense weapon instead of the Reflex Save. Pass, and the damage is reduced by each equipped Defense weapon's damage dice.",
+      "DefenseDescription": "Make an Attack Check with a Defense weapon instead of the Reflex Save. Pass, and the damage is reduced by the highest roll among your equipped Defense weapons' damage dice.",
       "CritDescription": "You aren't affected by what provoked the Save, and can use an Action.",
       "CritToggleHint": "Click to toggle: Bonus to the damage roll or Gain Luck Point"
     },
@@ -147,7 +147,9 @@
       "DefenseBoth": "Both",
       "DefenseCheck": "Defense (Attack Check)",
       "DefenseCritStat": "(Crit)",
+      "DefenseHighest": "highest",
       "DiePenaltyTitle": "{status}: -{penalty} to each damage die ({dice}) = -{total}",
+      "ExplodedDieBonusTitle": "+{bonus} for each Exploding die × {count}",
       "HealPenaltyTitle": "{status}: -{penalty} to each healing die ({dice}) = -{total}",
       "OverhealTitle": "Overheal",
       "OverhealExcess": "You still have {excess} HP to heal yourself or another Being you can see."
@@ -325,6 +327,14 @@
       "NotYours": "Only the Dancer’s owner can Step Up.",
       "Failed": "{name}’s Step Up falls flat."
     },
+    "Captivate": {
+      "Title": "Crit: Status",
+      "Pick": "Target the Being and choose its Status ({die}):",
+      "NotYours": "Only this character’s owner can choose the Status.",
+      "OneTarget": "Target exactly one Being first.",
+      "ImmuneShift": "{name} is immune to this Ability for the Shift.",
+      "NowImmune": "<strong>{name}</strong> is immune to this Ability for the Shift."
+    },
     "RollExpiry": {
       "Miss": "The attack missed.",
       "Other": "They did something else."
@@ -341,20 +351,19 @@
     "Deadeye": {
       "Title": "Deadeye",
       "Tag": "Deadeye {n}",
-      "EffectText": "Ranged attacks Crit on a d20 roll of {crit} or higher ({n} of 3 stacks). Each Ranged hit adds a stack. A miss, or any roll that is not a Ranged hit or a Save, ends it, and so does ending your Turn in a Combat without a Ranged hit. Right-click its button or delete this effect to end it by hand.",
       "NotYours": "Only the character’s owner can do that.",
       "Max": "{name}’s Deadeye is already at its maximum (17).",
       "Ended": "<strong>{name}</strong> lets Deadeye go.",
       "AutoOn": "{name}’s Deadeye is automatic — switch off “Deadeye: Auto” to add stacks by hand.",
       "Raised": "<strong>{name}</strong>’s Deadeye rises to {n}.",
       "Reset": "<strong>{name}</strong> didn’t hit a Ranged attack — Deadeye resets.",
-      "GritTitle": "Grit",
-      "GritPick": "Choose a Status to shake off (spend {n} Deadeye stacks).",
-      "GritNoStacks": "{name} needs {n} Deadeye stacks for Grit (has {have}).",
-      "GritDone": "<strong>{name}</strong> shakes off {status}, spending {spent} Deadeye stacks ({n} left).",
-      "NoStatus": "{name} has no Status Grit can remove.",
+      "EffectText": "Ranged attacks Crit on a d20 roll of {crit} or higher ({n} of 3 stacks). Each Ranged attack adds a stack. It resets when your Turn ends in a Combat without a Ranged hit that Turn; outside a Combat, any roll that is not a Ranged attack or a Save ends it. Right-click its button or delete this effect to end it by hand.",
+      "BadMedicineTitle": "Bad Medicine",
+      "BadMedicineLanded": "<strong>{name}</strong> passed a Ranged Attack Check by {n} or more: <strong>{target}</strong> is Vulnerable.",
+      "BadMedicineImmune": "<strong>{target}</strong> is Immune to Vulnerable.",
+      "BadMedicineLine": "The attack also hits the line behind them: <strong>{names}</strong>.",
       "HighNoonTitle": "High Noon",
-      "HighNoonDone": "<strong>{name}</strong>’s Deadeye is set to 17."
+      "HighNoonDone": "<strong>{name}</strong> killed {target} with a Ranged attack: they can make another attack."
     },
     "Sorcerer": {
       "NotYours": "Only the character’s owner can do that.",
@@ -376,6 +385,47 @@
       "Dropped": "<strong>{name}</strong> drops the Hex on <strong>{target}</strong>.",
       "SoulLinkTitle": "Soul Link",
       "SoulLinked": "<strong>{name}</strong> damages {enemy} — the hexed {hexed} also takes {damage} damage."
+    },
+    "RelicCasting": {
+      "NotYours": "Use it from the inventory of a character you own.",
+      "NeedsEquip": "Equip {item} first.",
+      "NeedsBond": "{item} must be Bound to you for that.",
+      "Nothing": "{item} holds no Spell to Cast.",
+      "Gone": "The Relic this Spell is Cast from is gone.",
+      "Spent": "The casting stored in {item} was used.",
+      "Dim": "{item} has no power left until the next Day.",
+      "NoCharges": "{item} has no Charges left.",
+      "NoSkill": "{name} has no Cast Skill.",
+      "KnowsNone": "{name} knows no Spell to store.",
+      "OverStored": "This casting can cost at most {mana} Mana.",
+      "PickHint": "Pick a Spell to Cast from it.",
+      "Badge": "{mana} Mana",
+      "StoredHint": "Stored by {name}: up to {mana} Mana, already paid. Check with their {skill}.",
+      "ChargesHint": "{charges} Charges of {item} pay first.",
+      "Store": {
+        "spell": "Tutor a Spell",
+        "spells": "Add a Spell",
+        "castings": "Store a casting",
+        "ritual": "Conduct the Ritual"
+      },
+      "StoreHint": {
+        "spell": "Pick the Spell to tutor into it. It replaces the last one.",
+        "spells": "Pick the Spell to write in it.",
+        "castings": "Pick a Spell you know to store a casting of it. You pay its Mana now.",
+        "ritual": "Pick a Spell you know. Your Max Mana is reduced by the casting cost until the Bond ends."
+      },
+      "Stored": "<strong>{name}</strong> puts <strong>{spell}</strong> in {item}.",
+      "StoredMana": "<strong>{name}</strong> stores a casting of <strong>{spell}</strong> ({mana} Mana) in {item}.",
+      "RitualEffect": "A casting meditated into {item} reduces your Max Mana until the Bond to it ends.",
+      "ChargesSpent": "Charges spent: {count}. Left: {left}.",
+      "Vaporized": "<strong>{item}</strong> is vaporized.",
+      "Holds": "<strong>{item}</strong> holds together.",
+      "DieStays": "{die}: {roll}. The power of {item} stays.",
+      "DieShrinks": "{die}: {roll}. It is now {next}.",
+      "Depleted": "{die}: {roll}. {item} is out of power until the next Day.",
+      "Color": "{die}: {roll}. Its color is now <strong>{spells}</strong>.",
+      "ManaBack": "<strong>{name}</strong> regains {mana} Mana.",
+      "Restored": "{item}: {die} again"
     },
     "Archwizard": {
       "Title": "Archwizard",
@@ -477,7 +527,11 @@
       "Applied": "{target}: {status}.",
       "StatusImmune": "{target} is Immune to {status}: not affected.",
       "LevelTooHigh": "{target} is not affected: its {kind} ({value}) must be {need} or lower.",
-      "ShockImmune": "{target} can't be damaged by shocks: not affected.",
+      "ShockImmune": "{target} is Immune to Shock: not affected.",
+      "TypeImmune": "{target} is Immune to {type}: not affected.",
+      "SleepNotConscious": "{target} is not conscious: not affected.",
+      "SleepUndead": "{target} is Undead: not affected.",
+      "SleepOverBudget": "{target} is not affected: its {kind} ({value}) is more than the {left} HD left of {budget}.",
       "Cured": "{target}: {statuses} ended; Immune to {all} for the duration.",
       "CuredNone": "{target}: Immune to {all} for the duration.",
       "Level": "Level",
@@ -489,6 +543,16 @@
     },
     "Migration": {
       "Failed": "Vagabond could not update this world's data ({label}). It will try again on the next load; see the console (F12).",
+      "Alpha5": {
+        "Title": "Alpha 5 Update",
+        "PerksRemoved": "Alpha 5 removed these Perks. Choose {count} new Perk(s) you qualify for and add them from the Perks compendium:",
+        "SpellsRemoved": "Alpha 5 removed these Spells. Choose {count} new Spell(s) and add them from the Spells compendium:",
+        "Swapped": "Wrath now grants <strong>{new}</strong> instead of {old}. It was swapped for you.",
+        "Granted": "Wrath now grants <strong>{new}</strong>. It was added for you.",
+        "SummaryActors": "Characters whose Perks or Spells changed:",
+        "SummaryItems": "Removed from the Items directory:",
+        "SummaryMagistaffs": "Alpha 5 has a single Magistaff (15000g). These older versions were left as they are:"
+      },
       "TooOld": {
         "Title": "Vagabond: world data too old",
         "Content": "This world was last opened with a Vagabond version older than {floor}. Vagabond {current} no longer converts data that old. To upgrade it: back up the world, install Vagabond {floor}, open the world once as GM, then update to {current}. If the world is new, or you already did this, mark it as up to date.",
@@ -504,16 +568,25 @@
     "SystemFolders": {
       "Root": "Vagabond System"
     },
+    "SpellBeings": {
+      "Title": "Controlling Spell Beings",
+      "CheckLabel": "{skill} ({caster})",
+      "NotCommanded": "Not commanded ({caster} isn't Focusing)",
+      "ExtraTag": "Extra Action (1 Mana)",
+      "ExtraText": "{being} takes another Action this Round. Each Round, only one of your Spell Beings can take an Action unless you spend Mana: each additional Action costs 1 Mana.",
+      "Pay": "Spend 1 Mana",
+      "Paid": "{name} spends 1 Mana for {being}'s additional Action.",
+      "NoMana": "{name} has no Mana left.",
+      "NotYours": "Only {name}'s owner can spend this Mana."
+    },
     "Raise": {
       "FolderName": "Undead Army",
-      "NoCorpse": "Raise: no corpse that can rise among the Targets (a Dead token, not Artificial or Undead, never raised before, not a player's Character).",
+      "NoCorpse": "Raise: no corpse that can rise among the Targets (a Dead token, not Artificial or Undead, not a raised Undead waiting for Clean Up, not a player's Character).",
       "NoneFit": "Raise: no Targeted corpse has HD {level} or lower.",
       "NeedGM": "Raise needs a GM to change the tokens.",
       "Rose": "{target} rises as an Undead (HD {hd}).",
       "TooStrong": "{target} stays down: HD {hd} would put the total above Level {level}.",
       "Failed": "{target} could not be raised (see console).",
-      "NotCommanded": "Not commanded ({caster} isn't Focusing)",
-      "CheckLabel": "{skill} ({caster})",
       "CleanupTool": "Clean Up Undead Army (dead raised Undead back to their corpses)",
       "CleanedUp": "Raise: {restored} corpse(s) put back, {removed} Undead Army sheet(s) deleted."
     },
@@ -524,6 +597,7 @@
       "NotYours": "You don't own {name}.",
       "EnteredTitle": "{spell}: {name} enters",
       "TurnEndTitle": "{spell}: {name} ends its Turn inside",
+      "TurnStartTitle": "{spell}: {name} starts its Turn inside",
       "DifficultBehavior": "Difficult Terrain"
     },
     "Conjure": {
@@ -583,9 +657,31 @@
       "Title": "Sneak Attack",
       "Spent": "<strong>{name}</strong> sneak attacks: <strong>+{dice}d4</strong> damage and the attack ignores <strong>{armor}</strong> Armor."
     },
+    "LethalWeapon": {
+      "Title": "Lethal Weapon",
+      "Button": "Spend 1 Luck: take an Action",
+      "Offer": "<strong>{name}</strong> killed <strong>{target}</strong>: they can spend 1 Luck to immediately take an Action.",
+      "Done": "<strong>{name}</strong> spends 1 Luck and immediately takes an Action (Luck left: {luck}).",
+      "NoLuck": "{name} has no Luck to spend.",
+      "NotYours": "Only the Rogue’s owner can do that."
+    },
     "Knack": {
       "Title": "Knack",
       "Gained": "<strong>{name}</strong> gains <strong>{luck}</strong> Luck from the Crit."
+    },
+    "TurnDamage": {
+      "Note": "{formula} {type} damage at the start of each of its Turns, until an Action extinguishes it.",
+      "Roll": "Roll the Turn damage",
+      "Extinguish": "Extinguish (Action)",
+      "Extinguished": "An Action puts out the fire on <strong>{name}</strong>.",
+      "Over": "{name} is not burning this way any more.",
+      "NotYours": "Only the owner of {name} or the GM can roll this."
+    },
+    "Potion": {
+      "Drinks": "<strong>{name}</strong> drinks it:",
+      "Cured": "{status} ends.",
+      "HealDie": "A {die} countdown die starts: each roll heals its result.",
+      "OncePerDay": "{effect}: no effect, they already benefited from one today."
     },
     "Druid": {
       "NoMetamorph": "The Metamorph module is not active — Polymorph has to be played by hand.",
@@ -699,7 +795,6 @@
       "Hexed": "Hexed",
       "Marked": "Marked",
       "Blessed": "Bless: +d4 Saves",
-      "Exalted": "Exalt: +1 per Damage Die",
       "Warded": "Ward: +1 Armor",
       "Guided": "Guide: Seen Attacks Favored",
       "Hastened": "Tempo: +5' Speed",
@@ -707,6 +802,7 @@
       "Frozen": "Freeze: -10' Speed",
       "Shrunk": "Shrink: One Size Smaller",
       "Raised": "Raise: Undead",
+      "Doomed": "Doom: Can't Regain HP",
       "Focusing": "Focusing",
       "Frightened": "Frightened",
       "Incapacitated": "Incapacitated",
@@ -723,7 +819,7 @@
     },
     "StatusConditionDescriptions": {
       "Sunlit": "<ul><li>Nightwalker: burns, Incapacitated</li><li>Vampire: burns, stops regenerating</li><li>Zombie: loses its 1 HP floor</li><li data-manual>Toggle it while the Being stands in Sunlight</li></ul>",
-      "Focusing": "<ul><li>Sustaining one or more Spells through Focus</li></ul>",
+      "Focusing": "<ul><li>Sustaining one or more Spells through Focus</li><li data-manual>Ends if dropped, on taking damage from a Save failed by 5 or more, or by Focusing on another effect</li></ul>",
       "Frightened": "<ul><li>-2 to each damage die it deals</li></ul>",
       "Dazed": "<ul><li data-manual>Can't Focus or Move unless it uses an Action to do so</li></ul>",
       "Dead": "<ul><li>Fails every roll</li><li>Speed 0</li><li>Vulnerable</li></ul>",
@@ -738,14 +834,14 @@
       "Hexed": "<ul><li>Target of a Witch's Hex</li><li>Rules: the Witch's Hex</li></ul>",
       "Marked": "<ul><li>Target of a Hunter's Mark</li><li>Rules: the Hunter's Mark</li></ul>",
       "Blessed": "<ul><li>d4 bonus to Saves</li><li>Ends when the caster stops Focusing</li></ul>",
-      "Exalted": "<ul><li>+1 to each damage die it deals (doubled vs Hellspawn or Undead)</li><li>+1 to Will Saves vs Frightened</li><li>Ends when the caster stops Focusing</li><li data-manual>Will Save bonus doubled vs Hellspawn or Undead</li></ul>",
-      "Warded": "<ul><li>+1 Armor</li><li>Upcast: when it takes damage from an attack or Cast, the caster can make a Cast Check to reduce the damage by 1d6 per Mana (Ward button on the attack's damage card)</li><li>Focus costs the caster 1 Mana per Target each Round</li><li>Ends when the caster stops Focusing</li></ul>",
+      "Warded": "<ul><li>+1 Armor</li><li>When it takes damage from an attack or Cast, the caster can spend Mana to make a Cast Check to reduce the damage by 1d6 per Mana (Ward button on the attack's damage card)</li><li>Focus costs the caster 1 Mana per Target each Round</li><li>Ends when the caster stops Focusing</li></ul>",
       "Guided": "<ul><li>Favor on attacks and Casts against it from Beings that can see it</li><li>Ends when the caster stops Focusing</li><li data-manual>Favor on other Checks against it that rely on sight</li></ul>",
       "Hastened": "<ul><li>Speed +5'</li><li>+5' per extra Mana</li><li>Ends when the caster stops Focusing</li></ul>",
       "Slowed": "<ul><li>Speed -5'</li><li>-5' per extra Mana</li><li>Ends when the caster stops Focusing</li></ul>",
       "Frozen": "<ul><li>Speed -10'</li><li>Ends when the caster stops Focusing</li></ul>",
-      "Shrunk": "<ul><li>Damage dice one size smaller (character weapons and Spells)</li><li>Ends when the caster stops Focusing</li><li data-manual>Size one smaller</li><li data-manual>NPC action damage dice one size smaller</li></ul>",
-      "Raised": "<ul><li>It is an Undead</li><li>Darksight, Immune to Poison, Weak to Silvered Weapons, can't be Sickened</li><li>Under the caster's control; commanded when the caster Focuses on this Cast, using the caster's Cast Skill for its Checks</li><li>Ends when the caster stops Focusing: it dies and can't be raised by this Spell again</li></ul>",
+      "Shrunk": "<ul><li>Damage dice one size smaller (character weapons and Spells)</li><li>Ends when the caster stops Focusing; on a Crit it lasts Cd6 Rounds instead (no Focus)</li><li data-manual>Size one smaller</li><li data-manual>NPC attack damage dice one size smaller</li></ul>",
+      "Raised": "<ul><li>It is an Undead</li><li>Darksight, Immune to Poison and Sickened</li><li>Under the caster's control (Controlling Spell Beings): its Checks use the caster's Cast Skill; one Action per Round among the caster's Spell Beings, 1 Mana for each extra Action</li><li>Ends when the caster stops Focusing</li><li data-manual>Its Saves use the caster's Cast Skill</li></ul>",
+      "Doomed": "<ul><li>Can't regain HP</li><li>Ends when the caster stops Focusing</li></ul>",
       "Restrained": "<ul><li>Vulnerable</li><li>Speed 0</li></ul>",
       "Grappling": "<ul><li>Restraining a Being</li><li>Speed halved unless the Target is smaller</li></ul>",
       "Blinded": "<ul><li>Can't see</li><li>Vulnerable</li></ul>",
@@ -753,8 +849,8 @@
       "Paralyzed": "<ul><li>Incapacitated</li><li>Speed 0</li><li data-manual>Can't Focus or use its Actions (Incapacitated)</li></ul>",
       "Unconscious": "<ul><li>Blinded, Incapacitated and Prone</li><li>Close Attacks targeting it always Crit</li><li data-manual>Can't Focus or use its Actions (Incapacitated)</li></ul>",
       "Invisible": "<ul><li>Can't be seen by normal senses</li><li>Attacks, Casts and their Saves: those that can't see it act as Blinded</li><li data-manual>Other Checks and Saves involving it: those that can't see it act as Blinded</li></ul>",
-      "Berserk": "<ul><li data-manual>Can't Cast or Focus</li><li data-manual>Can't be Frightened</li><li data-manual>Doesn't make Morale Checks</li></ul>",
-      "Burning": "<ul><li data-manual>Takes the damage in parentheses at the start of its Turns</li><li data-manual>Ends when an action ends it (such as dousing fire)</li><li data-manual>Stacks from different sources, never from the same source</li></ul>",
+      "Berserk": "<ul><li data-manual>The only Actions it can take are Attack, Jump, and Rush</li><li data-manual>Can't Focus</li><li data-manual>Can't be Frightened</li><li data-manual>Doesn't make Morale Checks</li></ul>",
+      "Burning": "<ul><li data-manual>Takes the damage in parentheses at the start of its Turns</li><li data-manual>Ends when a condition ends it (such as dousing fire)</li><li data-manual>Stacks from different sources, never from the same source</li></ul>",
       "Frostburning": "<ul><li>Speed -10'</li><li data-manual>Takes the damage in parentheses (Cold) at the start of its Turns</li><li data-manual>Ends early in extreme heat</li><li data-manual>Stacks from different sources, never from the same source</li></ul>",
       "Charmed": "<ul><li data-manual>Can't willingly attack the charmer</li></ul>",
       "Suffocating": "<ul><li data-manual>Begins after 1 Minute without breathing</li><li data-manual>Heroes: each Round, roll d8; Might or higher = +1 Fatigue</li><li data-manual>Enemies: +1 Fatigue each Round</li></ul>"
@@ -826,7 +922,7 @@
       },
       "Imbue": {
         "label": "Imbue",
-        "description":"Targets a Weapon equipped by a willing Being within Far, which can then deliver the Spell as if by Touch if you spend 1 Mana to do so when the attack hits. The Attack Check is used for the Cast Check.",            
+        "description":"Imbue a Weapon within Far. When it hits, you can spend 1 Mana to Cast the Spell against a hit Target, using the Attack Check for the Cast Check. The total damage dealt is a single instance (Armor applies once).",            
         "hint": "+2 per additional Target"
       },
       "Glyph": {
@@ -836,7 +932,7 @@
       },
       "Line": {
         "label": "Line",
-        "description":"5' wide, 30' long, 10' tall Area. Expanding the width by 5' or height by up to 10' doubles the Cost.",
+        "description":"5' × 30' × 10' line. Expanding the width or height by 5' doubles the Cost.",
         "hint": "+1 per 10 feet of extra length"
       },
       "Remote": {
@@ -1313,7 +1409,7 @@
       },
       "toggleRush": {
         "name": "Rush Action (take / end)",
-        "hint": "Take or end the Rush Action for your selected tokens (else your character): extra Move this Turn equal to your Speed."
+        "hint": "Take or end the Rush Action for your selected tokens (else your character): bonus Speed this Turn equal to your Speed."
       }
     },
     "Settings": {
@@ -1391,10 +1487,6 @@
       "autoApplySaveDamage": {
         "name": "Auto-Apply Save Damage",
         "hint": "When enabled, damage is automatically applied to HP after save rolls. When disabled, damage amounts are shown in chat but must be applied manually."
-      },
-      "defenseWithBothWeapons": {
-        "name": "Defense Reduces With Every Defense Weapon",
-        "hint": "On (RAW): a passed Defense Attack Check reduces the damage by the dice of every equipped Defense weapon. Off: only the weapon that made the Check."
       },
       "automationMode": {
         "name": "Class Automation",
@@ -2584,7 +2676,7 @@
         },
         "MoraleCheck": {
           "Title": "Morale Check",
-          "tooltip": "Check Morale (2d6 vs Morale)\n\nEnemies make Morale Checks during a Combat when:\n• The first death in their Group occurs.\n• Their HP is at half or less, or half their Group is Incapacitated.\n• They dealt 0 damage during a Round.\n• The Group Leader dies.",
+          "tooltip": "Check Morale (2d6 vs Morale)\n\nEnemies check Morale during Combat when:\n• Their first Group member or Leader dies.\n• Their HP drops below half, or half their Group is Incapacitated.\n• They dealt 0 damage during a Round.",
           "Target": "Morale Target",
           "Roll": "Roll Result",
           "Passed": "Morale holds! The NPC continues fighting.",
@@ -2694,6 +2786,8 @@
           "targetBeings": {"label": "Target Beings", "hint": "The Spell can Target Beings: with the player option Pick Targets in the Cast Dialog on, the Cast dialog lists the Beings inside the area to choose who is affected (with Target Objects on, also beside their weapons on any delivery). Area deliveries never pay per Target."},
           "targetObjects": {"label": "Target Objects", "hint": "The Cast dialog lists the equipped weapons of the Beings in the area (else the targets, else you) to pick as Targets. They reach the hit macro as scope.targetObjects."},
           "focusOnCast": {"label": "Focus on Cast", "hint": "Focus turns on by itself when the Cast includes the Spell's Effect (always for Spells with no damage; with FX on for damage Spells). You can still switch it off."},
+          "critDoublesLevel": {"label": "Crit: Level Doubled", "hint": "\"Crit: Your Level for the Cast is doubled\" (Sleep, Adhere): the Level the Spell checks HD against doubles on a Crit, after the upcast."},
+          "damageDieStep": {"label": "Damage Die Step", "hint": "Sizes smaller (-) or larger (+) than the caster's Spell die. Missile: -1 (one size smaller)."},
           "critNoFocus": {"label": "Crit: No Focus", "hint": "On a Crit the duration needs no Focus (\"Crit: Duration is continual\" or \"1 Minute, no Focus required\"): a critical Cast takes no Focus and ends none."},
           "focusUpkeep": {
             "label": "Focus Mana",
@@ -2705,17 +2799,19 @@
           "conjure": {
             "kind": {"label": "Conjure", "hint": "The hit macro system:spell.conjure calls forth Beings or Items picked in the Conjure picker; they last while the Cast does (Focus, else the caster's next Turn).", "beings": "Beings", "items": "Items"},
             "beingType": {"label": "Being Type"},
-            "budget": {"label": "Cumulative HD", "hint": "Formula on the caster's roll data (@lvl = Level). Beast: max(1, floor(@lvl / 2))."},
+            "budget": {"label": "Cumulative HD", "hint": "Formula on the caster's roll data (@lvl = Level, @upcast = Mana spent to upcast: the Cast's dice past the first, with Uses Dice Scaling). Beast: @lvl + @upcast."},
             "maxSlots": {"label": "Max Slots"},
             "forgeableOnly": {"label": "Only \"Can be Forged\" Items", "hint": "List only Items whose Handling switch \"Can be Forged\" is on (Forge)."},
-            "maxCost": {"label": "Max Cost", "hint": "0 = no limit. One Item per Target, or per 5' cube of an area."}
+            "maxCost": {"label": "Max Cost", "hint": "0 = no limit. One Item per Target, or per 5' cube of an area."},
+            "maxValue": {"label": "Max Value Formula (g)", "hint": "Gold, on the caster's roll data + @upcast; replaces Max Cost when set. Forge: max(2, 5 * @upcast)."}
           },
           "surface": {
             "enabled": {"label": "Spell Surface", "hint": "The hit macro system:spell.surface leaves the Cast's area on the map (the area, each Targeted space, or each Target's space): a Region that lasts while the Cast does (Focus, else the caster's next Turn)."},
             "around": {"label": "Close Around Target", "hint": "Spaces added around each Target (1 = \"the Target and surrounding Close spaces\"). Area deliveries use their area as is."},
             "difficult": {"label": "Difficult Terrain", "hint": "Walking costs 2' per 1', and Beings in it are Vulnerable (book p. 17; Vulnerable follows the automation setting)."},
-            "enterDamage": {"label": "Damage on Entering", "hint": "Formula dealt the first time a Being enters the area on a Turn (Erupt: d6). Posts a damage card with the Save buttons."},
-            "turnEndDamage": {"label": "Damage at Turn End", "hint": "Formula dealt when a Being ends its Turn in the area (Erupt: d6)."},
+            "enterDamage": {"label": "Damage on Entering", "hint": "Formula dealt the first time a Being enters the area on a Turn. Posts a damage card with the Save buttons."},
+            "turnStartDamage": {"label": "Damage at Turn Start", "hint": "Formula dealt when a Being starts its Turn in the area (Erupt, Goop: Burning d6 while standing on it)."},
+            "turnEndDamage": {"label": "Damage at Turn End", "hint": "Formula dealt when a Being ends its Turn in the area."},
             "whileIn": {"label": "Status While Inside", "hint": "Status a Being has while it is in the area (Gas: Sickened)."},
             "obscure": {"label": "Obscures Sight", "hint": "Checks relying on sight of a Target in the area, or made by a Being in it, are Hindered (Fog)."},
             "clip": {"label": "Loop Animation", "hint": "Sequencer database path or file played in a loop on the area (jb2a.grease.dark_brown.loop). Without Sequencer, the clip or the device FX toggle, the area shows the template art."},
@@ -2931,7 +3027,7 @@
         "MaxUses": "Max Uses",
         "MaxUsesHint": "0 = single-use (Consumable reduces quantity directly). Above 0, this item carries that many independent uses/doses/charges — Consumable drains those instead of quantity, and never auto-deletes the item when it hits 0."
       },
-      "Disguise": {"ToggleReveal":"Reveal the true identity (chat card; Shift-click: no card)","ToggleHide":"Disguise again (last disguise)","Disguise":"Disguise","Reveal":"Reveal","RevealHint":"Bring back the true identity for everyone.","RevealTitle":"Item Revealed","RevealResult":"{disguise} is really {name}.","NamePlus":"{base} (+{plus})","Lore":"Lore","Intro":"Relic {base} with the following Power:","Plain":"Relic {base}.","ArmorLight":"Light Armor","ArmorMedium":"Medium Armor","ArmorHeavy":"Heavy Armor","Armor":"Armor","Weapon":"Weapon","Item":"Item","PowerArmor":"(+{plus}) Armor","PowerWeapon":"(+{plus}) Weapon","HintArmor":"Grants a +{plus} bonus to Armor.","HintWeapon":"Deals an extra +{plus} damage.","PowerPlain":"Relic Power","PowerPlainHint":"A magical Power.","WindowTitle":"Identity: {name}","OpenHint":"Disguise (GM): what players see instead of the real item","StatusOn":"Hidden: players see the left column","StatusOff":"Revealed: everyone sees the true identity","PlayersSee":"Players See","TrueIdentity":"True Identity","PickImage":"Pick the image players see","UseTrueImage":"Use the real image","Name":"Name","Description":"Description","Effects":"Effects","Note":"Players see the disguised names and descriptions, effects included (reading an effect never shows its changes). Stats and damage still work and are not hidden.","Generate":"Disguise Item","GenerateHint":"Cursed item: a Relic with the opposite plus (book).","Announce":"Announce in chat","Save":"Save","NeedName":"The disguise needs a name.","Banner":"Disguised. True identity: <strong>{name}</strong>","EffectDescription":"What players read about this effect","GeneratePlainHint":"Start over from the item's own name and art.","UnknownButton":"Unknown Item","UnknownHint":"Unidentified: \"Unknown <type>\", a mystery text and Unknown Effects until revealed. Keeps the image.","Unknown":{"Weapon":"Unknown Weapon","Armor":"Unknown Armor","Gear":"Unknown Gear","Alchemical":"Unknown Alchemical","Relic":"Unknown Relic","Container":"Unknown Container","Item":"Unknown Item","Description":"Unidentified. What it is and what it does remain a mystery until it is identified.","Effect":"Unknown Effect","Power":"Unknown Relic","EffectHint":"Identify the item to learn what this does."},"LoreRelic":"Relic {base}","LockUse":"Can't be equipped until identified","LockUseHint":"While hidden, players can't equip or use it. Reveal to unlock.","UseLocked":"{name} must be identified before it can be equipped or used."},
+      "Disguise": {"ToggleReveal":"Reveal the true identity (chat card; Shift-click: no card)","ToggleHide":"Disguise again (last disguise)","Disguise":"Disguise","Reveal":"Reveal","RevealHint":"Bring back the true identity for everyone.","RevealTitle":"Item Revealed","RevealResult":"{disguise} is really {name}.","NamePlus":"{base} (+{plus})","Lore":"Lore","Intro":"Relic {base} with the following Power:","Plain":"Relic {base}.","ArmorLight":"Light Armor","ArmorMedium":"Medium Armor","ArmorHeavy":"Heavy Armor","Armor":"Armor","Weapon":"Weapon","Item":"Item","PowerArmor":"(+{plus}) Armor","PowerWeapon":"(+{plus}) Weapon","HintArmor":"+{plus} bonus to Armor.","HintWeapon":"+{plus} bonus to its damage die.","PowerPlain":"Relic Power","PowerPlainHint":"A magical Power.","WindowTitle":"Identity: {name}","OpenHint":"Disguise (GM): what players see instead of the real item","StatusOn":"Hidden: players see the left column","StatusOff":"Revealed: everyone sees the true identity","PlayersSee":"Players See","TrueIdentity":"True Identity","PickImage":"Pick the image players see","UseTrueImage":"Use the real image","Name":"Name","Description":"Description","Effects":"Effects","Note":"Players see the disguised names and descriptions, effects included (reading an effect never shows its changes). Stats and damage still work and are not hidden.","Generate":"Disguise Item","GenerateHint":"Cursed item: a Relic with the opposite plus (book).","Announce":"Announce in chat","Save":"Save","NeedName":"The disguise needs a name.","Banner":"Disguised. True identity: <strong>{name}</strong>","EffectDescription":"What players read about this effect","GeneratePlainHint":"Start over from the item's own name and art.","UnknownButton":"Unknown Item","UnknownHint":"Unidentified: \"Unknown <type>\", a mystery text and Unknown Effects until revealed. Keeps the image.","Unknown":{"Weapon":"Unknown Weapon","Armor":"Unknown Armor","Gear":"Unknown Gear","Alchemical":"Unknown Alchemical","Relic":"Unknown Relic","Container":"Unknown Container","Item":"Unknown Item","Description":"Unidentified. What it is and what it does remain a mystery until it is identified.","Effect":"Unknown Effect","Power":"Unknown Relic","EffectHint":"Identify the item to learn what this does."},"LoreRelic":"Relic {base}","LockUse":"Can't be equipped until identified","LockUseHint":"While hidden, players can't equip or use it. Reveal to unlock.","UseLocked":"{name} must be identified before it can be equipped or used."},
       "Relic": {
         "Slots": {"CursedStuck":"{name} is Cursed and Bound: it can't be removed until the GM lifts the curse.","NotCumulative":"Bonuses are not cumulative: {kept} stays ({name} is not higher).","CursedLocked":"{name} is Cursed: only the GM (a Ritual) can remove it.","CursedBound":"{name} is Cursed: it stays Bound until the curse is removed (GM).","UsedUp":"{name} ({item}) was used up.","CurseSelf":"Cursed: {name}","CurseIn":"Cursed: {name} (in {item})","Title":"Relics","Counter":"Relic slots: {used} of {count} used","Empty":"Empty Relic slot","EmptyHint":"Empty Relic slot. Drag a Relic from a compendium or an inventory onto it.","Remove":"Remove","NotRelic":"Only Relics can be attached to a Relic slot.","Mismatch":"{name} only attaches to: {targets}.","Fabled":"A Fabled Relic takes no other Relics.","Full":"Every Relic slot of {name} is taken.","NotOwner":"You don't own {name}."},
         "FIELDS": {
@@ -2951,6 +3047,7 @@
         "Types": {
           "Acid": "Acid",
           "Concoction": "Concoction",
+          "Consumable": "Consumable",
           "Explosive": "Explosive",
           "Oil": "Oil",
           "Poison": "Poison",
@@ -2960,11 +3057,12 @@
         "TypeHints": {
           "Acid": "Corrosive substances.",
           "Concoction": "General substances.",
+          "Consumable": "Drink it to gain its effect.",
           "Explosive": "Bombs and combustibles.",
-          "Oil": "Coats a Weapon, up to 5 ammo, a 5-foot square, or a Small to Large Being. Coating lasts one Shift, or until another oil is applied.",
-          "Poison": "Affect a Target that is subjected to it in indicated ways. A weapon coated with it remains coated until it hits with an Attack or up to a Shift (whichever comes first).",
-          "Potion": "Concoctions that cause magical effects when consumed.",
-          "Torch": "Provides Near Light for 1 hour."
+          "Oil": "Can coat a Weapon, up to 5 ammo, 1 square, or a Small to Large Being. Coating lasts one Shift, or until another oil is applied. A full flask fuels a burning lantern for a Shift.",
+          "Poison": "Affect a Target that is subjected to it in indicated ways. A Weapon coated with it remains coated until it hits with an Attack or up to a Shift (whichever comes first).",
+          "Potion": "Consumables with magical effects.",
+          "Torch": "Sheds Light for 1 Hour, assume out to Near unless stated otherwise."
         }
       },
       "VehiclePart": {
@@ -3019,6 +3117,8 @@
         "PermanentHint": "This effect is always active. Use for perks, permanent buffs, or equipped armor bonuses that don't require the item to be actively used.",
         "WhenEquipped": "When Equipped",
         "WhenEquippedHint": "This effect only applies while the item is equipped (weapons, armor, accessories). The effect turns off when unequipped.",
+        "Drink": "When drunk (Potions)",
+        "DrinkHint": "Never applies from the item itself. Using the Potion or Consumable puts a copy on whoever drinks it (you, or the Ally you Target), with the duration set on the effect.",
         "OnUse": "On Use Only",
         "OnUseHint": "This effect only applies when making rolls WITH this specific item. Use for weapon properties (Keen, Vicious), spell modifiers, or item-specific bonuses.",
         "Self": "This item",
@@ -3081,7 +3181,7 @@
     },
     "PropertyHints": {
       "Cleave": "Ignores Flanked for attacks. You can reduce its die one size to hit another Target within reach per size reduction.",
-      "Defense": "You can make an Attack Check instead of a Reflex Save. If you pass, you reduce the damage you take by each equipped Defense Weapons' damage dice. Crits rolled on this Attack Check can add the Stat to damage reduction.",
+      "Defense": "Can make Attack Checks for Reflex Saves; if you pass, reduce the damage by the highest roll among your equipped Defense Weapons' damage dice. Crits rolled on this Attack Check can add the Stat to damage reduction.",
       "Grapple": "Can Grapple with the Attack Check.",
       "Keen": "Crits 1 lower on the Attack Check.",
       "Long": "Its Range is doubled.",
@@ -3099,20 +3199,17 @@
     },
     "Metal": {
       "Adamant": "Adamant",
-      "Bronze": "Bronze",
       "ColdIron": "Cold Iron",
       "Gold": "Gold",
-      "Iron": "Iron",
       "Silver": "Silver",
       "Mythral": "Mythral",
-      "Orichalcum": "Orichalcum",
-      "Steel": "Steel"
+      "Orichalcum": "Orichalcum"
     },
     "MetalDescriptions": {
       "Adamant": "Counts as 1 more Slot to Equip, +1 to Armor (if Armor) or Weapon damage.",
       "ColdIron": "Fae are Weak to its damage.",
       "Gold": "Damage die is a countdown die. Armor decreases by 1 after taking damage, breaking at 0.",
-      "Silver": "Hellspawn, Lycanthropes, and Undead are Weak to its damage.",
+      "Silver": "Its damage ignores Immune of Hellspawn, Lycanthropes, and Undead.",
       "Mythral": "Counts as 1 less Slot to Equip, and Weapons decrease the damage die one size.",
       "Orichalcum": "Counts as 1 more Slot to Equip, and Weapons increase the damage die one size."
     },
@@ -3853,7 +3950,7 @@
         "slots": "Inventory full: can't Rush"
       },
       "Name": "Rush",
-      "Description": "<p>Rush Action: extra Move this Turn equal to your Speed. Ends with the Turn.</p>",
+      "Description": "<p>Rush Action: bonus Speed this Turn equal to your Speed (bonuses and penalties included). Ends with the Turn.</p>",
       "Take": "Rush (+{feet}' this Turn)",
       "Active": "Rushing: +{feet}' this Turn",
       "End": "end Rush"
@@ -3866,6 +3963,11 @@
         "Moved": "You already moved this Turn: you can't skip your Move",
         "Skipped": "Move already skipped this Turn",
         "NoSpeed": "No Speed: you can't skip your Move"
+      },
+      "Waived": {
+        "Title": "Agile Maneuver",
+        "Kept": "<strong>{name}</strong> uses <strong>{source}</strong> without skipping their Move.",
+        "KeptNoSource": "<strong>{name}</strong> uses an Ability without skipping their Move."
       }
     },
     "MoveRangeOverlay": {
@@ -3988,7 +4090,6 @@
       "Sections": {
         "packSync": "Compendium Update",
         "rolls": "Rolls & Damage",
-        "defense": "Defense",
         "equipment": "Equipment",
         "automation": "Class Automation",
         "casting": "Casting Rules",

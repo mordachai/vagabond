@@ -8,8 +8,10 @@ import { VagabondChatCard } from './chat-card.mjs';
 
 /**
  * Spell Surface — Spells that leave their area on the map, driven by the Spell's `system.surface` rules (no per-Spell
- * code): Goop / Erupt ("coats the nearest surface to the Target … Difficult Terrain"), Sprout / Adhere / Terraform
- * ("… out to Close from it"), Fog ("obscures an area"), Gas ("Sickened while in the area").
+ * code), Alpha 5: Erupt / Adhere / Sprout ("spaces within the delivery or those the Targets occupy … Difficult
+ * Terrain"), Goop ("coats the surface nearest the Target"), Erupt / Goop's "Burning (d6, while standing on it)"
+ * (`whileIn` burning + `turnStartDamage` d6: Burning deals its damage at the start of the Being's Turns),
+ * Terraform ("Difficult Terrain within Close"), Fog ("obscures the delivery"), Gas ("Sickened while in the cloud").
  *
  * Hit macro `system:spell.surface` (any client) → the shapes are worked out from the Cast (its area `scope.castArea`,
  * else one patch per Targeted space `scope.targetSpaces` and per Target token, grown by `around` Close spaces) → the
@@ -18,8 +20,8 @@ import { VagabondChatCard } from './chat-card.mjs';
  * - core `modifyMovementCost` (walk ×2) when Difficult — the book's "spends 2' to Move 1'";
  * - the system behavior `spellSurface` ({@link SpellSurfaceBehavior}): on the active GM only, a Being entering gets
  *   the while-inside statuses (Vulnerable for Difficult Terrain unless flying, `whileIn`), loses them on exit;
- *   `enterDamage` the first time it enters on a Turn (real movement only), `turnEndDamage` when it ends its Turn
- *   inside — a damage card with the Save buttons, like a Glyph. Statuses + damage follow the world `automationMode`
+ *   `enterDamage` the first time it enters on a Turn (real movement only), `turnStartDamage` when it starts its
+ *   Turn inside, `turnEndDamage` when it ends its Turn inside — a damage card with the Save buttons, like a Glyph. Statuses + damage follow the world `automationMode`
  *   (`AutomationMode.isOn(caster)`); by hand always works (status toggles, the GM's damage).
  * - Fog's Hinder is a vote in `VagabondRollBuilder.targetingVotes` (`obscure` flag on the Regions the tokens are in).
  * Visuals per client: the looping `clip` plays locally when Sequencer, the world animations and this device's FX
@@ -192,6 +194,7 @@ export class SpellSurface {
         difficult: !!rules.difficult,
         enterDamage: String(rules.enterDamage ?? '').trim(),
         turnEndDamage: String(rules.turnEndDamage ?? '').trim(),
+        turnStartDamage: String(rules.turnStartDamage ?? '').trim(),
         whileIn: rules.whileIn || '',
         obscure: !!rules.obscure,
         clip: String(rules.clip ?? '').trim(),
@@ -328,6 +331,16 @@ export class SpellSurface {
     return this.#serialize(async () => {
       const actor = event.data?.token?.actor;
       if (actor) await this.#removeWhileIn(actor, region.uuid);
+    });
+  }
+
+  /** A Being started its Turn inside ("Burning (d6, while standing on it)": Burning deals its damage then). */
+  static onTurnStart(region, event) {
+    return this.#serialize(async () => {
+      const s = this.of(region);
+      const token = event.data?.token;
+      if (!s?.turnStartDamage || !token?.actor || !(await this.#auto(s))) return;
+      await this.#damageCard(region, s, token, s.turnStartDamage, 'TurnStartTitle');
     });
   }
 
@@ -746,6 +759,11 @@ export class SpellSurfaceBehavior extends foundry.data.regionBehaviors.RegionBeh
     await SpellSurface.onExit(this.region, event);
   }
 
+  static async #onTurnStart(event) {
+    if (!SpellSurfaceBehavior.#gm()) return;
+    await SpellSurface.onTurnStart(this.region, event);
+  }
+
   static async #onTurnEnd(event) {
     if (!SpellSurfaceBehavior.#gm()) return;
     await SpellSurface.onTurnEnd(this.region, event);
@@ -754,6 +772,7 @@ export class SpellSurfaceBehavior extends foundry.data.regionBehaviors.RegionBeh
   static events = {
     [CONST.REGION_EVENTS.TOKEN_ENTER]: this.#onEnter,
     [CONST.REGION_EVENTS.TOKEN_EXIT]: this.#onExit,
+    [CONST.REGION_EVENTS.TOKEN_TURN_START]: this.#onTurnStart,
     [CONST.REGION_EVENTS.TOKEN_TURN_END]: this.#onTurnEnd,
   };
 }

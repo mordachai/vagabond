@@ -1,9 +1,9 @@
 {
-  "name": "Necklace of Adaptation",
+  "name": "Necklace of Abysses",
   "type": "equipment",
   "img": "icons/equipment/neck/necklace-simple-carved-wood-green.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Necklace of heavy chain which grants the wearer the following Powers:</span></p><ul><li><span class=\"fontstyle2\">Eternal Breath:</span><span class=\"fontstyle0\"> They don't need to breathe.</span></li><li><span class=\"fontstyle2\">Extremes Innured:</span><span class=\"fontstyle0\"> They are not affected by extreme pressure or vacuums.</span></li></ul>",
+    "description": "<p><strong>Breathless:</strong> Wearer doesn't need to breathe.</p><p><strong>Barotolerant:</strong> Wearer isn't affected by extreme pressure or vacuums.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -28,7 +28,18 @@
     "immunities": [],
     "gearCategory": "",
     "alchemicalType": "",
-    "lore": "Relic Necklace"
+    "lore": "Relic Necklace",
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": false,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
   },
   "effects": [],
   "folder": null,

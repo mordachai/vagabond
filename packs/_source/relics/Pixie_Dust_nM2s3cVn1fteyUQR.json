@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/commodities/materials/bowl-powder-pink.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">You can Use a single use of pixie dust to sprinkle on a Being, giving it a Fly Speed equal to its Walk Speed for 1 Minute.</span></p>",
+    "description": "<p>Can be sprinkled on a Medium or smaller Being to give them Fly for 1 Hour.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
@@ -29,7 +29,18 @@
     "gearCategory": "",
     "alchemicalType": "",
     "lore": "Relic Dandruff (Consumable)",
-    "isConsumable": true
+    "isConsumable": true,
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": false,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": true,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    }
   },
   "effects": [],
   "folder": null,

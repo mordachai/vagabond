@@ -3,19 +3,22 @@
   "type": "perk",
   "img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
   "system": {
-    "description": "<p>If you take the Rush Action, you can also make one attack with a Brawl Weapon.</p>",
+    "description": "<p>If you take the Rush Action, you can also make one attack.</p>",
     "prerequisites": {
       "stats": [
         {
-          "stat": "might",
+          "stat": "dexterity",
           "value": 4
         }
       ],
       "statOrGroups": [],
-      "trainedSkills": [
-        "brawl"
+      "trainedSkills": [],
+      "trainedSkillOrGroups": [
+        [
+          "brawl",
+          "melee"
+        ]
       ],
-      "trainedSkillOrGroups": [],
       "spells": [],
       "spellOrGroups": [],
       "hasAnySpell": false,

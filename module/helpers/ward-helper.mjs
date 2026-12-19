@@ -1,3 +1,4 @@
+import { CastSource } from './cast-source.mjs';
 import { TargetHelper } from './target-helper.mjs';
 import { GMRelay } from './gm-relay.mjs';
 import { FeatureRules } from './feature-rules.mjs';
@@ -7,8 +8,9 @@ import { VagabondDamageHelper } from './damage-helper.mjs';
 import { VagabondDamageChatHandlers } from './damage-chat-handlers.mjs';
 
 /**
- * Ward upcast (`system.wardUpcast`) — Ward: "When the Target takes damage from an attack or Cast, you can upcast
- * this Spell to make a Cast Check to reduce the damage taken by 1d6 per Mana spent on the upcast if you pass."
+ * Ward Mana (`system.wardUpcast`, field name kept from Alpha 4 where it was an upcast) — Ward (Alpha 5): "when a
+ * Target takes damage from an attack or Cast, you can spend Mana to make a Cast Check to reduce the damage taken
+ * by 1d6 per Mana spent." Mana is capped by the caster's casting max, as a Cast's Mana is.
  *
  * Flow (chat only, no dialogs): Damage card → Ward card → Ward roll → the Target's result card with everything.
  * 1. Damage card: one Ward button per warding caster of each Target (`createRow`; a Target carries an effect
@@ -120,7 +122,7 @@ export class WardHelper {
       return;
     }
     const max = this.#maxMana(caster);
-    if (max < 1 || !caster.system.classData?.manaSkill) {
+    if (max < 1 || !CastSource.skill(caster, spell)) {
       ui.notifications.warn(this.#L('NoMana', { name: caster.name }));
       return;
     }
@@ -183,8 +185,7 @@ export class WardHelper {
 
   /** The caster's Cast Check for the upcast. null = no Cast Skill. */
   static async #castCheck(caster, spell, event) {
-    const skillKey = caster.system.classData?.manaSkill;
-    const skill = skillKey ? caster.system.skills?.[skillKey] : null;
+    const { key: skillKey, skill } = CastSource.skill(caster, spell) ?? {};
     if (!skill) return null;
     const rollData = caster.getRollDataWithItemEffects(spell);
     const favorHinder = VagabondRollBuilder.mergeFavorHinder(

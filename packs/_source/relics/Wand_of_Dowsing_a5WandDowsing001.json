@@ -1,0 +1,78 @@
+{
+  "name": "Wand of Dowsing ({uses})",
+  "type": "equipment",
+  "img": "icons/weapons/wands/wand-crook-yellow.webp",
+  "system": {
+    "description": "<p><strong>Dowsing (3 Charges):</strong> Wielders can Cast and spend 1 Charge, causing the wand to point to the closest secret door or trap within Near.</p>",
+    "equipmentType": "relic",
+    "locked": true,
+    "equipped": false,
+    "quantity": 1,
+    "baseCost": {
+      "gold": 200,
+      "silver": 0,
+      "copper": 0
+    },
+    "baseSlots": 1,
+    "metal": "none",
+    "damageType": "-",
+    "damageAmount": "",
+    "properties": [],
+    "weaponSkill": "melee",
+    "range": "close",
+    "grip": "1H",
+    "damageOneHand": "d6",
+    "damageTwoHands": "d8",
+    "equipmentState": "unequipped",
+    "armorType": "light",
+    "immunities": [],
+    "gearCategory": "",
+    "alchemicalType": "",
+    "lore": "Relic Wand",
+    "relic": {
+      "powers": [],
+      "fabled": false,
+      "requiresBond": false,
+      "boundTo": "",
+      "cursed": false,
+      "consumable": false,
+      "sockets": [],
+      "isRelic": false,
+      "slots": 0
+    },
+    "isTrinket": true,
+    "handsRequired": 1,
+    "uses": {
+      "max": 3,
+      "value": 3
+    },
+    "casting": {},
+    "macro": {
+      "enabled": true,
+      "uuid": "",
+      "command": "system:relic.charge",
+      "label": "Spend 1 Charge",
+      "runAsGM": false
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.368",
+    "systemId": "vagabond",
+    "systemVersion": "6.10.0",
+    "createdTime": 1797552000000,
+    "modifiedTime": 1797552000000,
+    "lastModifiedBy": null
+  },
+  "_id": "a5WandDowsing001",
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2200001,
+  "_key": "!items!a5WandDowsing001"
+}

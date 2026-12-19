@@ -90,7 +90,7 @@
       },
       {
         "name": "Tentacles",
-        "description": "Starts with 8. Targetting a Tentacle causes a -3 penalty to the Attack Check, but severs it if at least 6 damage is dealt with the attack."
+        "description": "Starts with 8. Targeting a Tentacle causes a -3 penalty to the Attack Check, but severs it if at least 6 damage is dealt with the attack."
       }
     ],
     "universalDamageBonus": 0,

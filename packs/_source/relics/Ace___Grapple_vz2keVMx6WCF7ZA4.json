@@ -3,13 +3,13 @@
   "type": "equipment",
   "img": "icons/magic/control/buff-flight-wings-runes-red.webp",
   "system": {
-    "description": "<p>Target is considered Vulnerable for ending the Restrained Status.</p>",
+    "description": "<p>Considered one size larger for Grappling.</p>",
     "equipmentType": "relic",
     "locked": true,
     "equipped": false,
     "quantity": 1,
     "baseCost": {
-      "gold": 1000,
+      "gold": 2000,
       "silver": 0,
       "copper": 0
     },

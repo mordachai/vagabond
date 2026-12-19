@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/control/energy-stream-link-large-blue.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">When the Check passes, and each time you Focus on the Cast for the duration, you can cause the Target to loudly and coherently repeat everything you mentally command them to. They are otherwise mute.</span></p>",
+    "description": "<p>You control what the Target says or what others comprehend from reading it during the duration. This forces the Target to speak if necessary.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "Duration is continual.",
@@ -26,7 +26,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

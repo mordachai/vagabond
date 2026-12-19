@@ -57,7 +57,7 @@
       },
       {
         "name": "Pixie Dust",
-        "description": "[Item]: It can produce one dose of Pixie Dust once per Day, which gives a Medium or smaller Being Fly for 1 Hour."
+        "description": "[Relic Dandruff (Consumable), 1/Day; Value 10g]: Can be sprinkled on a Medium or smaller Being to give them Fly for 1 Hour."
       }
     ],
     "universalDamageBonus": 0,

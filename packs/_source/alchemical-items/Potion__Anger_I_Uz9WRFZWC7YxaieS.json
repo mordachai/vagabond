@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/bottle-round-corked-red.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The consumer becomes Berserk for a number of Rounds equal to the roll of a countdown die (Cd4). The size of the die is determined by its Rank.</span></p>",
+    "description": "<p>The consumer goes Berserk for a number of Rounds equal to the roll of a countdown die. Its Rank determines the die size.</p><table><thead><tr><th>Rank</th><th>Die</th><th>Value</th></tr></thead><tbody><tr><td>Anger I</td><td>Cd4</td><td>2g 50s</td></tr><tr><td>Anger II</td><td>Cd6</td><td>25g</td></tr><tr><td>Anger III</td><td>Cd8</td><td>250g</td></tr></tbody></table>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -30,7 +30,18 @@
     "gearCategory": "",
     "alchemicalType": "potion",
     "lore": "",
-    "isConsumable": true
+    "isConsumable": true,
+    "causedStatuses": [
+      {
+        "statusId": "berserk",
+        "requiresDamage": false,
+        "saveType": "none",
+        "duration": "cd4",
+        "tickDamageEnabled": false,
+        "damageOnTick": "",
+        "damageType": "-"
+      }
+    ]
   },
   "effects": [],
   "flags": {},

@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/bottle-conical-corked-yellow.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer gains these benefits:</span></p><ul><li><span class=\"fontstyle0\">They gain a +2 bonus to Saves against being Dazed, Paralyzed, and Shock-based attacks and magic.</span></li><li><span class=\"fontstyle0\">They reduce any Shock damage they take by 1 per die used for the damage.</span></li></ul>",
+    "description": "<p>For 1 Hour, the consumer gains these benefits:</p><ul><li>They gain a +2 bonus to Saves against Dazed, Paralyzed, and Shock-based attacks and magic.</li><li>They reduce any Shock damage taken by 1 per die.</li></ul>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -32,7 +32,63 @@
     "lore": "",
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Potion, Shock Resistance",
+      "img": "icons/consumables/potions/bottle-conical-corked-yellow.webp",
+      "_id": "Za5XbArUXrP8mjm0",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.incomingDamageReductionPerDieByType",
+            "value": "shock: 1",
+            "priority": null,
+            "type": "add"
+          },
+          {
+            "key": "system.saveVsStatusBonuses",
+            "value": "shock,dazed,paralyzed:any:2",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "shock-resistance"
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!F3gOg4F63QPNTmN5.Za5XbArUXrP8mjm0"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

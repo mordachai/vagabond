@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/sundries/lights/candle-pillar-lit-yellow.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Acts as a basic candle. Insects act as Frightened while within the light it sheds.</span></p>",
+    "description": "<p>Sheds Light out to Close, causing insects within it to be Frightened.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,

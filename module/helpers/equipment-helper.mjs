@@ -158,8 +158,8 @@ export class EquipmentHelper {
   }
 
   /**
-   * Alchemical Item that attacks when thrown (RAW: "If used for an attack, they
-   * do so ... with the Thrown Property"): has damage, and its damage type isn't
+   * Alchemical Item that attacks when thrown (RAW A5: "If used for an attack, they
+   * do so as a Glass Bottle" = Finesse / Melee, Thrown): has damage, and its damage type isn't
    * restorative (potions are drunk, not thrown). Unlike a Thrown weapon, a throw
    * spends a charge via `_consumeCharge` — the container breaks.
    * @param {Object} item
@@ -172,7 +172,7 @@ export class EquipmentHelper {
     return !VagabondDamagePipeline.isRestorativeDamageType(damageType);
   }
 
-  /** Skills a thrown Alchemical Item can attack with (Melee, Finesse or Craft). */
+  /** Skills a thrown Alchemical Item can attack with: a Glass Bottle's (A5: Melee, Finesse) or Craft (user ruling). */
   static THROWN_ALCHEMICAL_SKILLS = ['melee', 'finesse', 'craft'];
 
   /**
@@ -958,7 +958,7 @@ export class EquipmentHelper {
    */
   static getMetalColor(item) {
     if (!this.isWeapon(item)) return null;
-    const metalType = item.system.metal || 'iron';
+    const metalType = item.system.metal || 'none';
     return CONFIG.VAGABOND.metalColors[metalType] || '#808080';
   }
 

@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/symbols/runes-star-pentagon-orange-purple.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">You materialize an Item of 1 Slot or less worth no more than 1g either in an unoccupied space near the Target, worn by the Target, or one Item per 5' cube within the Target area. This magic can create a solid Item made of either copper, iron, glass, stone, or wood. For example, this could create an iron flagon, but not a flagon of ale. If you Target yourself with this Spell, you can Equip the Item when it is created (no Action). Doing so can't cause an Equipped Item to become unequipped. The Item is usable for the duration, then disappears.</span></p>",
+    "description": "<p>Materializes a solid Item of 2 Slots or less and worth up to 2g. The Item appears in an open space or held or worn by the Target. The Item disappears after the duration.</p><p><strong>Upcast:</strong> The total value of the Item increases to 5g for 1 Mana, and by 5g per Mana spent to upcast.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -18,13 +18,14 @@
       "kind": "items",
       "beingType": "",
       "budget": "",
-      "maxSlots": 1,
+      "maxSlots": 2,
       "maxCost": {
-        "gold": 1,
+        "gold": 2,
         "silver": 0,
         "copper": 0
       },
-      "forgeableOnly": true
+      "forgeableOnly": true,
+      "maxValue": "max(2, 5 * @upcast)"
     },
     "hitMacro": {
       "enabled": true,
@@ -32,7 +33,9 @@
       "command": "system:spell.conjure",
       "label": "Forge",
       "runAsGM": false
-    }
+    },
+    "usesDiceScaling": true,
+    "diceScaleLabel": "Upcast"
   },
   "effects": [],
   "folder": null,
@@ -45,7 +48,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

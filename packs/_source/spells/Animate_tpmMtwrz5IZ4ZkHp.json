@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/movement/pinwheel-turning-blue.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">You animate up to 1 Slot of Items in the delivery or that are carried by the Target. For the duration, the Item gains a Speed of 30' (Fly), uses the Object Armor &amp; HP rules (p. 10), and uses your Cast Skill for Checks.</span></p><p><span class=\"fontstyle0\">These Items obey your commands, which you can issue when you Focus on this Spell. If you command an Item to take an Action, you must spend 1 Mana to do so for each Item.</span></p><p><strong>Upcast:</strong> You can animate one additional Slot's worth of Item(s) per Mana spent to do so.</p>",
+    "description": "<p>Animates a 1 Slot Item within the delivery or carried by the Target for the duration, under your control (see Controlling Spell Beings (p. 93)). It is an Artificial with Speed: 30' (Fly), and uses the Object Armor &amp; HP rules (p. 10).</p><p><strong>Upcast:</strong> Increases the Slots and number of Items by 1 per Mana spent to upcast.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -12,7 +12,8 @@
     "targetBeings": true,
     "targetObjects": true,
     "fxSchool": "genericlight",
-    "locked": true
+    "locked": true,
+    "focusOnCast": true
   },
   "effects": [],
   "folder": null,
@@ -25,7 +26,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

@@ -31,7 +31,17 @@
     "gearCategory": "Books & Magic",
     "alchemicalType": "concoction",
     "lore": "",
-    "forgeable": true
+    "forgeable": true,
+    "casting": {
+      "store": "spells"
+    },
+    "macro": {
+      "enabled": true,
+      "uuid": "",
+      "command": "system:relic.cast",
+      "label": "Cast / Add",
+      "runAsGM": false
+    }
   },
   "effects": [],
   "flags": {

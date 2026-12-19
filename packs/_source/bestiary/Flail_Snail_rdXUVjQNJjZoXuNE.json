@@ -56,7 +56,7 @@
     "abilities": [
       {
         "name": "Flails",
-        "description": "Starts with 5 Flails. Targetting a Flail causes a -4 penalty to the Attack Check, but severs it if at least 4 damage is dealt with the attack."
+        "description": "Starts with 5 Flails. Targeting a Flail causes a -4 penalty to the Attack Check, but severs it if at least 4 damage is dealt with the attack."
       },
       {
         "name": "Reflective Shell",

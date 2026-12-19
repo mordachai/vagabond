@@ -333,6 +333,41 @@ If any tab has broken settings (e.g., a skill references a stat key that no long
 
 ---
 
+## Potions and Items that Cast Spells
+
+### Potions
+
+Open an effect of the Potion and set **Application Mode** to **When drunk (Potions)**. Using the Potion copies the effect to whoever drinks it: you, or the one Ally you Target. The effect's own duration starts then.
+
+### Items that Cast Spells
+
+Any equipment can let its wielder Cast. These fields have no sheet controls; set them with a macro:
+
+```js
+const item = await fromUuid("Item.xxxxxxxxxxxxxxxx");
+await item.update({
+  "system.uses": { max: 5, value: 5 },
+  "system.casting": { spells: ["Compendium.vagabond.spells.Item.YfsJ1lDezffaKVmk"], charges: true, recharge: "1d4 + 1", vaporize: "d20" },
+  "system.macro": { enabled: true, command: "system:relic.cast", label: "Cast" }
+});
+```
+
+| Field (`system.casting.`) | What it does |
+|---|---|
+| `spells` | Spells the wielder can Cast (uuids), with Arcana if their Class has no Cast Skill |
+| `charges` | `true`: Charges (`system.uses`) pay as Mana first |
+| `recharge` | Charges regained by a Rest (`"1d4 + 1"`) |
+| `vaporize` | On the last Charge: `"d20"` (gone on a 1) or `"always"` |
+| `store` | What can be put in it: `"spell"` (one, replaced), `"spells"` (adds up), `"castings"` (paid with Mana now), `"ritual"` (one casting, the storer's Max Mana drops) |
+| `storeMana`, `storeEach` | For `"castings"`: most Mana in all, and per casting |
+| `roulette` | `true`: one random Spell of the list at a time |
+| `die` | Countdown die rolled after each Cast (`"d6"`); when it ends the item is out until a Rest |
+| `manaBack` | With the command `system:relic.charge`: Mana regained per Charge spent |
+
+The command `system:relic.charge` spends one Charge with no Cast. If the description holds a d66 table (first column `11-12`), it is rolled.
+
+---
+
 ## Migration Policy
 
 **There is no auto-migration.** If you rename or remove a stat/skill/save key:

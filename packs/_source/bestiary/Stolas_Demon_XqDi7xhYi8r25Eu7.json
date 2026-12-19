@@ -116,7 +116,7 @@
       },
       {
         "name": "Regenerate III",
-        "description": "Regains 13 (3d8) HP on each of itsTurns."
+        "description": "Regains 13 (3d8) HP on each of its Turns."
       }
     ],
     "universalDamageBonus": 0,

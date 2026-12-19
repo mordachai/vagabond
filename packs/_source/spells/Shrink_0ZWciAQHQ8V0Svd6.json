@@ -3,10 +3,10 @@
   "type": "spell",
   "img": "icons/magic/time/arrows-circling-pink.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target's size and damage dice are reduced by one size for the duration.</span></p>",
+    "description": "<p>For the duration, Targets' size and attack damage dice are reduced by one size. This Spell fails if the Target doesn't fit entirely within the delivery before the casting.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
-    "crit": "Duration is 1 Minute (no Focus required).",
+    "crit": "Duration is Cd6 Rounds (no Focus required).",
     "favorite": false,
     "fxSchool": "genericdark",
     "locked": true,
@@ -32,7 +32,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

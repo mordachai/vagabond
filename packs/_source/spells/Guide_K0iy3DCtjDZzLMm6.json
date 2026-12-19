@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/light/explosion-star-glow-yellow.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Checks that rely on sight made against the Target have Favor for the duration.</span></p>",
+    "description": "<p>Checks that rely on sight made against the Target have Favor for the duration.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "Duration is 1 Minute (no Focus required).",

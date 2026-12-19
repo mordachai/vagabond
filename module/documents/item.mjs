@@ -1,6 +1,7 @@
 import { VagabondChatHelper } from '../helpers/chat-helper.mjs';
 import { effectModeToChangeType } from '../helpers/effects.mjs';
 import { EquipmentHelper } from '../helpers/equipment-helper.mjs';
+import { FeatureRules } from '../helpers/feature-rules.mjs';
 import { isStackableZeroSlot } from '../helpers/stack-helper.mjs';
 import { CurrencyHelper } from '../helpers/currency-helper.mjs';
 import { HunterHelper } from '../helpers/hunter-helper.mjs';
@@ -286,6 +287,9 @@ export class VagabondItem extends Item {
    */
   async handleConsumption() {
     if (this.type !== 'equipment') return;
+
+    // The item was really used: Potions put their effects on the drinker (PotionHelper)
+    await FeatureRules.run('itemConsumed', this);
 
     // If this item has a linked consumable, consume from that instead
     if (this.system.linkedConsumable) {

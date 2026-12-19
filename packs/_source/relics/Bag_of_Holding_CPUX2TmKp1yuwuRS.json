@@ -3,7 +3,7 @@
   "type": "container",
   "img": "icons/containers/bags/sack-leather-blue.webp",
   "system": {
-    "description": "<h3><span class=\"fontstyle0\">RELIC BAG</span></h3><p><span class=\"fontstyle0\"><br />A bag that contains its own pocket dimension, granting it the following Power:</span></p><ul><li><span class=\"fontstyle2\"><strong>Holding V:</strong></span><span class=\"fontstyle0\"> Occupies 1 Inventory Slot, but can hold 5 Slots of Items without counting against the carrier's Inventory Slots.</span></li></ul>",
+    "description": "<p><em>Relic Bag</em></p><p><strong>Holding V:</strong> Can hold up to 5 Slots of Items while only occupying 1 Slot.</p>",
     "slots": 1,
     "capacity": 5,
     "gridPosition": 0,

@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/weapons/guns/pistol-revolver-steel.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Revolver which silvers all bullets fired from it. It has the following Powers:</span></p><ul><li><span class=\"fontstyle2\">(+2) Weapon:</span><span class=\"fontstyle0\"> Deals an extra +2 damage.</span></li><li><span class=\"fontstyle2\">Silvering:</span><span class=\"fontstyle0\"> Attacks with it count as Silvered.</span></li><li><span class=\"fontstyle2\">Personality:</span><span class=\"fontstyle0\"> Will only fire at hostile foes.</span></li></ul>",
+    "description": "<p><strong>(+2) Weapon:</strong> +2 bonus to its damage die.</p><p><strong>Silvering:</strong> Attacks with it count as Silvered.</p><p><strong>Personality:</strong> Will only fire at Hostile foes.</p>",
     "equipmentType": "weapon",
     "locked": true,
     "equipped": false,
@@ -115,7 +115,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>Deals an extra +2 damage.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],
@@ -158,7 +158,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>Attacks with it count as Silvered.</p>",
+      "description": "",
       "tint": "#ffffff",
       "transfer": false,
       "statuses": [],

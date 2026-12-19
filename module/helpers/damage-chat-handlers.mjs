@@ -77,6 +77,9 @@ export class VagabondDamageChatHandlers {
     // Item/spell FX held back from the check land together with the damage roll
     VagabondDamageHelper._playPendingFx(game.messages.get(messageId), actor, item, storedTargetsForWeak);
 
+    // Skill the attack was rolled with (thrown weapons: the skill picked for the throw)
+    const attackSkill = VagabondDamageHelper.attackSkillOf(button);
+
     // Unified damage pipeline (die-size bump is pre-baked into damageFormula upstream)
     const damageRoll = await VagabondDamagePipeline.rollDamage({
       actor,
@@ -88,6 +91,7 @@ export class VagabondDamageChatHandlers {
       statKey: context.statKey ?? null,
       rollData,
       targets: storedTargetsForWeak,
+      skillKey: sourceType === 'weapon' ? attackSkill : null,
       options: { explode: !!item },
     });
     if (!damageRoll) return;
@@ -132,7 +136,8 @@ export class VagabondDamageChatHandlers {
     // Post a SEPARATE damage message instead of updating the attack card
     // This prevents double-rolling issues and matches the save result flow
     // The Cast card's Damage / Effect context carries over to the damage card it spawns
-    await this.postDamageResult(damageRoll, damageTypeLabel, context.isCritical, actor, item, finalDamageTypeKey, attackType, critStatBonus, damageRoll._weaknessPreRolled ?? false, storedTargetsForWeak, hasCritToggle, !critBenefitOn, VagabondDamageHelper.spellCastFromButton(button), aaManaged ? AnimationBridge.FLAGS : null);
+    const resultFlags = { ...(aaManaged ? AnimationBridge.FLAGS : {}), ...(attackSkill ? { attackSkill } : {}) };
+    await this.postDamageResult(damageRoll, damageTypeLabel, context.isCritical, actor, item, finalDamageTypeKey, attackType, critStatBonus, damageRoll._weaknessPreRolled ?? false, storedTargetsForWeak, hasCritToggle, !critBenefitOn, VagabondDamageHelper.spellCastFromButton(button), Object.keys(resultFlags).length ? resultFlags : null);
     // A thrown last Alchemical is gone by now — its card snapshot still names the animation
     if (aaManaged) AnimationBridge.play({ actor, item: item ?? VagabondDamageHelper._resolveSourceItem(actor, itemId), targets: storedTargetsForWeak, hit: true });
   }
@@ -467,6 +472,15 @@ export class VagabondDamageChatHandlers {
   }
 
 
+  /** What a Save is against, for `saveVsStatusBonuses`: the damage type and the statuses this Save resists. */
+  static _saveAgainst(saveType, { sourceActor, sourceItem, actionIdx, attackWasCrit = false, spellCast = null, damageType = null }) {
+    const { entries } = VagabondDamageHelper.resolveIncomingStatusEntries({ sourceActor, sourceItem, actionIdx, attackWasCrit, spellCast });
+    const ids = entries.filter(e => e.saveType === saveType || e.saveType === 'any').map(e => e.statusId);
+    if (damageType && damageType !== '-') ids.push(String(damageType).toLowerCase());
+    return ids;
+  }
+
+
   /**
    * Resolve which actors a clicked save button rolls for (shared by both save handlers).
    * GM: stored targets. Player: owned stored targets, falling back to their single character.
@@ -517,7 +531,7 @@ export class VagabondDamageChatHandlers {
    * @param {string} saveType
    * @param {string} attackType
    * @param {Actor|null} sourceActor
-   * @param {{sourceItem?: Item|null, actionIdx?: number|null, attackWasCrit?: boolean, spellCast?: object|null}} sourceCtx
+   * @param {{sourceItem?: Item|null, actionIdx?: number|null, attackWasCrit?: boolean, spellCast?: object|null, damageType?: string}} sourceCtx
    * @param {Event|null} event - Click event (keyboard favor/hinder modifiers)
    * @returns {Promise<{saveRoll: Roll, difficulty: number, isSuccess: boolean, isCritical: boolean, isHindered: boolean}>}
    */
@@ -536,7 +550,11 @@ export class VagabondDamageChatHandlers {
 
     const shiftKey = event?.shiftKey || false;
     const ctrlKey = event?.ctrlKey || false;
-    const saveRoll = await this._rollSave(targetActor, saveType, defenseVote, shiftKey, ctrlKey, attackerModifier, resistanceFavor);
+    // A Save against a Cast (Spell, Touch / Glyph deliveries included, or an NPC Cast action): Relic Spell Protection
+    const vsCast = sourceCtx.sourceItem?.type === 'spell' || !!sourceCtx.spellCast || attackType === 'cast';
+    const saveRoll = await this._rollSave(targetActor, saveType, defenseVote, shiftKey, ctrlKey, attackerModifier, resistanceFavor, {
+      vsCast, against: this._saveAgainst(saveType, { sourceActor, ...sourceCtx }),
+    });
 
     const difficulty = targetActor.system.saves?.[saveType]?.difficulty || 10;
     // Statuses that fail this Save outright (Incapacitated → Reflex, Dead → all)
@@ -561,6 +579,7 @@ export class VagabondDamageChatHandlers {
     const actorId = button.dataset.actorId;
     const itemId = button.dataset.itemId;
     const attackWasCrit = button.dataset.attackWasCrit === 'true';
+    const attackSkill = VagabondDamageHelper.attackSkillOf(button);
     const actionIndexRaw = button.dataset.actionIndex;
     const actionIdx = (actionIndexRaw !== '' && actionIndexRaw != null) ? parseInt(actionIndexRaw) : null;
     // Spell Damage / Effect split: what the Cast behind this card included
@@ -595,7 +614,7 @@ export class VagabondDamageChatHandlers {
       const sourceActor = TargetHelper.resolveActorRef(actorId);
       const { saveRoll, difficulty, isSuccess, isCritical, isHindered } = await this._computeSaveOutcome(
         targetActor, saveType, attackType, sourceActor,
-        { sourceItem: VagabondDamageHelper._resolveSourceItem(sourceActor, itemId), actionIdx, attackWasCrit, spellCast },
+        { sourceItem: VagabondDamageHelper._resolveSourceItem(sourceActor, itemId), actionIdx, attackWasCrit, spellCast, damageType },
         event
       );
 
@@ -618,7 +637,7 @@ export class VagabondDamageChatHandlers {
       const rolledDiceCount = rollTermsData.terms.reduce((n, t) =>
         n + (t.type === 'Die' ? (t.results ?? []).filter(r => r.active !== false).length : 0), 0);
       const damageBreakdown = VagabondDamageHelper.calculateFinalDamageDetailed(
-        targetActor, damageAfterWard, damageType, sourceItem, { rolledDiceCount, attackerActor: sourceActor, isCrit: attackWasCrit }
+        targetActor, damageAfterWard, damageType, sourceItem, { rolledDiceCount, attackerActor: sourceActor, isCrit: attackWasCrit, attackSkill }
       );
       const baseAfterFinal = damageBreakdown.final;
       const armorReduction = damageBreakdown.armorReduction;
@@ -643,7 +662,7 @@ export class VagabondDamageChatHandlers {
           const currentHP = targetActor.system.health?.value || 0;
           const newHP = Math.max(0, currentHP - _autoFinal);
           await targetActor.update({ 'system.health.value': newHP });
-          Hooks.callAll('vagabond.postDamageApply', { actor: targetActor, amount: _autoFinal, incoming: damageAfterWard, rolledDiceCount, damageType, sourceItem, attackerActor: sourceActor, oldHp: currentHP, newHp: newHP });
+          Hooks.callAll('vagabond.postDamageApply', { actor: targetActor, amount: _autoFinal, incoming: damageAfterWard, rolledDiceCount, damageType, sourceItem, attackerActor: sourceActor, attackSkill, oldHp: currentHP, newHp: newHP });
         }
       }
 
@@ -689,6 +708,7 @@ export class VagabondDamageChatHandlers {
           ? VagabondDamageHelper.createProtectButtons(targetActor, {
               incoming: damageAfterWard, damageType, actorId, itemId, actionIdx, attackWasCrit,
               priorFinal: finalDamage, weakExtra: finalDamage - baseAfterFinal, autoApplied: autoApply,
+              saveButton: button,
             })
           : '',
         {
@@ -829,7 +849,8 @@ export class VagabondDamageChatHandlers {
   /**
    * Handle a Defense button — Defense weapon property (Alpha 3): the defender makes an
    * Attack Check with the clicked weapon INSTEAD of the Reflex Save. Pass → the damage is
-   * reduced by a roll of every Defense weapon's dice (DefenseHelper.reductionWeapons); fail →
+   * reduced by the highest die among every equipped Defense weapon (Alpha 5,
+   * `VagabondDamagePipeline.rollDefenseDice` over `DefenseHelper.defenseWeapons`); fail →
    * full damage. Then Armor / Immune / Weak as usual; applied per `autoApplySaveDamage`.
    * On-hit statuses read the Check as the Reflex Save. A failed Check is a failed Reflex Save,
    * so Close Protectors get a Protect button. Who rolls = `_resolveSaveActors` (like Saves).
@@ -844,6 +865,7 @@ export class VagabondDamageChatHandlers {
     const actionIndexRaw = button.dataset.actionIndex;
     const actionIdx = (actionIndexRaw !== '' && actionIndexRaw != null) ? parseInt(actionIndexRaw) : null;
     const attackWasCrit = button.dataset.attackWasCrit === 'true';
+    const attackSkill = VagabondDamageHelper.attackSkillOf(button);
     const weaknessPreRolled = button.dataset.weaknessPreRolled === 'true';
 
     const actorsToRoll = this._resolveSaveActors(button);
@@ -881,7 +903,7 @@ export class VagabondDamageChatHandlers {
       let shieldRoll = null;
       let shieldWeapons = [];
       if (check.isSuccess) {
-        shieldWeapons = DefenseHelper.reductionWeapons(targetActor, weapon);
+        shieldWeapons = DefenseHelper.defenseWeapons(targetActor);
         shieldRoll = await VagabondDamagePipeline.rollDefenseDice(targetActor, shieldWeapons);
         await DefenseHelper.spendPatience(targetActor, shieldWeapons);
         FeatureRules.run('defended', targetActor);
@@ -895,7 +917,7 @@ export class VagabondDamageChatHandlers {
       const wardCut = Math.min(ward.amount, afterShield);
 
       const breakdown = VagabondDamageHelper.calculateFinalDamageDetailed(
-        targetActor, afterShield - wardCut, damageType, sourceItem, { attackerActor: sourceActor, isCrit: attackWasCrit }
+        targetActor, afterShield - wardCut, damageType, sourceItem, { attackerActor: sourceActor, isCrit: attackWasCrit, attackSkill }
       );
       let finalDamage = breakdown.final;
       if (!weaknessPreRolled && VagabondDamagePipeline.isWeakTo(targetActor, damageType, sourceItem, sourceActor)) {
@@ -906,7 +928,7 @@ export class VagabondDamageChatHandlers {
       const weakExtra = finalDamage - breakdown.final;
 
       const autoApply = game.settings.get('vagabond', 'autoApplySaveDamage');
-      if (autoApply) await VagabondDamageHelper._applyDamageToActor(targetActor, finalDamage, damageType, sourceItem, sourceActor);
+      if (autoApply) await VagabondDamageHelper._applyDamageToActor(targetActor, finalDamage, damageType, sourceItem, sourceActor, attackSkill);
 
       const { entries: allStatusEntries, coatingEntries } = VagabondDamageHelper.resolveIncomingStatusEntries({
         sourceActor, sourceItem, actionIdx, attackWasCrit, spellCast,
@@ -920,7 +942,7 @@ export class VagabondDamageChatHandlers {
       // A failed Check is a failed Reflex Save → Close Protectors may step in
       const protectHtml = check.isSuccess ? '' : VagabondDamageHelper.createProtectButtons(targetActor, {
         incoming: Math.max(0, damageAmount - wardCut), damageType, actorId, itemId, actionIdx, attackWasCrit,
-        priorFinal: finalDamage, weakExtra, autoApplied: autoApply,
+        priorFinal: finalDamage, weakExtra, autoApplied: autoApply, saveButton: button,
       });
 
       const message = await this._postDefenseResult(targetActor, {
@@ -960,7 +982,7 @@ export class VagabondDamageChatHandlers {
   /**
    * Handle a Protect button (Protector perk): the protector makes the Defense Attack Check
    * with their first Defense weapon; on a pass the ally's incoming damage is reduced by the
-   * protector's Defense dice and the ally's Armor is applied again. If the damage was already
+   * protector's highest Defense die and the ally's Armor is applied again. If the damage was already
    * applied, the difference is restored to the ally's HP; otherwise the card carries a new
    * Apply button that replaces the Reflex card's. The ally's failed Save (statuses) stands.
    * @param {HTMLElement} button
@@ -993,7 +1015,7 @@ export class VagabondDamageChatHandlers {
     let shieldRoll = null;
     let shieldWeapons = [];
     if (check.isSuccess) {
-      shieldWeapons = DefenseHelper.reductionWeapons(protector, weapon);
+      shieldWeapons = DefenseHelper.defenseWeapons(protector);
       shieldRoll = await VagabondDamagePipeline.rollDefenseDice(protector, shieldWeapons);
       await DefenseHelper.spendPatience(protector, shieldWeapons);
     }
@@ -1061,9 +1083,13 @@ export class VagabondDamageChatHandlers {
     const critTxt = o.critStatBonus > 0
       ? ` + ${o.critStatBonus} (${game.i18n.localize(CONFIG.VAGABOND.stats?.[o.check.critStat?.key] ?? '') || o.check.critStat?.key} ${game.i18n.localize('VAGABOND.Chat.DefenseCritStat')})`
       : '';
-    const shieldTitle = o.shieldRoll
-      ? `${names}: ${o.shieldRoll.formula}${o.shieldRoll._perDieBonusTotal ? ` + ${o.shieldRoll._perDieBonusTotal}` : ''}${critTxt} = ${o.shieldReduction}`
-      : '';
+    // "Shield 1d6 (4), Dagger 1d4 (2) → highest 4 + bonuses (+ Crit Stat) = total"
+    const parts = o.shieldRoll?._defenseParts;
+    const bonus = (o.shieldRoll?._defenseDieBonus || 0) + (o.shieldRoll?._defenseRollBonus || 0);
+    const shieldTitle = !o.shieldRoll ? ''
+      : parts?.length
+        ? `${parts.map(p => `${p.name} ${p.formula} (${p.value})`).join(', ')} → ${game.i18n.localize('VAGABOND.Chat.DefenseHighest')} ${Math.max(...parts.map(p => p.value))}${bonus ? ` + ${bonus}` : ''}${critTxt} = ${o.shieldReduction}`
+        : `${names}: ${o.shieldRoll.formula}${critTxt} = ${o.shieldReduction}`;
     const calc = this._buildDamageCalculation(
       o.incoming, 0, o.armorReduction, o.finalDamage, o.damageType, 'reflex', damageActor,
       o.autoApplied, false, o.path, o.flankedBonus,
@@ -1140,7 +1166,7 @@ export class VagabondDamageChatHandlers {
    * @returns {Promise<Roll>} The save roll
    * @private
    */
-  static async _rollSave(actor, saveType, defenseVote = 'none', shiftKey = false, ctrlKey = false, attackerModifier = 'none', resistanceFavor = false) {
+  static async _rollSave(actor, saveType, defenseVote = 'none', shiftKey = false, ctrlKey = false, attackerModifier = 'none', resistanceFavor = false, { vsCast = false, against = [] } = {}) {
     // Use centralized roll builder for all favor/hinder logic
 
     // System state + keyboard collapse into one vote, then attacker modifier and
@@ -1157,18 +1183,19 @@ export class VagabondDamageChatHandlers {
     // Worn Armor's Reflex penalty lives in the Reflex Difficulty (Alpha 3 p. 26,
     // actor-character.mjs) — never subtracted from the roll.
     // A save rolled twice (Dancer Footloose) swaps the base die for `2d20kh`.
-    const baseFormula = VagabondRollBuilder.saveBaseDie(actor, saveType);
+    const baseFormula = VagabondRollBuilder.saveBaseDie(actor, saveType, { vsCast });
 
     // Every vote (defenseRules included) is already merged into effectiveFavorHinder
+    const vsBonus = VagabondRollBuilder.getSaveVsStatusBonus(actor, against, saveType);
     const roll = await VagabondRollBuilder.buildAndEvaluateD20WithConditionalHinder(
       actor,
       effectiveFavorHinder,
       false,
-      baseFormula
+      vsBonus ? `${baseFormula ?? CONFIG.VAGABOND?.homebrew?.dice?.baseCheck ?? '1d20'} + ${vsBonus}` : baseFormula
     );
 
     // Bard Overtuned: a Virtuoso Favor die that lifts the d20 past the threshold grants the Bard Luck
-    await FeatureRules.run('checkRolled', actor, roll, 'save');
+    await FeatureRules.run('checkRolled', actor, roll, 'save', saveType);
     await consumeUsedEffects(actor, 'save');
 
     return roll;
@@ -1667,6 +1694,7 @@ export class VagabondDamageChatHandlers {
         ? sourceActor.system.actions[directActionIdx].name
         : '';
     const directSourceIcon = sourceItem?.img ?? sourceActor?.img ?? null;
+    const directAttackSkill = VagabondDamageHelper.attackSkillOf(button);
 
     // Get targets with fallback system
     const storedTargets = VagabondDamageHelper._getTargetsFromButton(button);
@@ -1698,7 +1726,7 @@ export class VagabondDamageChatHandlers {
       const wardCut = Math.min(ward.amount, effectiveDamage);
 
       // Calculate final damage (armor/immune/weak)
-      const directBreakdown = VagabondDamageHelper.calculateFinalDamageDetailed(targetActor, effectiveDamage - wardCut, damageType, sourceItem, { attackerActor: sourceActor, isCrit: button.dataset.attackWasCrit === 'true' });
+      const directBreakdown = VagabondDamageHelper.calculateFinalDamageDetailed(targetActor, effectiveDamage - wardCut, damageType, sourceItem, { attackerActor: sourceActor, isCrit: button.dataset.attackWasCrit === 'true', attackSkill: directAttackSkill });
       const baseAfterFinalDirect = directBreakdown.final;
       // RAW: Weak — bypass Armor/Immune + deal an extra damage die
       let finalDamage = baseAfterFinalDirect;
@@ -1720,7 +1748,7 @@ export class VagabondDamageChatHandlers {
       } else {
         GMRelay.send('vagabond.applyDamage', { actorUuid: targetActor.uuid, newHp: newHP });
       }
-      Hooks.callAll('vagabond.postDamageApply', { actor: targetActor, amount: _directFinal, incoming: effectiveDamage - wardCut, damageType, sourceItem, attackerActor: sourceActor, oldHp: currentHP, newHp: newHP });
+      Hooks.callAll('vagabond.postDamageApply', { actor: targetActor, amount: _directFinal, incoming: effectiveDamage - wardCut, damageType, sourceItem, attackerActor: sourceActor, attackSkill: directAttackSkill, oldHp: currentHP, newHp: newHP });
 
       // Post damage result to chat
       await VagabondChatCard.applyResult(targetActor, {

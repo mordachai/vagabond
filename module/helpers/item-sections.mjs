@@ -162,7 +162,7 @@ export function buildWeaponStats(item, { compact = false, value = '' } = {}) {
         <span class="stat-name">${game.i18n.localize('VAGABOND.Item.Weapon.FIELDS.weaponSkill.label')}</span>
         <span class="stat-value">${weaponSkill || '—'}</span>
       </div>
-      ${item.system.metal && !['none', 'iron'].includes(item.system.metal) ? `
+      ${item.system.metal && item.system.metal !== 'none' ? `
       <div class="stat-row">
         <span class="stat-name">${game.i18n.localize('VAGABOND.Item.Weapon.FIELDS.metal.label')}</span>
         <span class="stat-value">${metal}</span>
@@ -207,7 +207,7 @@ export function buildArmorStats(item, { compact = false, value = '' } = {}) {
         <span class="stat-name">${game.i18n.localize('VAGABOND.Item.Armor.FIELDS.reflexPenalty.label')}</span>
         <span class="stat-value">${item.system.finalReflexPenalty ?? item.system.reflexPenalty ?? 0}</span>
       </div>
-      ${item.system.metal && !['none', 'iron'].includes(item.system.metal) ? `
+      ${item.system.metal && item.system.metal !== 'none' ? `
       <div class="stat-row">
         <span class="stat-name">${game.i18n.localize('VAGABOND.Item.Armor.FIELDS.metal.label')}</span>
         <span class="stat-value">${metal}</span>
@@ -303,7 +303,7 @@ export function buildGearStats(item, { compact = false, value = '' } = {}) {
         <span class="stat-value">${item.system.quantity}</span>
       </div>
       ` : ''}
-      ${compact && item.system.metal && !['none', 'iron'].includes(item.system.metal) ? `
+      ${compact && item.system.metal && item.system.metal !== 'none' ? `
       <div class="stat-row">
         <span class="stat-name">${game.i18n.localize('VAGABOND.Item.Weapon.FIELDS.metal.label')}</span>
         <span class="stat-value">${localizeConfigValue(CONFIG.VAGABOND.metalTypes, item.system.metal)}</span>

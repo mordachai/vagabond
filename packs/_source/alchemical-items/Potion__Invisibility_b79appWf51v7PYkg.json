@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/bottle-round-empty-glass.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer and everything they are wearing and carrying become Invisible until they attempt to harm another Being.</span></p>",
+    "description": "<p>For 1 Hour, the consumer and everything they are wearing and carrying are Invisible until they attack or Cast.</p>",
     "equipmentType": "alchemical",
     "locked": false,
     "equipped": false,
@@ -35,7 +35,63 @@
     },
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Potion, Invisibility",
+      "img": "icons/consumables/potions/bottle-round-empty-glass.webp",
+      "_id": "VXG38Eq17bD2Xzmg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.defenderStatusModifiers.attackersAreBlinded",
+            "value": "true",
+            "priority": null,
+            "type": "override"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "invisible"
+      ],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "invisibility"
+          },
+          "consumeOn": [
+            "attack",
+            "cast"
+          ]
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!b79appWf51v7PYkg.VXG38Eq17bD2Xzmg"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

@@ -3,10 +3,10 @@
   "type": "spell",
   "img": "icons/creatures/slimes/slime-movment-dripping-green.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Sticky slime covers the Target and surrounding Close spaces, causing them to be Difficult Terrain. Those affected by this Difficult Terrain are considered Vulnerable for the purpose of ending the Restrained Status.</span></p><p><span class=\"fontstyle0\">This slime secures Objects to whatever they are in contact with or the next thing it contacts in the duration. A Being with Might or HD equal to or lower than your Level can't move it.</span></p><p><span class=\"fontstyle0\">You can upcast this Spell to increase your effective Level for the casting by 1 per Mana spent to do so.</span></p>",
+    "description": "<p>Sticky slime covers spaces within the delivery or those the Targets occupy, creating Difficult Terrain for the duration that prevents those in contact with it from using their Move unless they take an Action to do so. Beings with HD higher than your Level are unaffected by the Difficult Terrain.</p><p>The slime secures Objects to what they are touching during the initial Cast. Beings with MIT or HD equal to or lower than your Level can't move it.</p><p><strong>Upcast:</strong> Your Level for the Cast increases by 1 per Mana spent to upcast.</p>",
     "damageType": "acid",
     "duration": "Until your next turn",
-    "crit": "",
+    "crit": "Your Level for the Cast is doubled.",
     "favorite": false,
     "causedStatuses": [],
     "locked": true,
@@ -14,7 +14,7 @@
     "targetObjects": false,
     "surface": {
       "enabled": true,
-      "around": 1,
+      "around": 0,
       "difficult": true,
       "enterDamage": "",
       "turnEndDamage": "",
@@ -30,7 +30,8 @@
       "label": "Adhere",
       "runAsGM": false
     },
-    "focusOnCast": true
+    "focusOnCast": true,
+    "critDoublesLevel": true
   },
   "effects": [],
   "folder": null,
@@ -43,7 +44,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773713429584,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

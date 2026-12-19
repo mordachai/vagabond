@@ -2,6 +2,7 @@ import { classFeatureText } from './feature-text.mjs';
 import { GMRelay, isActiveGM } from './gm-relay.mjs';
 import { FeatureRules } from './feature-rules.mjs';
 import { NoticeChatCards } from './notice-chat-cards.mjs';
+import { TargetHelper } from './target-helper.mjs';
 
 /**
  * Hunter — Hunter’s Mark, Lethal Precision, Apex Predator (optional automation + feature button).
@@ -240,7 +241,7 @@ export class HunterHelper {
     for (const hunter of game.actors) {
       if (hunter.type !== 'character' || !(hunter.system.markDamageBonus > 0)) continue;
       if (!this.isMarkTarget(hunter, target)) continue;
-      if (attacker !== hunter && !this.#allied(hunter, attacker)) continue;
+      if (attacker !== hunter && !TargetHelper.sameSide(hunter, attacker)) continue;
 
       const combat = game.combats?.active;
       if (combat?.started && combat.combatants.some(c => c.actor === hunter) && combat.combatant?.actor !== hunter) continue;
@@ -248,13 +249,6 @@ export class HunterHelper {
       result.markBonus = (result.markBonus ?? 0) + hunter.system.markDamageBonus;
       result.final += hunter.system.markDamageBonus;
     }
-  }
-
-  /** Two actors on the same side (equal token disposition). */
-  static #allied(a, b) {
-    const da = a.getActiveTokens?.()?.[0]?.document?.disposition;
-    const db = b.getActiveTokens?.()?.[0]?.document?.disposition;
-    return da !== undefined && da === db;
   }
 
   /** Register the hooks. Synchronous, called once at module load. */

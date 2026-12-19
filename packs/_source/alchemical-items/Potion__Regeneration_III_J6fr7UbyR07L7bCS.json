@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/potion-round-corked-glowing-green.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The consumer of the item regains HP equal to the roll of a countdown die (Cd8). The size of the die is determined by its Rank.</span></p>",
+    "description": "<p>The consumer heals HP equal to a countdown die determined by its Rank.</p><table><thead><tr><th>Rank</th><th>Die</th><th>Value</th></tr></thead><tbody><tr><td>Regeneration I</td><td>Cd4</td><td>5g</td></tr><tr><td>Regeneration II</td><td>Cd6</td><td>10g</td></tr><tr><td>Regeneration III</td><td>Cd8</td><td>100g</td></tr></tbody></table>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -32,7 +32,51 @@
     "lore": "",
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Potion, Regeneration III",
+      "img": "icons/consumables/potions/potion-round-corked-glowing-green.webp",
+      "_id": "9uzMqTdg7VskTZlA",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "regeneration",
+            "healDie": "d8"
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!J6fr7UbyR07L7bCS.9uzMqTdg7VskTZlA"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

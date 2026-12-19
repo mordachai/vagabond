@@ -6,6 +6,8 @@ import { FeatureRules } from './feature-rules.mjs';
 import { VagabondRollBuilder } from './roll-builder.mjs';
 import { consumeUsedEffects } from './use-effects.mjs';
 import { CountdownDice } from '../documents/countdown-dice.mjs';
+import { buildMacroButtonHTML } from './item-macro.mjs';
+import { combatRollData } from './rule-rolldata.mjs';
 
 /**
  * StatusHelper — central logic for on-hit status effect application.
@@ -124,6 +126,52 @@ export class StatusHelper {
     });
   }
 
+  // ---------------------------------------------------------------------------
+  // Burning with no countdown die (turn-damage.mjs rolls it at Turn start)
+  // ---------------------------------------------------------------------------
+
+  /** Entry "Burning (d6, until …)": tick damage and no duration → the damage goes on the status itself. */
+  static #isTurnDamage(entry) {
+    return this.isStackingStatus(entry.statusId) && !entry.duration && !!entry.tickDamageEnabled && !!String(entry.damageOnTick ?? '').trim();
+  }
+
+  /**
+   * The no-die Burning records on an actor, one per source.
+   * @returns {{statusId: string, key: string, formula: string, type: string, name: string}[]}
+   */
+  static turnDamageOf(actor, statusId = null) {
+    return (actor?.effects ?? []).filter(e => !e.disabled && e.flags?.vagabond?.turnDamage?.length)
+      .flatMap(e => [...e.statuses].filter(id => this.isStackingStatus(id) && (!statusId || id === statusId))
+        .flatMap(id => e.flags.vagabond.turnDamage.map(r => ({ statusId: id, ...r }))));
+  }
+
+  /** Put one source's record on the actor's status effect (owner / GM client). Never twice from the same source. */
+  static async addTurnDamage(actor, statusId, record) {
+    const effect = actor?.effects?.find(e => e.statuses?.has(statusId));
+    if (!effect) return;
+    const list = effect.flags?.vagabond?.turnDamage ?? [];
+    if (list.some(r => r.key === record.key)) return;
+    await effect.update({ 'flags.vagabond.turnDamage': [...list, record] });
+  }
+
+  /** Put it out: the records go; the status goes too unless a countdown die (another source) still burns. */
+  static async endTurnDamage(actor, statusId) {
+    const effect = actor?.effects?.find(e => e.statuses?.has(statusId) && e.flags?.vagabond?.turnDamage?.length);
+    if (!effect) return;
+    if (this.linkedStatusDice(actor, statusId).length) await effect.update({ 'flags.vagabond.turnDamage': [] });
+    else await actor.toggleStatusEffect(statusId, { active: false });
+  }
+
+  /** Card buttons of a no-die Burning: Extinguish, plus Roll when no started Combat will roll it. */
+  static turnDamageButtons(actor, statusId) {
+    const button = (key, icon, command) => buildMacroButtonHTML({
+      cfg: { enabled: true, label: game.i18n.localize(`VAGABOND.TurnDamage.${key}`), icon, command: `system:status.${command}` },
+      slot: 'macro', extraScope: { targetUuid: actor.uuid, statusId },
+    });
+    const auto = combatRollData(actor).active === 1;
+    return (auto ? '' : button('Roll', 'dice-d6', 'turnDamage')) + button('Extinguish', 'fire-extinguisher', 'extinguish');
+  }
+
   /**
    * Remove a status condition from an actor AND delete any countdown dice linked to it
    * (linkedActorUuid + linkedStatusId), so the on-screen die disappears with the status.
@@ -205,10 +253,14 @@ export class StatusHelper {
     // 2. Skip if target already has this status (no re-application) — EXCEPT a stacking status
     //    (Burning) from a source that has no die on this target yet: it adds its own countdown die.
     let stacking = false;
+    const turnDamage = this.#isTurnDamage(entry)
+      ? { key: sourceKey, formula: String(entry.damageOnTick).trim(), type: entry.damageType ?? '-', name: sourceName }
+      : null;
     if (this.actorHasStatus(actor, entry.statusId)) {
-      const canStack = this.isStackingStatus(entry.statusId) && sourceKey && entry.duration
+      const canStack = this.isStackingStatus(entry.statusId) && sourceKey && (entry.duration || turnDamage)
         && entry.duration !== 'focusing'
-        && this.linkedStatusDice(actor, entry.statusId, sourceKey).length === 0;
+        && this.linkedStatusDice(actor, entry.statusId, sourceKey).length === 0
+        && !this.turnDamageOf(actor, entry.statusId).some(r => r.key === sourceKey);
       if (!canStack) return { outcome: 'already_active' };
       stacking = true;
     }
@@ -261,8 +313,12 @@ export class StatusHelper {
         await actor.toggleStatusEffect(entry.statusId, { active: true });
         if (entry.focusLink) await FocusLink.stampStatus(actor, entry.statusId, entry.focusLink);
       } else {
-        GMRelay.send('vagabond.applyStatus', { actorUuid: actor.uuid, statusId: entry.statusId, active: true, focusLink: entry.focusLink ?? null });
+        GMRelay.send('vagabond.applyStatus', { actorUuid: actor.uuid, statusId: entry.statusId, active: true, focusLink: entry.focusLink ?? null, turnDamage });
       }
+    }
+    if (turnDamage) {
+      if (actor.isOwner || game.user.isGM) await this.addTurnDamage(actor, entry.statusId, turnDamage);
+      else if (stacking) GMRelay.send('vagabond.applyStatus', { actorUuid: actor.uuid, statusId: entry.statusId, active: true, turnDamage });
     }
     Hooks.callAll('vagabond.postStatusApply', { actor, statusId: entry.statusId, sourceName, saveType: entry.saveType || 'none', damageWasBlocked, stacked: stacking });
 
@@ -271,7 +327,10 @@ export class StatusHelper {
       await this._createStatusCountdown(actor, entry, sourceName, sourceActorName, sourceKey);
     }
 
-    return { outcome: stacking ? 'stacked' : 'applied' };
+    return {
+      outcome: stacking ? 'stacked' : 'applied',
+      ...(turnDamage && { turnDamage: { ...turnDamage, buttons: this.turnDamageButtons(actor, entry.statusId) } }),
+    };
   }
 
   // ---------------------------------------------------------------------------
@@ -304,7 +363,7 @@ export class StatusHelper {
     if (statusSaveBonus !== 0) formula += ` + ${statusSaveBonus}`;
     const roll = await VagabondRollBuilder.evaluateRoll(formula, actor, effectiveFavorHinder);
 
-    await FeatureRules.run('checkRolled', actor, roll, 'save');
+    await FeatureRules.run('checkRolled', actor, roll, 'save', entry.saveType);
     await consumeUsedEffects(actor, 'save');
 
     const difficulty = actor.system.saves?.[entry.saveType]?.difficulty ?? 10;
@@ -475,6 +534,10 @@ export class StatusHelper {
   static buildStatusResultsHtml(results, targetName) {
     if (!results?.length) return '';
 
+    const turnDamageHtml = (r) => (r.turnDamage ? `<p>${game.i18n.format('VAGABOND.TurnDamage.Note', {
+      formula: r.turnDamage.formula,
+      type: game.i18n.localize(CONFIG.VAGABOND?.damageTypes?.[r.turnDamage.type] ?? ''),
+    })}</p>${r.turnDamage.buttons}` : '');
     const lines = results.map(r => {
       const statusLabel = game.i18n.localize(
         CONFIG.VAGABOND?.statusConditions?.[r.statusId] ?? r.statusId
@@ -485,13 +548,13 @@ export class StatusHelper {
           return `<p class="status-result status-applied">
             <i class="fas fa-circle-dot"></i>
             ${game.i18n.format('VAGABOND.Status.Applied', { actor: targetName, status: statusLabel })}
-          </p>`;
+          </p>${turnDamageHtml(r)}`;
         }
         case 'stacked': {
           return `<p class="status-result status-applied">
             <i class="fas fa-layer-group"></i>
             ${game.i18n.format('VAGABOND.Status.Stacked', { actor: targetName, status: statusLabel })}
-          </p>`;
+          </p>${turnDamageHtml(r)}`;
         }
         case 'immune': {
           return `<p class="status-result status-immune">

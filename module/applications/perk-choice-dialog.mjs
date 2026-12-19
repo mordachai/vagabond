@@ -1,3 +1,5 @@
+import { isKnownSpell } from '../helpers/temp-spells.mjs';
+
 /**
  * Dialog for selecting choices on perks that require player input
  * (e.g., New Training - select skill, Advancement - select stat)
@@ -182,7 +184,7 @@ export default class PerkChoiceDialog extends foundry.applications.api.DialogV2 
         }
 
         const spells = await spellPack.getDocuments();
-        const knownSpellIds = actor?.items.filter(i => i.type === 'spell').map(s => s.name.toLowerCase()) || [];
+        const knownSpellIds = actor?.items.filter(isKnownSpell).map(s => s.name.toLowerCase()) || [];
 
         return spells.map(spell => ({
           value: spell.uuid,

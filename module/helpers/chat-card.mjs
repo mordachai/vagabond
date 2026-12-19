@@ -260,6 +260,15 @@ export class VagabondChatCard {
       parts.push(`<span class="roll-modifier per-die-bonus" title="${perDieSign}${perDie} per ${dieWord} × ${count} ${dieWord}"><i class="fas fa-dice-d6"></i>${sign}${total}</span>`);
     }
 
+    // Exploding-die bonus badge (Rip and Tear: +N for each die an Explode added)
+    if (isDamage && roll._explodedDieBonusTotal) {
+      const title = game.i18n.format('VAGABOND.Chat.ExplodedDieBonusTitle', {
+        bonus: roll._explodedDieBonusPerDie, count: roll._explodedDieBonusDiceCount,
+      });
+      const sign = roll._explodedDieBonusTotal >= 0 ? '+' : '';
+      parts.push(`<span class="roll-modifier per-die-bonus" title="${title}"><i class="fas fa-burst"></i>${sign}${roll._explodedDieBonusTotal}</span>`);
+    }
+
     // Per-die penalty badge (Frightened: -N per damage die, each die floored at 0)
     if (isDamage && roll._perDiePenaltyTotal) {
       const title = game.i18n.format('VAGABOND.Chat.DiePenaltyTitle', {
@@ -1183,7 +1192,9 @@ export class VagabondChatCard {
     const failMode = game.settings.get('vagabond', 'spellManaOnCastFail');
     const owed = isSuccess || failMode === 'fullOnFail' ? totalCost
       : failMode === 'halfOnFail' ? Math.ceil(totalCost / 2) : 0;
-    const delta = owed - (rerollData.manaSpent ?? 0);
+    const diff = owed - (rerollData.manaSpent ?? 0);
+    // Cast from a Relic: its Charges / stored casting pay (CastSource), the actor the rest
+    const delta = diff === 0 ? 0 : (await FeatureRules.first('rerollMana', actor, spell, diff) ?? diff);
     if (delta !== 0) {
       const current = actor.system.mana?.current ?? 0;
       if (delta > current) ui.notifications.warn(game.i18n.format('VAGABOND.Status.RerollManaShort', { name: actor.name, cost: delta, mana: current }));

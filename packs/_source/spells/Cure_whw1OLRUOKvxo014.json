@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/life/heart-cross-strong-flame-green.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">If the Target is Blinded or Sickened, the Status ends and they are immune to these Statuses for the duration.</span></p>",
+    "description": "<p>Targets are cured of Blinded and Sickened, and are Immune to them for the duration.</p><p><strong>Upcast:</strong> The Target(s) regain d6 HP per Mana spent to upcast.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "",
@@ -32,7 +32,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.0.0",
     "createdTime": 1764967057795,
-    "modifiedTime": 1772800138847,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

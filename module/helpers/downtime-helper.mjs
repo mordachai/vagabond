@@ -96,18 +96,26 @@ export class DowntimeHelper {
     const s = this.state(actor);
     if (s.log.length >= s.shifts) return false;
     await this.#write(actor, { ...s, log: [...s.log, { key }] });
+    await this.#shiftEnded(actor);
     return true;
+  }
+
+  /** "for the Shift" state that ends with it (Audacity / Captivator: the Beings immune to it). */
+  static async #shiftEnded(actor) {
+    if (actor.getFlag('vagabond', 'captivateImmune')?.length) await actor.unsetFlag('vagabond', 'captivateImmune');
   }
 
   /** Start a new downtime with `shifts` planned and nothing spent. */
   static async begin(actor, shifts) {
     const n = Math.clamp(Math.round(shifts) || 1, 1, MAX_SHIFTS);
     await actor.setFlag('vagabond', 'downtime', { shifts: n, log: [], breatherAt: -1 });
+    await this.#shiftEnded(actor);
   }
 
   /** Start a new downtime: back to 1 Shift, nothing spent. */
   static async reset(actor) {
     await actor.setFlag('vagabond', 'downtime', { shifts: 1, log: [], breatherAt: -1 });
+    await this.#shiftEnded(actor);
   }
 
   /** Breather: "Once per Shift". */

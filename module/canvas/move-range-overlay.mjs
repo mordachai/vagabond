@@ -407,7 +407,8 @@ export class MoveRangeOverlay {
     if (!left) {
       const speed = MovementRules.speedFeet(token.actor, MovementRules.moveAction(token));
       if (speed <= 0) return rings;
-      if (MovementRules.canRush(token.actor)) rings.push({ limit: speed * 2, dim: true, dash: true, label: game.i18n.format(`${L}.Rush`, { feet: speed * 2 }) });
+      const rush = MovementRules.canRush(token.actor) ? MovementRules.rushFeet(token.actor, MovementRules.moveAction(token)) : 0;
+      if (rush > 0) rings.push({ limit: speed + rush, dim: true, dash: true, label: game.i18n.format(`${L}.Rush`, { feet: speed + rush }) });
       rings.push({ limit: speed, label: `${speed}'` });
       return rings;
     }

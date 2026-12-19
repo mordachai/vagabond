@@ -197,17 +197,20 @@ export class VagabondActiveEffect extends ActiveEffect {
     return raw;
   }
 
-  /** "This item" effects (applicationMode 'self') change their item, never its bearer: keep them off the actor. */
+  /**
+   * "This item" effects (applicationMode 'self') change their item and "When drunk" ones ('drink') wait for the
+   * Potion to be used: neither ever reaches the bearer, so keep them off the actor.
+   */
   async _preCreate(data, options, user) {
     if ((await super._preCreate(data, options, user)) === false) return false;
-    if (this.flags?.vagabond?.applicationMode === 'self' && this.transfer) this.updateSource({ transfer: false });
+    if (['self', 'drink'].includes(this.flags?.vagabond?.applicationMode) && this.transfer) this.updateSource({ transfer: false });
   }
 
   /** @override */
   async _preUpdate(changes, options, user) {
     if ((await super._preUpdate(changes, options, user)) === false) return false;
     const mode = foundry.utils.getProperty(changes, 'flags.vagabond.applicationMode') ?? this.flags?.vagabond?.applicationMode;
-    if (mode === 'self') changes.transfer = false;
+    if (mode === 'self' || mode === 'drink') changes.transfer = false;
     // Bound cursed item: players can't switch its effects off (sheet row, actor list, HUD switch)
     const item = this.parent?.documentName === 'Item' ? this.parent : null;
     const EquipmentHelper = globalThis.vagabond?.utils?.EquipmentHelper;
@@ -270,28 +273,37 @@ export class VagabondActiveEffect extends ActiveEffect {
       'system.aggressorAuto': 'Aggressor auto-twin marker (1 = the manual First Round twin steps aside)',
       'system.beastDamageBonus': 'Beast Form: Damage Bonus on attacks made as a Beast (formula, e.g. Savagery)',
       'system.polymorphLevelBonus': 'Polymorph Spell: Level Bonus (formula, e.g. Savagery)',
-      'system.beastIgnoreImmune': 'Beast Form attacks ignore non-Relic Immune (1 = on, Beast Mode)',
+      'system.beastAttacksAreRelics': 'Beast Form attacks count as Relics (1 = on, Savagery)',
       'system.polymorphContinual': 'Self Polymorph is continual — no Focus (1 = on, Beast Mode)',
       'system.momentumTrigger': 'Auto-Momentum on passing a Save / damage reduced to 0 (Fighter)',
-      'system.incomingDamageReductionPerDieByType': 'Incoming Damage Reduction Per Die, by type (ADD "cold,fire,shock: formula", e.g. Tempest Within)',
+      'system.incomingDamageReductionPerDieByType': 'Incoming Damage Reduction Per Die, by type (ADD "poison: formula", e.g. Mithridatism)',
+      'system.incomingDamageReductionByType': 'Incoming Damage Reduction, flat, by type (ADD "cold,fire,shock: formula", e.g. Tempest Within)',
       'system.deadeyeTrigger': 'Auto-Deadeye: Ranged attacks build / keep Deadeye (Gunslinger)',
-      'system.highNoonTrigger': 'Auto-High Noon: killing an Enemy sets Deadeye to 17 (Gunslinger)',
-      'system.deadeyeGrit': 'Deadeye stacks Grit adds (formula, Gunslinger)',
-      'system.critExtraDiceBySkill': 'Extra Damage Dice on a Crit, by skill (ADD "ranged: formula" = dice matching the weapon die, e.g. Bad Medicine)',
+      'system.highNoonTrigger': 'Auto-High Noon: a Ranged kill posts a "make another attack" card (Gunslinger)',
+      'system.lethalWeaponTrigger': 'Auto-Lethal Weapon: killing an Enemy posts a "spend 1 Luck for an Action" card (Rogue)',
+      'system.forceOfNatureTrigger': 'Auto-Force of Nature: dropping to 0 HP posts the Force of Nature button (Druid)',
+      'system.badMedicineMargin': 'Bad Medicine: Ranged Attack Check passed by this much → Target Vulnerable (formula, 0 = off)',
+      'system.critExtraDiceBySkill': 'Extra Damage Dice on a Crit, by skill (ADD "brawl: formula" = dice matching the weapon die, e.g. Fisticuffs)',
+      'system.critDamageBonusBySkill': 'Flat Damage Bonus on a Crit, by skill (ADD "ranged: formula", e.g. Grit)',
+      'system.weaponDamageBonusBySkill': 'Flat Weapon Damage Bonus by skill (ADD "ranged: formula", e.g. Bracers of Archery)',
+      'system.critIgnoresArmorSkills': 'Crits Ignore Armor (ADD a skill key, e.g. ranged = Headshot)',
       'system.weaponDieBySkill': 'Weapon Damage Die Size by skill (ADD "brawl: 6" = d6 at least, Title Holder)',
       'system.weaponHighExplodeBySkill': 'Weapon Dice Explode on their N highest faces by skill (ADD "brawl: 2" = the two highest values, Title Holder)',
       'system.defenseWeaponDieStep': 'Defense Weapons: damage dice this many sizes larger (formula — Vanguard Wall)',
       'system.defenseWeaponBonusPerDie': 'Defense Weapons: flat bonus to each damage die (formula — Vanguard Indestructible)',
+      'system.defenseReductionBonus': 'Defense property: bonus to the damage reduction roll (formula — Shieldmaster, ceil(@lvl / 4))',
       'system.protectorDefense': 'Protector: Protect button for Close allies that fail a Reflex Save (Override true)',
       'system.patienceDefense': 'Patience: unused Brawl/Finesse/Melee weapons gain Defense (Override true)',
       'system.sneakAttackDice': 'Sneak Attack: number of extra d4 (formula — Rogue)',
-      'system.sneakAttackExplode': 'Sneak Attack dice Explode (1 = on — Lethal Weapon)',
+      'system.sneakAttackExplode': 'Every damage die of a Sneak Attack Explodes (1 = on — Lethal Weapon)',
       'system.sneakAttackTrigger': 'Auto-Sneak Attack: first Favored hit each Turn with a Finesse / Keen / Ranged Weapon (Rogue)',
       'system.critLuckBonus': 'Extra Luck gained whenever you Crit (formula — Knack)',
+      'system.skipMoveWaivers': 'Times per Round, on your Turn, an Ability that would skip your Move doesn\'t (formula — Agile Maneuver)',
+      'system.critStatusDie': 'Crit on a Save / feature Check: card to make a Being Berserk, Charmed, Confused or Frightened for a Cd<N> (formula, die faces — Audacity, Captivator)',
       'system.layOnHandsDie': 'Lay on Hands: die size (formula, e.g. 4 = d4; 0 = none — Revelator)',
       'system.layOnHandsCures': 'Lay on Hands also cures these Statuses (ADD a status id, e.g. blinded — Divine Resolve)',
-      'system.haymakerMargin': 'Haymaker: Brawl attack beats Difficulty by this much → Target Dazed (formula, 0 = off)',
-      'system.critExplodeSkills': 'Crit Damage Dice Explode (ADD a skill key, e.g. ranged = Devastator)',
+      'system.haymakerMargin': 'Haymaker: Brawl Check (attack or sheet Check with a Target) beats Difficulty by this much → Target Dazed (formula, 0 = off)',
+      'system.critExplodeSkills': 'Crit Damage Dice Explode (ADD a skill key, e.g. ranged = Grit)',
       'system.huntersMarkTrigger': 'Auto-Mark: attacking with no Mark makes the Target your Mark (Hunter)',
       'system.markRules': 'Hunter\'s Mark Rules (ADD keenVicious, critByBonus or weak)',
       'system.hexDamageBonus': 'Extra Spell Damage To The Hexed Target (formula, e.g. Widdershins)',
@@ -301,6 +313,7 @@ export class VagabondActiveEffect extends ActiveEffect {
       'system.overhealExcess': 'Overheal: report healing that exceeds the Target\'s Max HP (Luminary)',
       'system.markDamageBonus': 'Extra Damage The Mark Takes (formula, e.g. Lethal Precision)',
       'system.favorChecks': 'Favor On Checks (ADD attack, cast or save)',
+      'system.saveVsCastRollsTwice': 'Saves against Casts roll two d20s, keep higher (ADD 1 — Relic Spell Protection)',
       'system.saveRollsTwice': 'Saves Rolled Twice, keep higher d20 (ADD a save key, e.g. reflex)',
       'system.saveBonusDice': 'Save Bonus Dice (ADD dice, e.g. 1d4 for Bless)',
       'system.weaponsCountAs': 'Wielded Weapons Count As (ADD a material for Weakness, e.g. silver)',
@@ -309,7 +322,11 @@ export class VagabondActiveEffect extends ActiveEffect {
       'system.metal': 'This item: Material (OVERRIDE, e.g. silver, coldIron, adamant)',
       'system.countsAs': 'This item: Counts As material for Weakness (ADD, e.g. silver)',
       'system.bonusDiceExplode': 'Favor + Healing Bonus Dice Explode (1 = on)',
-      'system.rushIgnoresFatigue': 'Fatigue Does Not Block the Rush Action (1 = on, Endless Stamina)',
+      'system.rushIgnoresFatigue': 'Fatigue Does Not Block the Rush Action (1 = on, Endless Stamina / Wrath)',
+      'system.weaponExplode': 'Weapon Damage Dice Explode on their highest face (1 = on, Rip and Tear)',
+      'system.weaponExtraDice': 'Extra Weapon damage dice of the weapon\'s own size (formula, Potion of Growth)',
+      'system.weaponExplodedDieBonus': 'Bonus for each die an Explode adds to Weapon damage (formula, Rip and Tear)',
+      'system.deathOnlyFromFatigue': '0 HP does not kill unless Fatigue is 5 (1 = on, Rancor)',
       'system.healingBonusDice': 'Healing Rolls (Dice Bonus, e.g. 1d6)',
       'system.healingExplode': 'Healing Spell Rolls Explode (ADD a face: 1, 2, max or max-1)',
       'system.spellDamageExplode': 'Spell Damage Rolls Explode, damage types only (ADD a face: 1, 2, max or max-1)',
@@ -364,7 +381,7 @@ export class VagabondActiveEffect extends ActiveEffect {
       'system.bonusPerDamageDieDoubleVsBeingTypes': 'Per-Die Bonus: Double vs Being Type (ADD type name)',
 
       // -- Save vs Status Bonus (ADD "statusId:saveKey:value") --
-      'system.saveVsStatusBonuses': 'Save vs Status Bonus (ADD "frightened:will:2")',
+      'system.saveVsStatusBonuses': 'Save vs Status / damage type Bonus (ADD "frightened:will:2" or "shock,dazed:any:2")',
 
       // -- Separated Universal Damage Bonuses --
       'system.universalWeaponDamageBonus': 'Universal: Weapon Damage (Flat Bonus)',
@@ -435,6 +452,9 @@ export class VagabondActiveEffect extends ActiveEffect {
       'system.senses': 'NPC: Senses',
       'system.armor': 'NPC: Armor Value',
       'system.armorBonus': 'Armor: Global Bonus (Flat Add)',
+      'system.armorWhenUnarmored': 'Armor with no worn Armor (ADD formula, highest used — Mage Armor: 2)',
+      'system.armorOverride': 'Armor is this value, overriding all other Armor (ADD formula, lowest used — Curse of Vulnerability: -1)',
+      'system.maxHpPerLevelMin': 'Max HP is at least Level × this (ADD formula, highest used — Amulet of Health: 6)',
       'system.reflexPenaltyReduction': 'Armor: Reflex Penalty Reduction (Flat Add)',
       'system.armorDescription': 'NPC: Armor Description',
       'system.zone': 'NPC: Combat Zone',

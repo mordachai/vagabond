@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/potion-flask-corked-flat-red.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">For 1 Hour, the consumer gains these benefits:</span></p><ul><li><span class=\"fontstyle0\">They aren't harmed by Sweltering Heat.</span></li><li><span class=\"fontstyle0\">They gain a +2 bonus to Saves against Fire based attacks and magic.</span></li><li><span class=\"fontstyle0\">They reduce any Fire damage they take by 1 per die used for the damage.</span></li></ul>",
+    "description": "<p>For 1 Hour, the consumer gains these benefits:</p><ul><li>They aren't harmed by Sweltering Heat and reduce Fire damage taken by 1 per die.</li><li>They gain a +2 bonus to Saves against Fire-based attacks and magic.</li></ul>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -32,7 +32,63 @@
     "lore": "",
     "isConsumable": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Potion, Fire Resistance",
+      "img": "icons/consumables/potions/potion-flask-corked-flat-red.webp",
+      "_id": "GZ0piSVrN36cFUnE",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.incomingDamageReductionPerDieByType",
+            "value": "fire: 1",
+            "priority": null,
+            "type": "add"
+          },
+          {
+            "key": "system.saveVsStatusBonuses",
+            "value": "fire:any:2",
+            "priority": null,
+            "type": "add"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "flags": {
+        "vagabond": {
+          "applicationMode": "drink",
+          "potion": {
+            "group": "fire-resistance"
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.361",
+        "systemId": "vagabond",
+        "systemVersion": "6.10.0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!items.effects!rN8bFrX5ZPeAwiIH.GZ0piSVrN36cFUnE"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

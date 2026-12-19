@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/consumables/potions/potion-tube-corked-red.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The consumer regains HP equal to a number of d6 rolls determined by the Potion's Rank, plus a modifier equal to its Rank (2d6+2).</span></p>",
+    "description": "<p>The consumer regains HP equal to a roll determined by its Rank.</p><table><thead><tr><th>Rank</th><th>Roll</th><th>Value</th></tr></thead><tbody><tr><td>Healing I</td><td>d6+1</td><td>2g 50s</td></tr><tr><td>Healing II</td><td>2d6+2</td><td>25g</td></tr><tr><td>Healing III</td><td>3d6+3</td><td>250g</td></tr></tbody></table>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,

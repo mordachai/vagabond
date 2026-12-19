@@ -4,7 +4,7 @@
   "type": "equipment",
   "img": "icons/commodities/wood/kindling-stick-brown.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">This small, wooden stick ignites when struck against a rough surface. Tindertwigs do not burn out over time, meaning it can be reused as often and for as long as the user desires.</span></p>",
+    "description": "<p>Does not burn out, and can be reused.</p>",
     "equipmentType": "alchemical",
     "locked": true,
     "equipped": false,
@@ -33,7 +33,7 @@
     "macro": {
       "enabled": true,
       "uuid": "",
-      "command": "game.vagabond.lightSource.use({ actor, item, token, light: {\"bright\": 1, \"dim\": 2, \"angle\": 360, \"color\": \"#ff9329\", \"alpha\": 0.65, \"attenuation\": 0.25, \"shadows\": 0.2, \"animation\": {\"type\": \"torch\", \"speed\": 5, \"intensity\": 5}}, durationMin: null });",
+      "command": "game.vagabond.lightSource.use({ actor, item, token, light: {\"bright\": 25, \"dim\": 30, \"angle\": 360, \"color\": \"#ff9329\", \"alpha\": 0.65, \"attenuation\": 0.25, \"shadows\": 0.2, \"animation\": {\"type\": \"torch\", \"speed\": 5, \"intensity\": 5}}, durationMin: null });",
       "label": "Ignite",
       "runAsGM": false
     },

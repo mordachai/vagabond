@@ -3,7 +3,7 @@
   "type": "spell",
   "img": "icons/magic/control/fear-fright-monster-grin-purple-blue.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">The Target is Frightened of another visible Target you choose for the duration, ending early if you Cast this Spell again.</span></p>",
+    "description": "<p>Targets are Frightened of a Target you choose for the duration, ending early if Frightened Targets can't sense the Target you choose at the end of its Turn.</p>",
     "damageType": "-",
     "duration": "Until your next turn",
     "crit": "Duration is continual.",
@@ -55,7 +55,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773714134572,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {

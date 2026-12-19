@@ -5,16 +5,19 @@ import { GMRelay, isActiveGM } from './gm-relay.mjs';
 import { ConjurePicker } from '../applications/conjure-picker.mjs';
 import { EquipmentHelper } from './equipment-helper.mjs';
 import { VagabondChatCard } from './chat-card.mjs';
+import { SpellLevel } from './spell-level.mjs';
 
 /**
- * Conjure — Spells that call things forth, driven by the Spell's `system.conjure` rules (no per-Spell code):
- * - Beast (`kind: 'beings'`): "You call forth Beasts that can fit in the area or nearest open space to the Target
- *   for the duration. They can have a cumulative HD no higher than half your Level (minimum 1). … They use your
- *   Cast Skill for any Check they make."
- * - Forge (`kind: 'items'`): "You materialize an Item of 1 Slot or less worth no more than 1g either in an
- *   unoccupied space near the Target, worn by the Target, or one Item per 5' cube within the Target area. … If you
- *   Target yourself with this Spell, you can Equip the Item when it is created (no Action). Doing so can't cause an
- *   Equipped Item to become unequipped. The Item is usable for the duration, then disappears."
+ * Conjure — Spells that call things forth, driven by the Spell's `system.conjure` rules (no per-Spell code), Alpha 5:
+ * - Beast (`kind: 'beings'`): "Conjures Beasts that can fit in the delivery or nearest open space to the Target for
+ *   the duration, under your control (see Controlling Spell Beings (p. 93)). … The total HD of the conjured Beasts can
+ *   be no higher than your Level. Upcast: Your effective Level for the Cast increases by 1 per Mana spent to upcast."
+ *   = `budget` `@lvl + @upcast` (no Focus Mana any more; "ends early if harmed / not seen as an Ally" is the table's).
+ * - Forge (`kind: 'items'`): "Materializes a solid Item of 2 Slots or less and worth up to 2g. The Item appears in an
+ *   open space or held or worn by the Target. … Upcast: The total value of the Item increases to 5g for 1 Mana, and
+ *   by 5g per Mana spent to upcast." = `maxSlots` 2, `maxValue` `max(2, 5 * @upcast)` (gold).
+ * `@upcast` = the Mana spent to upcast (the Cast's dice-scaling dice past the first, `SpellLevel.upcast`), added to
+ * the caster's roll data for both formulas.
  * A future Summoner (Hellspawn, …) is the same rules with another `beingType` / `budget`.
  *
  * Hit macro `system:spell.conjure` (NOT runAsGM: the Conjure picker opens for the caster's player) → the picks are
@@ -22,7 +25,7 @@ import { VagabondChatCard } from './chat-card.mjs';
  * open spaces around each Target / the caster; Glyph = the glyph square, a live trap) → the active GM creates them
  * (query `vagabond.conjure.spawn`) and posts the result card (Dismiss button).
  * - Beings: one world actor per source in "Conjured / <caster>" (flag `conjureSource`, never matched by name),
- *   owned by the caster's players, `commandedBy` the caster (RaiseHelper command Check with the Cast Skill);
+ *   owned by the caster's players, `commandedBy` the caster (Controlling Spell Beings: `SpellBeings`);
  *   unlinked tokens with the caster's disposition.
  * - Items: into each Target Being's inventory (one each; the caster may Equip into free hands); an area Cast drops
  *   one per 5' cube on the ground through Canvas Loot (caster's inventory without the module).
@@ -79,18 +82,31 @@ export class ConjureHelper {
     return c && ['beings', 'items'].includes(c.kind) ? c : null;
   }
 
-  /** Cumulative HD the caster may call forth (budget formula on the caster's roll data, default 1). */
-  static beingBudget(caster, rules) {
-    const formula = String(rules.budget ?? '').trim();
-    if (!formula) return 1;
+  /** A conjure formula on the caster's roll data + `@upcast`; `fallback` when blank or broken. */
+  static #formula(caster, formula, upcast, fallback) {
+    formula = String(formula ?? '').trim();
+    if (!formula) return fallback;
     try {
-      const roll = new Roll(formula, caster.getRollData());
+      const roll = new Roll(formula, { ...caster.getRollData(), upcast: Number(upcast) || 0 });
       roll.evaluateSync({ strict: false });
       return Math.max(0, Math.floor(Number(roll.total) || 0));
     } catch (err) {
-      console.warn(`vagabond | Conjure: bad budget formula "${formula}"`, err);
-      return 1;
+      console.warn(`vagabond | Conjure: bad formula "${formula}"`, err);
+      return fallback;
     }
+  }
+
+  /** Cumulative HD the caster may call forth (budget formula, default 1). */
+  static beingBudget(caster, rules, upcast = 0) {
+    return this.#formula(caster, rules.budget, upcast, 1);
+  }
+
+  /** Highest Item value in copper: the `maxValue` formula (gold) when set, else `maxCost` (0 = any). */
+  static maxCopper(caster, rules, upcast = 0) {
+    if (String(rules.maxValue ?? '').trim()) {
+      return CurrencyHelper.toCopper({ gold: this.#formula(caster, rules.maxValue, upcast, 0), silver: 0, copper: 0 });
+    }
+    return CurrencyHelper.toCopper(rules.maxCost ?? {});
   }
 
   /** HD a Being spends from the budget. */
@@ -143,8 +159,7 @@ export class ConjureHelper {
    * world and every Item compendium (look-alike copies shown once).
    * @returns {Promise<Array<{uuid, name, img, cost, badge}>>}
    */
-  static async itemCandidates(rules, user = game.user) {
-    const maxCopper = CurrencyHelper.toCopper(rules.maxCost ?? {});
+  static async itemCandidates(rules, user = game.user, maxCopper = CurrencyHelper.toCopper(rules.maxCost ?? {})) {
     const maxSlots = Number(rules.maxSlots ?? 1);
     const fits = (type, sys) => {
       if (type !== 'equipment' || !sys) return false;
@@ -207,6 +222,7 @@ export class ConjureHelper {
     const base = {
       casterUuid: caster.uuid,
       spellUuid: spell.uuid,
+      upcast: SpellLevel.upcast(scope.spellDamageDice),
       held: scope.focusHeld === true,
       sceneId: canvas.scene.id,
       levelId: casterToken?.document?.level ?? canvas.level?.id ?? null,
@@ -216,8 +232,8 @@ export class ConjureHelper {
   }
 
   static async #conjureBeings(caster, spell, rules, { area, targets, spaces, casterToken, base }) {
-    const budget = this.beingBudget(caster, rules);
-    const candidates = await this.#candidatesFor(caster, spell, budget);
+    const budget = this.beingBudget(caster, rules, base.upcast);
+    const candidates = await this.#candidatesFor(caster, spell, budget, base.upcast);
     if (!candidates.length) {
       ui.notifications.warn(this.#L('NoneFit', { budget }));
       return;
@@ -263,7 +279,7 @@ export class ConjureHelper {
       ui.notifications.warn(this.#L('NoRoom', { n: 1 }));
       return;
     }
-    const candidates = await this.#candidatesFor(caster, spell, budget);
+    const candidates = await this.#candidatesFor(caster, spell, budget, base.upcast);
     if (!candidates.length) {
       ui.notifications.warn(this.#L('NoItems'));
       return;
@@ -364,18 +380,20 @@ export class ConjureHelper {
    * The picker's list. Players can't read hidden compendiums (the bestiary is GM-only), so a player's list is
    * built by the active GM (query `vagabond.conjure.candidates`) with that player's view of the world documents.
    */
-  static async #candidatesFor(caster, spell, budget) {
+  static async #candidatesFor(caster, spell, budget, upcast = 0) {
     if (game.user.isGM) {
       const rules = this.rules(spell);
-      return rules.kind === 'beings' ? this.beingCandidates(rules, budget) : this.itemCandidates(rules);
+      return rules.kind === 'beings'
+        ? this.beingCandidates(rules, budget)
+        : this.itemCandidates(rules, game.user, this.maxCopper(caster, rules, upcast));
     }
-    const res = await this.#request(this.QUERIES.candidates, { casterUuid: caster.uuid, spellUuid: spell.uuid });
+    const res = await this.#request(this.QUERIES.candidates, { casterUuid: caster.uuid, spellUuid: spell.uuid, upcast });
     if (res?.error) ui.notifications.error(res.error);
     return res?.candidates ?? [];
   }
 
   /** Active GM: the candidate list for `user`'s Cast (budget recomputed from the caster). */
-  static async _candidates({ casterUuid, spellUuid }, user) {
+  static async _candidates({ casterUuid, spellUuid, upcast = 0 }, user) {
     try {
       const caster = await fromUuid(casterUuid);
       const spell = await fromUuid(spellUuid);
@@ -383,8 +401,8 @@ export class ConjureHelper {
       if (!caster || !rules || spell.parent?.uuid !== caster.uuid) return { error: this.#L('SpellGone') };
       if (!user.isGM && !caster.testUserPermission(user, 'OWNER')) return { error: this.#L('NotYours', { name: caster.name }) };
       const candidates = rules.kind === 'beings'
-        ? await this.beingCandidates(rules, this.beingBudget(caster, rules), user)
-        : await this.itemCandidates(rules, user);
+        ? await this.beingCandidates(rules, this.beingBudget(caster, rules, upcast), user)
+        : await this.itemCandidates(rules, user, this.maxCopper(caster, rules, upcast));
       return { candidates };
     } catch (err) {
       console.error('vagabond | Conjure: candidate list failed', err);
@@ -586,7 +604,7 @@ export class ConjureHelper {
 
   static async #spawnBeings(caster, rules, scene, data, stamp, notes) {
     // The client placed them; the rules are checked again here (budget)
-    const budget = this.beingBudget(caster, rules);
+    const budget = this.beingBudget(caster, rules, data.upcast);
     const casterToken = caster.getActiveTokens(false, true).find(t => t.parent?.id === scene.id) ?? caster.getActiveTokens(false, true)[0];
     const disposition = casterToken?.disposition ?? CONST.TOKEN_DISPOSITIONS.FRIENDLY;
     const folder = await this.#folder(caster);

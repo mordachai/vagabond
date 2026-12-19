@@ -17,6 +17,7 @@ export const IGNORE = {
     'system.quantity', 'system.equipmentState', 'system.equipped', 'system.gridPosition', 'system.containerId',
     'system.locked', 'system.favorite', 'system.bound', 'system.coating', 'system.imbuedSpell',
     'system.armorDamage', 'system.dieDamage', 'system.uses.value', 'system.relic.powers',
+    'system.casting.stored', 'system.casting.colors', 'system.casting.dieNow',
     'system.relic.requiresBond', 'system.relic.cursed', 'system.disguise', 'system.linkedConsumable',
     'system.currency', 'system.items', 'system.choiceConfig.selected',
   ],

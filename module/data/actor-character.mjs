@@ -176,6 +176,22 @@ export default class VagabondCharacter extends VagabondActorBase {
         hint: "Can be a number (e.g., 1, 5) or formula (e.g., @attributes.level.value)"
       }
     );
+    // Relic Armor rules (Alpha 5), each entry a number or formula:
+    //   armorWhenUnarmored — Armor with no worn Armor (Mage Armor: 2); the highest entry is used as the worn Rating
+    //   armorOverride      — Armor is this value, overriding every other Armor (Curse of Vulnerability: -1); lowest entry wins
+    schema.armorWhenUnarmored = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Armor When Unarmored" }
+    );
+    schema.armorOverride = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Armor Override" }
+    );
+    // Max HP is at least (Level × this) — Amulet of Health "Health 6"; the highest entry is used
+    schema.maxHpPerLevelMin = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Minimum Max HP Per Level" }
+    );
 
     // Universal Bonuses - apply to all rolls/damage
     schema.universalCheckBonus = new fields.ArrayField(
@@ -281,7 +297,8 @@ export default class VagabondCharacter extends VagabondActorBase {
       { initial: [], label: "Per-Die Bonus: Double vs Being Types", hint: "Each entry is a being type (e.g. Undead, Hellspawn). If any target matches, the per-die bonus is doubled." }
     );
 
-    // Save vs status bonuses — format: 'statusId:saveKey:value', saveKey can be 'any'
+    // Save vs status bonuses — format: 'statusId:saveKey:value', saveKey can be 'any'. The first part may be a
+    // list and may name damage types: 'shock,dazed,paralyzed:any:2' (counted once when several match)
     // Example: 'frightened:will:1' adds +1 to Will saves against Frightened
     schema.saveVsStatusBonuses = new fields.ArrayField(
       new fields.StringField({ blank: true }),
@@ -402,6 +419,12 @@ export default class VagabondCharacter extends VagabondActorBase {
       new fields.StringField({ required: true }),
       { required: true, initial: [], label: "Saves Rolled Twice (keep higher)" }
     );
+    // Every Save against a Cast rolls two d20s and keeps the higher while this evaluates > 0
+    // (Spell Protection: Mantle of Spell Resistance, Robe of the Archmagi). Read by VagabondRollBuilder.saveBaseDie.
+    schema.saveVsCastRollsTwice = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Saves vs Casts Rolled Twice (keep higher)" }
+    );
 
     // Favor dice and healing bonus dice roll as exploding dice while this evaluates > 0.
     schema.bonusDiceExplode = new fields.ArrayField(
@@ -409,10 +432,33 @@ export default class VagabondCharacter extends VagabondActorBase {
       { initial: [], label: "Bonus Dice Explode" }
     );
 
-    // Endless Stamina: Fatigue doesn't block the Rush Action while this evaluates > 0 (MovementRules.rushBlockReasons).
+    // Endless Stamina / Barbarian Wrath: Fatigue doesn't block the Rush Action while this evaluates > 0 (MovementRules.rushBlockReasons).
     schema.rushIgnoresFatigue = new fields.ArrayField(
       new fields.StringField({ blank: true }),
       { initial: [], label: "Rush Ignores Fatigue" }
+    );
+
+    // Barbarian Rip and Tear (damage pipeline, Weapon damage only):
+    //   weaponExplode          — > 0: Weapon damage dice Explode on their highest face
+    //   weaponExplodedDieBonus — flat bonus for each die an Explode adds to Weapon damage
+    schema.weaponExplode = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Weapon Damage Explodes" }
+    );
+    //   weaponExtraDice — extra damage dice of the weapon's own size on every Weapon attack (Potion of Growth)
+    schema.weaponExtraDice = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Weapon Extra Damage Dice" }
+    );
+    schema.weaponExplodedDieBonus = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Bonus per Exploding Weapon Die" }
+    );
+
+    // Barbarian Rancor: while this evaluates > 0, 0 HP doesn't kill (no Dead status) unless Fatigue is 5.
+    schema.deathOnlyFromFatigue = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Only Die from Fatigue" }
     );
 
     // Extra dice added to HP-restoring rolls (healing spells / potions), e.g. '1d6'.
@@ -464,8 +510,8 @@ export default class VagabondCharacter extends VagabondActorBase {
     });
 
     // Druid (Metamorph forms, see druid-helper.mjs): Savagery adds flat damage to attacks made
-    // as a Beast and to the Level used for Polymorph; Beast Mode ignores non-Relic Immune on
-    // those attacks and makes a sole-Target self Polymorph continual.
+    // as a Beast and to the Level used for Polymorph, and makes those attacks count as Relics;
+    // Beast Mode makes a sole-Target self Polymorph continual.
     schema.beastDamageBonus = new fields.ArrayField(
       new fields.StringField({ blank: true }),
       { initial: [], label: "Beast Form Damage Bonus (Savagery)" }
@@ -474,10 +520,10 @@ export default class VagabondCharacter extends VagabondActorBase {
       new fields.StringField({ blank: true }),
       { initial: [], label: "Polymorph Level Bonus (Savagery)" }
     );
-    schema.beastIgnoreImmune = new fields.BooleanField({
+    schema.beastAttacksAreRelics = new fields.BooleanField({
       required: true,
       initial: false,
-      label: "Beast Attacks Ignore Non-Relic Immune (Beast Mode)"
+      label: "Beast Attacks Count as Relics (Savagery)"
     });
     schema.polymorphContinual = new fields.BooleanField({
       required: true,
@@ -488,10 +534,12 @@ export default class VagabondCharacter extends VagabondActorBase {
     // Gunslinger (see gunslinger-helper.mjs). Deadeye itself is an actor-owned effect that feeds
     // `rangedCritBonus`; these are the class's AE-driven switches/numbers.
     //   deadeyeTrigger / highNoonTrigger — optional automation (switch the AE off to play by hand)
-    //   deadeyeGrit        — Deadeye stacks Grit adds (formula)
+    //   badMedicineMargin  — a Ranged Attack Check passed by this much makes the Target Vulnerable (formula, 0 = off)
     //   critExtraDiceBySkill — "<skill>[,<skill>…]: <formula>" extra dice of damage on a Crit with
-    //                          that skill (Bad Medicine); derived into { skill: count }
-    //   critExplodeSkills  — skill keys whose Crit damage dice Explode (Devastator)
+    //                          that skill (Pugilist Fisticuffs' Vicious); derived into { skill: count }
+    //   critDamageBonusBySkill — "<skill>: <formula>" flat damage bonus on a Crit with that skill (Grit)
+    //   critExplodeSkills  — skill keys whose Crit damage dice Explode (Grit)
+    //   critIgnoresArmorSkills — skill keys whose Crits ignore the Target's Armor (Headshot)
     schema.deadeyeTrigger = new fields.BooleanField({
       required: true,
       initial: false,
@@ -502,9 +550,35 @@ export default class VagabondCharacter extends VagabondActorBase {
       initial: false,
       label: "Auto-High Noon (Gunslinger)"
     });
-    schema.deadeyeGrit = new fields.ArrayField(
+    // Cards that offer a feature when its trigger happens (switch the AE off to play by hand):
+    //   lethalWeaponTrigger  — Rogue Lethal Weapon: killing an Enemy → "spend 1 Luck for an Action"
+    //   forceOfNatureTrigger — Druid Force of Nature: reduced to 0 HP → the feature's button
+    schema.lethalWeaponTrigger = new fields.BooleanField({
+      required: true,
+      initial: false,
+      label: "Auto-Lethal Weapon (Rogue)"
+    });
+    schema.forceOfNatureTrigger = new fields.BooleanField({
+      required: true,
+      initial: false,
+      label: "Auto-Force of Nature (Druid)"
+    });
+    schema.badMedicineMargin = new fields.ArrayField(
       new fields.StringField({ blank: true }),
-      { initial: [], label: "Deadeye Stacks Gained By Grit" }
+      { initial: [], label: "Bad Medicine Margin (Gunslinger)" }
+    );
+    schema.critDamageBonusBySkill = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Crit Damage Bonus (by skill)" }
+    );
+    // "<skill>: <formula>" flat bonus to Weapon damage rolled with that skill (Bracers of Archery: "ranged: 2")
+    schema.weaponDamageBonusBySkill = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Weapon Damage Bonus (by skill)" }
+    );
+    schema.critIgnoresArmorSkills = new fields.ArrayField(
+      new fields.StringField({ required: true }),
+      { required: true, initial: [], label: "Crits Ignore Armor (skills)" }
     );
     schema.critExtraDiceBySkill = new fields.ArrayField(
       new fields.StringField({ blank: true }),
@@ -536,8 +610,9 @@ export default class VagabondCharacter extends VagabondActorBase {
       new fields.StringField({ blank: true }),
       { initial: [], label: "Lay on Hands Also Cures (Statuses)" }
     );
-    // Rogue: Sneak Attack dice (number of d4s, formula), Lethal Weapon (> 0 = they Explode), the auto trigger
-    // ("Sneak Attack: Auto", cleared by the Class Automation mode) and Knack (extra Luck on a Crit).
+    // Rogue: Sneak Attack dice (number of d4s, formula), Lethal Weapon (> 0 = every damage die of a Sneak Attack
+    // Explodes), the auto trigger ("Sneak Attack: Auto", cleared by the Class Automation mode) and Knack (extra
+    // Luck on a Crit).
     schema.sneakAttackDice = new fields.ArrayField(
       new fields.StringField({ blank: true }),
       { initial: [], label: "Sneak Attack Dice (Rogue)" }
@@ -555,6 +630,19 @@ export default class VagabondCharacter extends VagabondActorBase {
       new fields.StringField({ blank: true }),
       { initial: [], label: "Extra Luck On Crit (Rogue Knack)" }
     );
+    // Times per Round, on your own Turn, an Ability that would skip your Move doesn't (Rogue Agile Maneuver).
+    // Read by `MovementBudget.skipMove` → `SkipMoveHelper.waive`; cleared by the Class Automation mode.
+    schema.skipMoveWaivers = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Keep Move When Skipping, per Round (Rogue Agile Maneuver)" }
+    );
+    // Crit on a Save (or the class's own feature Check) → card to make a Being Berserk / Charmed / Confused /
+    // Frightened for a Cd<N> countdown (Bard Audacity, Dancer Captivator). Faces, 0 = none. Read by
+    // `CaptivateHelper`; cleared by the Class Automation mode.
+    schema.critStatusDie = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Crit: Status Countdown Die (Bard Audacity, Dancer Captivator)" }
+    );
     // Vanguard, Defense Weapons only: damage dice grow this many sizes (Wall) and each die gets this flat
     // bonus (Indestructible) — both formulas, read by the damage pipeline for weapons with the Defense property.
     schema.defenseWeaponDieStep = new fields.ArrayField(
@@ -564,6 +652,11 @@ export default class VagabondCharacter extends VagabondActorBase {
     schema.defenseWeaponBonusPerDie = new fields.ArrayField(
       new fields.StringField({ blank: true }),
       { initial: [], label: "Defense Weapon Bonus Per Damage Die (Vanguard)" }
+    );
+    // Shieldmaster perk: flat bonus to the Defense property's damage reduction roll (formula, once per roll).
+    schema.defenseReductionBonus = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Defense Reduction Roll Bonus (Shieldmaster)" }
     );
     schema.critExplodeSkills = new fields.ArrayField(
       new fields.StringField({ required: true }),
@@ -628,18 +721,24 @@ export default class VagabondCharacter extends VagabondActorBase {
     });
 
     // Incoming damage reduction per damage die, limited to damage types. Each entry is
-    // "<type>[,<type>…]: <formula>" (e.g. Druid Tempest Within: "cold,fire,shock: floor(@lvl / 4)").
+    // "<type>[,<type>…]: <formula>" (e.g. Mithridatism: "poison: 2").
     // Derived into { type: amount } in prepareDerivedData; read by _computeFinalDamage.
     schema.incomingDamageReductionPerDieByType = new fields.ArrayField(
       new fields.StringField({ blank: true }),
       { initial: [], label: "Incoming Damage Reduction Per Die (by damage type)" }
     );
+    // Flat incoming damage reduction (once per damage instance, after Armor), same entry shape
+    // (e.g. Druid Tempest Within: "cold,fire,shock: 1 + floor((@lvl - 2) / 4)").
+    schema.incomingDamageReductionByType = new fields.ArrayField(
+      new fields.StringField({ blank: true }),
+      { initial: [], label: "Incoming Damage Reduction (by damage type)" }
+    );
 
     // ---------------------
 
-    // Crafting bonuses (Alchemist class features Eureka / Potency). The per-die
-    // damage bonus and explode grant for Potency reuse the existing generic
-    // `alchemicalBonusPerDamageDie` bucket / this alchemicalExplode flag — both are
+    // Crafting bonuses (Alchemist class features Eureka / Potency). The flat
+    // damage / healing bonus and explode grant for Potency reuse the existing generic
+    // `universalAlchemicalDamageBonus` bucket / this alchemicalExplode flag — both are
     // read from the USING actor (not the crafter), matching RAW. See
     // docs/crafting-plan.md §4.9.
     schema.craft = new fields.SchemaField({
@@ -1064,17 +1163,23 @@ export default class VagabondCharacter extends VagabondActorBase {
     this.castCritBonus = [];
     this.incomingDamageReductionPerDie = [];
     this.incomingDamageReductionPerDieByType = [];
+    this.incomingDamageReductionByType = [];
     this.beastDamageBonus = [];
     this.polymorphLevelBonus = [];
-    this.deadeyeGrit = [];
+    this.badMedicineMargin = [];
+    this.critDamageBonusBySkill = [];
+    this.critIgnoresArmorSkills = [];
     this.critExtraDiceBySkill = [];
     this.critExplodeSkills = [];
     this.defenseWeaponDieStep = [];
     this.defenseWeaponBonusPerDie = [];
+    this.defenseReductionBonus = [];
     this.sneakAttackDice = [];
     this.sneakAttackExplode = [];
     this.sneakAttackTrigger = false;
     this.critLuckBonus = [];
+    this.skipMoveWaivers = [];
+    this.critStatusDie = [];
     this.layOnHandsDie = [];
     this.layOnHandsCures = [];
     this.weaponDieBySkill = [];
@@ -1114,8 +1219,17 @@ export default class VagabondCharacter extends VagabondActorBase {
     this.attackFavorVs = [];
     this.favorChecks = [];
     this.saveRollsTwice = [];
+    this.saveVsCastRollsTwice = [];
+    this.armorWhenUnarmored = [];
+    this.armorOverride = [];
+    this.maxHpPerLevelMin = [];
+    this.weaponDamageBonusBySkill = [];
     this.bonusDiceExplode = [];
     this.rushIgnoresFatigue = [];
+    this.weaponExplode = [];
+    this.weaponExplodedDieBonus = [];
+    this.weaponExtraDice = [];
+    this.deathOnlyFromFatigue = [];
     this.healingBonusDice = [];
     this.healingExplode = [];
     this.spellDamageExplode = [];
@@ -1124,10 +1238,12 @@ export default class VagabondCharacter extends VagabondActorBase {
     this.momentumTrigger = false;
     this.deadeyeTrigger = false;
     this.highNoonTrigger = false;
+    this.lethalWeaponTrigger = false;
+    this.forceOfNatureTrigger = false;
     this.huntersMarkTrigger = false;
     this.twinnedSpellTrigger = false;
     this.overhealExcess = false;
-    this.beastIgnoreImmune = false;
+    this.beastAttacksAreRelics = false;
     this.polymorphContinual = false;
     this.defenderStatusModifiers.attackersAreBlinded = false;
     this.defenderStatusModifiers.closeAttacksAutoCrit = false;
@@ -1290,6 +1406,10 @@ export default class VagabondCharacter extends VagabondActorBase {
     this.spellDamageExplode = this.spellDamageExplode.filter(d => !!d);
     this.bonusDiceExplode = this._evaluateFormulaField(this.bonusDiceExplode, rollData) > 0;
     this.rushIgnoresFatigue = this._evaluateFormulaField(this.rushIgnoresFatigue, rollData) > 0;
+    this.weaponExplode = this._evaluateFormulaField(this.weaponExplode, rollData) > 0;
+    this.weaponExtraDice = this._evaluateFormulaField(this.weaponExtraDice, rollData);
+    this.weaponExplodedDieBonus = this._evaluateFormulaField(this.weaponExplodedDieBonus, rollData);
+    this.deathOnlyFromFatigue = this._evaluateFormulaField(this.deathOnlyFromFatigue, rollData) > 0;
 
     // Mana bonuses
     this.mana.bonus = this._evaluateFormulaField(this.mana.bonus, rollData);
@@ -1326,9 +1446,22 @@ export default class VagabondCharacter extends VagabondActorBase {
     this.castCritBonus = this._evaluateFormulaField(this.castCritBonus, rollData);
     this.incomingDamageReductionPerDie = this._evaluateFormulaField(this.incomingDamageReductionPerDie, rollData);
     this.incomingDamageReductionPerDieByType = this._evaluateTypedReductions(this.incomingDamageReductionPerDieByType, rollData);
+    this.incomingDamageReductionByType = this._evaluateTypedReductions(this.incomingDamageReductionByType, rollData);
     this.beastDamageBonus = this._evaluateFormulaField(this.beastDamageBonus, rollData);
     this.polymorphLevelBonus = this._evaluateFormulaField(this.polymorphLevelBonus, rollData);
-    this.deadeyeGrit = this._evaluateFormulaField(this.deadeyeGrit, rollData);
+    this.badMedicineMargin = this._evaluateFormulaField(this.badMedicineMargin, rollData);
+    this.critDamageBonusBySkill = this._evaluateTypedReductions(this.critDamageBonusBySkill, rollData);
+    this.weaponDamageBonusBySkill = this._evaluateTypedReductions(this.weaponDamageBonusBySkill, rollData);
+    this.saveVsCastRollsTwice = this._evaluateFormulaField(this.saveVsCastRollsTwice, rollData);
+    // Relic Armor / HP rules: highest (or lowest, for the curse override) single entry, never a sum
+    const pick = (list, fn) => {
+      const vals = (Array.isArray(list) ? list : []).filter(f => String(f ?? '').trim() !== '')
+        .map(f => this._evaluateSingleFormula(f, rollData));
+      return vals.length ? fn(...vals) : null;
+    };
+    this.armorWhenUnarmored = pick(this.armorWhenUnarmored, Math.max);
+    this.armorOverride = pick(this.armorOverride, Math.min);
+    this.maxHpPerLevelMin = pick(this.maxHpPerLevelMin, Math.max);
     this.critExtraDiceBySkill = this._evaluateTypedReductions(this.critExtraDiceBySkill, rollData);
     this.weaponDieBySkill = this._evaluateTypedReductions(this.weaponDieBySkill, rollData, 'max');
     this.weaponHighExplodeBySkill = this._evaluateTypedReductions(this.weaponHighExplodeBySkill, rollData, 'max');
@@ -1337,8 +1470,11 @@ export default class VagabondCharacter extends VagabondActorBase {
     this.sneakAttackDice = this._evaluateFormulaField(this.sneakAttackDice, rollData);
     this.defenseWeaponDieStep = this._evaluateFormulaField(this.defenseWeaponDieStep, rollData);
     this.defenseWeaponBonusPerDie = this._evaluateFormulaField(this.defenseWeaponBonusPerDie, rollData);
+    this.defenseReductionBonus = this._evaluateFormulaField(this.defenseReductionBonus, rollData);
     this.sneakAttackExplode = this._evaluateFormulaField(this.sneakAttackExplode, rollData);
     this.critLuckBonus = this._evaluateFormulaField(this.critLuckBonus, rollData);
+    this.skipMoveWaivers = this._evaluateFormulaField(this.skipMoveWaivers, rollData);
+    this.critStatusDie = this._evaluateFormulaField(this.critStatusDie, rollData);
     this.layOnHandsCures = this.layOnHandsCures.filter(s => !!s);
     this.markDamageBonus = this._evaluateFormulaField(this.markDamageBonus, rollData);
     this.hexDamageBonus = this._evaluateFormulaField(this.hexDamageBonus, rollData);
@@ -1425,6 +1561,8 @@ export default class VagabondCharacter extends VagabondActorBase {
     // Add to existing value (which includes Active Effects modifications)
     // Ensure minimum HP of 1 regardless of negative modifiers
     this.health.max = Math.max(1, (this.health.max || 0) + baseMaxHP);
+    // Amulet of Health "Health 6": Max HP is (Level × 6) if it was previously lower
+    if (this.maxHpPerLevelMin > 0) this.health.max = Math.max(this.health.max, this.maxHpPerLevelMin * levelValue);
 
 
     // ------------------------------------------------------------------
@@ -1693,7 +1831,11 @@ export default class VagabondCharacter extends VagabondActorBase {
     const wornArmor = EquipmentHelper.getWornArmor(this.parent);
     // Evaluate armor bonus inline (StringFields coerce numbers back to strings)
     const armorBonus = this._evaluateFormulaField(this.armorBonus, rollData);
-    this.armor = (wornArmor?.system.finalRating ?? 0) + armorBonus;
+    // Mage Armor (Robe of the Archmagi): "Armor is 2 if they aren't wearing Armor" = that Rating in place of worn Armor
+    const unarmored = wornArmor ? 0 : Math.max(0, this.armorWhenUnarmored ?? 0);
+    this.armor = (wornArmor?.system.finalRating ?? unarmored) + armorBonus;
+    // Curse of Vulnerability: "-N Armor, overriding other Armor" (negative Armor adds to damage taken)
+    if (this.armorOverride !== null && this.armorOverride !== undefined) this.armor = this.armorOverride;
     // Item's explicit Reflex penalty (already shifted by metal slot modifiers —
     // see base-equipment.mjs `finalReflexPenalty`).
     const reflexReduction = this._evaluateFormulaField(this.reflexPenaltyReduction, rollData);

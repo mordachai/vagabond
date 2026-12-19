@@ -3,7 +3,7 @@
   "type": "equipment",
   "img": "icons/sundries/flags/banner-standard-moon.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">Spear with a banneret's standard capable of instilling bravery. It has the following Powers:</span></p><ul><li><span class=\"fontstyle2\">Warlord's Resolve:</span><span class=\"fontstyle0\"> While planted in the ground, Allies within Near have a +1 bonus to Armor, and Favor on Saves against Frightened.</span></li><li><span class=\"fontstyle2\">Loyalty:</span><span class=\"fontstyle0\"> Can be thrown to attack. It then magically returns to the Wielder's hand after the attack.</span></li><li><span class=\"fontstyle2\">Glamour:</span><span class=\"fontstyle0\"> The standard can change to a design of the Bound Being's choice. It never gets dirty.</span></li></ul>",
+    "description": "<p><strong>Warlord's Resolve:</strong> While planted in the ground, Near Allies have a +1 bonus to Armor, and Favor on Saves against Frightened.</p><p><strong>Loyalty:</strong> The Bound Being can will it to return to them (no Action).</p><p><strong>Glamour:</strong> It never gets dirty and can change to a design of the Bound Being's choice.</p>",
     "equipmentType": "weapon",
     "locked": true,
     "equipped": false,

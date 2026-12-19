@@ -28,7 +28,7 @@
       "name": "Dusted Knuckle: Die",
       "origin": "Compendium.vagabond.perks.Item.Lb1ncXSPRRd1wq84",
       "img": "icons/svg/aura.svg",
-      "_id": "dUsTkNuCkLeDie001",
+      "_id": "dUsTkNuCkLeDie01",
       "type": "base",
       "system": {
         "changes": [
@@ -71,13 +71,13 @@
       "start": null,
       "showIcon": 1,
       "folder": null,
-      "_key": "!items.effects!Lb1ncXSPRRd1wq84.dUsTkNuCkLeDie001"
+      "_key": "!items.effects!Lb1ncXSPRRd1wq84.dUsTkNuCkLeDie01"
     },
     {
       "name": "Dusted Knuckle: Explode",
       "origin": "Compendium.vagabond.perks.Item.Lb1ncXSPRRd1wq84",
       "img": "icons/svg/aura.svg",
-      "_id": "dUsTkNuCkLeExp001",
+      "_id": "dUsTkNuCkLeExp01",
       "type": "base",
       "system": {
         "changes": [
@@ -120,7 +120,7 @@
       "start": null,
       "showIcon": 1,
       "folder": null,
-      "_key": "!items.effects!Lb1ncXSPRRd1wq84.dUsTkNuCkLeExp001"
+      "_key": "!items.effects!Lb1ncXSPRRd1wq84.dUsTkNuCkLeExp01"
     }
   ],
   "folder": null,

@@ -2,6 +2,7 @@ import { prepareEffectsView } from '../helpers/effects.mjs';
 import { VagabondCharBuilder } from '../applications/char-builder/index.mjs';
 import { WorkbenchApp } from '../applications/workbench-app.mjs';
 import { VagabondTextParser } from '../helpers/text-parser.mjs';
+import { VagabondDamagePipeline } from '../helpers/damage-pipeline.mjs';
 import { AccordionHelper } from '../helpers/accordion-helper.mjs';
 import { FeatureAction } from '../helpers/feature-action.mjs';
 import { EnrichmentHelper } from '../helpers/enrichment-helper.mjs';
@@ -712,9 +713,7 @@ export class VagabondActorSheet extends api.HandlebarsApplicationMixin(
           break;
         case 'spell':
           // Calculate effective damage die size
-          const override = item.system.damageDieSize;
-          const defaultSize = this.actor.system.spellDamageDieSize || 6;
-          item.effectiveDamageDieSize = override || defaultSize;
+          item.effectiveDamageDieSize = VagabondDamagePipeline.spellDieSize(this.actor, item);
           spells.push(item);
           break;
         case 'perk':

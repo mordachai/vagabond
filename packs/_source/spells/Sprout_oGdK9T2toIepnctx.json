@@ -3,30 +3,20 @@
   "type": "spell",
   "img": "icons/magic/nature/vines-thorned-entwined-glow-green.webp",
   "system": {
-    "description": "<p><span class=\"fontstyle0\">You create growing plants on the Target, causing Difficult Terrain out to Close from it.</span></p><p><span class=\"fontstyle0\">Alternatively, you can cause up to a 5' square patch of plants or fungus to magically grow to optimal harvesting and foraging.</span></p>",
+    "description": "<p>If at least half of a Target's form fits within the delivery, they are Grappled (p. 13) by plants for the duration, using your Cast Checks to maintain the grapple when you Focus. Open space within the delivery becomes Difficult Terrain.</p><p>Plants and fungi within the delivery grow to harvesting maturity.</p>",
     "damageType": "blunt",
     "duration": "Until your next turn",
-    "crit": "The Target is Restrained.",
+    "crit": "",
     "favorite": false,
     "noRollRequired": false,
     "targetBeings": true,
     "targetObjects": false,
     "fxSchool": "nature",
     "locked": true,
-    "critCausedStatuses": [
-      {
-        "statusId": "restrained",
-        "requiresDamage": false,
-        "saveType": "reflex",
-        "duration": "focusing",
-        "tickDamageEnabled": false,
-        "damageOnTick": "",
-        "damageType": "-"
-      }
-    ],
+    "critCausedStatuses": [],
     "surface": {
       "enabled": true,
-      "around": 1,
+      "around": 0,
       "difficult": true,
       "enterDamage": "",
       "turnEndDamage": "",
@@ -42,7 +32,18 @@
       "label": "Sprout",
       "runAsGM": false
     },
-    "focusOnCast": true
+    "focusOnCast": true,
+    "causedStatuses": [
+      {
+        "statusId": "restrained",
+        "requiresDamage": false,
+        "saveType": "none",
+        "duration": "focusing",
+        "tickDamageEnabled": false,
+        "damageOnTick": "",
+        "damageType": "-"
+      }
+    ]
   },
   "effects": [],
   "folder": null,
@@ -55,7 +56,7 @@
     "systemId": "vagabond",
     "systemVersion": "4.3.1",
     "createdTime": 1764967057795,
-    "modifiedTime": 1773715056920,
+    "modifiedTime": 1797618795967,
     "lastModifiedBy": "13p65OEadZSZVLRk"
   },
   "ownership": {
