@@ -14,7 +14,8 @@ import { VagabondChatCard } from './chat-card.mjs';
  *   skipped by PackSync) lowers Armor through `armorOverride` now.
  * - Build Guide plans stored on characters (Level Up suggestions) follow the new guides.
  *
- * Documents are matched by compendium source id only: something without one is the GM's own and stays.
+ * Documents are matched by compendium source id only: something without one is the GM's own and stays (copies from
+ * Character Builders before 6.9.0 had none; `PackSync.stampSources` gives them theirs before the migrations run).
  */
 
 const REMOVED_PERKS = new Set([

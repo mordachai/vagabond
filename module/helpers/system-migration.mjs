@@ -150,6 +150,17 @@ export async function runSystemMigrations() {
   if (foundry.utils.isNewerVersion(MIGRATION_FLOOR, stored)) { await warnTooOld(stored, current); return null; }
   const updated = foundry.utils.isNewerVersion(current, stored);
 
+  // Copies without a compendium source get one first: migrations match by source id only
+  if (updated) {
+    try {
+      await PackSync.stampSources();
+    } catch (err) {
+      console.error('Vagabond | Linking old copies to the compendium failed', err);
+      ui.notifications.error(game.i18n.localize('VAGABOND.PackSync.Failed'));
+      return null;
+    }
+  }
+
   const pending = MIGRATIONS.filter(m => foundry.utils.isNewerVersion(m.version, stored));
   for (const [i, m] of pending.entries()) {
     if (foundry.utils.isNewerVersion(m.version, current)) break; // not released yet

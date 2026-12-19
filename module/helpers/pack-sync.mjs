@@ -30,6 +30,13 @@ export class PackSync {
   /** Report section order (actor → "menus"). */
   static SECTIONS = ['statblock', 'ancestry', 'class', 'perk', 'spell', 'weapon', 'armor', 'gear', 'alchemical', 'relic', 'container', 'other'];
 
+  /** Docs a later release took out of the packs (pack → ids): old copies without a source are still recognized by id. */
+  static REMOVED_DOCS = {
+    perks: { type: 'perk', ids: ['SoMDviAp6pOFjJMk', '3n2DoBWhgEXIGJTL', 'xXQvKOlRtCsc0oLq', 'XHMK2NVz58trGLKR', 'i8ipAygu2JALmYKI', 'b5Asi0XnmAWm2lTH'] },
+    spells: { type: 'spell', ids: ['E2B43fRes5XOet6V', 'lSVkxtOolrInid6w', 'fz3TUK8XlrLpG4eo'] },
+    relics: { type: 'equipment', ids: ['YyyuCEq9Jh38PPne', '2r0PVv2JDxvmFA0f'] },
+  };
+
   static #history = null;
 
   static async history() {
@@ -52,6 +59,43 @@ export class PackSync {
     const groups = [...report.groups, ...(old?.groups ?? []).filter(g => !ids.has(g.id))];
     await game.settings.set('vagabond', 'packSyncReport', groups.length ? { ...report, groups } : {});
     return report;
+  }
+
+  /**
+   * Give copies made without a source stamp (Character Builder before 6.9.0) their pack source, so the migrations, which
+   * match by source id only, find them. Runs before any migration; safe to run again.
+   * @returns {Promise<number>} copies stamped
+   */
+  static async stampSources() {
+    const run = new SyncRun({}, true);
+    await run.buildIndex();
+    let count = 0;
+    const updatesFor = (items) => {
+      const updates = [];
+      for (const item of items) {
+        const { uuid, stamped } = run.resolveSource(item._source);
+        if (uuid && !stamped) updates.push({ _id: item.id, '_stats.compendiumSource': uuid });
+      }
+      count += updates.length;
+      return updates;
+    };
+    const directory = updatesFor(game.items);
+    if (directory.length) await Item.implementation.updateDocuments(directory, { vagabondPackSync: true });
+    for (const actor of game.actors) {
+      const updates = updatesFor(actor.items);
+      if (updates.length) await actor.updateEmbeddedDocuments('Item', updates, { vagabondPackSync: true });
+    }
+    // Unlinked tokens: only the items they override (the rest comes from the world actor, stamped above)
+    for (const scene of game.scenes) {
+      for (const token of scene.tokens) {
+        if (token.actorLink || !token.actor) continue;
+        const own = new Set((token.delta?._source?.items ?? []).map(i => i._id));
+        const updates = updatesFor(token.actor.items.filter(i => own.has(i.id)));
+        if (updates.length) await token.actor.updateEmbeddedDocuments('Item', updates, { vagabondPackSync: true });
+      }
+    }
+    if (count) console.log(`Vagabond | ${count} item(s) linked to their compendium source`);
+    return count;
   }
 
   /**
@@ -125,6 +169,9 @@ class SyncRun {
         const print = `${e.type}|${e.img}|${canon(e.name)}`;
         this.byPrint.set(print, this.byPrint.has(print) ? null : uuid);
       }
+    }
+    for (const [pack, { type, ids }] of Object.entries(PackSync.REMOVED_DOCS)) {
+      for (const id of ids) if (!this.byId.has(id)) this.byId.set(id, { uuid: `Compendium.${game.system.id}.${pack}.Item.${id}`, type });
     }
   }
 
