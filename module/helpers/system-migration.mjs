@@ -9,7 +9,7 @@ import { migrateAlpha5 } from './alpha5-migration.mjs';
  *
  * New migration = one entry in MIGRATIONS: `{ version: '<release that ships it>', label, run }`.
  * Entries run once, in order, for worlds stored below their `version`; the stored version advances
- * after each one, so a failure stops there and retries on the next load. Never add a guard setting.
+ * after the last entry of each version, so a failure stops there and retries on the next load. Never add a guard setting.
  * An entry newer than the running system.json version waits: unreleased work never converts a world.
  *
  * Worlds older than MIGRATION_FLOOR are not converted: the GM is told to open the world once with
@@ -25,6 +25,7 @@ export const MIGRATION_SETTING = 'systemMigrationVersion';
 const MIGRATIONS = [
   { version: '6.10.0', label: 'Alpha 4 ancestries: remove Darksight, Nimble speed and Hulking slot effects; Infravision perk for Dwarf/Goblin/Orc', run: migrateAlpha4Ancestries },
   { version: '6.11.0', label: 'Alpha 5: removed Perks and Spells, Exalt, Limit Break for Barbarians, relic effects, Build Guide plans', run: migrateAlpha5 },
+  { version: '6.11.0', label: 'Compendium folders: Stores under Items, packs sorted alphabetically', run: migrateCompendiumFolders },
 ];
 
 /**
@@ -100,6 +101,24 @@ async function migrateAlpha4Ancestries() {
 }
 
 /**
+ * Compendium folders of 6.11.0. Foundry applies `packFolders` (system.json) once per pack, so worlds that already have
+ * them keep the old layout. The folders are found by the packs they hold; a GM's own layout stays: Stores moves only if
+ * it is still next to the Bestiary, and a folder that also holds other packages' packs keeps its sorting.
+ */
+async function migrateCompendiumFolders() {
+  const folderOf = name => game.packs.get(`${game.system.id}.${name}`)?.folder ?? null;
+  const [creation, items, characters] = ['ancestries', 'weapons', 'bestiary'].map(folderOf);
+  if (items && characters && items !== characters && folderOf('stores') === characters) {
+    await game.packs.get(`${game.system.id}.stores`).setFolder(items);
+  }
+  const updates = [...new Set([creation, items, characters])]
+    .filter(f => f && f.sorting !== 'a')
+    .filter(f => game.packs.filter(p => p.folder === f).every(p => p.metadata.packageName === game.system.id))
+    .map(f => ({ _id: f.id, sorting: 'a' }));
+  if (updates.length) await Folder.implementation.updateDocuments(updates);
+}
+
+/**
  * Guard of the last one-guard-per-migration migration (6.8.2). Set = the world ran every migration up
  * to the floor; read from the raw world settings because the old guards are no longer registered.
  */
@@ -131,8 +150,8 @@ export async function runSystemMigrations() {
   if (foundry.utils.isNewerVersion(MIGRATION_FLOOR, stored)) { await warnTooOld(stored, current); return null; }
   const updated = foundry.utils.isNewerVersion(current, stored);
 
-  for (const m of MIGRATIONS) {
-    if (!foundry.utils.isNewerVersion(m.version, stored)) continue;
+  const pending = MIGRATIONS.filter(m => foundry.utils.isNewerVersion(m.version, stored));
+  for (const [i, m] of pending.entries()) {
     if (foundry.utils.isNewerVersion(m.version, current)) break; // not released yet
     try {
       console.log(`Vagabond | Migration ${m.version}: ${m.label}`);
@@ -142,6 +161,8 @@ export async function runSystemMigrations() {
       ui.notifications.error(game.i18n.format('VAGABOND.Migration.Failed', { label: m.label }));
       return null;
     }
+    // Several entries may share a version: it counts as done after its last one
+    if (pending[i + 1]?.version === m.version) continue;
     stored = m.version;
     await store(stored);
   }

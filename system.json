@@ -153,6 +153,7 @@
   "packs": [
     {
       "name": "ancestries",
+      "banner": "systems/vagabond/assets/images/compendium-banners/character-creation-1.webp",
       "label": "Ancestries",
       "system": "vagabond",
       "path": "packs/ancestries",
@@ -166,6 +167,7 @@
     },
     {
       "name": "classes",
+      "banner": "systems/vagabond/assets/images/compendium-banners/character-creation-2.webp",
       "label": "Classes",
       "system": "vagabond",
       "path": "packs/classes",
@@ -179,6 +181,7 @@
     },
     {
       "name": "perks",
+      "banner": "systems/vagabond/assets/images/compendium-banners/character-creation-3.webp",
       "label": "Perks",
       "system": "vagabond",
       "path": "packs/perks",
@@ -192,6 +195,7 @@
     },
     {
       "name": "starting-packs",
+      "banner": "systems/vagabond/assets/images/compendium-banners/character-creation-4.webp",
       "label": "Starting Packs",
       "system": "vagabond",
       "path": "packs/starting-packs",
@@ -205,6 +209,7 @@
     },
     {
       "name": "alchemical-items",
+      "banner": "systems/vagabond/assets/images/compendium-banners/items-1.webp",
       "label": "Alchemical items",
       "system": "vagabond",
       "path": "packs/items/alchemical-items",
@@ -218,6 +223,7 @@
     },
     {
       "name": "armor",
+      "banner": "systems/vagabond/assets/images/compendium-banners/items-2.webp",
       "label": "Armor",
       "system": "vagabond",
       "path": "packs/items/armor",
@@ -231,6 +237,7 @@
     },
     {
       "name": "gear",
+      "banner": "systems/vagabond/assets/images/compendium-banners/items-3.webp",
       "label": "Gear",
       "system": "vagabond",
       "path": "packs/items/gear",
@@ -244,6 +251,7 @@
     },
     {
       "name": "weapons",
+      "banner": "systems/vagabond/assets/images/compendium-banners/items-7.webp",
       "label": "Weapons",
       "system": "vagabond",
       "path": "packs/items/weapons",
@@ -257,6 +265,7 @@
     },
     {
       "name": "relics",
+      "banner": "systems/vagabond/assets/images/compendium-banners/items-4.webp",
       "label": "Relics",
       "system": "vagabond",
       "path": "packs/items/relics",
@@ -270,6 +279,7 @@
     },
     {
       "name": "spells",
+      "banner": "systems/vagabond/assets/images/compendium-banners/items-5.webp",
       "label": "Spells",
       "system": "vagabond",
       "path": "packs/items/spells",
@@ -283,6 +293,7 @@
     },
     {
       "name": "bestiary",
+      "banner": "systems/vagabond/assets/images/compendium-banners/characters-1.webp",
       "label": "Bestiary",
       "system": "vagabond",
       "path": "packs/characters/bestiary",
@@ -296,6 +307,7 @@
     },
     {
       "name": "humanlike",
+      "banner": "systems/vagabond/assets/images/compendium-banners/characters-3.webp",
       "label": "Humanlike",
       "system": "vagabond",
       "path": "packs/characters/humanlike",
@@ -309,6 +321,7 @@
     },
     {
       "name": "build-guides",
+      "banner": "systems/vagabond/assets/images/compendium-banners/characters-2.webp",
       "label": "Build Guides",
       "system": "vagabond",
       "path": "packs/characters/build-guides",
@@ -322,6 +335,7 @@
     },
     {
       "name": "mounts-vehicles",
+      "banner": "systems/vagabond/assets/images/compendium-banners/characters-4.webp",
       "label": "Mounts & Vehicles",
       "system": "vagabond",
       "path": "packs/characters/mounts-vehicles",
@@ -335,6 +349,7 @@
     },
     {
       "name": "stores",
+      "banner": "systems/vagabond/assets/images/compendium-banners/items-6.webp",
       "label": "Stores",
       "system": "vagabond",
       "path": "packs/characters/stores",
@@ -395,7 +410,7 @@
       "folders": [
         {
           "name": "Character creation",
-          "sorting": "m",
+          "sorting": "a",
           "color": "#000000",
           "packs": [
             "ancestries",
@@ -407,7 +422,7 @@
         },
         {
           "name": "Items",
-          "sorting": "m",
+          "sorting": "a",
           "color": "#000000",
           "packs": [
             "alchemical-items",
@@ -415,20 +430,20 @@
             "gear",
             "relics",
             "spells",
+            "stores",
             "weapons"
           ],
           "folders": []
         },
         {
           "name": "Characters",
-          "sorting": "m",
+          "sorting": "a",
           "color": "#000000",
           "packs": [
             "bestiary",
-            "humanlike",
             "build-guides",
-            "mounts-vehicles",
-            "stores"
+            "humanlike",
+            "mounts-vehicles"
           ],
           "folders": []
         },

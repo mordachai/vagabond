@@ -140,6 +140,7 @@ import { registerFocusStatusHooks } from './hooks/focus-status-hooks.mjs';
 import { registerDeadTokenMarker } from './hooks/dead-token-marker.mjs';
 import { registerOverlayHooks } from './hooks/overlay-hooks.mjs';
 import { registerUiPanelHooks } from './hooks/ui-panel-hooks.mjs';
+import { registerCompendiumBanners } from './hooks/compendium-banners.mjs';
 import { registerSceneControls } from './hooks/scene-controls.mjs';
 import { registerSocketActions } from './hooks/socket-actions.mjs';
 import { registerReadyStartup } from './hooks/ready-startup.mjs';
@@ -865,6 +866,9 @@ registerSceneControls();
 registerMovementHooks();
 
 registerUiPanelHooks();
+
+// Compendium sidebar: banner slices follow the order shown
+registerCompendiumBanners();
 
 
 registerFocusStatusHooks();

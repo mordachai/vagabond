@@ -1,0 +1,60 @@
+// Compendium sidebar: the system's packs only. Title = the book's caption plate (black, yellow frame, Manofa caps)
+// on the bottom edge, so the banner picture stays visible; the package name shows on hover, top left.
+.compendium-sidebar .compendium[data-pack^="vagabond."] {
+  background: #0d1218;
+  border-top: none; // banners of one folder are slices of one picture
+
+  &::after {
+    background: none; 
+  }
+
+  .compendium-banner {
+    opacity: 0.9;
+  }
+
+  .compendium-name {
+    align-items: flex-end;
+    padding: 0 8px 5px;
+
+    // The type icon repeats on every row of a folder
+    > i {
+      display: none;
+    }
+
+    strong {
+      max-width: 100%;
+      padding: 4px 10px 3px;
+      background: #171717;
+      border: 2px solid #ded656;
+      color: #ffffff;
+      font-family: $font-secondary;
+      font-size: 16px;
+      font-weight: bold;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      text-shadow: none;
+      transition: background 200ms, color 200ms;
+    }
+  }
+
+  .compendium-footer {
+    top: 0;
+    bottom: auto;
+    border-radius: 0 0 3px 0;
+    opacity: 0;
+    transition: opacity 200ms;
+  }
+
+  &:hover {
+    .compendium-banner,
+    .compendium-footer {
+      opacity: 1;
+    }
+
+    .compendium-name strong {
+      background: #ded656;
+      color: #171717;
+    }
+  }
+}
