@@ -1,5 +1,32 @@
 # Changelog
 
+## Unreleased
+- **[Changed]** Updated to the Alpha 5 rulebook: classes, perks, spells, alchemical items, relics, bestiary and build guides follow the new text. Compendium copies follow after the update.
+- **[Changed]** Defense property: every equipped Defense Weapon rolls, the single highest die reduces the damage. The "Defense with both weapons" setting is gone.
+- **[Changed]** Barbarian: Murder Mode is now Rip and Tear (bonus damage and Weapon dice Explode), new Rancor at Level 10 (no death at 0 HP while Berserk), Wrath grants Limit Break. Berserk from Rage has no time limit.
+- **[Changed]** Gunslinger: Headshot replaces Devastator (Ranged Crits ignore Armor), Grit is automatic, Bad Medicine makes the Target Vulnerable and hits whoever stands in line behind it.
+- **[Changed]** Rogue: new Agile Maneuver (the first skipped Move each Round is kept), Lethal Weapon moved to Level 10. Waylay is gone.
+- **[Changed]** Druid: Tempest Within at Level 2 and Savagery at Level 4; Beast attacks count as Relics.
+- **[Added]** Bard Audacity and Dancer Captivator: a Crit on a Save (or on Virtuoso / Step Up) posts a card with Berserk, Charmed, Confused and Frightened to put on your Target.
+- **[Changed]** Alchemist Potency adds its bonus once per roll, not per die. Pugilist and Vanguard features follow the Alpha 5 text. Revelator Holy Diver keeps only Bless.
+- **[Added]** Spells: Disguise, Doom, Hand and Missile. All spells rewritten; Hold, Sleep, Raise, Polymorph and Beast grow with your Level and upcast dice, Forge with upcast dice.
+- **[Added]** Controlling Spell Beings: one command Action each Round, a card offers to spend 1 Mana for each extra one.
+- **[Added]** Perks: Corpse Exploder, Covering Fire and Shieldmaster. Orc Beefy chooses Bully or Pack Mule.
+- **[Removed]** Perks Check Hook, Chicanery, Guardian Angel, Infesting Burst, Interceptor and Mage Slayer; Spells Control, Exalt and Morph. They are taken off existing characters, and a chat card tells the player and the GM what to pick again.
+- **[Added]** 15 Relics, including Amulet of Health, Bracers of Archery, Robe of the Archmagi, Luck Blade and five Wands, plus the Ace - Defense and Fabled - Smite Powers. One Magistaff replaces the three; Necklace of Adaptation is now Necklace of Abysses.
+- **[Changed]** Alchemical Items: new Consumable type, Alchemist's Fire deals d6, Oils deal no damage. Noble Pack is now Aristocrat Pack. New gear: Anvil.
+- **[Added]** Potions and Consumables put their effects on whoever drinks them: you, or the Ally you Target. New effect mode "When drunk (Potions)" for your own.
+- **[Added]** Cast from Relics: Wands of Fireballs, Missiles and Apprentices, Orb of Many Energies, Ring of Spell Storing, Magistaff and Spellbook open the Cast dialog from their card, with Charges as Mana. Pearl Mox, Wonder Wand and Wand of Dowsing spend their Charges from the card; a Rest recharges them.
+- **[Added]** Burning with no countdown die (Alchemist's Fire) deals its damage at the start of each Turn until someone presses Extinguish.
+- **[Added]** Rogue Lethal Weapon: killing an Enemy offers to spend 1 Luck for an Action. Druid Force of Nature: a card with the button at 0 HP. Both can be switched off in the effects list.
+- **[Added]** A Being affected by Audacity or Captivator is Immune to it for the Shift.
+- **[Fixed]** Typos in Spell, Relic, Polymorph Potion and bestiary texts.
+- **[Changed]** Materials: Silver weapons ignore the Immunities of Hellspawn and Undead. Bronze, Iron and Steel removed (those items become mundane).
+- **[Fixed]** Characters made with older Character Builders (before v6.9.0) had no link to the compendium: they get one before the update, so nothing is missed.
+- **[Fixed]** Compendium update: renamed effects on old characters are matched to the right compendium effect.
+- **[Added]** Compendium sidebar: banners with the book's art for the Character creation, Items and Characters folders, and titles on the book's caption plate.
+- **[Changed]** Compendium folders sort their packs alphabetically; Stores is now under Items (existing worlds too).
+
 ## v6.10.0
 - **[Changed]** Updated to the Alpha 4 rulebook: ancestries (Dwarf, Elf, Halfling, Draken, Goblin, Orc), perks, Magus, Revelator (Enspell is now Nimbus), Alchemist and Pugilist follow the new text, and the Magus build guides are updated. Compendium copies follow after the update (see the Compendium Update Report).
 - **[Added]** Crit Defense: a Crit on a Defense weapon's Attack Check (rolled instead of Reflex) adds the Stat of the skill used to the damage reduction, shown on the result card. Works for Protect too.
