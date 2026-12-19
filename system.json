@@ -470,7 +470,7 @@
     }
   ],
   "manifest": "https://github.com/mordachai/vagabond/releases/latest/download/system.json",
-  "download": "https://github.com/mordachai/vagabond/releases/download/v6.10.0/system.zip",
+  "download": "https://github.com/mordachai/vagabond/releases/download/v6.11.0/system.zip",
   "background": "systems/vagabond/assets/splash.png",
   "grid": {
     "distance": 5,

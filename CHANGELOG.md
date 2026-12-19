@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v6.11.0
 - **[Changed]** Updated to the Alpha 5 rulebook: classes, perks, spells, alchemical items, relics, bestiary and build guides follow the new text. Compendium copies follow after the update.
 - **[Changed]** Defense property: every equipped Defense Weapon rolls, the single highest die reduces the damage. The "Defense with both weapons" setting is gone.
 - **[Changed]** Barbarian: Murder Mode is now Rip and Tear (bonus damage and Weapon dice Explode), new Rancor at Level 10 (no death at 0 HP while Berserk), Wrath grants Limit Break. Berserk from Rage has no time limit.
